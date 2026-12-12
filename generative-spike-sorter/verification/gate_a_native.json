@@ -1,0 +1,153 @@
+{
+  "initializer_id": "isosplit5_0_2_3",
+  "threads": {
+    "PYTHONHASHSEED": "0",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "files": {
+    "extension": "b4c9d836a3f33338f6c7f47a8ab30eae2e9d75c135966855e1ef0b08e2fdfa17",
+    "wrapper": "5bce7c1a341cfa2d38a667c1b5ab2aeca32b7a6d3b2c4bd7f99032cf35eda738",
+    "header": "c0a81dfd2e93eef7023d274cc1ebc1eb514550bf17c1bb64a9a6a4d6913123c9",
+    "source": "8e7ef20bae2292629f15c1e0b99b4a6a6f698222a097ce8280371817a8a0b202"
+  },
+  "cases": {
+    "two": {
+      "status": "clustered",
+      "reason": null,
+      "counts": [
+        300,
+        300
+      ],
+      "hashes": {
+        "labels": "baf75d2666421e855d797a1ce73885e8ec00dc81b6bb55de697b141d549a2b9e",
+        "mean": "e32f98cad6f64af0adc0589f64dcca20803d6f246f529acd402725e0e54eff51",
+        "basis": "c7c81a7dc26833f0f91c10eccb31bb68e87c4415c96862d10a5cc342e3b17e52",
+        "groups": "9d34149fbd1fe777eb238799054c8cbfbce372255f219f8740838def9bfd02db",
+        "spectrum": "ab68fdce381d72c3f03ed5864791071ae123b32f6e37c4fc8a9c94e9cd5b0d6a",
+        "factor": "ed65c0ac9c4bcb5fece7b5826e696bc8197a6274a2c29e86774f5d4e98562ddc",
+        "features": "6dc9f90864365ae5f9f135acd1b227315567ee218b0185c37445c73c2cd7fb8e",
+        "keys": "c6f1a209e5af3dc3be5de07aa2e684c160f501ac00abb1f5d679e842afc16685"
+      }
+    },
+    "one": {
+      "status": "clustered",
+      "reason": null,
+      "counts": [
+        400
+      ],
+      "hashes": {
+        "labels": "e61f41d57db208c5f92a35c4ce7198570924a3fc87eeba83441fceee5d6a2865",
+        "mean": "96e9408159b3a74a548317740959c85d96733b3fab7bb328a2921b222b242d6f",
+        "basis": "c38305145ba932164bbb212dd7013cc286f988c1580f3aa61ad917a6e1a7f247",
+        "groups": "7831c9cb5a67c3324de77aa656f53440453294a458529438f8fc3a8f750ba4eb",
+        "spectrum": "b7c09988826a5da8e7433fe84fc96910b8248b5107a2cb81ba933c3a6a748c65",
+        "factor": "72e78c7df0238875a60eae60a18e3077522344f6dafc8aa30d57312f693573e0",
+        "features": "bdc0bf544a2b51500410cfa545b4c172e195a535c984cd8af02b5b8abc4cd29d",
+        "keys": "4d1a187c7ef4e27616b805e78acaf13ef5d14885ae2e3cb572dd1969e7cd6c2d"
+      }
+    },
+    "unequal": {
+      "status": "clustered",
+      "reason": null,
+      "counts": [
+        400,
+        120
+      ],
+      "hashes": {
+        "labels": "c36834e977fd26c67213757fe6184dad58b74587b7e56202d8710002bfe1ac5f",
+        "mean": "2d1b1c4f259e24e51ce5afa89cef25ae7b12e557ee9b2ddf5bdbfbb0220edc3b",
+        "basis": "7fc1b43ae938544a022c6cfa1072f3d6233599acef5c090ff3529dbb8b6920b8",
+        "groups": "9d34149fbd1fe777eb238799054c8cbfbce372255f219f8740838def9bfd02db",
+        "spectrum": "986b189c7669be27ab975e490cdb7cc24acea84eaad59df08e1c5ddc30b740ad",
+        "factor": "67f2937fda8fb32f72722ec2c2fcd6450035df59dfa6397b39fbe8058a818769",
+        "features": "4428c98825e7cfa367e704be8b8f341a479c168c9c222a6c5a3c9c03a6102746",
+        "keys": "8c593a2e6dc40f8f9bc904790aa181fe5f9f15a3a9b2515e049f98f8f8d2014e"
+      }
+    },
+    "rank": {
+      "status": "clustered",
+      "reason": null,
+      "counts": [
+        400
+      ],
+      "hashes": {
+        "labels": "e61f41d57db208c5f92a35c4ce7198570924a3fc87eeba83441fceee5d6a2865",
+        "mean": "e3b03cb4db53c642064a61b897ca355132df2386d63033337b92e963ee95c039",
+        "basis": "20b9c83e5ec4da23dd8d95e77b263ebac40223334a85400890baa1a53f5df7c0",
+        "groups": "9d34149fbd1fe777eb238799054c8cbfbce372255f219f8740838def9bfd02db",
+        "spectrum": "b5476d0d254335b3a287a3068cdf2bd56c5d14c6f2f06c0e4fb9513d6174ea9e",
+        "factor": "a492739df764bc6f1a98ab28bbbf935d0cbc3762c40bb662e826de4ceca069a2",
+        "features": "af1821c478298efb40dba8e7620cb8961d079fdd14f6b59cdd624695274e7dea",
+        "keys": "4d1a187c7ef4e27616b805e78acaf13ef5d14885ae2e3cb572dd1969e7cd6c2d"
+      }
+    },
+    "near": {
+      "status": "clustered",
+      "reason": null,
+      "counts": [
+        400
+      ],
+      "hashes": {
+        "labels": "e61f41d57db208c5f92a35c4ce7198570924a3fc87eeba83441fceee5d6a2865",
+        "mean": "d14cb9072205b0e538dd6c472bc7ff7ba04df3e64d9e2cfe233d6bf882fb6759",
+        "basis": "9103ae61535047bfd434a9c568fd2b751a0473f97870bb69395b744d0c1348db",
+        "groups": "9d34149fbd1fe777eb238799054c8cbfbce372255f219f8740838def9bfd02db",
+        "spectrum": "e4f20c8e4c7d247c644f2e521967120badbf600b4eca8aee8309bcced77a722a",
+        "factor": "2ba2f6bc68555cc19b2614a2297f1f144b6ad36c4cfe42469958fe094224897a",
+        "features": "6ca9c5b84251fe13083d75c370bdc3ef83dcdad3f07c1ffe2c1530984b5b0b7f",
+        "keys": "4d1a187c7ef4e27616b805e78acaf13ef5d14885ae2e3cb572dd1969e7cd6c2d"
+      }
+    },
+    "ties": {
+      "status": "unsupported_initializer",
+      "reason": "duplicate_scores",
+      "counts": [],
+      "hashes": {
+        "mean": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0",
+        "basis": "1332df685c45a61a0ac008a6a653295b8c5655361c1d34b6304b22ec40235fb8",
+        "groups": "96fb5e4a2704b410bbf097c41e40ff8118ef0bc819ccf4344f31f694d12d536a",
+        "spectrum": "db0dfe388329e3374146e53a4a9ae1e678fcc81206dabd8595362236547afaa0",
+        "factor": "aeacc92d9649fa63a5777dd4d815dcefdb24404a160cb947610bad0208048d2c",
+        "features": "a30a75d78e435c4bf41b5d0ae3143a7158b7fac9df89fbe7babb21a938f7771e",
+        "keys": "0e303f8413645bd88462259afc735c24c8dd828548b1daa7d19af97f06845fb5"
+      }
+    },
+    "duplicate": {
+      "status": "unsupported_initializer",
+      "reason": "duplicate_scores",
+      "counts": [],
+      "hashes": {
+        "mean": "526ff60dc5ed9eb557a280fe6797cb8de41dc4d58dc1700474693561b054f9c3",
+        "basis": "2dd0ba20f27b47345e3f7bde1a065de46cf87bbb99caa1c1ca4332531cd00104",
+        "groups": "9d34149fbd1fe777eb238799054c8cbfbce372255f219f8740838def9bfd02db",
+        "spectrum": "e09f22c1f575991fcab6dbf5b46bd6209dc8caa501c358fe262b0e2b2bd22b78",
+        "factor": "0dc3c50921fa1391953b75cc3837c1a89fe77a4bf811648831c10efe43eba7da",
+        "features": "bce78fef18d9e5b30f9587090b40ee036f490c7b17e2a506c80fe0589041ef48",
+        "keys": "eee4fa262108190a0efc943b4d57a769cfaebb76f48cfc5f5a4cd43ec2c9fe91"
+      }
+    },
+    "zero": {
+      "status": "zero_rank",
+      "reason": null,
+      "counts": [],
+      "hashes": {
+        "keys": "bcc9bcfc670935c6018dc26a74956a373b655f8930dd55ab074d816d7d233780"
+      }
+    }
+  },
+  "fresh_two": 10,
+  "layout": "features,samples float64 Fortran",
+  "initial_labels": "native first-three parcel split",
+  "isocut_threshold": 1.0,
+  "min_cluster_size": 10,
+  "K_init": 200,
+  "refine_clusters": false,
+  "max_iterations_per_pass": 500,
+  "final_reassign": false,
+  "radius_factor": 0.95,
+  "seed": null
+}

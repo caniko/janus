@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "protocol": "Independent analytic pulses in correlated noise; whole clip unsupervised adaptation, no out-of-session generalization. Fit subprocess receives only voltage, rates and channels. Match after fit by maximum event count Hungarian assignment.",
+  "cases": {
+    "gaussian": {"seed": 1709, "units": 2, "family": "gaussian"},
+    "gaussian_repeat": {"seed": 4751, "units": 2, "family": "gaussian"},
+    "rational_repeat": {"seed": 5417, "units": 3, "family": "lorentzian"},
+    "rational": {"seed": 2311, "units": 3, "family": "lorentzian"},
+    "null": {"seed": 3037, "units": 0, "family": "gaussian"},
+    "identical": {"seed": 3761, "units": 2, "family": "identical"}
+  },
+  "rate_hz": 20000,
+  "frames": 80000,
+  "tolerances_ms": [0.1, 0.2, 0.4],
+  "easy_criteria": {"tolerance_ms": 0.2, "minimum_micro_f1": 0.98, "minimum_per_unit_f1": 0.95, "require_exact_count": true},
+  "controls": "No provisional unit in noise; one unresolved waveform class for two identical sources. No threshold on identity recovery in that case.",
+  "revision": "P1-v2: retain at most 8 supported PCs, stop before a >10x eigenvalue drop prior to whitening. Same-contact extrema within 0.3 ms of a stronger peak on one signed excursion above 2.5 SD stay unassigned. Original cases development, repeat seeds confirmation on same families.",
+  "proposal": "Measured uV, complete four-channel rows. Median/MAD, spike-excluded clipped AR(1) twice, 10% diagonal shrinkage; marginal innovation extrema at |z|>=5; +/-1 ms, two extra samples each side. Channel-major lag order. Full eigendecomposition, 8 PC, 1e-10 floor, Cholesky score whitening; 20000 evenly spaced ranks. Native isosplit5_0_2_3 with 15 s timeout. Support >=20, split-half cosine >=.85, fixed diagonal gain > D log(N)/2 + 12N. Rank-zero waveform variation; positive projection median-log baseline; relative amplitudes [0.25,4]. No joint refinement, calibration or motion."
+}
