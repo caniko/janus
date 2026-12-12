@@ -1,0 +1,4 @@
+[formatter.taplo]
+command = "taplo"
+options = ["format"]
+includes = ["*.toml"]

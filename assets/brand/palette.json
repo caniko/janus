@@ -1,0 +1,51 @@
+{
+  "name": "Janus",
+  "color_space": "sRGB",
+  "colors": [
+    {
+      "name": "Deep teal",
+      "hex": "#015355",
+      "rgb": [
+        1,
+        83,
+        85
+      ]
+    },
+    {
+      "name": "Teal",
+      "hex": "#20A499",
+      "rgb": [
+        32,
+        164,
+        153
+      ]
+    },
+    {
+      "name": "Navy",
+      "hex": "#081631",
+      "rgb": [
+        8,
+        22,
+        49
+      ]
+    },
+    {
+      "name": "White",
+      "hex": "#FFFFFF",
+      "rgb": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "name": "Black",
+      "hex": "#000000",
+      "rgb": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}
