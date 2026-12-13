@@ -1,0 +1,38 @@
+{
+  "graph_eigenvalues": [
+    -3.382710778154774e-17,
+    0.0,
+    1.2679491924311228,
+    4.732050807568877,
+    8.0
+  ],
+  "precision": [
+    [
+      4.500000000000001,
+      0.0
+    ],
+    [
+      0.0,
+      7.999999999999998
+    ]
+  ],
+  "energy": [
+    [
+      0.8999999999999995,
+      1.3333333333333335
+    ],
+    [
+      0.8999999999999985,
+      1.3333333333333335
+    ]
+  ],
+  "replay": {
+    "command": "export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0; for i in 1 2; do .venv/bin/python tests/test_mechanics.py > runs/p302-$i.json; done; cmp runs/p302-{1,2}.json",
+    "environment": "requirements-linux-x86_64-cp312.lock",
+    "fresh_process_sha256": "d63fc93a9a0e50a68c2341c987981aa7926c1546cfe8cd13be559227ad47b4e0",
+    "sources": {
+      "src/gensort/inference/mechanics.py": "17d198fe32dc0d8e3d412ec52343301b8d443a06f56c9dc2fa0c9361d97d8b6a",
+      "tests/test_mechanics.py": "e252cf0a2264fa4016419153db295daa0823e07cc6002b94f5ba5f950f34fbda"
+    }
+  }
+}

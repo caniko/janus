@@ -1,0 +1,34 @@
+{
+  "seeds": [
+    12979,
+    97327
+  ],
+  "cases": [
+    "stationary",
+    "rigid",
+    "bend",
+    "waveform_mimic",
+    "flat_tetrode",
+    "step"
+  ],
+  "velocity_s_um2": [
+    0.001,
+    0.05,
+    1.0
+  ],
+  "stiffness_per_s_um2": [
+    0.01,
+    0.1,
+    1.0
+  ],
+  "template_flexibility": [
+    "fixed",
+    "profile_gain"
+  ],
+  "max_displacement_change_um": 0.5,
+  "minimum_withheld_gain_nats": 20.0,
+  "stationary_allowed_loss_nats": 0.0,
+  "max_identifiable_rmse_um": 0.4,
+  "default": "fixed",
+  "claim": "Synthetic calibrated relative fields only. Abrupt change unsupported. A mode needs independent repeat gain over the simpler model on both seeds and prior stability. Reject unidentifiable and confounded directions."
+}
