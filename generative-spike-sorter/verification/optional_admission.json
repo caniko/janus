@@ -1,0 +1,30 @@
+{
+  "after": "3ea5af81d4c0e3c7a2274454630924dd903aa58108299b1a4960b8ad703a5c5f",
+  "evidence": {
+    "p406": "a90f670f091be79477ec32a4f54895c575c5f56fffe5935769c1657330e4e7ac",
+    "gin_session_407": "c2f834988ca5d0147ad0066c6b43ac139973173e2ef76efb2cb41017e1116dc3",
+    "p502": "79168d3d1b279d3b9eda6a4f9132792372e463e0df5de78c29bb31174f56d1aa",
+    "p503": "0e62119d63d63104a13ee91d89f087b81cfc5f08b301a3d4a5992303c4dc33b2"
+  },
+  "P6_01": {
+    "decision": "blocked",
+    "conditions": [
+      "No independent paired biological and animal/session-disjoint train, validation, calibration and sealed evaluation corpus. Existing benchmarks are exposed.",
+      "End-to-end profiles do not establish an amortizable initialization bottleneck.",
+      "Explicit solver loses independent events and abstains on real voltage. Do not treat solver outputs as labels."
+    ],
+    "dependent_tasks": [
+      "P6-02",
+      "P6-03",
+      "P6-04",
+      "P7-01"
+    ]
+  },
+  "P7_02": {
+    "decision": "admit separate replay-only experiment",
+    "need": "Offline dense 128-frame tile alone takes 6.4 ms at 20 kHz before context or compute. Test whether a 5 ms event-age budget is feasible for causal proposals, not validated sorting.",
+    "protocol": "20 kHz fixed disjoint frozen templates, 21 coefficients, integer-grid causal matched filter, predeclared zero baseline and projected noise SD; score threshold max(7 SD, 0.25 norm); three-sample local peak, three-frame holdoff. No motion, birth, death or adaptation. Emit immutable provisional rows, no revisions or final biological assignment. Explicit offline fallback only.",
+    "schedule": "1-32 frames per hop. 23-frame zero-extended cubic kernel + adjacent peaks, 24-frame retained history. First center after 25 acquired samples. Event uses at most 12 later samples, output waits up to 31 more for packet. No padding on stop. Gaps or dropped packets reset state, invalid packets rejected. New instance per segment.",
+    "evaluation": "Paced synthetic source clock including packet fill, scheduling and processing, 5 ms from sample center; count misses, no deadline-dependent dropping. Compare uncalibrated proposals to offline matched seeds and known injected times within one sample. Separate long unpaced replay checks bounded state and stability; no live hardware claim."
+  }
+}
