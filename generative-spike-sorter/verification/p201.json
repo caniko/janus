@@ -1,0 +1,922 @@
+{
+  "passed": true,
+  "stationary": {
+    "retained": 12,
+    "injected": 12,
+    "median_error_samples": 0.01744031619773523,
+    "within_point_two_ms": 12,
+    "events": [
+      {
+        "unit_id": "0",
+        "template_version": "v",
+        "schema_version": 2,
+        "amplitude_convention": "relative_to_unit_baseline",
+        "amplitude_gauge_id": "unit_l2_reference_grid_median_log_v1",
+        "event_id": "0:0",
+        "segment_id": "0",
+        "clock_id": "development",
+        "sample_index": 100,
+        "fractional_offset": 0.0,
+        "time_seconds": 0.003125,
+        "amplitude_rel": 0.984427656766286,
+        "status": "provisional",
+        "sample_index_scope": "segment_local"
+      },
+      {
+        "unit_id": "1",
+        "template_version": "v",
+        "schema_version": 2,
+        "amplitude_convention": "relative_to_unit_baseline",
+        "amplitude_gauge_id": "unit_l2_reference_grid_median_log_v1",
+        "event_id": "0:1",
+        "segment_id": "0",
+        "clock_id": "development",
+        "sample_index": 100,
+        "fractional_offset": 0.06364807496360214,
+        "time_seconds": 0.0031269890023426124,
+        "amplitude_rel": 1.0052563019520808,
+        "status": "provisional",
+        "sample_index_scope": "segment_local"
+      },
+      {
+        "unit_id": "0",
+        "template_version": "v",
+        "schema_version": 2,
+        "amplitude_convention": "relative_to_unit_baseline",
+        "amplitude_gauge_id": "unit_l2_reference_grid_median_log_v1",
+        "event_id": "1:0",
+        "segment_id": "0",
+        "clock_id": "development",
+        "sample_index": 300,
+        "fractional_offset": -0.03681073420244019,
+        "time_seconds": 0.009373849664556174,
+        "amplitude_rel": 1.0153517155356402,
+        "status": "provisional",
+        "sample_index_scope": "segment_local"
+      },
+      {
+        "unit_id": "1",
+        "template_version": "v",
+        "schema_version": 2,
+        "amplitude_convention": "relative_to_unit_baseline",
+        "amplitude_gauge_id": "unit_l2_reference_grid_median_log_v1",
+        "event_id": "1:1",
+        "segment_id": "0",
+        "clock_id": "development",
+        "sample_index": 300,
+        "fractional_offset": 0.3016602778439115,
+        "time_seconds": 0.009384426883682621,
+        "amplitude_rel": 0.9937382175793643,
+        "status": "provisional",
+        "sample_index_scope": "segment_local"
+      },
+      {
+        "unit_id": "0",
+        "template_version": "v",
+        "schema_version": 2,
+        "amplitude_convention": "relative_to_unit_baseline",
+        "amplitude_gauge_id": "unit_l2_reference_grid_median_log_v1",
+        "event_id": "2:0",
+        "segment_id": "0",
+        "clock_id": "development",
+        "sample_index": 500,
+        "fractional_offset": -0.024499161533185543,
+        "time_seconds": 0.015624234401202088,
+        "amplitude_rel": 1.0381082067640546,
+        "status": "provisional",
+        "sample_index_scope": "segment_local"
+      },
+      {
+        "unit_id": "1",
+        "template_version": "v",
+        "schema_version": 2,
+        "amplitude_convention": "relative_to_unit_baseline",
+        "amplitude_gauge_id": "unit_l2_reference_grid_median_log_v1",
+        "event_id": "2:1",
+        "segment_id": "0",
+        "clock_id": "development",
+        "sample_index": 501,
+        "fractional_offset": -0.0017985703202114678,
+        "time_seconds": 0.015656193794677493,
+        "amplitude_rel": 1.0340309586074499,
+        "status": "provisional",
+        "sample_index_scope": "segment_local"
+      },
+      {
+        "unit_id": "0",
+        "template_version": "v",
+        "schema_version": 2,
+        "amplitude_convention": "relative_to_unit_baseline",
+        "amplitude_gauge_id": "unit_l2_reference_grid_median_log_v1",
+        "event_id": "3:0",
+        "segment_id": "0",
+        "clock_id": "development",
+        "sample_index": 700,
+        "fractional_offset": -0.024548789833055196,
+        "time_seconds": 0.02187423285031772,
+        "amplitude_rel": 1.0209166642402174,
+        "status": "provisional",
+        "sample_index_scope": "segment_local"
+      },
+      {
+        "unit_id": "1",
+        "template_version": "v",
+        "schema_version": 2,
+        "amplitude_convention": "relative_to_unit_baseline",
+        "amplitude_gauge_id": "unit_l2_reference_grid_median_log_v1",
+        "event_id": "3:1",
+        "segment_id": "0",
+        "clock_id": "development",
+        "sample_index": 702,
+        "fractional_offset": -0.08657994295129967,
+        "time_seconds": 0.021934794376782772,
+        "amplitude_rel": 1.0350340239624172,
+        "status": "provisional",
+        "sample_index_scope": "segment_local"
+      },
+      {
+        "unit_id": "0",
+        "template_version": "v",
+        "schema_version": 2,
+        "amplitude_convention": "relative_to_unit_baseline",
+        "amplitude_gauge_id": "unit_l2_reference_grid_median_log_v1",
+        "event_id": "4:0",
+        "segment_id": "0",
+        "clock_id": "development",
+        "sample_index": 900,
+        "fractional_offset": 0.0,
+        "time_seconds": 0.028125,
+        "amplitude_rel": 1.017062823045032,
+        "status": "provisional",
+        "sample_index_scope": "segment_local"
+      },
+      {
+        "unit_id": "1",
+        "template_version": "v",
+        "schema_version": 2,
+        "amplitude_convention": "relative_to_unit_baseline",
+        "amplitude_gauge_id": "unit_l2_reference_grid_median_log_v1",
+        "event_id": "4:1",
+        "segment_id": "0",
+        "clock_id": "development",
+        "sample_index": 908,
+        "fractional_offset": -0.02093825573027175,
+        "time_seconds": 0.02837434567950843,
+        "amplitude_rel": 1.0226456892330489,
+        "status": "provisional",
+        "sample_index_scope": "segment_local"
+      },
+      {
+        "unit_id": "0",
+        "template_version": "v",
+        "schema_version": 2,
+        "amplitude_convention": "relative_to_unit_baseline",
+        "amplitude_gauge_id": "unit_l2_reference_grid_median_log_v1",
+        "event_id": "5:0",
+        "segment_id": "0",
+        "clock_id": "development",
+        "sample_index": 1100,
+        "fractional_offset": 0.0,
+        "time_seconds": 0.034375,
+        "amplitude_rel": 1.0388599893246362,
+        "status": "provisional",
+        "sample_index_scope": "segment_local"
+      },
+      {
+        "unit_id": "1",
+        "template_version": "v",
+        "schema_version": 2,
+        "amplitude_convention": "relative_to_unit_baseline",
+        "amplitude_gauge_id": "unit_l2_reference_grid_median_log_v1",
+        "event_id": "5:1",
+        "segment_id": "0",
+        "clock_id": "development",
+        "sample_index": 1112,
+        "fractional_offset": -0.01394237666522713,
+        "time_seconds": 0.03474956430072921,
+        "amplitude_rel": 0.9742225347619756,
+        "status": "provisional",
+        "sample_index_scope": "segment_local"
+      }
+    ],
+    "trace": [
+      {
+        "ids": [
+          "0:0",
+          "0:1"
+        ],
+        "before": 505.57041990937887,
+        "after": 265.0215900036107,
+        "selected": [
+          "0:0",
+          "0:1"
+        ],
+        "truncated": false,
+        "alternatives": [
+          {
+            "ids": [],
+            "score": 2581.8318970803984,
+            "status": "null"
+          },
+          {
+            "ids": [
+              "0:0",
+              "0:1"
+            ],
+            "score": 265.0215900036107,
+            "status": "converged"
+          },
+          {
+            "ids": [
+              "0:0"
+            ],
+            "score": 1493.2977560257054,
+            "status": "converged"
+          },
+          {
+            "ids": [
+              "0:1"
+            ],
+            "score": 1438.5633879140364,
+            "status": "converged"
+          }
+        ]
+      },
+      {
+        "ids": [
+          "1:0",
+          "1:1"
+        ],
+        "before": 533.0614884956743,
+        "after": 284.7304497193223,
+        "selected": [
+          "1:0",
+          "1:1"
+        ],
+        "truncated": false,
+        "alternatives": [
+          {
+            "ids": [],
+            "score": 2647.778169137195,
+            "status": "null"
+          },
+          {
+            "ids": [
+              "1:0",
+              "1:1"
+            ],
+            "score": 284.7304497193223,
+            "status": "converged"
+          },
+          {
+            "ids": [
+              "1:0"
+            ],
+            "score": 1484.4303319127198,
+            "status": "converged"
+          },
+          {
+            "ids": [
+              "1:1"
+            ],
+            "score": 1533.9183110507618,
+            "status": "converged"
+          }
+        ]
+      },
+      {
+        "ids": [
+          "2:0",
+          "2:1"
+        ],
+        "before": 536.4962559596931,
+        "after": 276.0799394007232,
+        "selected": [
+          "2:0",
+          "2:1"
+        ],
+        "truncated": false,
+        "alternatives": [
+          {
+            "ids": [],
+            "score": 2798.653385818036,
+            "status": "null"
+          },
+          {
+            "ids": [
+              "2:0",
+              "2:1"
+            ],
+            "score": 276.0799394007232,
+            "status": "converged"
+          },
+          {
+            "ids": [
+              "2:0"
+            ],
+            "score": 1576.4400665263702,
+            "status": "converged"
+          },
+          {
+            "ids": [
+              "2:1"
+            ],
+            "score": 1582.4760853087046,
+            "status": "converged"
+          }
+        ]
+      },
+      {
+        "ids": [
+          "3:0",
+          "3:1"
+        ],
+        "before": 516.8786817988677,
+        "after": 269.63583783491373,
+        "selected": [
+          "3:0",
+          "3:1"
+        ],
+        "truncated": false,
+        "alternatives": [
+          {
+            "ids": [],
+            "score": 2771.2805756164807,
+            "status": "null"
+          },
+          {
+            "ids": [
+              "3:0",
+              "3:1"
+            ],
+            "score": 269.63583783491373,
+            "status": "converged"
+          },
+          {
+            "ids": [
+              "3:0"
+            ],
+            "score": 1572.6428807443017,
+            "status": "converged"
+          },
+          {
+            "ids": [
+              "3:1"
+            ],
+            "score": 1532.9044886432443,
+            "status": "converged"
+          }
+        ]
+      },
+      {
+        "ids": [
+          "4:0",
+          "4:1"
+        ],
+        "before": 585.0537545073433,
+        "after": 326.9443051657673,
+        "selected": [
+          "4:0",
+          "4:1"
+        ],
+        "truncated": false,
+        "alternatives": [
+          {
+            "ids": [],
+            "score": 2871.938378056444,
+            "status": "null"
+          },
+          {
+            "ids": [
+              "4:0",
+              "4:1"
+            ],
+            "score": 326.9443051657673,
+            "status": "converged"
+          },
+          {
+            "ids": [
+              "4:0"
+            ],
+            "score": 1600.168327403755,
+            "status": "converged"
+          },
+          {
+            "ids": [
+              "4:1"
+            ],
+            "score": 1582.0007996099075,
+            "status": "converged"
+          }
+        ]
+      },
+      {
+        "ids": [
+          "5:0",
+          "5:1"
+        ],
+        "before": 617.9699575587604,
+        "after": 333.899301806463,
+        "selected": [
+          "5:0",
+          "5:1"
+        ],
+        "truncated": false,
+        "alternatives": [
+          {
+            "ids": [],
+            "score": 2801.0901821282,
+            "status": "null"
+          },
+          {
+            "ids": [
+              "5:0",
+              "5:1"
+            ],
+            "score": 333.899301806463,
+            "status": "converged"
+          },
+          {
+            "ids": [
+              "5:0"
+            ],
+            "score": 1488.3415766359733,
+            "status": "converged"
+          },
+          {
+            "ids": [
+              "5:1"
+            ],
+            "score": 1643.9113484660695,
+            "status": "converged"
+          }
+        ]
+      }
+    ]
+  },
+  "gin": {
+    "retained": 12,
+    "injected": 12,
+    "median_error_samples": 0.03170905501104926,
+    "within_point_two_ms": 12,
+    "events": [
+      {
+        "unit_id": "0",
+        "template_version": "v",
+        "schema_version": 2,
+        "amplitude_convention": "relative_to_unit_baseline",
+        "amplitude_gauge_id": "unit_l2_reference_grid_median_log_v1",
+        "event_id": "0:0",
+        "segment_id": "0",
+        "clock_id": "development",
+        "sample_index": 100,
+        "fractional_offset": -0.004521106265407582,
+        "time_seconds": 0.0031248587154292062,
+        "amplitude_rel": 0.9480539820340437,
+        "status": "provisional",
+        "sample_index_scope": "segment_local"
+      },
+      {
+        "unit_id": "1",
+        "template_version": "v",
+        "schema_version": 2,
+        "amplitude_convention": "relative_to_unit_baseline",
+        "amplitude_gauge_id": "unit_l2_reference_grid_median_log_v1",
+        "event_id": "0:1",
+        "segment_id": "0",
+        "clock_id": "development",
+        "sample_index": 100,
+        "fractional_offset": 0.040566787320358344,
+        "time_seconds": 0.0031262677121037612,
+        "amplitude_rel": 0.9262639469457769,
+        "status": "provisional",
+        "sample_index_scope": "segment_local"
+      },
+      {
+        "unit_id": "0",
+        "template_version": "v",
+        "schema_version": 2,
+        "amplitude_convention": "relative_to_unit_baseline",
+        "amplitude_gauge_id": "unit_l2_reference_grid_median_log_v1",
+        "event_id": "1:0",
+        "segment_id": "0",
+        "clock_id": "development",
+        "sample_index": 300,
+        "fractional_offset": 0.0,
+        "time_seconds": 0.009375,
+        "amplitude_rel": 1.0122453056078349,
+        "status": "provisional",
+        "sample_index_scope": "segment_local"
+      },
+      {
+        "unit_id": "1",
+        "template_version": "v",
+        "schema_version": 2,
+        "amplitude_convention": "relative_to_unit_baseline",
+        "amplitude_gauge_id": "unit_l2_reference_grid_median_log_v1",
+        "event_id": "1:1",
+        "segment_id": "0",
+        "clock_id": "development",
+        "sample_index": 300,
+        "fractional_offset": 0.14383821566974575,
+        "time_seconds": 0.00937949494423968,
+        "amplitude_rel": 0.9805899089016775,
+        "status": "provisional",
+        "sample_index_scope": "segment_local"
+      },
+      {
+        "unit_id": "0",
+        "template_version": "v",
+        "schema_version": 2,
+        "amplitude_convention": "relative_to_unit_baseline",
+        "amplitude_gauge_id": "unit_l2_reference_grid_median_log_v1",
+        "event_id": "2:0",
+        "segment_id": "0",
+        "clock_id": "development",
+        "sample_index": 500,
+        "fractional_offset": -0.08907749630183659,
+        "time_seconds": 0.015622216328240566,
+        "amplitude_rel": 0.9900500843366126,
+        "status": "provisional",
+        "sample_index_scope": "segment_local"
+      },
+      {
+        "unit_id": "1",
+        "template_version": "v",
+        "schema_version": 2,
+        "amplitude_convention": "relative_to_unit_baseline",
+        "amplitude_gauge_id": "unit_l2_reference_grid_median_log_v1",
+        "event_id": "2:1",
+        "segment_id": "0",
+        "clock_id": "development",
+        "sample_index": 501,
+        "fractional_offset": -0.0846546150190548,
+        "time_seconds": 0.015653604543280655,
+        "amplitude_rel": 1.0358230796847026,
+        "status": "provisional",
+        "sample_index_scope": "segment_local"
+      },
+      {
+        "unit_id": "0",
+        "template_version": "v",
+        "schema_version": 2,
+        "amplitude_convention": "relative_to_unit_baseline",
+        "amplitude_gauge_id": "unit_l2_reference_grid_median_log_v1",
+        "event_id": "3:0",
+        "segment_id": "0",
+        "clock_id": "development",
+        "sample_index": 700,
+        "fractional_offset": 0.0,
+        "time_seconds": 0.021875,
+        "amplitude_rel": 0.9745986469720511,
+        "status": "provisional",
+        "sample_index_scope": "segment_local"
+      },
+      {
+        "unit_id": "1",
+        "template_version": "v",
+        "schema_version": 2,
+        "amplitude_convention": "relative_to_unit_baseline",
+        "amplitude_gauge_id": "unit_l2_reference_grid_median_log_v1",
+        "event_id": "3:1",
+        "segment_id": "0",
+        "clock_id": "development",
+        "sample_index": 702,
+        "fractional_offset": 0.02285132270178636,
+        "time_seconds": 0.021938214103834428,
+        "amplitude_rel": 1.0093765760105535,
+        "status": "provisional",
+        "sample_index_scope": "segment_local"
+      },
+      {
+        "unit_id": "0",
+        "template_version": "v",
+        "schema_version": 2,
+        "amplitude_convention": "relative_to_unit_baseline",
+        "amplitude_gauge_id": "unit_l2_reference_grid_median_log_v1",
+        "event_id": "4:0",
+        "segment_id": "0",
+        "clock_id": "development",
+        "sample_index": 900,
+        "fractional_offset": 0.0,
+        "time_seconds": 0.028125,
+        "amplitude_rel": 1.0053860819024407,
+        "status": "provisional",
+        "sample_index_scope": "segment_local"
+      },
+      {
+        "unit_id": "1",
+        "template_version": "v",
+        "schema_version": 2,
+        "amplitude_convention": "relative_to_unit_baseline",
+        "amplitude_gauge_id": "unit_l2_reference_grid_median_log_v1",
+        "event_id": "4:1",
+        "segment_id": "0",
+        "clock_id": "development",
+        "sample_index": 908,
+        "fractional_offset": 0.01387870918642875,
+        "time_seconds": 0.028375433709662078,
+        "amplitude_rel": 0.9813749656458046,
+        "status": "provisional",
+        "sample_index_scope": "segment_local"
+      },
+      {
+        "unit_id": "0",
+        "template_version": "v",
+        "schema_version": 2,
+        "amplitude_convention": "relative_to_unit_baseline",
+        "amplitude_gauge_id": "unit_l2_reference_grid_median_log_v1",
+        "event_id": "5:0",
+        "segment_id": "0",
+        "clock_id": "development",
+        "sample_index": 1100,
+        "fractional_offset": -0.057499502419336324,
+        "time_seconds": 0.03437320314054939,
+        "amplitude_rel": 1.0190027837719646,
+        "status": "provisional",
+        "sample_index_scope": "segment_local"
+      },
+      {
+        "unit_id": "1",
+        "template_version": "v",
+        "schema_version": 2,
+        "amplitude_convention": "relative_to_unit_baseline",
+        "amplitude_gauge_id": "unit_l2_reference_grid_median_log_v1",
+        "event_id": "5:1",
+        "segment_id": "0",
+        "clock_id": "development",
+        "sample_index": 1112,
+        "fractional_offset": 0.1784579236704502,
+        "time_seconds": 0.0347555768101147,
+        "amplitude_rel": 0.9922693768855729,
+        "status": "provisional",
+        "sample_index_scope": "segment_local"
+      }
+    ],
+    "trace": [
+      {
+        "ids": [
+          "0:0",
+          "0:1"
+        ],
+        "before": 802.6552426526528,
+        "after": 410.76605067344525,
+        "selected": [
+          "0:0",
+          "0:1"
+        ],
+        "truncated": false,
+        "alternatives": [
+          {
+            "ids": [],
+            "score": 1379.3442965482425,
+            "status": "null"
+          },
+          {
+            "ids": [
+              "0:0",
+              "0:1"
+            ],
+            "score": 410.76605067344525,
+            "status": "converged"
+          },
+          {
+            "ids": [
+              "0:0"
+            ],
+            "score": 818.0330184279632,
+            "status": "converged"
+          },
+          {
+            "ids": [
+              "0:1"
+            ],
+            "score": 1343.955822173475,
+            "status": "converged"
+          }
+        ]
+      },
+      {
+        "ids": [
+          "1:0",
+          "1:1"
+        ],
+        "before": 870.8800091805065,
+        "after": 438.26369666429554,
+        "selected": [
+          "1:0",
+          "1:1"
+        ],
+        "truncated": false,
+        "alternatives": [
+          {
+            "ids": [],
+            "score": 1550.4174705790683,
+            "status": "null"
+          },
+          {
+            "ids": [
+              "1:0",
+              "1:1"
+            ],
+            "score": 438.26369666429554,
+            "status": "converged"
+          },
+          {
+            "ids": [
+              "1:0"
+            ],
+            "score": 897.5808324224463,
+            "status": "converged"
+          },
+          {
+            "ids": [
+              "1:1"
+            ],
+            "score": 1502.7648361235863,
+            "status": "converged"
+          }
+        ]
+      },
+      {
+        "ids": [
+          "2:0",
+          "2:1"
+        ],
+        "before": 760.1924501290025,
+        "after": 424.76240077512637,
+        "selected": [
+          "2:0",
+          "2:1"
+        ],
+        "truncated": false,
+        "alternatives": [
+          {
+            "ids": [],
+            "score": 1726.812839336852,
+            "status": "null"
+          },
+          {
+            "ids": [
+              "2:0",
+              "2:1"
+            ],
+            "score": 424.76240077512637,
+            "status": "converged"
+          },
+          {
+            "ids": [
+              "2:0"
+            ],
+            "score": 939.6576720522302,
+            "status": "converged"
+          },
+          {
+            "ids": [
+              "2:1"
+            ],
+            "score": 1447.4290116896495,
+            "status": "converged"
+          }
+        ]
+      },
+      {
+        "ids": [
+          "3:0",
+          "3:1"
+        ],
+        "before": 847.3468179933174,
+        "after": 419.2707705269502,
+        "selected": [
+          "3:0",
+          "3:1"
+        ],
+        "truncated": false,
+        "alternatives": [
+          {
+            "ids": [],
+            "score": 2133.0891259228047,
+            "status": "null"
+          },
+          {
+            "ids": [
+              "3:0",
+              "3:1"
+            ],
+            "score": 419.2707705269502,
+            "status": "converged"
+          },
+          {
+            "ids": [
+              "3:0"
+            ],
+            "score": 945.5204310763434,
+            "status": "converged"
+          },
+          {
+            "ids": [
+              "3:1"
+            ],
+            "score": 1454.7521374672265,
+            "status": "converged"
+          }
+        ]
+      },
+      {
+        "ids": [
+          "4:0",
+          "4:1"
+        ],
+        "before": 1033.0496741118732,
+        "after": 519.024431937956,
+        "selected": [
+          "4:0",
+          "4:1"
+        ],
+        "truncated": false,
+        "alternatives": [
+          {
+            "ids": [],
+            "score": 2423.8230116926898,
+            "status": "null"
+          },
+          {
+            "ids": [
+              "4:0",
+              "4:1"
+            ],
+            "score": 519.024431937956,
+            "status": "converged"
+          },
+          {
+            "ids": [
+              "4:0"
+            ],
+            "score": 1118.8769986153395,
+            "status": "converged"
+          },
+          {
+            "ids": [
+              "4:1"
+            ],
+            "score": 1829.1736804354368,
+            "status": "converged"
+          }
+        ]
+      },
+      {
+        "ids": [
+          "5:0",
+          "5:1"
+        ],
+        "before": 991.5090647570726,
+        "after": 538.066747594326,
+        "selected": [
+          "5:0",
+          "5:1"
+        ],
+        "truncated": false,
+        "alternatives": [
+          {
+            "ids": [],
+            "score": 2501.351675418612,
+            "status": "null"
+          },
+          {
+            "ids": [
+              "5:0",
+              "5:1"
+            ],
+            "score": 538.066747594326,
+            "status": "converged"
+          },
+          {
+            "ids": [
+              "5:0"
+            ],
+            "score": 1149.1405905261306,
+            "status": "converged"
+          },
+          {
+            "ids": [
+              "5:1"
+            ],
+            "score": 1942.1792811412583,
+            "status": "converged"
+          }
+        ]
+      }
+    ]
+  },
+  "scope": "Known bank, jittered seeds; not blind recovery. GIN AR inadequate, scores uncalibrated.",
+  "replay": {
+    "command": "export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0; for i in 1 2; do .venv/bin/python scripts/refine_benchmark.py > runs/p201-$i.json; done; cmp runs/p201-{1,2}.json",
+    "environment": "requirements-linux-x86_64-cp312.lock",
+    "fresh_process_sha256": "4ee492e9856016777dbd5e847961d783baadb01997619d4640921e9882339317",
+    "sources": {
+      "src/gensort/inference/refine.py": "db9faa58b357443a109afba1023cc5cd93bdabd7e6fa352eaffccac27fe4e4cb",
+      "scripts/refine_benchmark.py": "3bab306ac20e9be5a31751afe844373167bde8c13fd008c8f01af7fe2c8ae906",
+      "tests/test_refine.py": "56e670015472206e95750cc55ad133e7e6975f94e8a5db347d2bfc82a7255978"
+    }
+  }
+}

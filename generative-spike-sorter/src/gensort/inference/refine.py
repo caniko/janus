@@ -1,0 +1,141 @@
+"""Local fixed-bank refinement. Candidate IDs and unit versions survive recentering."""
+from dataclasses import dataclass, replace
+from itertools import combinations
+
+import numpy as np
+from scipy.optimize import minimize
+import torch
+
+from ..contracts import Clock, canonical
+from ..model import render
+from ..objective import HISTORY
+
+
+@dataclass(frozen=True)
+class Refinement:
+    events: tuple
+    rejected: tuple
+    trace: tuple
+    score_type: str = 'uncalibrated_penalized_conditional_nll'
+
+
+def _position(e):
+    return e.sample_index + e.fractional_offset
+
+
+def _components(events, radius):
+    # Include the search radius and temporal tails across ALL physical contacts.
+    component = []
+    for e in sorted(events,key=lambda e: (_position(e), e.key, e.event_id)):
+        if component and _position(e)-_position(component[-1]) > 2*radius+HISTORY:
+            yield component
+            component = []
+        component.append(e)
+    if component:
+        yield component
+
+
+def _hypotheses(n, budget):
+    yield ()
+    yield tuple(range(n))
+    left = budget-2
+    for size in range(n-1,0,-1):
+        for subset in combinations(range(n),size):
+            if not left:
+                return
+            yield subset
+            left -= 1
+
+
+def refine(block, noise, units, coefficients, candidates, *, penalty=12., hypotheses=16, iterations=32):
+    """One fixed, centered measured-voltage block; at most +/-1 sample from each seed.
+
+    Compare current, null, joint and bounded leave-out sets. A complete prefix
+    and tail are required; incomplete components are retained but not optimized.
+    """
+    if (block.clock.rate_hz is None or block.operator_id!='measured_uv' or not np.isfinite(penalty)
+            or penalty < 0 or hypotheses < 2 or iterations < 1 or len(units)!=len(coefficients)
+            or len({e.event_id for e in candidates}) != len(candidates)):
+        raise ValueError('invalid refinement configuration')
+    if not candidates:
+        return Refinement((),(),())
+    bank = {u.key:(u,c) for u,c in zip(units,coefficients)}
+    if len(bank)!=len(units) or len({c.shape for c in coefficients})!=1:
+        raise ValueError('one common grid and unique unit versions required')
+    for e in candidates:
+        unit, c = bank[e.key]
+        e.validate(block.clock,unit)
+        if unit.support_channel_ids != block.channel_ids or c.shape[1]!=len(block.channel_ids) or not .25<=e.amplitude_rel<=4:
+            raise ValueError('check channel order and relative amplitude bounds')
+    radius = coefficients[0].shape[0]//2 + 3
+    y = torch.from_numpy(block.voltage())
+    kept, rejected, trace = [], [], []
+    for group in _components(candidates,radius):
+        start = group[0].sample_index-radius-HISTORY
+        stop = group[-1].sample_index+radius+1+HISTORY
+        ids = [e.event_id for e in group]
+        sl = slice(start-block.start,stop-block.start)
+        if start<block.start or stop>block.stop or not block.valid[sl].all():
+            trace.append(dict(ids=ids,status='incomplete_support'))
+            kept.extend(group)
+            continue
+        clock = Clock(block.clock.segment_id,block.clock.clock_id,stop-start,block.clock.seconds(start),block.clock.rate_hz)
+        objective = noise.condition(block.valid[sl])
+        target = next(objective.whiten(y[sl]))
+        baseline = torch.tensor([bank[e.key][0].baseline_amplitude_uv for e in group],dtype=torch.float64)
+        shapes = torch.from_numpy(np.stack([bank[e.key][1] for e in group]))
+        seed = np.array([[_position(e)-start,e.amplitude_rel] for e in group],dtype=np.float64)
+        alternatives = []
+        for subset in _hypotheses(len(group), hypotheses):
+            if not subset:
+                best_loss = float(.5*target.square().sum()+objective.normalization)
+                best = []
+                alternatives.append(dict(ids=[],score=best_loss,status='null'))
+                continue
+            indices = list(subset)
+            base, shape = baseline[indices], shapes[indices]
+            x0 = seed[indices].ravel()
+            bounds = [(t-1,t+1) if i%2==0 else (.25,4.) for i,t in enumerate(x0)]
+
+            def evaluate(x):
+                z = torch.tensor(x,requires_grad=True)
+                t, amp = z[::2], z[1::2]
+                centers = torch.floor(t+.5).long()
+                prediction = render(clock,centers,t-centers,amp,base,shape)
+                diff = target-next(objective.whiten(prediction))
+                loss = .5*diff.square().sum()+objective.normalization+penalty*len(indices)
+                return loss.item(), torch.autograd.grad(loss,z)[0].numpy()
+
+            initial = evaluate(x0)[0]
+            if len(indices)==len(group):
+                before = initial
+                if initial < best_loss:
+                    best_loss, best = initial, group
+            seed_loss, x = initial, x0
+            for shift in (-.5,.5):
+                trial = x0.copy()
+                trial[::2] += shift
+                value = evaluate(trial)[0]
+                if value < seed_loss:
+                    seed_loss, x = value, trial
+            result = minimize(evaluate,x,method='L-BFGS-B',jac=True,bounds=bounds,
+                              options={'maxiter':iterations,'maxls':12,'ftol':1e-12})
+            status = 'converged' if result.success else 'budget_or_failed_search'
+            if np.isfinite(result.fun) and result.fun < seed_loss:
+                x, seed_loss = result.x, float(result.fun)
+            else:
+                status = 'rollback_to_seed'
+            alternatives.append(dict(ids=[ids[i] for i in indices],score=seed_loss,status=status))
+            if seed_loss < best_loss-1e-9:
+                best_loss, best = seed_loss, []
+                for i,(t,amp) in zip(indices,x.reshape(-1,2)):
+                    index, offset = canonical(float(t))
+                    index += start
+                    best.append(replace(group[i],sample_index=index,fractional_offset=offset,
+                                        time_seconds=block.clock.seconds(index,offset), amplitude_rel=float(amp)))
+        selected = {e.event_id for e in best}
+        kept.extend(best)
+        rejected.extend(e for e in group if e.event_id not in selected)
+        trace.append(dict(ids=ids, before=before, after=best_loss, selected=sorted(selected),
+                          truncated=len(alternatives)<2**len(group), alternatives=alternatives))
+    return Refinement(tuple(sorted(kept,key=lambda e: (_position(e),e.event_id))),tuple(rejected),tuple(trace))
