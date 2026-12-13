@@ -28,19 +28,37 @@ def projection(y, kernel, backend):
     return torch.nn.functional.conv1d(signal[None],weights[None],padding=len(kernel)//2)[0,0].cpu().numpy()
 
 
-def matched_seeds(block, units, coefficients, *, min_snr=7., backend='reference', noise=None):
-    """Integer-grid projection, optionally in the conditional innovation metric."""
+def _innovations(y, block, noise):
+    if noise is None:
+        return y
+    import torch
+    op = noise.condition(block.valid)
+    white = next(op.whiten(torch.from_numpy(y))).numpy()
+    # Preserve acquisition indices. Excluded prefix cannot enter a retained peak.
+    return np.pad(white,((HISTORY,0),(0,0)))
+
+
+def matched_seeds(block, units, coefficients, *, min_snr=7., backend='reference', noise=None,
+                  calibration=None):
+    """Project on the integer grid. Freeze center and score MAD on calibration if supplied."""
     if (block.operator_id != 'measured_uv' or not block.valid.all() or block.clock.rate_hz is None
             or not np.isfinite(min_snr) or min_snr<=0):
         raise ValueError('regular complete measured block and positive threshold required')
-    y = block.voltage()
-    y -= np.median(y,axis=0)
-    if noise is not None:
-        import torch
-        op = noise.condition(block.valid)
-        white = next(op.whiten(torch.from_numpy(y))).numpy()
-        # Preserve acquisition indices. Excluded prefix cannot enter a retained peak.
-        y = np.pad(white,((HISTORY,0),(0,0)))
+    if calibration is not None and (calibration.operator_id!=block.operator_id
+            or calibration.channel_ids!=block.channel_ids or calibration.group_ids!=block.group_ids
+            or calibration.clock.rate_hz!=block.clock.rate_hz or not calibration.valid.all()):
+        raise ValueError('incompatible calibration block')
+    train = block if calibration is None else calibration
+    reference = train.voltage()
+    center = np.median(reference,axis=0)
+    reference -= center
+    reference = _innovations(reference,train,noise)
+    if train is block:
+        y = reference
+    else:
+        voltage = block.voltage()
+        voltage -= center
+        y = _innovations(voltage,block,noise)
     proposals = []
     for unit,c in zip(units,coefficients,strict=True):
         if (unit.support_channel_ids != block.channel_ids or c.shape[1]!=len(block.channel_ids)
@@ -49,6 +67,7 @@ def matched_seeds(block, units, coefficients, *, min_snr=7., backend='reference'
         kernel = integer_kernel(unit,c)
         margin = len(kernel)//2+2+HISTORY
         if noise is not None:
+            import torch
             # Include the complete AR tail and balance the grid on the left.
             raw = np.pad(kernel,((HISTORY,HISTORY),(0,0)))
             op = noise.condition(np.ones(raw.shape,bool))
@@ -59,7 +78,8 @@ def matched_seeds(block, units, coefficients, *, min_snr=7., backend='reference'
             continue
         kernel /= norm
         scores = projection(y,kernel,backend)
-        sigma = np.median(abs(scores-np.median(scores)))/.67448975
+        background = scores if train is block else projection(reference,kernel,backend)
+        sigma = np.median(abs(background-np.median(background)))/.67448975
         peaks,_ = find_peaks(scores,height=max(.25*norm,min_snr*sigma),distance=3)
         for t in peaks:
             if margin<=t<len(y)-margin:
