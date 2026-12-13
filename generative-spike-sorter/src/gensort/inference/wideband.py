@@ -6,6 +6,7 @@ from scipy.signal import butter,sosfiltfilt,resample_poly
 
 from . import discover
 from .explicit import background
+from .proposal_bank import proposal_bank
 from .refine import refine
 from .transfer import matched_seeds
 from ..contracts import Block,Clock
@@ -57,14 +58,17 @@ def sort_ring(block):
         r = discover(local,align_extrema=True)
         discoveries.append(r)
         clean &= background(block,r.candidates)
-        for unit,c in zip(r.units,r.coefficients,strict=True):
+        indices,audit = proposal_bank(local,r)
+        r.diagnostics.extend(audit)
+        for i in indices:
+            unit,c = r.units[i],r.coefficients[i]
             full = np.zeros((len(c),len(block.channel_ids)))
             full[:,ix] = c
             units.append(replace(unit,support_channel_ids=block.channel_ids,group_ids=groups))
             coeff.append(full)
     noise,n = fit_noise(block.voltage(),block.valid,clean)
     seeds = matched_seeds(block,units,coeff)
-    result = refine(block,noise,units,coeff,seeds,hypotheses=4,iterations=16)
+    result = refine(block,noise,units,coeff,seeds,hypotheses=4,iterations=16,backend='quadratic')
     return Ring(tuple(discoveries),noise,n,tuple(units),tuple(coeff),tuple(seeds),result)
 
 

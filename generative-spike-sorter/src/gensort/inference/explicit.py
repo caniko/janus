@@ -3,6 +3,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from . import discover, Result
+from .proposal_bank import proposal_bank
 from .refine import refine, Refinement
 from .transfer import matched_seeds
 from ..objective import fit_noise
@@ -29,6 +30,8 @@ def fit(block, *, align=True):
     if not r.units:
         return Fit(r,(),Refinement((),(),()))
     noise,_ = fit_noise(block.voltage(),block.valid,background(block,r.candidates))
-    seeds = matched_seeds(block,r.units,r.coefficients)
-    result = refine(block,noise,r.units,r.coefficients,seeds,hypotheses=4,iterations=16)
+    indices,audit = proposal_bank(block,r) if align else (range(len(r.units)),[])
+    r.diagnostics.extend(audit)
+    seeds = matched_seeds(block,[r.units[i] for i in indices],[r.coefficients[i] for i in indices])
+    result = refine(block,noise,r.units,r.coefficients,seeds,hypotheses=4,iterations=16,backend='quadratic')
     return Fit(r,tuple(seeds),result)

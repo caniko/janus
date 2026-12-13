@@ -1,0 +1,239 @@
+{
+  "profile_command": "for name in gin dandi dense; do systemd-run --user -q --pipe --wait --collect --same-dir -p MemoryMax=8G -p MemorySwapMax=0 --setenv=OMP_NUM_THREADS=1 --setenv=MKL_NUM_THREADS=1 --setenv=OPENBLAS_NUM_THREADS=1 --setenv=PYTHONHASHSEED=0 \"$PWD/.venv/bin/python\" scripts/profile_solver.py \"$name\" </dev/null > \"runs/compiled-$name.json\"; done",
+  "parity_command": "export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONHASHSEED=0; .venv/bin/python scripts/refinement_parity.py >runs/refine-parity-v1.json",
+  "sources": {
+    "src/gensort/inference/explicit.py": "be8135c3a7a2869acf1c01b909f4760370a757e6914a77e78eed0a3325fa0096",
+    "src/gensort/inference/wideband.py": "d73f845201cc4ea82568478c1c9aec2cedefa1888d0eaa89014786fdabc3f678",
+    "src/gensort/inference/proposal_bank.py": "194611c908dfb152bd96511a48cff75d555483b554e3705c0cfb1af9d305a090",
+    "src/gensort/inference/refine.py": "4113fdc3e42ab28085b40c2ac61de1db6283e08826da0745a2b6a101c9242460",
+    "src/gensort/inference/quadratic.py": "7d957d5ce60d7e2a28c5af163a66669417556a8da9b5437a0f6ceaba4c07bea6",
+    "scripts/identity_audit.py": "2a60815719fe3132fa038a574311619d48c8ceb220c4da014c39aff81af18bf5",
+    "scripts/profile_solver.py": "a427fa6ba2913b31e6853d34e858c758c904d1d44d996098ee29daf4501dedde",
+    "scripts/refinement_parity.py": "2e2f84aaad4b07d0664590f6a8e4d5ba40debc972d9ef153cf263edc8e1d5048",
+    "tests/test_proposal_bank.py": "90af4ce50049a7b074b24c9a8975d6cbca39a626c97352c0adc670ed119d7cf4",
+    "tests/test_quadratic.py": "b12ae20b0832fb8f619ce208f0b2ad1b5d95ceb8c912bb8ac1e88780be0f7d8d"
+  },
+  "before": {
+    "receipt": "solver_profile.json",
+    "sha256": "3ba9ab773de9dd2879b5f92cc2de116af66ccc764de8c91241e555610761397c"
+  },
+  "runtime_scope": "One fresh process per source, locally staged acquisition through buffered write, excludes Python startup and network staging. CPython 3.12 local monitoring exclusive stage timers. Includes PCA worker startup and wait; dictionary includes residual discovery bookkeeping. AR/spatial whitening combines discovery noise model and full-ring fit; within-solver likelihood evaluations count under refinement. Output includes residual/STA/CCG and bounded diagnostics. No universal throughput claim; jobs shared the host.",
+  "bounded_diagnostics": "Shadow waveform/burst update up to four iterations on supported units of the first 2 s per segment; not applied to sorter. Fixed-time uncertainty profiles on first 16 eligible components/segment, <=4 events, <=16 hypotheses. Not exhaustive. Missing support reported. Output hash covers rendered report and events.",
+  "motion": "Not run. Fixed geometry: no independent calibration of displacement or field gradients.",
+  "limits": "Wall time includes acquisition from local storage; different runs on shared CPU, no isolated speed guarantee. Dense physical scaling unverified. Only the paired same-component benchmark isolates refinement. Up to 8 events and 2^20 design doubles, otherwise original autograd path. Same nonconvex optimizer and uncalibrated profile scores.",
+  "recordings": {
+    "gin": {
+      "name": "gin",
+      "segments": [
+        {
+          "frames": 342559,
+          "channels": 4,
+          "seconds": 10.70496875,
+          "units": 0,
+          "proposals": 0,
+          "events": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "output_hash": "0ec1933b81d409e6bb0df8d36acaa5c103e3d567cd951a095557fcb1fa0cfe14",
+          "updates": "insufficient_support",
+          "profiles": 0,
+          "noise": "noise_model_inadequate"
+        },
+        {
+          "frames": 352031,
+          "channels": 4,
+          "seconds": 11.00096875,
+          "units": 1,
+          "proposals": 82,
+          "events": 28,
+          "sha256": "e317b18919459d7b8c1145082681f9922d49885d5ac46f33eda8fe1d4153ec33",
+          "output_hash": "56827856ffa6ebabba6bb79ae001c996cb0167af9fc314c00f1faf397478b766",
+          "updates": "insufficient_support",
+          "profiles": 16,
+          "noise": "noise_model_inadequate"
+        },
+        {
+          "frames": 348447,
+          "channels": 4,
+          "seconds": 10.88896875,
+          "units": 2,
+          "proposals": 257,
+          "events": 218,
+          "sha256": "248940a7673452a97a7a1de0fb3df1aea010296a33850aeeaf196feb8b4b5102",
+          "output_hash": "584e34370a7e27d72ada90b13b8de42ba1c9a3e5dba72c4526d0b01f2be9a7f3",
+          "updates": "shadow_only",
+          "profiles": 16,
+          "noise": "noise_model_inadequate"
+        },
+        {
+          "frames": 351999,
+          "channels": 4,
+          "seconds": 10.99996875,
+          "units": 2,
+          "proposals": 575,
+          "events": 486,
+          "sha256": "12b2ca8660186ce1844d0c740268dc3deb928f6f7703b7e865762252060fdd33",
+          "output_hash": "3accaf5d53dc8309b5c7881142280bc7e58e70991a62042b5f2ed0c820106b78",
+          "updates": "shadow_only",
+          "profiles": 16,
+          "noise": "noise_model_inadequate"
+        }
+      ],
+      "timing": {
+        "wall_s": 2.877454185014358,
+        "stage_s": {
+          "input": 0.028646104008657858,
+          "filter": 0.13030981595511548,
+          "whitening": 0.5471837709774263,
+          "pca_isosplit": 0.28819489502348006,
+          "proposal": 0.11689161404501647,
+          "refinement": 1.125943502964219,
+          "dictionary_and_alignment": 0.054044826014433056,
+          "burst_update": 0.07105474002310075,
+          "uncertainty": 0.043365403020288795,
+          "residual_sta_ccg": 0.43955249202554114,
+          "output": 0.0035886599507648498
+        },
+        "other_s": 0.028678361006313935,
+        "output_bytes": 351102,
+        "max_rss_kib": 484340,
+        "initializer_fraction": 0.1595616491390422,
+        "refinement_fraction": 0.39129849880080747,
+        "speedup_if_initializer_free": 1.1898552689505242
+      }
+    },
+    "dandi": {
+      "name": "dandi",
+      "segments": [
+        {
+          "frames": 1800000,
+          "channels": 8,
+          "seconds": 60.0,
+          "units": 8,
+          "proposals": 2203,
+          "events": 1625,
+          "sha256": "5716e5f8d3b0f04ef01db654be2be71e078803a298a9c31ad010ad670937fc7a",
+          "output_hash": "bc2203915939dbf197f48e1857a3d6647debfc8ae08da348e4ef07835c5530df",
+          "updates": "shadow_only",
+          "profiles": 16,
+          "noise": "noise_model_inadequate"
+        }
+      ],
+      "timing": {
+        "wall_s": 9.366310409997823,
+        "stage_s": {
+          "input": 0.05688160000136122,
+          "filter": 2.0681914440065157,
+          "whitening": 2.1262851809733547,
+          "pca_isosplit": 0.18400612199911848,
+          "proposal": 1.0146053759672213,
+          "refinement": 2.219072161009535,
+          "dictionary_and_alignment": 0.2630969950114377,
+          "burst_update": 0.06552730099065229,
+          "uncertainty": 0.05594786300207488,
+          "residual_sta_ccg": 1.2328514399996493,
+          "output": 0.008305480994749814
+        },
+        "other_s": 0.07153944604215212,
+        "output_bytes": 791710,
+        "max_rss_kib": 882204,
+        "initializer_fraction": 0.15606022318217375,
+        "refinement_fraction": 0.23692062977550313,
+        "speedup_if_initializer_free": 1.1849186724799452
+      }
+    },
+    "dense": {
+      "name": "dense",
+      "segments": [
+        {
+          "frames": 1800000,
+          "channels": 32,
+          "seconds": 60.0,
+          "units": 19,
+          "proposals": 5724,
+          "events": 5258,
+          "sha256": "9337934ec0b666d57daffbb49ddc4a0f7efa5cb93456000ad058dac3d5db35b4",
+          "output_hash": "602cb17b788e920cbf4e5b2b37d7182bd6b3008cf8c74e3ded9d5df417335013",
+          "updates": "shadow_only",
+          "profiles": 16,
+          "noise": "noise_model_inadequate"
+        }
+      ],
+      "timing": {
+        "wall_s": 72.64086644499912,
+        "stage_s": {
+          "input": 1.877804855001159,
+          "filter": 9.79155835500569,
+          "whitening": 20.055923089093994,
+          "pca_isosplit": 0.8375266979855951,
+          "proposal": 7.311811803956516,
+          "refinement": 13.123508009011857,
+          "dictionary_and_alignment": 1.1128722620487679,
+          "burst_update": 0.6035321899980772,
+          "uncertainty": 0.19378888999926858,
+          "residual_sta_ccg": 16.329086110024946,
+          "output": 0.03554528902168386
+        },
+        "other_s": 1.3679088938515633,
+        "output_bytes": 2524821,
+        "max_rss_kib": 2347392,
+        "initializer_fraction": 0.1275068872010753,
+        "refinement_fraction": 0.18066287822913668,
+        "speedup_if_initializer_free": 1.1461408523811014
+      }
+    }
+  },
+  "parity": {
+    "gin": {
+      "voltage": "63b44f17cb04cf447da03a3c6f96e299e874f29daf53a58bb30c6ff304912d88",
+      "components": 32,
+      "proposals": 49,
+      "accepted": [
+        33,
+        33
+      ],
+      "changed_ids": [],
+      "max_time_samples": 0.0,
+      "max_relative_amplitude": 4.440892098500626e-16,
+      "max_alternative_nll_difference": 4.547473508864641e-13,
+      "wall_s": {
+        "autograd": [
+          0.49083091600914486,
+          0.5139928229909856,
+          0.5907677980139852
+        ],
+        "quadratic": [
+          0.028953764005564153,
+          0.030230840988224372,
+          0.029089043993735686
+        ]
+      },
+      "median_speedup": 17.669636138666974
+    },
+    "montague": {
+      "voltage": "8dc5e957517038a65d1d083a2a419a13df94c9ecb1f97825dceda21169b865f7",
+      "components": 32,
+      "proposals": 44,
+      "accepted": [
+        43,
+        43
+      ],
+      "changed_ids": [],
+      "max_time_samples": 0.0,
+      "max_relative_amplitude": 3.552713678800501e-15,
+      "max_alternative_nll_difference": 9.094947017729282e-13,
+      "wall_s": {
+        "autograd": [
+          0.49205852299928665,
+          0.5767837810271885,
+          0.5786922250117641
+        ],
+        "quadratic": [
+          0.025339271989651024,
+          0.03130465900176205,
+          0.030057781987125054
+        ]
+      },
+      "median_speedup": 19.189166428655582
+    }
+  }
+}

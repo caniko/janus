@@ -1,0 +1,38 @@
+{
+  "scope": "One unseen session. m57 is a SpikeForest session token distinct from m26; NWB subject_id is paired_english. Not independently verified animal-disjoint. No tuning. No manifests or training.",
+  "asset": {
+    "dataset": "000618",
+    "subject": "m57",
+    "count": 6,
+    "sample_path": "sub-paired-english/sub-paired-english_ses-paired-english-m57-191105-141906_ecephys.nwb",
+    "asset": "172f686e-2352-452f-9677-bd6d84b5fd4e",
+    "bytes": 387911744
+  },
+  "url": "https://dandiarchive.s3.amazonaws.com/blobs/9eb/63a/9eb63a04-478a-412c-a244-6c8b39fd11c0",
+  "metadata": "https://api.dandiarchive.org/api/assets/172f686e-2352-452f-9677-bd6d84b5fd4e/",
+  "stage": ".venv/bin/python scripts/paired_followup.py stage >runs/m57-stage.json",
+  "acquisition": {
+    "file_sha256": "10402a9201efafffbaea512dc2e2fecf0620f7d6809160d6b3c81800a4cb81e2",
+    "raw_sha256": "804860783ea1aa29bceec00320a95fa56997bb6dbdf7e73627efaed9dfad4967",
+    "frames": 900000,
+    "fs": 30000.0
+  },
+  "protocol": "First 30 s at 30 kHz, all 32 depth-ordered channels. Reject gaps; 300\u20136000 Hz and polyphase /2, trim 10 ms each end. Fixed consecutive quartets for discovery only, one 32-channel covariance and joint fit. Scale per metadata 1 V/count, physical interpretation unverified. Equal voltage and support for MS5 scheme 1 (seed 113, logical channel IDs, no physical geometry).",
+  "metric": "Freeze both predictions and compare two independent runs byte for byte before opening Units. Hungarian one-to-one counts within 0.2 ms, unshifted NWB change of grid. Only mapped trains in precision/F1; no biological conclusion about unmatched units. Empty reference interval unsupported.",
+  "command": "for i in 1 2; do systemd-run --user -q --pipe --wait --collect --same-dir -p MemoryMax=8G -p MemorySwapMax=0 --setenv=OMP_NUM_THREADS=1 --setenv=MKL_NUM_THREADS=1 --setenv=OPENBLAS_NUM_THREADS=1 --setenv=PYTHONHASHSEED=0 --setenv=PYTHONPATH=\"$PWD/runs/ms5-stack\" \"$PWD/.venv/bin/python\" scripts/paired_followup.py predict 804860783ea1aa29bceec00320a95fa56997bb6dbdf7e73627efaed9dfad4967 </dev/null > runs/m57-pred-$i.json 2> runs/m57-pred-$i.log; done; cmp runs/m57-pred-{1,2}.json",
+  "source_sha256": {
+    "src/gensort/inference/explicit.py": "be8135c3a7a2869acf1c01b909f4760370a757e6914a77e78eed0a3325fa0096",
+    "src/gensort/inference/wideband.py": "d73f845201cc4ea82568478c1c9aec2cedefa1888d0eaa89014786fdabc3f678",
+    "src/gensort/inference/proposal_bank.py": "194611c908dfb152bd96511a48cff75d555483b554e3705c0cfb1af9d305a090",
+    "src/gensort/inference/refine.py": "4113fdc3e42ab28085b40c2ac61de1db6283e08826da0745a2b6a101c9242460",
+    "src/gensort/inference/quadratic.py": "7d957d5ce60d7e2a28c5af163a66669417556a8da9b5437a0f6ceaba4c07bea6",
+    "scripts/frozen_comparison.py": "abbe9d1374fc3e7e50ad7d76b3ac0d083e7ba8b0e545e907882c9c5feeaa4611",
+    "scripts/paired_followup.py": "7501548b6be1b4aeb959bb3d2e0ab2f5892d1d66b7aeac4cb07808f7b5c8a799",
+    "scripts/real_qualification.py": "9d6d7142d9b4cdfe8d6c4e06830c9a017d843b31e1e97f4a52d86c23ba546fac",
+    "scripts/independent_eval.py": "aed6557565b86c6c3e55e54eddedb9f156b2e5fc8dfb99604064cb40fbe78c01",
+    "src/gensort/evaluation.py": "8444755572f9bb14e8bf1df9d84ba41a5185a41fc97f6a25ff72f3c80c803694",
+    "src/gensort/inference/__init__.py": "bd390bc3925fd0210d7bd3d885cdf9b27d4cd8aa74b1f53694f802c3b49b62be",
+    "src/gensort/inference/transfer.py": "2807eeea603ce528d0b1f8d710cd5d0dc68eb664058aeedea3403916820ee767",
+    "src/gensort/objective.py": "7e06845c28f2f25f7a426bced5bac81c59ac1924b97a3aab58e2686ee9b0cf7c"
+  }
+}

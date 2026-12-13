@@ -42,7 +42,8 @@ def comparator(b):
         r = si.NumpyRecording(b.raw,b.clock.rate_hz)
         # Distinct logical node indices meet probe serialization requirements.
         # Every channel sees every other channel; not physical coordinates.
-        r.set_dummy_probe_from_locations(np.c_[np.arange(4),np.zeros(4)])
+        channels = len(b.channel_ids)
+        r.set_dummy_probe_from_locations(np.c_[np.arange(channels),np.zeros(channels)])
         raw = r.save(folder=Path(tmp)/'voltage',progress_bar=False)
         sorting = sorters.run_sorter('mountainsort5',raw,folder=Path(tmp)/'ms',verbose=False,**OPTIONS)
         return {str(k):(sorting.get_unit_spike_train(k)+b.start).tolist() for k in sorting.unit_ids}

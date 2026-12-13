@@ -22,6 +22,7 @@ from gensort.inference.refine import refine,_components
 from gensort.inference.transfer import matched_seeds
 from gensort.inference.waveform import fit_waveforms
 from gensort.inference.wideband import spike_band,sort_ring
+from gensort.inference.proposal_bank import proposal_bank
 from gensort.objective import fit_noise,HISTORY
 
 
@@ -91,7 +92,8 @@ def stage_times():
     mon = sys.monitoring
     stages = {acquire:'input',spike_band:'filter',_noise:'whitening',fit_noise:'whitening',background:'whitening',
               cluster:'pca_isosplit',_detect:'proposal',matched_seeds:'proposal',refine:'refinement',
-              discover:'dictionary_and_alignment',audit_updates:'burst_update',audit_profiles:'uncertainty',
+              discover:'dictionary_and_alignment',proposal_bank:'dictionary_and_alignment',
+              audit_updates:'burst_update',audit_profiles:'uncertainty',
               diagnostics:'residual_sta_ccg',emit:'output'}
     names = {fn.__code__:label for fn,label in stages.items()}
     durations = Counter({k:0. for k in names.values()})

@@ -9,6 +9,7 @@ import torch
 from ..contracts import Clock, canonical
 from ..model import render
 from ..objective import HISTORY
+from .quadratic import compile_component
 
 
 @dataclass(frozen=True)
@@ -47,14 +48,18 @@ def _hypotheses(n, budget):
             left -= 1
 
 
-def refine(block, noise, units, coefficients, candidates, *, penalty=12., hypotheses=16, iterations=32):
+def refine(block, noise, units, coefficients, candidates, *, penalty=12., hypotheses=16, iterations=32,
+           backend='autograd'):
     """One fixed, centered measured-voltage block; at most +/-1 sample from each seed.
 
     Compare current, null, joint and bounded leave-out sets. A complete prefix
     and tail are required; incomplete components are retained but not optimized.
+    The quadratic backend uses the identical cubic and likelihood on small
+    complete components. The autograd oracle handles larger neighborhoods.
     """
     if (block.clock.rate_hz is None or block.operator_id!='measured_uv' or not np.isfinite(penalty)
-            or penalty < 0 or hypotheses < 2 or iterations < 1 or len(units)!=len(coefficients)
+            or backend not in ('autograd','quadratic') or penalty < 0 or hypotheses < 2 or iterations < 1
+            or len(units)!=len(coefficients)
             or len({e.event_id for e in candidates}) != len(candidates)):
         raise ValueError('invalid refinement configuration')
     if not candidates:
@@ -70,6 +75,7 @@ def refine(block, noise, units, coefficients, candidates, *, penalty=12., hypoth
     radius = coefficients[0].shape[0]//2 + 3
     y = torch.from_numpy(block.voltage())
     kept, rejected, trace = [], [], []
+    cache = {}
     for group in _components(candidates,radius):
         start = group[0].sample_index-radius-HISTORY
         stop = group[-1].sample_index+radius+1+HISTORY
@@ -82,8 +88,12 @@ def refine(block, noise, units, coefficients, candidates, *, penalty=12., hypoth
         clock = Clock(block.clock.segment_id,block.clock.clock_id,stop-start,block.clock.seconds(start),block.clock.rate_hz)
         objective = noise.condition(block.valid[sl])
         target = next(objective.whiten(y[sl]))
-        baseline = torch.tensor([bank[e.key][0].baseline_amplitude_uv for e in group],dtype=torch.float64)
-        shapes = torch.from_numpy(np.stack([bank[e.key][1] for e in group]))
+        compiled = None
+        if backend=='quadratic' and len(group)<=8 and len(group)*7*target.numel()<=2**20:
+            compiled = compile_component(group,bank,cache,noise,target,start,objective.normalization)
+        else:
+            baseline = torch.tensor([bank[e.key][0].baseline_amplitude_uv for e in group],dtype=torch.float64)
+            shapes = torch.from_numpy(np.stack([bank[e.key][1] for e in group]))
         seed = np.array([[_position(e)-start,e.amplitude_rel] for e in group],dtype=np.float64)
         alternatives = []
         for subset in _hypotheses(len(group), hypotheses):
@@ -93,18 +103,22 @@ def refine(block, noise, units, coefficients, candidates, *, penalty=12., hypoth
                 alternatives.append(dict(ids=[],score=best_loss,status='null'))
                 continue
             indices = list(subset)
-            base, shape = baseline[indices], shapes[indices]
             x0 = seed[indices].ravel()
             bounds = [(t-1,t+1) if i%2==0 else (.25,4.) for i,t in enumerate(x0)]
 
-            def evaluate(x):
-                z = torch.tensor(x,requires_grad=True)
-                t, amp = z[::2], z[1::2]
-                centers = torch.floor(t+.5).long()
-                prediction = render(clock,centers,t-centers,amp,base,shape)
-                diff = target-next(objective.whiten(prediction))
-                loss = .5*diff.square().sum()+objective.normalization+penalty*len(indices)
-                return loss.item(), torch.autograd.grad(loss,z)[0].numpy()
+            if compiled is not None:
+                evaluate = compiled(indices,penalty)
+            else:
+                base, shape = baseline[indices], shapes[indices]
+
+                def evaluate(x):
+                    z = torch.tensor(x,requires_grad=True)
+                    t, amp = z[::2], z[1::2]
+                    centers = torch.floor(t+.5).long()
+                    prediction = render(clock,centers,t-centers,amp,base,shape)
+                    diff = target-next(objective.whiten(prediction))
+                    loss = .5*diff.square().sum()+objective.normalization+penalty*len(indices)
+                    return loss.item(), torch.autograd.grad(loss,z)[0].numpy()
 
             initial = evaluate(x0)[0]
             if len(indices)==len(group):
