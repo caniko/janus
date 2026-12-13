@@ -1,0 +1,123 @@
+{
+  "cases": [
+    {
+      "status": "compared",
+      "training_rows": 28734,
+      "units": 4,
+      "seed_units": 4,
+      "before": 164,
+      "after": 91,
+      "scores": "uncalibrated_penalized_conditional_nll",
+      "monotone": true,
+      "seed": 3571,
+      "held_rss_total_overlap": {
+        "null": [
+          28765.88631727478,
+          2634.6545012262177
+        ],
+        "P1": [
+          30845.384624416045,
+          3386.0815921764715
+        ],
+        "P2": [
+          19509.87143403304,
+          714.7837588923503
+        ]
+      },
+      "prediction_sha256": "0783dac70b2931caa970cfa0572118d0d10116f12557a1a48906ece9adb41d4f",
+      "passed": false
+    },
+    {
+      "status": "compared",
+      "training_rows": 28678,
+      "units": 4,
+      "seed_units": 4,
+      "before": 164,
+      "after": 91,
+      "scores": "uncalibrated_penalized_conditional_nll",
+      "monotone": true,
+      "seed": 9857,
+      "held_rss_total_overlap": {
+        "null": [
+          30230.30419994001,
+          2387.7475870385733
+        ],
+        "P1": [
+          29230.71246877915,
+          3206.857767693715
+        ],
+        "P2": [
+          19293.434583336944,
+          630.7296161193333
+        ]
+      },
+      "prediction_sha256": "9b41de92272eb5030b1cda7fd94ffe4928bed1a930f5eb1650ad09f4efbe02bc",
+      "passed": false
+    },
+    {
+      "status": "compared",
+      "training_rows": 28674,
+      "units": 3,
+      "seed_units": 3,
+      "before": 123,
+      "after": 82,
+      "scores": "uncalibrated_penalized_conditional_nll",
+      "monotone": true,
+      "seed": 13933,
+      "held_rss_total_overlap": {
+        "null": [
+          30399.257410099948,
+          3145.2840622275235
+        ],
+        "P1": [
+          26177.137714210498,
+          2405.1410478656458
+        ],
+        "P2": [
+          20944.227838672537,
+          1015.5246021163789
+        ]
+      },
+      "prediction_sha256": "d7c01b82538ec0d70138f93e48724da61599229e7350585bd7200a113b52aef6",
+      "passed": true
+    },
+    {
+      "status": "compared",
+      "training_rows": 28773,
+      "units": 4,
+      "seed_units": 4,
+      "before": 164,
+      "after": 91,
+      "scores": "uncalibrated_penalized_conditional_nll",
+      "monotone": true,
+      "seed": 66029,
+      "held_rss_total_overlap": {
+        "null": [
+          29837.008523353546,
+          2209.0669156736267
+        ],
+        "P1": [
+          28849.167474005495,
+          2754.8456194237965
+        ],
+        "P2": [
+          19863.399143401293,
+          579.2060558032973
+        ]
+      },
+      "prediction_sha256": "ee877d01344b82b0bc30ecdb9f8d245a64ca2869f552f503002c206fbb0cccd9",
+      "passed": false
+    }
+  ],
+  "passed": false,
+  "replay": {
+    "command": "export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0; for i in 1 2; do .venv/bin/python scripts/blind_overlap.py > runs/blindv2-$i.json; done; cmp runs/blindv2-{1,2}.json",
+    "environment": "requirements-linux-x86_64-cp312.lock",
+    "fresh_process_sha256": "d2199f5b0321b7ea5099386813df0884fb07e5da0d066320704071844ac27663",
+    "sources": {
+      "scripts/blind_overlap.py": "246d2577fa8dd16b7abdf165a95b1fcfc7a5cf6cf1e4118df6d1f3c344951381",
+      "src/gensort/inference/transfer.py": "3fd8285d7af339fcfbfcc578c52effbda5377b8303afa3c564bc5971176c047b",
+      "src/gensort/inference/refine.py": "db9faa58b357443a109afba1023cc5cd93bdabd7e6fa352eaffccac27fe4e4cb"
+    }
+  }
+}

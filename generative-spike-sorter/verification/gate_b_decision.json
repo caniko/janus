@@ -1,0 +1,20 @@
+{
+  "title": "Joint overlap, burst-merge and cross-tetrode scientific fit",
+  "required_completed_tasks": [
+    "P2-03"
+  ],
+  "status": "approved",
+  "decision": "approved",
+  "reviewer": "Operator (conditional authorization, not manual packet review)",
+  "decided_at": "2026-12-13T11:51:37Z",
+  "authorization_reference": "Operator Authorization: Gate A Resolution & Autonomous Loop Resume, sections 0 and 3, AUTO_ADVANCE_ON_PASS",
+  "evidence": [
+    {
+      "path": "verification/gate_b_packet.json",
+      "sha256": "c5e5cd877d1fdc5941ad8f184f90dad52f64e75840351467d6c5d229298686a3"
+    }
+  ],
+  "evidence_source_sha256": "cd15d548a9cfa92c0c1879f6074956b109ebfa9921b5112b27282bec9cc6666c",
+  "notes": "No waiver. Bounded conditional and blind synthetic checks passed. GIN injections are not real unit validation. Noise screen rejects calibrated interpretation.",
+  "review_kind": "operator_authorized"
+}

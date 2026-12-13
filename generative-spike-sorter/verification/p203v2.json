@@ -1,0 +1,680 @@
+{
+  "cases": {
+    "burst_72133": {
+      "training_rows": 13874,
+      "p1_status": "provisional",
+      "p1_units": 1,
+      "partition": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "c"
+        ]
+      ],
+      "p1_flags": [
+        "one_window_per_center_v1",
+        "identity_unresolved_within_cluster"
+      ],
+      "coincident": 59,
+      "nll": {
+        "P1": 145680.82223663025,
+        "P2": 127091.68904471432,
+        "null": 161711.14319486672
+      },
+      "selection": {
+        "trace": [
+          {
+            "action": "initial",
+            "accepted": true,
+            "partition": [
+              [
+                "a"
+              ],
+              [
+                "b"
+              ],
+              [
+                "c"
+              ]
+            ],
+            "fit": {
+              "before": 128930.61333753155,
+              "after": 127077.94536016152,
+              "accepted": true,
+              "isolated_followers": [
+                0,
+                0,
+                0
+              ],
+              "unsupported_depth": [
+                0,
+                1,
+                2
+              ],
+              "converged": true,
+              "iterations": 15,
+              "calibration_events": [
+                42,
+                42,
+                42
+              ]
+            },
+            "version": "012394d7fb7ef40abcb1a555bf72d8f222fd595a6ead00528d07e24da101b3c9",
+            "complexity": 1707.7092586447457,
+            "collisions": 0,
+            "validation_collisions": 0,
+            "attenuation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "training_nll": 127064.17393553625,
+            "criterion": 128771.88319418099,
+            "validation_nll": 127925.38382312446
+          },
+          {
+            "action": "merge",
+            "parents": [
+              [
+                "a"
+              ],
+              [
+                "b"
+              ],
+              [
+                "c"
+              ]
+            ],
+            "accepted": true,
+            "rollback": "012394d7fb7ef40abcb1a555bf72d8f222fd595a6ead00528d07e24da101b3c9",
+            "truncated": 0,
+            "partition": [
+              [
+                "a",
+                "b"
+              ],
+              [
+                "c"
+              ]
+            ],
+            "fit": {
+              "before": 130073.23835526868,
+              "after": 127066.47762693446,
+              "accepted": true,
+              "isolated_followers": [
+                28,
+                0
+              ],
+              "unsupported_depth": [
+                1
+              ],
+              "converged": true,
+              "iterations": 16,
+              "calibration_events": [
+                84,
+                42
+              ]
+            },
+            "version": "1430213a9e724e26982507fc1a912333fcd68d28883501e77655ea2b0a3719b0",
+            "complexity": 1144.1652032919797,
+            "collisions": 0,
+            "validation_collisions": 0,
+            "attenuation": [
+              0.6589549465757945,
+              0.0
+            ],
+            "training_nll": 127054.55987093964,
+            "criterion": 128198.72507423162,
+            "validation_nll": 127802.61284056035
+          },
+          {
+            "action": "split",
+            "parents": [
+              [
+                "a",
+                "b"
+              ],
+              [
+                "c"
+              ]
+            ],
+            "accepted": false,
+            "rollback": "1430213a9e724e26982507fc1a912333fcd68d28883501e77655ea2b0a3719b0",
+            "truncated": 0,
+            "partition": [
+              [
+                "a"
+              ],
+              [
+                "b"
+              ],
+              [
+                "c"
+              ]
+            ],
+            "fit": {
+              "before": 128930.61333753155,
+              "after": 127077.94536016152,
+              "accepted": true,
+              "isolated_followers": [
+                0,
+                0,
+                0
+              ],
+              "unsupported_depth": [
+                0,
+                1,
+                2
+              ],
+              "converged": true,
+              "iterations": 15,
+              "calibration_events": [
+                42,
+                42,
+                42
+              ]
+            },
+            "version": "012394d7fb7ef40abcb1a555bf72d8f222fd595a6ead00528d07e24da101b3c9",
+            "complexity": 1707.7092586447457,
+            "collisions": 0,
+            "validation_collisions": 0,
+            "attenuation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "training_nll": 127064.17393553625,
+            "criterion": 128771.88319418099,
+            "validation_nll": 127925.38382312446
+          }
+        ],
+        "cross": [],
+        "stop": "stable_partition"
+      },
+      "seed": 72133
+    },
+    "coupled_72134": {
+      "training_rows": 13774,
+      "p1_status": "provisional",
+      "p1_units": 4,
+      "partition": [
+        [
+          "a"
+        ],
+        [
+          "b"
+        ],
+        [
+          "c"
+        ]
+      ],
+      "p1_flags": [
+        "one_window_per_center_v1",
+        "identity_unresolved_within_cluster"
+      ],
+      "coincident": 75,
+      "nll": {
+        "P1": 129001.35601918788,
+        "P2": 127135.50693878913,
+        "null": 163944.80988986866
+      },
+      "selection": {
+        "trace": [
+          {
+            "action": "initial",
+            "accepted": true,
+            "partition": [
+              [
+                "a"
+              ],
+              [
+                "b"
+              ],
+              [
+                "c"
+              ]
+            ],
+            "fit": {
+              "before": 129407.49265800965,
+              "after": 127460.7005297473,
+              "accepted": true,
+              "isolated_followers": [
+                0,
+                0,
+                0
+              ],
+              "unsupported_depth": [
+                0,
+                1,
+                2
+              ],
+              "converged": true,
+              "iterations": 14,
+              "calibration_events": [
+                42,
+                42,
+                42
+              ]
+            },
+            "version": "45be0874e45f65157f99e459978216a082049e63b5f8100ad9c39a4c6f62b47c",
+            "complexity": 1707.7092586447457,
+            "collisions": 0,
+            "validation_collisions": 0,
+            "attenuation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "training_nll": 127444.19581569593,
+            "criterion": 129151.90507434067,
+            "validation_nll": 127463.97124272956
+          },
+          {
+            "action": "merge",
+            "parents": [
+              [
+                "a"
+              ],
+              [
+                "b"
+              ],
+              [
+                "c"
+              ]
+            ],
+            "accepted": false,
+            "rollback": "45be0874e45f65157f99e459978216a082049e63b5f8100ad9c39a4c6f62b47c",
+            "truncated": 0,
+            "partition": [
+              [
+                "a",
+                "b"
+              ],
+              [
+                "c"
+              ]
+            ],
+            "fit": {
+              "before": 130775.58587331844,
+              "after": 127970.24141906873,
+              "accepted": true,
+              "isolated_followers": [
+                28,
+                0
+              ],
+              "unsupported_depth": [
+                1
+              ],
+              "converged": true,
+              "iterations": 16,
+              "calibration_events": [
+                84,
+                42
+              ]
+            },
+            "version": "4ae3d7c5b1d1d2aea4bf823925c9b40cd3a5a93912f6dc30a2110e9a89eaa455",
+            "complexity": 1144.1652032919797,
+            "collisions": 0,
+            "validation_collisions": 0,
+            "attenuation": [
+              0.5558991070178104,
+              0.0
+            ],
+            "training_nll": 127957.14669378316,
+            "criterion": 129101.31189707514,
+            "validation_nll": 127902.68342883683
+          }
+        ],
+        "cross": [],
+        "stop": "stable_partition"
+      },
+      "seed": 72134
+    },
+    "burst_83261": {
+      "training_rows": 13837,
+      "p1_status": "provisional",
+      "p1_units": 2,
+      "partition": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "c"
+        ]
+      ],
+      "p1_flags": [
+        "one_window_per_center_v1",
+        "identity_unresolved_within_cluster"
+      ],
+      "coincident": 51,
+      "nll": {
+        "P1": 132230.1534436383,
+        "P2": 127675.57287164756,
+        "null": 162069.1498679102
+      },
+      "selection": {
+        "trace": [
+          {
+            "action": "initial",
+            "accepted": true,
+            "partition": [
+              [
+                "a"
+              ],
+              [
+                "b"
+              ],
+              [
+                "c"
+              ]
+            ],
+            "fit": {
+              "before": 129150.02721375872,
+              "after": 127275.54319544211,
+              "accepted": true,
+              "isolated_followers": [
+                0,
+                0,
+                0
+              ],
+              "unsupported_depth": [
+                0,
+                1,
+                2
+              ],
+              "converged": true,
+              "iterations": 15,
+              "calibration_events": [
+                42,
+                42,
+                42
+              ]
+            },
+            "version": "1b511d8129b3b27304aba6e0a8fa1775d604d9250e86f6a4e7b7fce7007492df",
+            "complexity": 1707.7092586447457,
+            "collisions": 0,
+            "validation_collisions": 0,
+            "attenuation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "training_nll": 127261.55516991977,
+            "criterion": 128969.26442856451,
+            "validation_nll": 127603.81803596651
+          },
+          {
+            "action": "merge",
+            "parents": [
+              [
+                "a"
+              ],
+              [
+                "b"
+              ],
+              [
+                "c"
+              ]
+            ],
+            "accepted": true,
+            "rollback": "1b511d8129b3b27304aba6e0a8fa1775d604d9250e86f6a4e7b7fce7007492df",
+            "truncated": 0,
+            "partition": [
+              [
+                "a",
+                "b"
+              ],
+              [
+                "c"
+              ]
+            ],
+            "fit": {
+              "before": 130039.91572993889,
+              "after": 127205.13425353258,
+              "accepted": true,
+              "isolated_followers": [
+                28,
+                0
+              ],
+              "unsupported_depth": [
+                1
+              ],
+              "converged": true,
+              "iterations": 17,
+              "calibration_events": [
+                84,
+                42
+              ]
+            },
+            "version": "903205d2b41dd5e572cffd8b7943a58a8f1582595613a6631f82e21c41d14277",
+            "complexity": 1144.1652032919797,
+            "collisions": 0,
+            "validation_collisions": 0,
+            "attenuation": [
+              0.664187810103671,
+              0.0
+            ],
+            "training_nll": 127193.06076354894,
+            "criterion": 128337.22596684092,
+            "validation_nll": 127508.83564615817
+          },
+          {
+            "action": "split",
+            "parents": [
+              [
+                "a",
+                "b"
+              ],
+              [
+                "c"
+              ]
+            ],
+            "accepted": false,
+            "rollback": "903205d2b41dd5e572cffd8b7943a58a8f1582595613a6631f82e21c41d14277",
+            "truncated": 0,
+            "partition": [
+              [
+                "a"
+              ],
+              [
+                "b"
+              ],
+              [
+                "c"
+              ]
+            ],
+            "fit": {
+              "before": 129150.02721375872,
+              "after": 127275.54319544211,
+              "accepted": true,
+              "isolated_followers": [
+                0,
+                0,
+                0
+              ],
+              "unsupported_depth": [
+                0,
+                1,
+                2
+              ],
+              "converged": true,
+              "iterations": 15,
+              "calibration_events": [
+                42,
+                42,
+                42
+              ]
+            },
+            "version": "1b511d8129b3b27304aba6e0a8fa1775d604d9250e86f6a4e7b7fce7007492df",
+            "complexity": 1707.7092586447457,
+            "collisions": 0,
+            "validation_collisions": 0,
+            "attenuation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "training_nll": 127261.55516991977,
+            "criterion": 128969.26442856451,
+            "validation_nll": 127603.81803596651
+          }
+        ],
+        "cross": [],
+        "stop": "stable_partition"
+      },
+      "seed": 83261
+    },
+    "coupled_83262": {
+      "training_rows": 13774,
+      "p1_status": "provisional",
+      "p1_units": 3,
+      "partition": [
+        [
+          "a"
+        ],
+        [
+          "b"
+        ],
+        [
+          "c"
+        ]
+      ],
+      "p1_flags": [
+        "one_window_per_center_v1",
+        "identity_unresolved_within_cluster"
+      ],
+      "coincident": 73,
+      "nll": {
+        "P1": 130410.5344998057,
+        "P2": 127636.77747536583,
+        "null": 165840.3865573112
+      },
+      "selection": {
+        "trace": [
+          {
+            "action": "initial",
+            "accepted": true,
+            "partition": [
+              [
+                "a"
+              ],
+              [
+                "b"
+              ],
+              [
+                "c"
+              ]
+            ],
+            "fit": {
+              "before": 129018.64644237122,
+              "after": 126933.00111579936,
+              "accepted": true,
+              "isolated_followers": [
+                0,
+                0,
+                0
+              ],
+              "unsupported_depth": [
+                0,
+                1,
+                2
+              ],
+              "converged": true,
+              "iterations": 15,
+              "calibration_events": [
+                42,
+                42,
+                42
+              ]
+            },
+            "version": "233b4a874ba8c97853b880a45e74b864521a0bdc020bb456d77c26159feff95d",
+            "complexity": 1707.7092586447457,
+            "collisions": 0,
+            "validation_collisions": 0,
+            "attenuation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "training_nll": 126917.43308687833,
+            "criterion": 128625.14234552307,
+            "validation_nll": 127342.50201687866
+          },
+          {
+            "action": "merge",
+            "parents": [
+              [
+                "a"
+              ],
+              [
+                "b"
+              ],
+              [
+                "c"
+              ]
+            ],
+            "accepted": false,
+            "rollback": "233b4a874ba8c97853b880a45e74b864521a0bdc020bb456d77c26159feff95d",
+            "truncated": 0,
+            "partition": [
+              [
+                "a",
+                "b"
+              ],
+              [
+                "c"
+              ]
+            ],
+            "fit": {
+              "before": 130383.4374952811,
+              "after": 127507.67990999027,
+              "accepted": true,
+              "isolated_followers": [
+                28,
+                0
+              ],
+              "unsupported_depth": [
+                1
+              ],
+              "converged": true,
+              "iterations": 16,
+              "calibration_events": [
+                84,
+                42
+              ]
+            },
+            "version": "9ef44f6de0ff39bf643af05ab1c60450fd730e985508a8e250c96b75dce175e5",
+            "complexity": 1144.1652032919797,
+            "collisions": 0,
+            "validation_collisions": 0,
+            "attenuation": [
+              0.5441909885118031,
+              0.0
+            ],
+            "training_nll": 127495.37123784922,
+            "criterion": 128639.5364411412,
+            "validation_nll": 127817.51231986789
+          }
+        ],
+        "cross": [],
+        "stop": "stable_partition"
+      },
+      "seed": 83262
+    }
+  },
+  "passed": true,
+  "scope": "Disjoint adaptation/selection/evaluation blocks; same synthetic cells. Lorentzian pulses, independent witness triggers. Not a blind detection score.",
+  "replay": {
+    "command": "export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0; for i in 1 2; do .venv/bin/python scripts/joint_benchmark.py > runs/p203v2-$i.json; done; cmp runs/p203v2-{1,2}.json",
+    "environment": "requirements-linux-x86_64-cp312.lock",
+    "fresh_process_sha256": "7e5f9440372dfe6ec54b61b4d2bad2723ee4eddd746a9d8910dc350dccf717de",
+    "sources": {
+      "src/gensort/inference/topology.py": "878fc093a096f74d13cb11fd401b6894aba741c98ce338153ed24ee14a79d8b3",
+      "scripts/joint_benchmark.py": "98c5218a95a74654e2f2f64406142b41c01094e5bc29428b1fca60d89236521c",
+      "src/gensort/inference/__init__.py": "3d85deab4e2ae9fd0c579d447b806935e219c33ac84e69803a55e03e75951f17"
+    }
+  }
+}

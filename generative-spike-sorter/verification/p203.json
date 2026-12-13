@@ -1,0 +1,335 @@
+{
+  "burst": {
+    "training_rows": 13874,
+    "p1_status": "unsupported_initializer",
+    "p1_units": 0,
+    "partition": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "c"
+      ]
+    ],
+    "nll": {
+      "P1": 161711.14319486672,
+      "P2": 127091.68904471432,
+      "null": 161711.14319486672
+    },
+    "selection": {
+      "trace": [
+        {
+          "action": "initial",
+          "accepted": true,
+          "partition": [
+            [
+              "a"
+            ],
+            [
+              "b"
+            ],
+            [
+              "c"
+            ]
+          ],
+          "fit": {
+            "before": 128930.61333753155,
+            "after": 127077.94536016152,
+            "accepted": true,
+            "isolated_followers": [
+              0,
+              0,
+              0
+            ],
+            "unsupported_depth": [
+              0,
+              1,
+              2
+            ],
+            "converged": true,
+            "iterations": 15,
+            "calibration_events": [
+              42,
+              42,
+              42
+            ]
+          },
+          "version": "012394d7fb7ef40abcb1a555bf72d8f222fd595a6ead00528d07e24da101b3c9",
+          "complexity": 1707.7092586447457,
+          "collisions": 0,
+          "validation_collisions": 0,
+          "attenuation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "training_nll": 127064.17393553625,
+          "criterion": 128771.88319418099,
+          "validation_nll": 127925.38382312446
+        },
+        {
+          "action": "merge",
+          "parents": [
+            [
+              "a"
+            ],
+            [
+              "b"
+            ],
+            [
+              "c"
+            ]
+          ],
+          "accepted": true,
+          "rollback": "012394d7fb7ef40abcb1a555bf72d8f222fd595a6ead00528d07e24da101b3c9",
+          "truncated": 0,
+          "partition": [
+            [
+              "a",
+              "b"
+            ],
+            [
+              "c"
+            ]
+          ],
+          "fit": {
+            "before": 130073.23835526868,
+            "after": 127066.47762693446,
+            "accepted": true,
+            "isolated_followers": [
+              28,
+              0
+            ],
+            "unsupported_depth": [
+              1
+            ],
+            "converged": true,
+            "iterations": 16,
+            "calibration_events": [
+              84,
+              42
+            ]
+          },
+          "version": "1430213a9e724e26982507fc1a912333fcd68d28883501e77655ea2b0a3719b0",
+          "complexity": 1144.1652032919797,
+          "collisions": 0,
+          "validation_collisions": 0,
+          "attenuation": [
+            0.6589549465757945,
+            0.0
+          ],
+          "training_nll": 127054.55987093964,
+          "criterion": 128198.72507423162,
+          "validation_nll": 127802.61284056035
+        },
+        {
+          "action": "split",
+          "parents": [
+            [
+              "a",
+              "b"
+            ],
+            [
+              "c"
+            ]
+          ],
+          "accepted": false,
+          "rollback": "1430213a9e724e26982507fc1a912333fcd68d28883501e77655ea2b0a3719b0",
+          "truncated": 0,
+          "partition": [
+            [
+              "a"
+            ],
+            [
+              "b"
+            ],
+            [
+              "c"
+            ]
+          ],
+          "fit": {
+            "before": 128930.61333753155,
+            "after": 127077.94536016152,
+            "accepted": true,
+            "isolated_followers": [
+              0,
+              0,
+              0
+            ],
+            "unsupported_depth": [
+              0,
+              1,
+              2
+            ],
+            "converged": true,
+            "iterations": 15,
+            "calibration_events": [
+              42,
+              42,
+              42
+            ]
+          },
+          "version": "012394d7fb7ef40abcb1a555bf72d8f222fd595a6ead00528d07e24da101b3c9",
+          "complexity": 1707.7092586447457,
+          "collisions": 0,
+          "validation_collisions": 0,
+          "attenuation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "training_nll": 127064.17393553625,
+          "criterion": 128771.88319418099,
+          "validation_nll": 127925.38382312446
+        }
+      ],
+      "cross": [],
+      "stop": "stable_partition"
+    },
+    "seed": 72133
+  },
+  "coupled": {
+    "training_rows": 13774,
+    "p1_status": "unsupported_initializer",
+    "p1_units": 0,
+    "partition": [
+      [
+        "a"
+      ],
+      [
+        "b"
+      ],
+      [
+        "c"
+      ]
+    ],
+    "nll": {
+      "P1": 163944.80988986866,
+      "P2": 127135.50693878913,
+      "null": 163944.80988986866
+    },
+    "selection": {
+      "trace": [
+        {
+          "action": "initial",
+          "accepted": true,
+          "partition": [
+            [
+              "a"
+            ],
+            [
+              "b"
+            ],
+            [
+              "c"
+            ]
+          ],
+          "fit": {
+            "before": 129407.49265800965,
+            "after": 127460.7005297473,
+            "accepted": true,
+            "isolated_followers": [
+              0,
+              0,
+              0
+            ],
+            "unsupported_depth": [
+              0,
+              1,
+              2
+            ],
+            "converged": true,
+            "iterations": 14,
+            "calibration_events": [
+              42,
+              42,
+              42
+            ]
+          },
+          "version": "45be0874e45f65157f99e459978216a082049e63b5f8100ad9c39a4c6f62b47c",
+          "complexity": 1707.7092586447457,
+          "collisions": 0,
+          "validation_collisions": 0,
+          "attenuation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "training_nll": 127444.19581569593,
+          "criterion": 129151.90507434067,
+          "validation_nll": 127463.97124272956
+        },
+        {
+          "action": "merge",
+          "parents": [
+            [
+              "a"
+            ],
+            [
+              "b"
+            ],
+            [
+              "c"
+            ]
+          ],
+          "accepted": false,
+          "rollback": "45be0874e45f65157f99e459978216a082049e63b5f8100ad9c39a4c6f62b47c",
+          "truncated": 0,
+          "partition": [
+            [
+              "a",
+              "b"
+            ],
+            [
+              "c"
+            ]
+          ],
+          "fit": {
+            "before": 130775.58587331844,
+            "after": 127970.24141906873,
+            "accepted": true,
+            "isolated_followers": [
+              28,
+              0
+            ],
+            "unsupported_depth": [
+              1
+            ],
+            "converged": true,
+            "iterations": 16,
+            "calibration_events": [
+              84,
+              42
+            ]
+          },
+          "version": "4ae3d7c5b1d1d2aea4bf823925c9b40cd3a5a93912f6dc30a2110e9a89eaa455",
+          "complexity": 1144.1652032919797,
+          "collisions": 0,
+          "validation_collisions": 0,
+          "attenuation": [
+            0.5558991070178104,
+            0.0
+          ],
+          "training_nll": 127957.14669378316,
+          "criterion": 129101.31189707514,
+          "validation_nll": 127902.68342883683
+        }
+      ],
+      "cross": [],
+      "stop": "stable_partition"
+    },
+    "seed": 72134
+  },
+  "passed": false,
+  "scope": "Disjoint adaptation/selection/evaluation blocks; same synthetic cells. Lorentzian pulses, independent witness triggers. Not a blind detection score.",
+  "replay": {
+    "command": "export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0; for i in 1 2; do .venv/bin/python scripts/joint_benchmark.py > runs/p203-$i.json; done; cmp runs/p203-{1,2}.json",
+    "environment": "requirements-linux-x86_64-cp312.lock",
+    "fresh_process_sha256": "833690cedb406bb2413a0758c00ff9d44e3f59c450e2875ca9b3f3f9723b6e96",
+    "sources": {
+      "src/gensort/inference/topology.py": "878fc093a096f74d13cb11fd401b6894aba741c98ce338153ed24ee14a79d8b3",
+      "scripts/joint_benchmark.py": "386516cc4561f3f7144b68d2dfc1550f7b3e7c8701a617d562a4e333edeaa372"
+    }
+  }
+}

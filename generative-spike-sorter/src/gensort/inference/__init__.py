@@ -133,7 +133,7 @@ def _detect(score, valid, h, block):
     return candidates
 
 
-def discover(block: Block) -> Result:
+def discover(block: Block, *, shared_windows=False) -> Result:
     """One group/regular segment. Entire provided block is unsupervised development voltage."""
     from ..model import fit_coefficients
     if block.operator_id != 'measured_uv' or block.clock.rate_hz is None or len(set(block.group_ids)) != 1:
@@ -150,6 +150,17 @@ def discover(block: Block) -> Result:
     result.noise, voltage, score, innovation = prepared
     result.candidates = _detect(score, valid, h, block)
     eligible = [i for i, x in enumerate(result.candidates) if x['status'] == 'eligible']
+    if shared_windows:
+        # A training observation is a complete multichannel window, not a
+        # contact. Retain every trigger, including simultaneous rival origins.
+        result.flags.append('one_window_per_center_v1')
+        windows = {}
+        for i in eligible:
+            trigger = result.candidates[i]
+            representative = windows.setdefault(trigger['sample_index'], i)
+            if representative != i:
+                trigger.update(status='coincident_trigger', window_candidate=representative)
+        eligible = list(windows.values())
     if len(eligible) < MIN_SUPPORT:
         for i in eligible:
             result.candidates[i]['status'] = 'low_support'

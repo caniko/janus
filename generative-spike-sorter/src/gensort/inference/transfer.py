@@ -1,0 +1,58 @@
+"""Transfer a frozen discovery bank to an independent, complete voltage block."""
+import numpy as np
+from scipy.signal import correlate, find_peaks
+
+from ..contracts import Event
+from ..objective import HISTORY
+
+
+def matched_seeds(block, units, coefficients, *, min_snr=7.):
+    """Integer-grid projection, not a significance test. Preserve dissimilar co-triggers."""
+    if (block.operator_id != 'measured_uv' or not block.valid.all() or block.clock.rate_hz is None
+            or not np.isfinite(min_snr) or min_snr<=0):
+        raise ValueError('regular complete measured block and positive threshold required')
+    y = block.voltage()
+    y -= np.median(y,axis=0)
+    proposals = []
+    for unit,c in zip(units,coefficients,strict=True):
+        if (unit.support_channel_ids != block.channel_ids or c.shape[1]!=y.shape[1]
+                or c.shape!=coefficients[0].shape or len(c)%2!=1 or not np.isfinite(c).all()):
+            raise ValueError('project bank onto measured contacts and a common odd grid first')
+        # Cubic B-spline at integer offsets, with zero-extended knots.
+        pad = np.pad(c,((2,2),(0,0)))
+        kernel = (pad[:-2]+4*pad[1:-1]+pad[2:])*(unit.baseline_amplitude_uv/6)
+        norm = np.linalg.norm(kernel)
+        if norm==0:
+            continue
+        kernel /= norm
+        margin = len(kernel)//2+2+HISTORY
+        scores = sum(correlate(a,b,mode='same',method='direct') for a,b in zip(y.T,kernel.T))
+        sigma = np.median(abs(scores-np.median(scores)))/.67448975
+        peaks,_ = find_peaks(scores,height=max(.25*norm,min_snr*sigma),distance=3)
+        for t in peaks:
+            if margin<=t<len(y)-margin:
+                proposals.append((scores[t],int(t),unit,kernel,float(min(scores[t]/norm,4.))))
+    accepted = []
+    # Compare atoms on the voltage clock, not their local template grids:
+    # opposite trigger lobes can yield different origins for the same pulse.
+    by_time = {}
+    def competing(t,kernel):
+        size = len(kernel)
+        for u in range(t-size+1,t+size):
+            for other in by_time.get(u,()):
+                i,j = max(u-t,0),max(t-u,0)
+                if np.sum(kernel[i:size-j]*other[j:size-i])>.8:
+                    return True
+        return False
+    for row in sorted(proposals,key=lambda p:(-p[0],p[1],p[2].key)):
+        if not competing(row[1],row[3]):
+            by_time.setdefault(row[1],[]).append(row[3])
+            accepted.append(row)
+    events = []
+    for _,t,u,_,amp in sorted(accepted,key=lambda p:(p[1],p[2].key)):
+        i = block.start+t
+        events.append(Event(event_id=f'{block.clock.segment_id}:{i}:{len(events)}',unit_id=u.unit_id,
+                            template_version=u.template_version,segment_id=block.clock.segment_id,
+                            clock_id=block.clock.clock_id,sample_index=i,fractional_offset=0.,
+                            time_seconds=block.clock.seconds(i),amplitude_rel=amp,status='provisional'))
+    return events

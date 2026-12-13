@@ -54,8 +54,10 @@ def case(mode, seed):
     noise, count = fit_noise(train.voltage(),train.valid,clean)
     proposal, = neighborhoods(train,trains,pred,clean)
     result = compare(train,held,noise,proposal,trains,test)
+    from gensort.inference.topology import joint_fit
+    state,audit = joint_fit(train,held,noise,trains,test,dict(a='a',b='b'),clean)
     assert tuple(train.group_ids)==groups and all(trains[k].tolist()==v for k,v in result['rollback'].items())
-    return dict(result=result,proposal=proposal,training_rows=count)
+    return dict(result=result,proposal=proposal,training_rows=count,joint=audit,partition=state.partition)
 
 
 @unittest.skipUnless(find_spec('torch'),'requires torch')
@@ -63,7 +65,9 @@ class Joint(unittest.TestCase):
     def test_decisions(self):
         for i,k in enumerate(('shared','synchronous','common','overlap')):
             with self.subTest(case=k):
-                r = case(k,62143+i)['result']
+                run = case(k,62143+i)
+                self.assertEqual(len(run['partition']),1 if k=='shared' else 2)
+                r = run['result']
                 self.assertEqual(r['decision']=='shared_candidate',k=='shared')
                 if k=='overlap':
                     self.assertGreater(r['collisions'],0)

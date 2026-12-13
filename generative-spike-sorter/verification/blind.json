@@ -1,0 +1,26 @@
+{
+  "cases": [
+    {
+      "status": "no_transfer",
+      "train": 4,
+      "visible": 1,
+      "passed": false
+    },
+    {
+      "status": "no_transfer",
+      "train": 4,
+      "visible": 0,
+      "passed": false
+    }
+  ],
+  "passed": false,
+  "replay": {
+    "command": "export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0; for i in 1 2; do .venv/bin/python scripts/blind_overlap.py > runs/blind-$i.json; done; cmp runs/blind-{1,2}.json",
+    "environment": "requirements-linux-x86_64-cp312.lock",
+    "fresh_process_sha256": "44d74d398e361abfba14901bb5f9f1ac37f0e25179641bfeefecfb623feb9dc4",
+    "sources": {
+      "scripts/blind_overlap.py": "23725f3b63917cb41436a0c0fea30289bbc6d325589a852054ae505f3eab0826",
+      "src/gensort/inference/refine.py": "db9faa58b357443a109afba1023cc5cd93bdabd7e6fa352eaffccac27fe4e4cb"
+    }
+  }
+}

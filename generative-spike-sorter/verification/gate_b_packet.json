@@ -1,0 +1,116 @@
+{
+  "sources": {
+    "scripts/blind_overlap.py": "1c7b4d708dbb546b9994f49eec32e097814a74ba963861d5a346e9004af3da4b",
+    "scripts/injection_grid.py": "6f53a1af1b6a52308db87f8f387d73bd28112a100bd99aab88c54dd9b5eb5632",
+    "scripts/joint_benchmark.py": "98c5218a95a74654e2f2f64406142b41c01094e5bc29428b1fca60d89236521c",
+    "scripts/noise_benchmark.py": "2b0a151e1c6111ba8f623b6101840e6be92396c2870e9920b4574cf432fa8774",
+    "scripts/refine_benchmark.py": "55685410700448cb4639347ee94d7f4b7d4d1e3fe8d8a49a29bb8e427a80b761",
+    "src/gensort/inference/__init__.py": "3d85deab4e2ae9fd0c579d447b806935e219c33ac84e69803a55e03e75951f17",
+    "src/gensort/inference/background.py": "c63ad707cefbabd98e526a6448863980142923c2f0d49fef08d63b343a528298",
+    "src/gensort/inference/burst.py": "072463c0f8f51993bd4f96c3b9db5acdc6cbb6c9724eefac3b6aaed6f667df7d",
+    "src/gensort/inference/neighborhood.py": "ee671f4d67593ef70be20e9e9c32cb0588383d4ff8ae745902f7b802013c3f35",
+    "src/gensort/inference/refine.py": "db9faa58b357443a109afba1023cc5cd93bdabd7e6fa352eaffccac27fe4e4cb",
+    "src/gensort/inference/topology.py": "64f43e44b1d3dd8f6bb4cb45e8308fd1f56aec6d2dd049b0200fc3e3d3c8e2ac",
+    "src/gensort/inference/transfer.py": "b92fd5db32acba10b797a5ed606208ee6466741cd29124dd288964f92ad59a2e",
+    "src/gensort/inference/waveform.py": "de7ce0cbc4bd9349ebe0ff470c2a04ed3470ee6d8c085abd421c5b22f457dec8",
+    "src/gensort/model.py": "eee2e14e837359b1d948ae4613c2d079f058ff076bc58d75e9182a9999df7e66",
+    "src/gensort/objective.py": "7e06845c28f2f25f7a426bced5bac81c59ac1924b97a3aab58e2686ee9b0cf7c",
+    "tests/test_background.py": "75cccc3b5ebb4b75fe1b1bf97aee9310fbe0301d17ddb751976a7e045d0855dd",
+    "tests/test_burst.py": "589ff33b47e80502094089547a9e012abc4fa4d9c7bb0eca0c80a1c08e2c8063",
+    "tests/test_model.py": "0a91f3b4485ce42fa23a2c5b06b82c06c2a6ed83c7abb4b5bc2ad6fd474dde66",
+    "tests/test_neighborhood.py": "eeeaec80a1e15ce5cb236eaa7504f6f44c542db3db3f7ad7ad74c8efed9095e8",
+    "tests/test_objective.py": "01b804d739a4904d10a4904abde7e0c998f26c05cd97386c1b35122d4d37fbf6",
+    "tests/test_refine.py": "56e670015472206e95750cc55ad133e7e6975f94e8a5db347d2bfc82a7255978",
+    "tests/test_topology.py": "8ee95c14b911a7066c1d9885b13638b3e45f71cfeb85f8ca9cb020c285e3cae6",
+    "tests/test_waveform.py": "b4699eef151dcdf31f59dd866682c4fab19b5a0bf82d84364b18499c7e8374fd"
+  },
+  "source_digest": "cd15d548a9cfa92c0c1879f6074956b109ebfa9921b5112b27282bec9cc6666c",
+  "artifacts": {
+    "p205": {
+      "path": "verification/p205.json",
+      "sha256": "98fb31346d4502693a25651dd5fae54e0ad221e62dabd2657876516b332c9619"
+    },
+    "p201": {
+      "path": "verification/p201.json",
+      "sha256": "d3ddabd76614069b2209be935623f59b965ed364b85df25c469c6668e160ff66"
+    },
+    "p207": {
+      "path": "verification/p207.json",
+      "sha256": "c29606de81b0efdbbbf9778766608a1f388b835fa2593635abc7a8109d5e60ca"
+    },
+    "p202": {
+      "path": "verification/p202.json",
+      "sha256": "2a55201a8ee4f039e3e6c077f3f840eac982db62f34d84ffb452b50e32c486f7"
+    },
+    "p202v2": {
+      "path": "verification/p202v2.json",
+      "sha256": "053de62f1ef962de03508c5bb1ca750a0849a508de1fc679751a310751284904"
+    },
+    "p202v3": {
+      "path": "verification/p202v3.json",
+      "sha256": "b9c2037ea9fac5cab8b8f2b442247b63bc6ea43f0e37c55a09fa3b2664b41035"
+    },
+    "p204": {
+      "path": "verification/p204.json",
+      "sha256": "878043488043f5cb6e47baa58686a33b27190e86138090e02042fa4aa937cf39"
+    },
+    "p206": {
+      "path": "verification/p206.json",
+      "sha256": "d3a1de0528a97e2dc9286f116ac7c48d498fbe9ab53c8c081fc8d7d794cee08d"
+    },
+    "p203": {
+      "path": "verification/p203.json",
+      "sha256": "fea0a1485ffb59a8e38a192f580f4daaa58fbdb390fc06ea5926df86714ef11e"
+    },
+    "p203v2": {
+      "path": "verification/p203v2.json",
+      "sha256": "0a56199b0d1600575d64ffe70d8f7728aef90b88756d3f2cb388ec84bb84acb5"
+    },
+    "joint_cross": {
+      "path": "verification/joint_cross.json",
+      "sha256": "abac68f58cf434c5753b6ebdf2942464abd8e7ad08d2cc6a9a25ee1f55e6774e"
+    },
+    "blind": {
+      "path": "verification/blind.json",
+      "sha256": "64df4eb619358281132afcc6d42af31d0fad18024c6a08d691ff59a31e21b65c"
+    },
+    "blindv2": {
+      "path": "verification/blindv2.json",
+      "sha256": "5911cdd765e14cbfffb1d490de2b4f57e3123f5b220ae9175027a3e60a2782bd"
+    },
+    "blindv3": {
+      "path": "verification/blindv3.json",
+      "sha256": "4f97b5408b1fddb4bb58fd3a5d6016301d22cf0f222227264f437d7bab257a2a"
+    },
+    "grid": {
+      "path": "verification/grid.json",
+      "sha256": "7b92bda6791c5a50607ce24fd58bf3c80531b2e88c961687d4b3ec76165484c7"
+    },
+    "gridv2": {
+      "path": "verification/gridv2.json",
+      "sha256": "04ba1fc2e5a1f0750dbca8643979ffa4d52ff8db3a08e9f342a2da4713fddac8"
+    }
+  },
+  "checks": "export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0; python3 scripts/task.py test 2>&1 | tail -6; python3 scripts/task.py check | jq -c \"[.status,.import_boundaries.errors]\"; python3 scripts/task_readiness.py | jq -c \"[.ready_tasks,.gates]\"; git diff --check; git diff --cached --check; git var GIT_AUTHOR_IDENT; git var GIT_COMMITTER_IDENT; git status -sb --untracked-files=no; git reflog -1",
+  "tests": 89,
+  "ast_errors": [],
+  "timing": "test_model knots, masked overlap and test_refine recentering; injected errors p201 and gridv2. No posterior interpretation.",
+  "scope": "Bounded assignment of candidate trains; lineage via partition keys and parent versions. Witness-triggered burst/cross controls are conditional, not blind. Blind transfer uses only the first three prediction channels. Numeric blocks in GIN are not known tetrodes.",
+  "results": {
+    "conditional_p2_beats_p1": 4,
+    "blind_total_and_overlap_p2_beats_p1": 6,
+    "shared_positive": 1,
+    "rejected_negative_merges": 3,
+    "injection_cells_retaining_all_12": 24,
+    "stationary_uninjected_retained": 0,
+    "gin_noise": "noise_model_inadequate; no calibrated scores"
+  },
+  "failed_attempts": {
+    "p202/p202v2": "Confounded history and baseline; see p202v3.",
+    "p203": "Duplicate windows prevented P1 discovery. Keep one window per center with trigger provenance.",
+    "blind": "No PCA transfer on fewer channels. Use frozen discovery bank.",
+    "blindv2": "Double seeds at shifted origins. Compare atoms at their physical times.",
+    "grid": "AR0 block missed 2/12 broadband injections. Reject broadband use. Filtered v2 applies same centered FIR to data and dictionary; do not compare across transforms."
+  },
+  "final_replay": "export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0; for i in 1 2; do .venv/bin/python scripts/joint_benchmark.py > runs/joint_final-$i.json; .venv/bin/python tests/test_neighborhood.py > runs/cross_final-$i.json; done; cmp runs/joint_final-{1,2}.json; cmp runs/cross_final-{1,2}.json; cmp runs/joint_final-1.json runs/p203v2-1.json; cmp runs/cross_final-1.json runs/joint_cross-1.json"
+}
