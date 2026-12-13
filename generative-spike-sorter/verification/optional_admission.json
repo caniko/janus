@@ -1,6 +1,6 @@
 {
-  "after": "f3a40f05ef806b651409e48f087974ede4656b2a22bb4f1419c1746a3e56f258",
-  "previous": {"file":"optional_admission_pre_competition.json","sha256":"a23ab60aa51cfc92ca34de5582179ea182cc727b8ba588b9ac417a0d27d720bb"},
+  "after": "004d6efe9426612f2de446814cdcd9778889cb2551c4209eda9fcc21512a3e66",
+  "previous": {"file":"optional_admission_pre_whitening.json","sha256":"f2c8d6d9d3fa2087f54bbc8f05ad23a5e3fba538634a2e27de13449a701b0f6e"},
   "recommendation": "NO-GO",
   "review": {
     "scope": "Admission audit only. No training, partition freeze, P6-01 execution or gate change.",
@@ -10,9 +10,11 @@
     "mixing": "All four previously mapped trains lacked support for a split test. Eight of 13 independently refitted m14 trains had repeatable waveform contrasts, five after removing nearby events. None of five m113 trains replicated, four lacked support. Best held-window Jaccard against the mapped trains was only 0.111 rounded. Do not infer multiple cells or transfer assignments.",
     "longer_windows": "On 90 seconds each of m14 and m113, 29 of 41 eligible trains agreed across both later windows but only three also tracked the original predictions. None of the four previously mapped trains did. Adding a discrete state worsened prediction in both later windows for all four after accounting for continuous spatial variation. No stable train passed both the full and isolated tests.",
     "competition": "The four-channel diagnostic changed the score before refinement. Restoring joint scoring reproduced the two mapped innovation seed sets. For m14 overlap, 437 of 1002 opposite-half proposals lacked a full-probe match and 468 matched rejected seeds. Removing other origins changed 382 of 1488 sampled decisions across both methods. Those changes do not establish which assignments were correct.",
-    "reconsider": "Compare joint and marginal whitening on later voltage with the original full bank and competition frozen. Do not split or use these trains as labels. Require fresh paired evaluation, grouped manifests and a stage profile before P6."
+    "held_whitening": "Joint whitening gave lower conditional NLL in all eight held comparisons, but neither model passed any adequacy screen on unsorted voltage. With suppression geometry fixed, seed agreement was only 0.426 Jaccard. At 0.85 noise correlation the joint proposal step missed all 1014 simultaneous synthetic events. This does not identify a better sorter on biological recordings.",
+    "reconsider": "Test a bounded union of joint and marginal proposals under unchanged joint refinement on fresh collision, isolated, noise and correlated-artifact controls. Require fresh paired evaluation, grouped manifests and a stage profile before P6."
   },
   "evidence": {
+    "held_whitening": "df7f36fb4d477c5018729de922afccc7068cd9086301f009ec1a1f49f1e5b5d5",
     "probe_competition": "18accfd7c40d2fd6f6842b734fec59efe8767541d1b3f00fec555b23abf9512a",
     "long_mixing": "822b9a67133568a009f8bed51e8ab8f7ddfa6c4f17b92481f32efe4b89c38d22",
     "train_mixing": "08faa301b33ff54ac1d5cb750b5ee8605642d288e7f8f9188565696828d4fc5e",
