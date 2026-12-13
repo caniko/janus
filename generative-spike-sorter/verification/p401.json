@@ -1,0 +1,43 @@
+{
+  "schedules": [
+    {
+      "core": 512,
+      "origin": 0,
+      "sha256": "0856c19a21078f2e1bd867f5895853512239f515d6f501a57df214991cbf0896",
+      "max_error_samples": 0.09010406674974547,
+      "events": 11
+    },
+    {
+      "core": 768,
+      "origin": 0,
+      "sha256": "0856c19a21078f2e1bd867f5895853512239f515d6f501a57df214991cbf0896",
+      "max_error_samples": 0.09010406674974547,
+      "events": 11
+    },
+    {
+      "core": 1024,
+      "origin": 137,
+      "sha256": "0856c19a21078f2e1bd867f5895853512239f515d6f501a57df214991cbf0896",
+      "max_error_samples": 0.09010406674974547,
+      "events": 11
+    },
+    {
+      "core": 613,
+      "origin": 511,
+      "sha256": "0856c19a21078f2e1bd867f5895853512239f515d6f501a57df214991cbf0896",
+      "max_error_samples": 0.09010406674974547,
+      "events": 11
+    }
+  ],
+  "peak_read": 1408,
+  "exact": true,
+  "replay": {
+    "command": "export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0; for i in 1 2; do .venv/bin/python tests/test_session.py > runs/p401-$i.json; done; cmp runs/p401-{1,2}.json",
+    "environment": "requirements-linux-x86_64-cp312.lock",
+    "fresh_process_sha256": "1a295c78119db9765c9630571c30cfcbe3d8d0bec0754c5b3f533431cdd35bfd",
+    "sources": {
+      "src/gensort/inference/session.py": "68ecc90f9bae0a88fcf93295477aa8e56551dafc74be036bd5caf1e767ee719a",
+      "tests/test_session.py": "41015dc484ccba4dac7e650d86fcd17a169b026435aa282ce8033314e6b3cd67"
+    }
+  }
+}
