@@ -1,6 +1,6 @@
 {
-  "after": "76a831266954e88492a999316035f12df04638bfe4633b216237837397e2776f",
-  "previous": {"file":"optional_admission_pre_transient.json","sha256":"8af990a899608c7afbc2bff3b71e5aeee26fe4fb8d08367c8ab0dd239d20f6ce"},
+  "after": "b696f669c219243c9340d85bbd60e8712ea5bf7e8829a0a1655c7b57f4268b6b",
+  "previous": {"file":"optional_admission_pre_pickup.json","sha256":"dfd454f1c05904f00d74953f38e09a895d773f2416a3a84a1cd966139834857f"},
   "recommendation": "NO-GO",
   "review": {
     "scope": "Admission audit only. No training, partition freeze, P6-01 execution or gate change.",
@@ -13,9 +13,11 @@
     "held_whitening": "Joint whitening gave lower conditional NLL in all eight held comparisons, but neither model passed any adequacy screen on unsorted voltage. With suppression geometry fixed, seed agreement was only 0.426 Jaccard. At 0.85 noise correlation the joint proposal step missed all 1014 simultaneous synthetic events. This does not identify a better sorter on biological recordings.",
     "proposal_union": "Reject the bounded union. Under identical joint refinement at 0.85 correlation it recovered 120/120 synchronous synthetic events vs 32/120 joint, but reported 240 false events on shared transients vs zero joint. Removing the transient on the six contacts outside template support changed none of those 240 unit IDs or integer centers.",
     "shared_transient": "With raw union candidates fixed, a competing shared voltage passed the relative development rule across 60 synthetic strata. It rejected all 1080 false union events on equal-loading controls, but retained 233 false events under gain or delay mismatch. Cancellation prevented 350 of 360 events from reaching refinement. Redetecting on contrasts failed seven strata. No production or teacher promotion.",
-    "reconsider": "Test independently calibrated gain and delay uncertainty on fresh artifact and collision controls. Keep observationally equivalent cases unresolved. Require fresh paired evaluation, grouped manifests and a stage profile before P6."
+    "calibrated_transient": "Reject both pilot-based variants. The conservative screen added misses in 15 of 132 synthetic comparisons against joint proposals. It removed 531 false events but also 705 matched point estimates, including 325 rejected only because a neighbor was uncertain. All 384 remaining false events occurred under drift. Pilot coverage is not event calibration.",
+    "reconsider": "Compare a bounded local subset refit with whole-overlap abstention on fresh drift and cancellation controls. Keep observationally equivalent cases unresolved. Require fresh paired evaluation, grouped manifests and a stage profile before P6."
   },
   "evidence": {
+    "calibrated_transient": "7ea0fa0c682fbadf3ded445eb5ff9b3c0456c77ff6d420c02c8bbbef43a73b8a",
     "shared_transient": "1869507516b50f5f8337f48f3dd546f40b90a9159f923227d9d0fbfbd55f3b85",
     "proposal_union": "6aca93dc9afc1a75b4f698db12cb8a1899f620e51a65db29fc872496b5af5daa",
     "held_whitening": "df7f36fb4d477c5018729de922afccc7068cd9086301f009ec1a1f49f1e5b5d5",
