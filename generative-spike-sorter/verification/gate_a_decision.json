@@ -1,0 +1,44 @@
+{
+  "title": "Unknown-template discovery and real ten-second NCS inspection",
+  "required_completed_tasks": [
+    "P1-02",
+    "P1-03"
+  ],
+  "status": "approved",
+  "decision": "approved",
+  "reviewer": "Operator (conditional authorization, not manual packet review)",
+  "decided_at": "2026-12-13T11:23:00Z",
+  "authorization_reference": "Operator Authorization: Gate A Resolution & Autonomous Loop Resume, sections 0 and 2, Branch A",
+  "evidence": [
+    {
+      "path": "verification/gate_a_gin_check.json",
+      "sha256": "571636c63c80060745ac5149ab04a66fdefb92cc81d43fd33735e94ec82c285b"
+    },
+    {
+      "path": "verification/gate_a_benchmark.json",
+      "sha256": "b8f26d929614713c13cee2b5825011b9820d3df71df0b1f65770fdb0accadc4b"
+    },
+    {
+      "path": "verification/gate_a_development.json",
+      "sha256": "39a24da7b536264bf99e1b00c78324b6b2eab4cff518977224d98def438f3839"
+    },
+    {
+      "path": "verification/gate_a_native.json",
+      "sha256": "b1f34cd28364c3b1c52b6b58f1c6650afac4db6b8f5573d36686c2f081c450b0"
+    }
+  ],
+  "evidence_source_sha256": "d4ce169f35eca4d503301652629576e8ef7c05d70d622a0d2c0f6a4a80e3ea5c",
+  "notes": "No waiver. Real inspection, not proof of unit recovery. Source digest: jq -cS .source_sha256 on the GIN receipt including newline.",
+  "review_kind": "operator_authorized",
+  "data_requirement": {
+    "mode": "local_neuralynx_ncs",
+    "expected_directory": "data/gate_a/ncs/",
+    "minimum_acquired_duration_seconds": 10,
+    "required_tetrode_channels": 4,
+    "availability": "provided",
+    "recording_manifest": "verification/gate_a_gin_check.json",
+    "public_nwb_fallback": false,
+    "on_missing": "record_data_blocker_in_P0-01_and_continue_independent_P0_P1_work",
+    "policy_change": "A later explicit user-approved change must identify the replacement source and update this contract; no automatic substitution."
+  }
+}

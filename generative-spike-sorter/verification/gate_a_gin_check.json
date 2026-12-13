@@ -1,0 +1,362 @@
+{
+  "repository": "https://gin.g-node.org/NeuralEnsemble/ephy_testing_data",
+  "revision": "a37923a50c504e5a519568d9c0ea88f3fc0111d8",
+  "directory": "neuralynx/Cheetah_v5.7.4/original_data/",
+  "ncs_counts_by_directory": {
+    "neuralynx/BML/original_data": 1,
+    "neuralynx/BML_unfilledsplit/original_data": 1,
+    "neuralynx/Cheetah_v1.1.0/original_data": 1,
+    "neuralynx/Cheetah_v4.0.2/original_data": 1,
+    "neuralynx/Cheetah_v5.4.0/original_data": 1,
+    "neuralynx/Cheetah_v5.5.1/original_data": 2,
+    "neuralynx/Cheetah_v5.6.3/original_data": 2,
+    "neuralynx/Cheetah_v5.7.4/original_data": 5,
+    "neuralynx/Cheetah_v6.3.2/incomplete_blocks": 1,
+    "neuralynx/Cheetah_v6.4.1dev/original_data": 3,
+    "neuralynx/brain_modeling_laboratory/continuous_signals/fractional_sampling_frequency": 1,
+    "neuralynx/brain_modeling_laboratory/time_structure/unfilled_record_and_split_blocks": 1,
+    "neuralynx/cheetah/version_3_0_6/continuous_signals/whole_microsecond_sample_interval": 1,
+    "neuralynx/cheetah/version_4_0_2/continuous_signals/whole_microsecond_sample_interval": 1,
+    "neuralynx/cheetah/version_4_41_0/continuous_signals/whole_microsecond_sample_interval": 2,
+    "neuralynx/cheetah/version_5_2_0/continuous_signals/digitallynx_32556_hz": 1,
+    "neuralynx/cheetah/version_5_4_0/continuous_signals/cheetah64_hardware": 1,
+    "neuralynx/cheetah/version_5_4_0/continuous_signals/digitallynx_fractional_rate": 1,
+    "neuralynx/cheetah/version_5_5_1/spikes/nse_unsorted": 2,
+    "neuralynx/cheetah/version_5_6_0/continuous_signals/header_only_ncs": 2,
+    "neuralynx/cheetah/version_5_6_3/spikes/tetrode_ntt_unsorted": 2,
+    "neuralynx/cheetah/version_5_6_3/time_structure/dsp_delay_compensation_disabled": 2,
+    "neuralynx/cheetah/version_5_7_4/time_structure/stop_and_restart_in_one_file": 1,
+    "neuralynx/cheetah/version_6_0_1/time_structure/sub_sample_timestamp_steps": 1,
+    "neuralynx/cheetah/version_6_3_2/continuous_signals/partially_filled_records": 1,
+    "neuralynx/cheetah/version_6_4_1_development/continuous_signals/many_partially_filled_records": 1,
+    "neuralynx/cheetah/version_6_4_1_development/continuous_signals/three_rates_in_one_folder": 3,
+    "neuralynx/cheetah/version_6_4_1_development/time_structure/two_dsp_delays_offset_after_partial_record": 2,
+    "neuralynx/cheetah/version_6_5_0/header/latin1_and_utf8_headers_in_one_folder": 3,
+    "neuralynx/cheetah_for_atlas/version_1_1_0/continuous_signals/digitallynxsx_header": 1,
+    "neuralynx/files_with_errors/cheetah/version_5_5_1/file_not_closed_properly": 2,
+    "neuralynx/files_with_errors/pegasus/version_2_1_1/file_not_closed_properly": 1,
+    "neuralynx/matlab_replay_script/header/time_opened_not_assigned_and_nonzero_padding": 2,
+    "neuralynx/ncsresample/header/converter_lines_and_text_date": 1,
+    "neuralynx/neuraview/header/split_of_cheetah_5_2_0": 1,
+    "neuralynx/neuraview/header/split_of_cheetah_6_3_1": 1,
+    "neuralynx/over_segmentation_example": 1,
+    "neuralynx/pegasus/version_2_1_3/time_structure/clock_corrections_across_two_rates": 2,
+    "neuralynx/pegasus/version_2_1_3/time_structure/gaps_in_one_of_two_rates": 2,
+    "neuralynx/pegasus/version_2_2_1/time_structure/sub_sample_jitter": 2,
+    "neuralynx/two_streams_different_header_encoding": 3,
+    "neuralynx/two_streams_with_small_time_differences": 2
+  },
+  "attribution": "AG Neurooptics, Leibniz Institute for Neurobiology, Kentaroh Takagaki; GIN README: ODbL 1.0, individual contents CC BY-SA 4.0 link",
+  "selection": "Excluded CSC3: 858 rail samples in first 320000. CSC is an analysis group only; physical geometry, common tetrode membership and reference unverified.",
+  "files": [
+    {
+      "file": "CSC1.ncs",
+      "annex": "MD5E-s2863372--0c51b808eb879e92a46da83e3707a5ca.ncs",
+      "sha256": "40697597c98455229b6ea251995b60b2af65badafc68ebef84866d523e40726b",
+      "dsp": [
+        "-DspLowCutFrequency 10",
+        "-DspLowCutNumTaps 0",
+        "-DspLowCutFilterType DCO",
+        "-DspHighCutFrequency 9000",
+        "-DspHighCutNumTaps 64",
+        "-DspHighCutFilterType FIR",
+        "-DspDelayCompensation Enabled",
+        "-DspFilterDelay_\u00b5s 984"
+      ]
+    },
+    {
+      "file": "CSC2.ncs",
+      "annex": "MD5E-s2863372--98d20f94e16f8f1f0e44ee9a0ff7f5af.ncs",
+      "sha256": "00b82573c76c63980b62d8b11d04504365ddd41b20d69d68230b413ef1743ec7",
+      "dsp": [
+        "-DspLowCutFrequency 10",
+        "-DspLowCutNumTaps 0",
+        "-DspLowCutFilterType DCO",
+        "-DspHighCutFrequency 9000",
+        "-DspHighCutNumTaps 64",
+        "-DspHighCutFilterType FIR",
+        "-DspDelayCompensation Enabled",
+        "-DspFilterDelay_\u00b5s 984"
+      ]
+    },
+    {
+      "file": "CSC4.ncs",
+      "annex": "MD5E-s2863372--5e7e2df7750a86b9ac371898ad51a7b2.ncs",
+      "sha256": "2f780a61db177cea235782918cfab4abd86e7dd599297b261b0a5a3b46cf7450",
+      "dsp": [
+        "-DspLowCutFrequency 10",
+        "-DspLowCutNumTaps 0",
+        "-DspLowCutFilterType DCO",
+        "-DspHighCutFrequency 9000",
+        "-DspHighCutNumTaps 64",
+        "-DspHighCutFilterType FIR",
+        "-DspDelayCompensation Enabled",
+        "-DspFilterDelay_\u00b5s 984"
+      ]
+    },
+    {
+      "file": "CSC5.ncs",
+      "annex": "MD5E-s2863372--b74a989f82c7969c8ce76e2b65883906.ncs",
+      "sha256": "b6b1a2ae4d5f06703d2244391dbe20d6636fe22fbd115b53bd6c5ffa92755f73",
+      "dsp": [
+        "-DspLowCutFrequency 10",
+        "-DspLowCutNumTaps 0",
+        "-DspLowCutFilterType DCO",
+        "-DspHighCutFrequency 9000",
+        "-DspHighCutNumTaps 64",
+        "-DspHighCutFilterType FIR",
+        "-DspDelayCompensation Enabled",
+        "-DspFilterDelay_\u00b5s 984"
+      ]
+    }
+  ],
+  "polarity": "Stored signed counts; InputInverted true. No additional display inversion.",
+  "record_count": 2727,
+  "acquired_seconds": 43.594875,
+  "segments": [
+    {
+      "start_s": 8129.220669,
+      "frames": 342559,
+      "reason": "start",
+      "gap_s": null
+    },
+    {
+      "start_s": 8142.930669,
+      "frames": 352031,
+      "reason": "timestamp discontinuity (>1 us)",
+      "gap_s": 3.0050312499997744
+    },
+    {
+      "start_s": 8158.379669,
+      "frames": 348447,
+      "reason": "timestamp discontinuity (>1 us)",
+      "gap_s": 4.4480312499999854
+    },
+    {
+      "start_s": 8173.472669,
+      "frames": 351999,
+      "reason": "timestamp discontinuity (>1 us)",
+      "gap_s": 4.204031250000298
+    }
+  ],
+  "partial_prefixes": [
+    31,
+    287,
+    287,
+    255
+  ],
+  "detached_count_and_uv_check": "320000 x 4 exact after close",
+  "command": "export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0; for id in 01 02; do .venv/bin/python scripts/discover.py --ncs data/gate_a/ncs/CSC{1,2,4,5}.ncs --clock gin-574 --group CSC --output runs/ncs-$id; done; .venv/bin/python scripts/inspect_gin.py",
+  "runs": [
+    {
+      "seconds": 0.48739477500203066,
+      "peak_rss_kib": 519368
+    },
+    {
+      "seconds": 0.45556968098389916,
+      "peak_rss_kib": 519368
+    }
+  ],
+  "identical_scientific_reports": true,
+  "distinct_eligible_centers": 94,
+  "result": {
+    "sources": [
+      {
+        "path": "data/gate_a/ncs/CSC1.ncs",
+        "size": 2863372,
+        "header": {
+          "-SamplingFrequency": "32000",
+          "-ADBitVolts": "0.000000030517578125000001",
+          "-ADChannel": "0",
+          "-InputInverted": "True"
+        }
+      },
+      {
+        "path": "data/gate_a/ncs/CSC2.ncs",
+        "size": 2863372,
+        "header": {
+          "-SamplingFrequency": "32000",
+          "-ADBitVolts": "0.000000030517578125000001",
+          "-ADChannel": "1",
+          "-InputInverted": "True"
+        }
+      },
+      {
+        "path": "data/gate_a/ncs/CSC4.ncs",
+        "size": 2863372,
+        "header": {
+          "-SamplingFrequency": "32000",
+          "-ADBitVolts": "0.000000030517578125000001",
+          "-ADChannel": "3",
+          "-InputInverted": "True"
+        }
+      },
+      {
+        "path": "data/gate_a/ncs/CSC5.ncs",
+        "size": 2863372,
+        "header": {
+          "-SamplingFrequency": "32000",
+          "-ADBitVolts": "0.000000030517578125000001",
+          "-ADChannel": "4",
+          "-InputInverted": "True"
+        }
+      }
+    ],
+    "clock_id": "gin-574",
+    "group_id": "CSC",
+    "segments": [
+      {
+        "segment": "0",
+        "origin_s": 8129.220669,
+        "rate_hz": 32000.0,
+        "frames": 320000,
+        "reason": "start",
+        "first_record": 0,
+        "channels": [
+          "0",
+          "1",
+          "3",
+          "4"
+        ],
+        "gains_uv": [
+          0.030517578125,
+          0.030517578125,
+          0.030517578125,
+          0.030517578125
+        ],
+        "result": {
+          "status": "unsupported_initializer",
+          "flags": [],
+          "backend": "isosplit5_0_2_3",
+          "scores": "uncalibrated_proposal",
+          "reason": "duplicate_scores",
+          "diagnostics": [],
+          "units": [],
+          "candidate_status": {
+            "unsupported_initializer": 126,
+            "same_excursion": 41,
+            "secondary_contact": 1
+          },
+          "ccg_ms_minus10_to10": {},
+          "observed_frames": 320000,
+          "excluded_frames": 0,
+          "raw_rms_uv": [
+            57.273494033806514,
+            58.23187080545023,
+            57.749022273191905,
+            52.954276142751766
+          ],
+          "centered_residual_rms_uv": [
+            57.04216492694252,
+            57.71156208742499,
+            57.554553771717615,
+            52.321185538670285
+          ],
+          "residual_lag1_moment_uv2": [
+            [
+              3243.78843901014,
+              3225.60839449766,
+              3250.1322001273443,
+              2414.6307090791574
+            ],
+            [
+              3219.3459119919876,
+              3299.925631078559,
+              3236.9279170114473,
+              2432.8373097470358
+            ],
+            [
+              3247.5049691825047,
+              3244.147125856985,
+              3295.669718608884,
+              2424.4705830306807
+            ],
+            [
+              2400.7548771738097,
+              2425.7144306030705,
+              2410.2052712527943,
+              2711.9783170275173
+            ]
+          ],
+          "noise": {
+            "center": [
+              4.150390625,
+              6.591796875,
+              3.84521484375,
+              8.392333984375
+            ],
+            "scale": [
+              55.199423434529585,
+              56.194822873512905,
+              55.51614143784246,
+              51.670279969043264
+            ],
+            "ar": [
+              0.95,
+              0.95,
+              0.95,
+              0.95
+            ],
+            "covariance": [
+              [
+                25.434994928077593,
+                21.809612116676373,
+                20.30620468098833,
+                15.50098817235317
+              ],
+              [
+                21.809612116676373,
+                64.86210506993866,
+                30.184310075687424,
+                33.13146168475385
+              ],
+              [
+                20.30620468098833,
+                30.184310075687424,
+                38.53436106325636,
+                23.351151984900998
+              ],
+              [
+                15.50098817235317,
+                33.13146168475385,
+                23.351151984900998,
+                54.46538400303401
+              ]
+            ],
+            "background_counts": [
+              319353,
+              316305
+            ]
+          },
+          "hashes": {
+            "mean": "ae4ecf8cde75d2429ddad55fd81e72ee21796e7482131a2e9244c7b700ab5e48",
+            "basis": "5ca7ba021444ef731cd60ca44ce6e17d75d788a108d312fcf9335b93f1bf880c",
+            "groups": "a9a9922df8d8860b419cc996a626cfb64094473d36ac7bde2738863120af12ea",
+            "spectrum": "50abd3e429e0bfb21c9dedb929925ec28082e239dd66b9f3d8a7234a3b02799a",
+            "factor": "0d04c35836fe598deceb088d266146463e057730736774f3b5588c8fd3c465e4",
+            "features": "d80ed98298f14623a0d69af8aa658997ecfb62e1204150a10771e35c58abfb00",
+            "keys": "2665e6cda6cc632381eca04342753647e965d2dc72890d87f966c1fd21cf3bb1",
+            "coefficients": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "positions": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "relative": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "raw": "f4191a03f01314e97f9685f7cd4c5e302f7d9bf2008aecc45ddcfa1533d3efee",
+            "valid": "3e5ac4e3f9a3a7864d28e810b3fb9904d208e2f88bf523583c969c8b9467bfd3",
+            "proposals": "2fcee39b8ae0100b6ce09eb456b8e4a49053bb1a4826ce006ee5e0b9b282090e",
+            "residual": "1809d798ab24897263c33fa32eacd5154e910a0cea236a5e1594ad9ef7becc60"
+          }
+        }
+      }
+    ],
+    "hash_scope": "selected raw counts and validity; not whole source"
+  },
+  "limitation": "Simultaneous detections duplicate complete multichannel windows. Unsupported initializer retained every candidate. No real unit or accuracy claim.",
+  "authorization": "Operator Authorization: Gate A Resolution & Autonomous Loop Resume, Branch A; AUTO_ADVANCE_ON_PASS; no waiver",
+  "source_sha256": {
+    "scripts/inspect_gin.py": "d99e5d666afe1d61ea93faec4fafba51b37e2bea29c2edaec27c2bf5cb1e517c",
+    "scripts/discover.py": "1db6581f2bea981d4278994330e001bafc0122115895ccc160126008c6599ce6",
+    "src/gensort/readers.py": "4eff12379e4f839765c3a434a2ec06512038dd40dc34eb65534eb6c702239f2a",
+    "src/gensort/inference/__init__.py": "d3744f2407ed4b6ac152ecde48b314aebbe774f00695820c6c74cca7023914dd",
+    "src/gensort/inference/native.py": "f5fae2a3d74254c1de134c99335d2e5ea6698d7f42cb6c632157342c78a924d3",
+    "requirements-linux-x86_64-cp312.lock": "01eb5b384b3b25c8437ef6621861d376afd3fc4b2536fe2f6d188b82b4acc5cf"
+  }
+}
