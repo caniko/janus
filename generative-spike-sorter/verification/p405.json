@@ -1,0 +1,418 @@
+{
+  "document": [
+    {
+      "format_version": "2",
+      "label_definitions": {
+        "origin": {
+          "exclusive": true,
+          "label_options": [
+            "Auto[unknown]",
+            "Sorrel[Algo:python]",
+            "Sorrel[Manual]"
+          ]
+        },
+        "quality": {
+          "exclusive": true,
+          "label_options": [
+            "good",
+            "mua",
+            "noise"
+          ]
+        },
+        "tags": {
+          "exclusive": false,
+          "label_options": [
+            "split",
+            "src:human",
+            "src:sorrel",
+            "tuned"
+          ]
+        }
+      },
+      "manual_labels": [],
+      "merges": [
+        {
+          "new_unit_id": 0,
+          "unit_ids": [
+            1,
+            0
+          ]
+        }
+      ],
+      "removed": [],
+      "splits": [],
+      "unit_ids": [
+        0,
+        1
+      ]
+    },
+    {
+      "format_version": "2",
+      "label_definitions": {
+        "origin": {
+          "exclusive": true,
+          "label_options": [
+            "Auto[unknown]",
+            "Sorrel[Algo:python]",
+            "Sorrel[Manual]"
+          ]
+        },
+        "quality": {
+          "exclusive": true,
+          "label_options": [
+            "good",
+            "mua",
+            "noise"
+          ]
+        },
+        "tags": {
+          "exclusive": false,
+          "label_options": [
+            "split",
+            "src:human",
+            "src:sorrel",
+            "tuned"
+          ]
+        }
+      },
+      "manual_labels": [],
+      "merges": [],
+      "removed": [],
+      "splits": [
+        {
+          "indices": [
+            [
+              1,
+              4,
+              6,
+              9,
+              10
+            ]
+          ],
+          "mode": "indices",
+          "new_unit_ids": [
+            2,
+            4
+          ],
+          "unit_id": 0
+        }
+      ],
+      "unit_ids": [
+        0
+      ]
+    },
+    {
+      "format_version": "2",
+      "label_definitions": {
+        "origin": {
+          "exclusive": true,
+          "label_options": [
+            "Auto[unknown]",
+            "Sorrel[Algo:python]",
+            "Sorrel[Manual]"
+          ]
+        },
+        "quality": {
+          "exclusive": true,
+          "label_options": [
+            "good",
+            "mua",
+            "noise"
+          ]
+        },
+        "tags": {
+          "exclusive": false,
+          "label_options": [
+            "split",
+            "src:human",
+            "src:sorrel",
+            "tuned"
+          ]
+        }
+      },
+      "manual_labels": [],
+      "merges": [],
+      "removed": [],
+      "splits": [
+        {
+          "indices": [
+            [
+              0,
+              3
+            ]
+          ],
+          "mode": "indices",
+          "new_unit_ids": [
+            3,
+            5
+          ],
+          "unit_id": 2
+        }
+      ],
+      "unit_ids": [
+        2,
+        4
+      ]
+    },
+    {
+      "format_version": "2",
+      "label_definitions": {
+        "origin": {
+          "exclusive": true,
+          "label_options": [
+            "Auto[unknown]",
+            "Sorrel[Algo:python]",
+            "Sorrel[Manual]"
+          ]
+        },
+        "quality": {
+          "exclusive": true,
+          "label_options": [
+            "good",
+            "mua",
+            "noise"
+          ]
+        },
+        "tags": {
+          "exclusive": false,
+          "label_options": [
+            "split",
+            "src:human",
+            "src:sorrel",
+            "tuned"
+          ]
+        }
+      },
+      "manual_labels": [
+        {
+          "labels": {
+            "origin": [
+              "Auto[unknown]"
+            ],
+            "quality": [
+              "good"
+            ],
+            "tags": [
+              "split",
+              "tuned"
+            ]
+          },
+          "unit_id": 4
+        },
+        {
+          "labels": {
+            "origin": [
+              "Sorrel[Algo:python]"
+            ]
+          },
+          "unit_id": 3
+        },
+        {
+          "labels": {
+            "origin": [
+              "Sorrel[Algo:python]"
+            ]
+          },
+          "unit_id": 5
+        }
+      ],
+      "merges": [],
+      "removed": [],
+      "splits": [],
+      "unit_ids": [
+        4,
+        3,
+        5
+      ]
+    }
+  ],
+  "event_sha256": "43105110ab6eeb05c90a35ca05f0216705aabf0a58424d1dbfd762f4b4fa5aad",
+  "labels": {
+    "format_version": "2",
+    "label_definitions": {
+      "origin": {
+        "exclusive": true,
+        "label_options": [
+          "Auto[unknown]",
+          "Sorrel[Manual]"
+        ]
+      },
+      "quality": {
+        "exclusive": true,
+        "label_options": [
+          "good",
+          "mua",
+          "noise"
+        ]
+      }
+    },
+    "manual_labels": [
+      {
+        "labels": {
+          "origin": [
+            "Auto[unknown]"
+          ],
+          "quality": [
+            "good"
+          ]
+        },
+        "unit_id": 0
+      },
+      {
+        "labels": {
+          "origin": [
+            "Auto[unknown]"
+          ]
+        },
+        "unit_id": 1
+      }
+    ],
+    "merges": [],
+    "removed": [],
+    "splits": [],
+    "unit_ids": [
+      0,
+      1
+    ]
+  },
+  "partition": [
+    [
+      "0:0",
+      "0:1",
+      "0:4",
+      "0:6",
+      "0:7",
+      "1:1",
+      "1:2",
+      "1:3",
+      "1:5",
+      "1:6",
+      "1:7"
+    ],
+    [
+      "0:2",
+      "0:3",
+      "0:5"
+    ],
+    [
+      "1:0",
+      "1:4"
+    ]
+  ],
+  "sealed": {
+    "format_version": "2",
+    "label_definitions": {
+      "origin": {
+        "exclusive": true,
+        "label_options": [
+          "Auto[unknown]",
+          "Sorrel[Algo:python]",
+          "Sorrel[Manual]"
+        ]
+      },
+      "quality": {
+        "exclusive": true,
+        "label_options": [
+          "good",
+          "mua",
+          "noise"
+        ]
+      },
+      "tags": {
+        "exclusive": false,
+        "label_options": [
+          "split",
+          "src:human",
+          "src:sorrel",
+          "tuned"
+        ]
+      }
+    },
+    "manual_labels": [
+      {
+        "labels": {
+          "origin": [
+            "Auto[unknown]"
+          ],
+          "quality": [
+            "good"
+          ],
+          "tags": [
+            "split",
+            "tuned"
+          ]
+        },
+        "unit_id": 0
+      },
+      {
+        "labels": {
+          "origin": [
+            "Auto[unknown]"
+          ]
+        },
+        "unit_id": 1
+      },
+      {
+        "labels": {
+          "origin": [
+            "Sorrel[Algo:python]"
+          ]
+        },
+        "unit_id": 2
+      },
+      {
+        "labels": {
+          "origin": [
+            "Sorrel[Algo:python]"
+          ]
+        },
+        "unit_id": 3
+      }
+    ],
+    "merges": [],
+    "removed": [],
+    "splits": [],
+    "unit_ids": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "source": "423418d379c548dd495c363f6bd146e108dd4d88b7ce4f15a3c549df561a36f1",
+  "split_only": [
+    [
+      "0:0",
+      "0:1",
+      "0:2",
+      "0:3",
+      "0:4",
+      "0:5",
+      "0:6",
+      "0:7"
+    ],
+    [
+      "1:0",
+      "1:3",
+      "1:7"
+    ],
+    [
+      "1:1",
+      "1:2",
+      "1:4",
+      "1:5",
+      "1:6"
+    ]
+  ],
+  "version": "0.5.1",
+  "replay": {
+    "command": "export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0; export PYTHONPATH=runs/sorrel-051; for i in 1 2; do .venv/bin/python tests/test_phy.py > runs/p405-$i.json; done; cmp runs/p405-{1,2}.json",
+    "environment": "requirements-linux-x86_64-cp312.lock",
+    "fresh_process_sha256": "8dd5e66c688ea624fa380a8ebe221187548ad16ec585bd914a0dfab49fdcef26",
+    "sources": {
+      "src/gensort/phy.py": "3aaa66a6e9c4888957d8f7e5040fc2afc0da3ada2bbea8b2bb2b04f73dc30491",
+      "tests/test_phy.py": "725c402d55147f823f53d1cd73f2b5985cab9155013e5e1212f772679865c99b",
+      "requirements-sorrel-linux-x86_64.txt": "69497ac08af3172770ee02e548f7e4fc460b14b39fb4b1d4f512aab80a551e33"
+    }
+  }
+}

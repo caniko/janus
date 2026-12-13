@@ -1,0 +1,33 @@
+{
+  "command": "export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0; export PYTHONPATH=runs/sorrel-051; .venv/bin/python -m unittest discover -s tests -p test_phy.py",
+  "source": "8b0ea0c21260f5214b1b66a278858274a14917d362fb2c00e20689ee8ecbd27e",
+  "failure": "ValueError: unit_ids from the curation_dict do not match the one from Sorting or SortingAnalyzer",
+  "reproduction": "export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0; PYTHONPATH=runs/sorrel-051:tests .venv/bin/python - <<'PY'\nfrom test_phy import *\nimport sorrel\nwith tempfile.TemporaryDirectory() as root:\n path=Path(root)/'phy'; digest=fixture(path);s=sorrel.Session.open(path);s.set_label(0,'good');s.merge([1],0);child=s.split(0,[1,4,6,9,10]);other=s.split(child,[0,3]);print(s.curation());print(child,other);print(s.save());print(np.load(path/'spike_clusters.npy'));print(sorrel.read_curation(path));print([(i,s.spike_times(i)) for i in [0,child,other]])\nPY",
+  "observed": {
+    "sealed_assignments": [
+      0,
+      3,
+      0,
+      0,
+      2,
+      0,
+      2,
+      0,
+      0,
+      3,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "sealed_label_ids": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "reason": "Sorrel 0.5.1 preserves the empty merge source in the labels-only document. SI inferred only nonempty IDs."
+}
