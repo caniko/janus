@@ -1,0 +1,77 @@
+{
+  "scientific": {
+    "runs": [
+      {
+        "frames": 4096,
+        "channels": 32,
+        "units": 4,
+        "peak_frames": 2240,
+        "events": 8,
+        "sha256": "90929ec1ca41a21c6b6fe4c46b6f493466471c3edf4ef74fde815099735232d3",
+        "shanks": 1,
+        "seed": 11833,
+        "oracle": "known bank",
+        "permuted": false,
+        "correct_ids": true,
+        "reference_count": 8,
+        "max_timing_error": 0.06908004496074227
+      },
+      {
+        "frames": 16384,
+        "channels": 32,
+        "units": 4,
+        "peak_frames": 2432,
+        "events": 32,
+        "sha256": "ef34caa6bf762bb754ed11330b61671d905a726c93a0b82772fc87990eb437c4",
+        "shanks": 1,
+        "seed": 11833,
+        "oracle": "known bank",
+        "permuted": false,
+        "correct_ids": true,
+        "reference_count": 32,
+        "max_timing_error": 0.08020126963310759
+      }
+    ]
+  },
+  "timings": [
+    [
+      {
+        "elapsed_s": 0.06614512999658473,
+        "recording_s_per_wall_s": 3.0962218988846866,
+        "output_bytes": 3564,
+        "max_rss_kib": 635328
+      },
+      {
+        "elapsed_s": 0.2579090400249697,
+        "recording_s_per_wall_s": 3.176313633367362,
+        "output_bytes": 14285,
+        "max_rss_kib": 635328
+      }
+    ],
+    [
+      {
+        "elapsed_s": 0.07149386100354604,
+        "recording_s_per_wall_s": 2.864581617571921,
+        "output_bytes": 3564,
+        "max_rss_kib": 635328
+      },
+      {
+        "elapsed_s": 0.25988590699853376,
+        "recording_s_per_wall_s": 3.1521524559029737,
+        "output_bytes": 14285,
+        "max_rss_kib": 635328
+      }
+    ]
+  ],
+  "scope": "Known-bank fitting including raw reads and writes, not discovery. Process high water includes libraries and prior runs. Fixed 128-frame proposal tiles; exact interior invariance on seeds 8191 and 11257.",
+  "replay": {
+    "command": "export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0; for i in 1 2; do .venv/bin/python scripts/dense_profile.py > runs/p501v2-$i.json 2> runs/p501v2-timing-$i.json; done; cmp runs/p501v2-{1,2}.json",
+    "fresh_process_sha256": "5cf111d69f87d7cb793b07b2361d1b2c886b176feb5d710bfa14d55534c60620",
+    "environment": "requirements-linux-x86_64-cp312.lock",
+    "sources": {
+      "src/gensort/inference/dense.py": "9f5c4d71091853038930ebf7dd51523ef8c3865de65b9ac19b2f824c6ddb5bc6",
+      "scripts/dense_profile.py": "f30f262b7128ef4bae12e734c0ae446fdd6ffa4c4a2608f08c0a49f6ddc972e9",
+      "tests/test_dense.py": "78b5477283a4e75105c430c0c1747cfa07ed6d76fb864f31b8c6a669a0744f22"
+    }
+  }
+}

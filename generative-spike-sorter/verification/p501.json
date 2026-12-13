@@ -1,0 +1,77 @@
+{
+  "scientific": {
+    "runs": [
+      {
+        "frames": 4096,
+        "channels": 32,
+        "units": 4,
+        "peak_frames": 2240,
+        "events": 8,
+        "sha256": "ee456a863faf25cbe3d5620a435351b7e8ca79d24d002846f2611f3d5417b69b",
+        "shanks": 1,
+        "seed": 11833,
+        "oracle": "known bank",
+        "permuted": false,
+        "correct_ids": true,
+        "reference_count": 8,
+        "max_timing_error": 0.06908004496415288
+      },
+      {
+        "frames": 16384,
+        "channels": 32,
+        "units": 4,
+        "peak_frames": 2432,
+        "events": 32,
+        "sha256": "0d3d603118042cedb99ede435781b8bfbab426a01bd3e2ff6b8f95ef531acffa",
+        "shanks": 1,
+        "seed": 11833,
+        "oracle": "known bank",
+        "permuted": false,
+        "correct_ids": true,
+        "reference_count": 32,
+        "max_timing_error": 0.0802012695785379
+      }
+    ]
+  },
+  "timings": [
+    [
+      {
+        "elapsed_s": 0.05065552599262446,
+        "recording_s_per_wall_s": 4.042994243704414,
+        "output_bytes": 3580,
+        "max_rss_kib": 635328
+      },
+      {
+        "elapsed_s": 0.1909346909960732,
+        "recording_s_per_wall_s": 4.290472285190164,
+        "output_bytes": 14346,
+        "max_rss_kib": 635328
+      }
+    ],
+    [
+      {
+        "elapsed_s": 0.051401914010057226,
+        "recording_s_per_wall_s": 3.9842874325638755,
+        "output_bytes": 3580,
+        "max_rss_kib": 635328
+      },
+      {
+        "elapsed_s": 0.19468800502363592,
+        "recording_s_per_wall_s": 4.20775794533693,
+        "output_bytes": 14346,
+        "max_rss_kib": 635328
+      }
+    ]
+  ],
+  "scope": "Failed exact duration extension control, seed 8191. Initial time 2197.8848663224 vs 2197.88486632261 samples: variable halo changed the projection median.",
+  "replay": {
+    "command": "export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0; for i in 1 2; do .venv/bin/python scripts/dense_profile.py > runs/p501-$i.json 2> runs/p501-timing-$i.json; done; cmp runs/p501-{1,2}.json",
+    "fresh_process_sha256": "3b2c472f6a2ccef40fa84370651772d40d2f54931220e8e34db27a3efc66aa4f",
+    "environment": "requirements-linux-x86_64-cp312.lock",
+    "sources": {
+      "src/gensort/inference/dense.py": "5a2084f40880e7590fee38f68ba9fba57e72eabfb8e64a42ed5ccfea0a806102",
+      "scripts/dense_profile.py": "f30f262b7128ef4bae12e734c0ae446fdd6ffa4c4a2608f08c0a49f6ddc972e9",
+      "tests/test_dense.py": "78b5477283a4e75105c430c0c1747cfa07ed6d76fb864f31b8c6a669a0744f22"
+    }
+  }
+}
