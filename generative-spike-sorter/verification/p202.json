@@ -1,0 +1,139 @@
+{
+  "burst_overlap": {
+    "fixed": {
+      "version": "881cd729d284bf224f41d88b770773c050c869b9a03359f8a932ad15616a6646",
+      "attenuation": [
+        0.0,
+        0.0
+      ],
+      "trace": {
+        "before": 23806.311705527176,
+        "after": 23070.257330847267,
+        "accepted": true,
+        "converged": false,
+        "iterations": 60,
+        "calibration_events": [
+          40,
+          20
+        ]
+      },
+      "rss": 16029.78907401853,
+      "median_log": 0.0
+    },
+    "merged": {
+      "version": "a850b24aee70a30425449f952b0b03b914a2dbc21d5c320921b75aa1d46c768f",
+      "attenuation": [
+        0.21042179418976217,
+        0.05695049782522945
+      ],
+      "trace": {
+        "before": 23806.311705527176,
+        "after": 23070.7655751011,
+        "accepted": true,
+        "converged": false,
+        "iterations": 60,
+        "calibration_events": [
+          40,
+          20
+        ]
+      },
+      "rss": 16031.142664062594,
+      "median_log": 3.469446951953614e-17
+    },
+    "separate": {
+      "version": "97c9fe9d678d05dfd892b59370ed59ef9fdae56bf63c7578403d4d4468f81922",
+      "attenuation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "trace": {
+        "before": 23806.988315478502,
+        "after": 23067.19819206711,
+        "accepted": true,
+        "converged": false,
+        "iterations": 60,
+        "calibration_events": [
+          20,
+          20,
+          20
+        ]
+      },
+      "rss": 16026.076527609526,
+      "median_log": 0.0
+    }
+  },
+  "coupled_distinct_overlap": {
+    "fixed": {
+      "version": "d2476ccbbeac341ad33cddbc2048e3f0ea691eb8b24132a6cd3eed51a0567b5e",
+      "attenuation": [
+        0.0,
+        0.0
+      ],
+      "trace": {
+        "before": 24101.70913300843,
+        "after": 23315.132598743792,
+        "accepted": true,
+        "converged": true,
+        "iterations": 43,
+        "calibration_events": [
+          40,
+          20
+        ]
+      },
+      "rss": 16526.072758073857,
+      "median_log": 0.0
+    },
+    "merged": {
+      "version": "3d239077b9bedfa6018d74c187e8d332c1a88359da4b08865ea763676670b633",
+      "attenuation": [
+        0.22236980186221159,
+        0.0
+      ],
+      "trace": {
+        "before": 24101.70913300843,
+        "after": 23314.707254325396,
+        "accepted": true,
+        "converged": false,
+        "iterations": 60,
+        "calibration_events": [
+          40,
+          20
+        ]
+      },
+      "rss": 16525.691997164795,
+      "median_log": -3.469446951953614e-17
+    },
+    "separate": {
+      "version": "10a38e9d44f0989b9f3a15370928070c6bb01e4da8e579f90bf5f59f37ee4208",
+      "attenuation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "trace": {
+        "before": 24102.385742959756,
+        "after": 23312.239908559768,
+        "accepted": true,
+        "converged": false,
+        "iterations": 60,
+        "calibration_events": [
+          20,
+          20,
+          20
+        ]
+      },
+      "rss": 16521.658275498114,
+      "median_log": 0.0
+    }
+  },
+  "replay": {
+    "command": "export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0; for i in 1 2; do .venv/bin/python tests/test_waveform.py > runs/p202-$i.json; done; cmp runs/p202-{1,2}.json",
+    "environment": "requirements-linux-x86_64-cp312.lock",
+    "fresh_process_sha256": "3fe68ffda138aedfe2c4757362e8ee27aecebeefc8b0b03c14ce5c8a6ae2af7d",
+    "sources": {
+      "src/gensort/inference/waveform.py": "2781e085e2035a4fbb9abc5cce1b2c4061814b124a91055c79fcd433c6724609",
+      "tests/test_waveform.py": "4fce42884e1ab896c01cb938ceb1d95c19bd822d813b72eb1d1392cd98f5eb1c"
+    }
+  }
+}

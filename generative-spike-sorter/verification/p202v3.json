@@ -1,0 +1,455 @@
+{
+  "burst_overlap": {
+    "fixed": {
+      "version": "fc8b0fd90b04df528489ae945e313dcacf40a409bacadc4e50f912fa1a13361c",
+      "attenuation": [
+        0.0,
+        0.0
+      ],
+      "trace": {
+        "before": 23933.898728675093,
+        "after": 23590.63634048292,
+        "accepted": true,
+        "isolated_followers": [
+          10,
+          0
+        ],
+        "unsupported_depth": [
+          1
+        ],
+        "converged": true,
+        "iterations": 24,
+        "calibration_events": [
+          40,
+          20
+        ]
+      },
+      "rss": 17083.07012402785,
+      "median_log": 0.0
+    },
+    "merged": {
+      "version": "d9d0fcde1fc6c9a299cd9b574e3520e996cc0103dc0765ef7075e8597f1d4f42",
+      "attenuation": [
+        0.6772782978471733,
+        0.0
+      ],
+      "trace": {
+        "before": 23933.898728675093,
+        "after": 23188.982749501396,
+        "accepted": true,
+        "isolated_followers": [
+          10,
+          0
+        ],
+        "unsupported_depth": [
+          1
+        ],
+        "converged": true,
+        "iterations": 22,
+        "calibration_events": [
+          40,
+          20
+        ]
+      },
+      "rss": 16277.79687188584,
+      "median_log": 2.7755575615628914e-17
+    },
+    "separate": {
+      "version": "fd7f010448400f2ce89ee2b2214d8212379e73fc4dd27374f9f82c323f658aea",
+      "attenuation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "trace": {
+        "before": 23934.57533862642,
+        "after": 23163.85124134197,
+        "accepted": true,
+        "isolated_followers": [
+          0,
+          0,
+          0
+        ],
+        "unsupported_depth": [
+          0,
+          1,
+          2
+        ],
+        "converged": true,
+        "iterations": 24,
+        "calibration_events": [
+          20,
+          20,
+          20
+        ]
+      },
+      "rss": 16226.00567865211,
+      "median_log": 0.0
+    }
+  },
+  "coupled_distinct_overlap": {
+    "fixed": {
+      "version": "4cc9cb7ba6ecd3451c52524069aa47d7924c95bababac0ff69f9e4f7b2cf7d2a",
+      "attenuation": [
+        0.0,
+        0.0
+      ],
+      "trace": {
+        "before": 24047.02665796303,
+        "after": 23679.347792039425,
+        "accepted": true,
+        "isolated_followers": [
+          10,
+          0
+        ],
+        "unsupported_depth": [
+          1
+        ],
+        "converged": true,
+        "iterations": 23,
+        "calibration_events": [
+          40,
+          20
+        ]
+      },
+      "rss": 17253.06470632857,
+      "median_log": 0.0
+    },
+    "merged": {
+      "version": "007f1b828bd643e6615f113d97c5fe72d3a3005cc645947fecab679c2a795ea7",
+      "attenuation": [
+        0.4628486740309359,
+        0.0
+      ],
+      "trace": {
+        "before": 24047.02665796303,
+        "after": 23504.53574775878,
+        "accepted": true,
+        "isolated_followers": [
+          10,
+          0
+        ],
+        "unsupported_depth": [
+          1
+        ],
+        "converged": true,
+        "iterations": 24,
+        "calibration_events": [
+          40,
+          20
+        ]
+      },
+      "rss": 16902.156621064183,
+      "median_log": 5.551115123125783e-17
+    },
+    "separate": {
+      "version": "78b134d5ff218a07f4e5792fdf0721d686563dd768cd0a9abb438c17bd41619d",
+      "attenuation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "trace": {
+        "before": 24047.703267914356,
+        "after": 23241.18652022749,
+        "accepted": true,
+        "isolated_followers": [
+          0,
+          0,
+          0
+        ],
+        "unsupported_depth": [
+          0,
+          1,
+          2
+        ],
+        "converged": true,
+        "iterations": 24,
+        "calibration_events": [
+          20,
+          20,
+          20
+        ]
+      },
+      "rss": 16372.941613990453,
+      "median_log": 0.0
+    }
+  },
+  "exponential": {
+    "fixed": {
+      "version": "5cef151ac237ab547fc921890129c83880d53584dbb49741103fe112f8350d95",
+      "attenuation": [
+        0.0,
+        0.0
+      ],
+      "trace": {
+        "before": 23846.531901483053,
+        "after": 23414.70683689611,
+        "accepted": true,
+        "isolated_followers": [
+          10,
+          0
+        ],
+        "unsupported_depth": [
+          1
+        ],
+        "converged": true,
+        "iterations": 24,
+        "calibration_events": [
+          40,
+          20
+        ]
+      },
+      "rss": 16722.52215623341,
+      "median_log": 0.0
+    },
+    "merged": {
+      "version": "d14eb5f925459a9d999a5a79e315c05993a6a8ed0235c732f79c19c9d367333e",
+      "attenuation": [
+        0.5795446364277775,
+        0.0
+      ],
+      "trace": {
+        "before": 23846.531901483053,
+        "after": 23165.08641904826,
+        "accepted": true,
+        "isolated_followers": [
+          10,
+          0
+        ],
+        "unsupported_depth": [
+          1
+        ],
+        "converged": true,
+        "iterations": 24,
+        "calibration_events": [
+          40,
+          20
+        ]
+      },
+      "rss": 16221.9627285813,
+      "median_log": -1.3877787807814457e-17
+    },
+    "separate": {
+      "version": "0ac1ec4553595860bc1167fc408c94ece361d8060b8a5dabf66f403458660e50",
+      "attenuation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "trace": {
+        "before": 23847.20851143438,
+        "after": 23151.924195893906,
+        "accepted": true,
+        "isolated_followers": [
+          0,
+          0,
+          0
+        ],
+        "unsupported_depth": [
+          0,
+          1,
+          2
+        ],
+        "converged": true,
+        "iterations": 23,
+        "calibration_events": [
+          20,
+          20,
+          20
+        ]
+      },
+      "rss": 16193.461662401487,
+      "median_log": 0.0
+    }
+  },
+  "original_locked": {
+    "fixed": {
+      "version": "f777e692a8334ccec8e0a6435ecb5e6ae4f12e64c089b55791af0484415f5e4b",
+      "attenuation": [
+        0.0,
+        0.0
+      ],
+      "trace": {
+        "before": 23806.311705527176,
+        "after": 23070.257309784316,
+        "accepted": true,
+        "isolated_followers": [
+          0,
+          0
+        ],
+        "unsupported_depth": [
+          0,
+          1
+        ],
+        "converged": true,
+        "iterations": 34,
+        "calibration_events": [
+          40,
+          20
+        ]
+      },
+      "rss": 16029.790066736095,
+      "median_log": 0.0
+    },
+    "merged": {
+      "version": "f777e692a8334ccec8e0a6435ecb5e6ae4f12e64c089b55791af0484415f5e4b",
+      "attenuation": [
+        0.0,
+        0.0
+      ],
+      "trace": {
+        "before": 23806.311705527176,
+        "after": 23070.257309784316,
+        "accepted": true,
+        "isolated_followers": [
+          0,
+          0
+        ],
+        "unsupported_depth": [
+          0,
+          1
+        ],
+        "converged": true,
+        "iterations": 34,
+        "calibration_events": [
+          40,
+          20
+        ]
+      },
+      "rss": 16029.790066736095,
+      "median_log": 0.0
+    },
+    "separate": {
+      "version": "c30e3bd7e4aff021258c01ba36aba991b256629831a38bfe5f6a8d0aecf98c96",
+      "attenuation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "trace": {
+        "before": 23806.988315478502,
+        "after": 23067.198017073224,
+        "accepted": true,
+        "isolated_followers": [
+          0,
+          0,
+          0
+        ],
+        "unsupported_depth": [
+          0,
+          1,
+          2
+        ],
+        "converged": false,
+        "iterations": 60,
+        "calibration_events": [
+          20,
+          20,
+          20
+        ]
+      },
+      "rss": 16026.074209269906,
+      "median_log": 0.0
+    }
+  },
+  "original_distinct_locked": {
+    "fixed": {
+      "version": "f7f72bd5478a15203b076b1d5c69217c0eb7f20112c48e92e8e9fa2b8ae122bf",
+      "attenuation": [
+        0.0,
+        0.0
+      ],
+      "trace": {
+        "before": 24101.70913300843,
+        "after": 23315.132598663713,
+        "accepted": true,
+        "isolated_followers": [
+          0,
+          0
+        ],
+        "unsupported_depth": [
+          0,
+          1
+        ],
+        "converged": true,
+        "iterations": 33,
+        "calibration_events": [
+          40,
+          20
+        ]
+      },
+      "rss": 16526.07268685691,
+      "median_log": 0.0
+    },
+    "merged": {
+      "version": "f7f72bd5478a15203b076b1d5c69217c0eb7f20112c48e92e8e9fa2b8ae122bf",
+      "attenuation": [
+        0.0,
+        0.0
+      ],
+      "trace": {
+        "before": 24101.70913300843,
+        "after": 23315.132598663713,
+        "accepted": true,
+        "isolated_followers": [
+          0,
+          0
+        ],
+        "unsupported_depth": [
+          0,
+          1
+        ],
+        "converged": true,
+        "iterations": 33,
+        "calibration_events": [
+          40,
+          20
+        ]
+      },
+      "rss": 16526.07268685691,
+      "median_log": 0.0
+    },
+    "separate": {
+      "version": "8af31a587e8b586d14d986c8ea83ac1d16463e83703dec44693b53a88d94f67f",
+      "attenuation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "trace": {
+        "before": 24102.385742959756,
+        "after": 23312.239303009257,
+        "accepted": true,
+        "isolated_followers": [
+          0,
+          0,
+          0
+        ],
+        "unsupported_depth": [
+          0,
+          1,
+          2
+        ],
+        "converged": false,
+        "iterations": 60,
+        "calibration_events": [
+          20,
+          20,
+          20
+        ]
+      },
+      "rss": 16521.660422314842,
+      "median_log": 0.0
+    }
+  },
+  "replay": {
+    "command": "export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0; for i in 1 2; do .venv/bin/python tests/test_waveform.py > runs/p202v3-$i.json; done; cmp runs/p202v3-{1,2}.json",
+    "environment": "requirements-linux-x86_64-cp312.lock",
+    "fresh_process_sha256": "033fe915cd7b31407c56c5c69e89438dbf4c46e01b55cc367663caaedcfafdd5",
+    "sources": {
+      "src/gensort/inference/waveform.py": "de7ce0cbc4bd9349ebe0ff470c2a04ed3470ee6d8c085abd421c5b22f457dec8",
+      "tests/test_waveform.py": "b4699eef151dcdf31f59dd866682c4fab19b5a0bf82d84364b18499c7e8374fd"
+    }
+  }
+}

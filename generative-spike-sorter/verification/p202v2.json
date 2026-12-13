@@ -1,0 +1,367 @@
+{
+  "burst_overlap": {
+    "fixed": {
+      "version": "fc8b0fd90b04df528489ae945e313dcacf40a409bacadc4e50f912fa1a13361c",
+      "attenuation": [
+        0.0,
+        0.0
+      ],
+      "trace": {
+        "before": 23933.898728675093,
+        "after": 23590.63634048292,
+        "accepted": true,
+        "isolated_followers": [
+          10,
+          0
+        ],
+        "unsupported_depth": [
+          1
+        ],
+        "converged": true,
+        "iterations": 24,
+        "calibration_events": [
+          40,
+          20
+        ]
+      },
+      "rss": 17083.07012402785,
+      "median_log": 0.0
+    },
+    "merged": {
+      "version": "90640520aa714a52860d27279ded4ab3072703db1f85fe3c8b46aa1e1b4babc9",
+      "attenuation": [
+        0.6775439610913299,
+        0.03266663688400804
+      ],
+      "trace": {
+        "before": 23933.898728675093,
+        "after": 23188.964722482826,
+        "accepted": true,
+        "isolated_followers": [
+          10,
+          0
+        ],
+        "unsupported_depth": [
+          1
+        ],
+        "converged": true,
+        "iterations": 32,
+        "calibration_events": [
+          40,
+          20
+        ]
+      },
+      "rss": 16277.725482555994,
+      "median_log": -5.551115123125783e-17
+    },
+    "separate": {
+      "version": "fd7f010448400f2ce89ee2b2214d8212379e73fc4dd27374f9f82c323f658aea",
+      "attenuation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "trace": {
+        "before": 23934.57533862642,
+        "after": 23163.85124134197,
+        "accepted": true,
+        "isolated_followers": [
+          0,
+          0,
+          0
+        ],
+        "unsupported_depth": [
+          0,
+          1,
+          2
+        ],
+        "converged": true,
+        "iterations": 24,
+        "calibration_events": [
+          20,
+          20,
+          20
+        ]
+      },
+      "rss": 16226.00567865211,
+      "median_log": 0.0
+    }
+  },
+  "coupled_distinct_overlap": {
+    "fixed": {
+      "version": "4cc9cb7ba6ecd3451c52524069aa47d7924c95bababac0ff69f9e4f7b2cf7d2a",
+      "attenuation": [
+        0.0,
+        0.0
+      ],
+      "trace": {
+        "before": 24047.02665796303,
+        "after": 23679.347792039425,
+        "accepted": true,
+        "isolated_followers": [
+          10,
+          0
+        ],
+        "unsupported_depth": [
+          1
+        ],
+        "converged": true,
+        "iterations": 23,
+        "calibration_events": [
+          40,
+          20
+        ]
+      },
+      "rss": 17253.06470632857,
+      "median_log": 0.0
+    },
+    "merged": {
+      "version": "b04e849d7562befc5201505afa3cccc2402095855dfd1fb491b0ccd90c879613",
+      "attenuation": [
+        0.47362735671705014,
+        0.7
+      ],
+      "trace": {
+        "before": 24047.02665796303,
+        "after": 23491.274213952667,
+        "accepted": true,
+        "isolated_followers": [
+          10,
+          0
+        ],
+        "unsupported_depth": [
+          1
+        ],
+        "converged": true,
+        "iterations": 33,
+        "calibration_events": [
+          40,
+          20
+        ]
+      },
+      "rss": 16873.95046527018,
+      "median_log": -4.163336342344337e-17
+    },
+    "separate": {
+      "version": "78b134d5ff218a07f4e5792fdf0721d686563dd768cd0a9abb438c17bd41619d",
+      "attenuation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "trace": {
+        "before": 24047.703267914356,
+        "after": 23241.18652022749,
+        "accepted": true,
+        "isolated_followers": [
+          0,
+          0,
+          0
+        ],
+        "unsupported_depth": [
+          0,
+          1,
+          2
+        ],
+        "converged": true,
+        "iterations": 24,
+        "calibration_events": [
+          20,
+          20,
+          20
+        ]
+      },
+      "rss": 16372.941613990453,
+      "median_log": 0.0
+    }
+  },
+  "original_locked": {
+    "fixed": {
+      "version": "f777e692a8334ccec8e0a6435ecb5e6ae4f12e64c089b55791af0484415f5e4b",
+      "attenuation": [
+        0.0,
+        0.0
+      ],
+      "trace": {
+        "before": 23806.311705527176,
+        "after": 23070.257309784316,
+        "accepted": true,
+        "isolated_followers": [
+          0,
+          0
+        ],
+        "unsupported_depth": [
+          0,
+          1
+        ],
+        "converged": true,
+        "iterations": 34,
+        "calibration_events": [
+          40,
+          20
+        ]
+      },
+      "rss": 16029.790066736095,
+      "median_log": 0.0
+    },
+    "merged": {
+      "version": "040e0801d385ec6deacb2991e4d1e049c7ceeeda218b241456fb7fa9fb9a63f8",
+      "attenuation": [
+        0.06078226633568014,
+        0.0
+      ],
+      "trace": {
+        "before": 23806.311705527176,
+        "after": 23070.22123684193,
+        "accepted": true,
+        "isolated_followers": [
+          0,
+          0
+        ],
+        "unsupported_depth": [
+          0,
+          1
+        ],
+        "converged": false,
+        "iterations": 60,
+        "calibration_events": [
+          40,
+          20
+        ]
+      },
+      "rss": 16030.012038709712,
+      "median_log": 7.025630077706069e-17
+    },
+    "separate": {
+      "version": "c30e3bd7e4aff021258c01ba36aba991b256629831a38bfe5f6a8d0aecf98c96",
+      "attenuation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "trace": {
+        "before": 23806.988315478502,
+        "after": 23067.198017073224,
+        "accepted": true,
+        "isolated_followers": [
+          0,
+          0,
+          0
+        ],
+        "unsupported_depth": [
+          0,
+          1,
+          2
+        ],
+        "converged": false,
+        "iterations": 60,
+        "calibration_events": [
+          20,
+          20,
+          20
+        ]
+      },
+      "rss": 16026.074209269906,
+      "median_log": 0.0
+    }
+  },
+  "original_distinct_locked": {
+    "fixed": {
+      "version": "f7f72bd5478a15203b076b1d5c69217c0eb7f20112c48e92e8e9fa2b8ae122bf",
+      "attenuation": [
+        0.0,
+        0.0
+      ],
+      "trace": {
+        "before": 24101.70913300843,
+        "after": 23315.132598663713,
+        "accepted": true,
+        "isolated_followers": [
+          0,
+          0
+        ],
+        "unsupported_depth": [
+          0,
+          1
+        ],
+        "converged": true,
+        "iterations": 33,
+        "calibration_events": [
+          40,
+          20
+        ]
+      },
+      "rss": 16526.07268685691,
+      "median_log": 0.0
+    },
+    "merged": {
+      "version": "b498fc517c2f11a4d6f8e6aea27da7f637b2e6db4d85e931479fdd300d8c58ab",
+      "attenuation": [
+        0.20595310034796402,
+        0.0
+      ],
+      "trace": {
+        "before": 24101.70913300843,
+        "after": 23314.702648151306,
+        "accepted": true,
+        "isolated_followers": [
+          0,
+          0
+        ],
+        "unsupported_depth": [
+          0,
+          1
+        ],
+        "converged": true,
+        "iterations": 50,
+        "calibration_events": [
+          40,
+          20
+        ]
+      },
+      "rss": 16525.659546548653,
+      "median_log": -4.5102810375396984e-17
+    },
+    "separate": {
+      "version": "8af31a587e8b586d14d986c8ea83ac1d16463e83703dec44693b53a88d94f67f",
+      "attenuation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "trace": {
+        "before": 24102.385742959756,
+        "after": 23312.239303009257,
+        "accepted": true,
+        "isolated_followers": [
+          0,
+          0,
+          0
+        ],
+        "unsupported_depth": [
+          0,
+          1,
+          2
+        ],
+        "converged": false,
+        "iterations": 60,
+        "calibration_events": [
+          20,
+          20,
+          20
+        ]
+      },
+      "rss": 16521.660422314842,
+      "median_log": 0.0
+    }
+  },
+  "replay": {
+    "command": "export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0; for i in 1 2; do .venv/bin/python tests/test_waveform.py > runs/p202v2-$i.json; done; cmp runs/p202v2-{1,2}.json",
+    "environment": "requirements-linux-x86_64-cp312.lock",
+    "fresh_process_sha256": "388b273d3e248203ae27538d3840098e575b0dc664d8559cb69c9ce637988cec",
+    "sources": {
+      "src/gensort/inference/waveform.py": "e1340cb9054140aff7ec10fbca091340081c832f655c01a21285281af921893c",
+      "tests/test_waveform.py": "1142d71a3c5f554263b5fd16230dc6e345965d3250a0902bbab2d498a730d30a"
+    }
+  }
+}
