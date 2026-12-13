@@ -133,7 +133,7 @@ def _detect(score, valid, h, block):
     return candidates
 
 
-def discover(block: Block, *, shared_windows=False, align_extrema=False) -> Result:
+def discover(block: Block, *, shared_windows=True, align_extrema=False) -> Result:
     """One group/regular segment. Entire provided block is unsupervised development voltage."""
     from ..model import fit_coefficients
     if block.operator_id != 'measured_uv' or block.clock.rate_hz is None or len(set(block.group_ids)) != 1:

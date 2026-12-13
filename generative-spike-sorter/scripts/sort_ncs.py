@@ -35,7 +35,7 @@ def process(source,clock,root,config):
     sid = clock.segment_id
     length = min(clock.length,config['adapt'])
     x = source.read(sid,0,length,source.channel_ids)
-    result = discover(x,shared_windows=True)
+    result = discover(x,align_extrema=True)
     record = dict(clock=asdict(clock),boundary=source.reasons[sid],adaptation_frames=length,
                   discovery=result.status,flags=result.flags,candidates=len(result.candidates),
                   reason=result.transform.get('reason'),units=len(result.units),events=0,processed_frames=0)

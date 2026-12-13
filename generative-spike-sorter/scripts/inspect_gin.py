@@ -67,8 +67,8 @@ def inspect():
         with np.load(folder/'0/arrays.npz') as arrays:
             for k, x in arrays.items():
                 assert sha256(x.tobytes()).hexdigest() == result['hashes'][k]
-            t = [c['sample_index'] for c in json.loads(proposals.read_text())['candidates']
-                 if c['status']=='unsupported_initializer']
+            candidates = json.loads(proposals.read_text())['candidates']
+            t = [candidates[int(i)]['sample_index'] for i in arrays['keys']]
             features = arrays['features']
             assert len(t) == len(features) and len(set(t)) == len(np.unique(features,axis=0))
         reports.append(report)
@@ -82,7 +82,7 @@ def inspect():
                 detached_count_and_uv_check='320000 x 4 exact after close',
                 command='export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0; for id in 01 02; do .venv/bin/python scripts/discover.py --ncs data/gate_a/ncs/CSC{1,2,4,5}.ncs --clock gin-574 --group CSC --output runs/ncs-$id; done; .venv/bin/python scripts/inspect_gin.py',
                 runs=resources, identical_scientific_reports=True, distinct_eligible_centers=len(set(t)),
-                result=reports[0], limitation='Simultaneous detections duplicate complete multichannel windows. Unsupported initializer retained every candidate. No real unit or accuracy claim.',
+                result=reports[0], limitation='Simultaneous contact triggers share a multichannel observation in the current profile. No real unit or accuracy claim.',
                 authorization='Operator Authorization: Gate A Resolution & Autonomous Loop Resume, Branch A; AUTO_ADVANCE_ON_PASS; no waiver',
                 source_sha256={k:digest(Path(k)) for k in ['scripts/inspect_gin.py','scripts/discover.py','src/gensort/readers.py','src/gensort/inference/__init__.py','src/gensort/inference/native.py','requirements-linux-x86_64-cp312.lock']})
 
