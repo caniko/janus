@@ -1,0 +1,72 @@
+{
+  "base": "76a831266954e88492a999316035f12df04638bfe4633b216237837397e2776f",
+  "version": "shared-transient-1",
+  "scope": "Development-only fixed-template diagnostic. No discovery, biological accuracy, calibration, training, production or admission change. Frozen before fresh forecasts.",
+  "precedent": {
+    "verification/proposal_union.json": "6aca93dc9afc1a75b4f698db12cb8a1899f620e51a65db29fc872496b5af5daa",
+    "verification/proposal_union_protocol.json": "7c1fefb250ab4bbf6aca4d8e58262c4d96875f8f35a103ad71e4567d8b99be12"
+  },
+  "source_sha256": {
+    "scripts/shared_transient.py": "2524097fc5827ebefeef1bf766ccdbada0bd42a716a4c9c70cb5795fec83b5ae",
+    "scripts/transient_controls.py": "89aa76e457405730c27d39fb6d62446c69eb53fe61e9dae2dd89d1c81534e02f",
+    "scripts/candidate_trace.py": "00e28ef8cb8a7390f7aef2ea5a94f215f0acb20f95cdeda68891f1b03117abd1",
+    "scripts/proposal_union.py": "c2ef7c8728476f059b1bdfdc0dc9d5d02cf47ed865232869fc173afc7f625a40",
+    "scripts/union_controls.py": "530b7b24e03cbd63d96547cc78ae5aadaf02ec7e7949451c53b1287cd7356136",
+    "scripts/held_whitening.py": "ef2ad7a508b887f8b56b4081cf114578d5a3456fe4bc9eb29bcc3e8675dddc8d",
+    "scripts/independent_eval.py": "aed6557565b86c6c3e55e54eddedb9f156b2e5fc8dfb99604064cb40fbe78c01",
+    "src/gensort/evaluation.py": "8444755572f9bb14e8bf1df9d84ba41a5185a41fc97f6a25ff72f3c80c803694",
+    "src/gensort/contracts.py": "25d6276e73642bfc2d565347d0c94464665b821cce6523582e7730bdeeaf375d",
+    "src/gensort/model.py": "eee2e14e837359b1d948ae4613c2d079f058ff076bc58d75e9182a9999df7e66",
+    "src/gensort/objective.py": "7e06845c28f2f25f7a426bced5bac81c59ac1924b97a3aab58e2686ee9b0cf7c",
+    "src/gensort/inference/transfer.py": "88511e053c5958f5b455ea0889e3ff7940fad392b8590e4ff2bed5c45d3782e3",
+    "src/gensort/inference/refine.py": "4dc9461fb7ff10c3de559cf89bd24fecfb6c5ec4112e428a71f3a894a138ca8b",
+    "src/gensort/inference/quadratic.py": "7d957d5ce60d7e2a28c5af163a66669417556a8da9b5437a0f6ceaba4c07bea6"
+  },
+  "seeds": [
+    1193003,
+    1224049,
+    1255097,
+    1286113,
+    1317179
+  ],
+  "correlations": [
+    0.0,
+    0.5,
+    0.85
+  ],
+  "cases": [
+    "noise",
+    "gap_0",
+    "gap_1",
+    "gap_3",
+    "gap_6",
+    "gap_12",
+    "gap_24",
+    "gap_90",
+    "weak_sync",
+    "common",
+    "ringing",
+    "dense",
+    "shared_spike_shape",
+    "sync_plus_common",
+    "weak_plus_ringing",
+    "sync_minus_shared",
+    "gain_skew",
+    "group_delay",
+    "off_support",
+    "off_support_inverted"
+  ],
+  "design": "Five fresh seeds x three correlations x twenty 2560-frame windows, 8 channels at 15 kHz. Independent 8192-sample calibration. Same noise and draws across cases, common underlying normals across correlations. Only the seeds are independent replicates. No masks or exclusions. Unlabeled array keys: calibration, covariance and voltage.",
+  "known_inputs": "Original oracle-assisted development bank on contacts 0 and 4 (31 coefficients, baseline 20 uV, width 1.30) and physical innovation covariance, unit diagonal with correlation only between those contacts. Zero AR4. Repeat all 12 prior case designs with fresh seeds, width 1.55 analytic injections, uniform +/-0.45 sample phase, independent 0.8-1.2 gains. Twelve occurrences per window, three pairs each for dense. No event labels in fit.",
+  "added_controls": "Broadcast the first analytic spike to every contact as a nuisance without spikes. Add the common broad pulse to synchronous pairs, the damped oscillation to weak synchronous pairs, or subtract the broadcast first spike from synchronous pairs to test cancellation. Also test pure broad transients with 0.8/1.2 quartet gains, one-sample second quartet delay, or pickup on the six contacts outside template support in either polarity. All four footprint departures count in the rule.",
+  "model": "Null: y(t)=a(t)1+noise. Alternative: y(t)=spikes(t)+a(t)1+noise. One signed real nuisance in uV per complete scored frame, equal dimensionless loading +1 on every synchronized channel, analytically eliminated in both hypotheses. No temporal or spatial template learned. For residual r and physical covariance C the minimizing coefficient is (1^T C^-1 r)/(1^T C^-1 1). Use seven channel-minus-last contrasts D and their propagated covariance D C D^T on both voltage and model. This retains the exact profiled quadratic term. Same nuisance dimension for every subset; compare gains over its own null only, never absolute NLL across bases or rosters. Scores uncalibrated.",
+  "arms": {
+    "joint": "Original joint proposals and refinement. Frozen comparator.",
+    "union": "Original bounded joint plus marginal union, physical joint refinement.",
+    "fixed": "Primary: same union roster and amplitudes as union, including caps and duplicates. Profile the common nuisance only during joint refinement.",
+    "redetected": "Secondary ablation, not a fallback. Also profile before matched filtering and suppression, using D C D^T and D blockdiag(C) D^T. Apply identical bounded union then the same profiled joint refinement."
+  },
+  "limits": "Unchanged training-only MAD scores, 7 sigma, 0.25 norm floor, 3-sample peak spacing, 0.8 shifted correlation suppression. Preserve joint seeds; deduplicate same unit/version within two samples and add at most two marginal seeds per component without crossing eight. Refinement: event penalty 12, relative gain [0.25,4], time +/-1 sample, 4 hypotheses plus sparse extensions, 16 iterations, quadratic with existing fallback. No retuning.",
+  "scoring": "Require byte-identical fresh CPU float64 forecasts before separate scoring. Fixed unit ID and one-to-one matching within 3 samples (0.2 ms) including fractional time. Independent earliest-feasible count check and Hungarian count sensitivity. Pool per case and correlation over all five seeds. Every event in a no-spike window is false. No relabeling or dropping controls.",
+  "criterion": "Retain the prior gate for each experimental arm separately: strictly improve pooled refined F1 vs joint on gap_0 at 0.85 and no increase vs joint in either FP or FN for any correlation and case. Apply to all 20 cases, including spatial mismatch and mixtures. No substitution of the secondary arm for the primary. A pass permits more development only. No promotion or P6."
+}

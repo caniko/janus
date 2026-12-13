@@ -1,6 +1,6 @@
 {
-  "after": "cef00f5d12936d6d2563df907f476af95d292267680f82e0337eefcffd5f33cb",
-  "previous": {"file":"optional_admission_pre_union.json","sha256":"089bf91dd991d096e968fc1ba0eaec8d2827fd51344d10cc276996c5fa9d08bb"},
+  "after": "76a831266954e88492a999316035f12df04638bfe4633b216237837397e2776f",
+  "previous": {"file":"optional_admission_pre_transient.json","sha256":"8af990a899608c7afbc2bff3b71e5aeee26fe4fb8d08367c8ab0dd239d20f6ce"},
   "recommendation": "NO-GO",
   "review": {
     "scope": "Admission audit only. No training, partition freeze, P6-01 execution or gate change.",
@@ -12,9 +12,11 @@
     "competition": "The four-channel diagnostic changed the score before refinement. Restoring joint scoring reproduced the two mapped innovation seed sets. For m14 overlap, 437 of 1002 opposite-half proposals lacked a full-probe match and 468 matched rejected seeds. Removing other origins changed 382 of 1488 sampled decisions across both methods. Those changes do not establish which assignments were correct.",
     "held_whitening": "Joint whitening gave lower conditional NLL in all eight held comparisons, but neither model passed any adequacy screen on unsorted voltage. With suppression geometry fixed, seed agreement was only 0.426 Jaccard. At 0.85 noise correlation the joint proposal step missed all 1014 simultaneous synthetic events. This does not identify a better sorter on biological recordings.",
     "proposal_union": "Reject the bounded union. Under identical joint refinement at 0.85 correlation it recovered 120/120 synchronous synthetic events vs 32/120 joint, but reported 240 false events on shared transients vs zero joint. Removing the transient on the six contacts outside template support changed none of those 240 unit IDs or integer centers.",
-    "reconsider": "Test a competing shared-transient model against genuine synchrony on fresh controls without relaxing the false-event rule. Require fresh paired evaluation, grouped manifests and a stage profile before P6."
+    "shared_transient": "With raw union candidates fixed, a competing shared voltage passed the relative development rule across 60 synthetic strata. It rejected all 1080 false union events on equal-loading controls, but retained 233 false events under gain or delay mismatch. Cancellation prevented 350 of 360 events from reaching refinement. Redetecting on contrasts failed seven strata. No production or teacher promotion.",
+    "reconsider": "Test independently calibrated gain and delay uncertainty on fresh artifact and collision controls. Keep observationally equivalent cases unresolved. Require fresh paired evaluation, grouped manifests and a stage profile before P6."
   },
   "evidence": {
+    "shared_transient": "1869507516b50f5f8337f48f3dd546f40b90a9159f923227d9d0fbfbd55f3b85",
     "proposal_union": "6aca93dc9afc1a75b4f698db12cb8a1899f620e51a65db29fc872496b5af5daa",
     "held_whitening": "df7f36fb4d477c5018729de922afccc7068cd9086301f009ec1a1f49f1e5b5d5",
     "probe_competition": "18accfd7c40d2fd6f6842b734fec59efe8767541d1b3f00fec555b23abf9512a",
