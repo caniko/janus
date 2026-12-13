@@ -1,0 +1,16 @@
+{
+  "slow_rmse": 0.015846571711692427,
+  "dc_rmse": 3.535612780938794,
+  "change_uv": 0.0,
+  "unmasked_error_uv": 0.01609689962417904,
+  "background_sha256": "e5fc4541d0b08b1a8b7b6fb6557c076027333d9770c8458bdcc3d77151d1b8f4",
+  "replay": {
+    "command": "export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0; for i in 1 2; do .venv/bin/python tests/test_background.py > runs/p204-$i.json; done; cmp runs/p204-{1,2}.json",
+    "environment": "requirements-linux-x86_64-cp312.lock",
+    "fresh_process_sha256": "344b2ae58e246fbcf2f0d5e3a057890ff91b66b808bd2bda4b82be7ad2448b1c",
+    "sources": {
+      "src/gensort/inference/background.py": "c63ad707cefbabd98e526a6448863980142923c2f0d49fef08d63b343a528298",
+      "tests/test_background.py": "75cccc3b5ebb4b75fe1b1bf97aee9310fbe0301d17ddb751976a7e045d0855dd"
+    }
+  }
+}
