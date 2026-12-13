@@ -1,0 +1,111 @@
+{
+  "queries": [
+    "https://api.dandiarchive.org/api/dandisets/000115/versions/0.210914.1732/assets/?page_size=100",
+    "https://api.dandiarchive.org/api/dandisets/000618/versions/draft/assets/?path=sub-paired-english&page_size=100"
+  ],
+  "policy": "Inventory only. Filter ecephys without _desc-; minimum file per subject token, no split assignment. Subject tokens in English inferred from session paths, not verified independent animals. Audit identity, raw recording overlap and rights before future partitioning. Keep all units from the same raw recording together. DANDI 000115 has no independent paired labels established here.",
+  "exposed": [
+    "Montague-04",
+    "English m26 190524 100859 cell2 and same session siblings",
+    "Kampff 2014-11-25 Pair 3-0 voltage",
+    "GIN Cheetah 5.7.4"
+  ],
+  "inventory": [
+    {
+      "dataset": "000115",
+      "subject": "sub-despereaux",
+      "count": 12,
+      "sample_path": "sub-despereaux/sub-despereaux_ses-despereaux-08_behavior+ecephys.nwb",
+      "asset": "77eb06b3-944f-4cea-8a97-830ef53a4588",
+      "bytes": 89266276726
+    },
+    {
+      "dataset": "000115",
+      "subject": "sub-jaq",
+      "count": 13,
+      "sample_path": "sub-jaq/sub-jaq_ses-jaq-10_behavior+ecephys.nwb",
+      "asset": "2a57b84c-11f2-4826-80c6-be05c0798c45",
+      "bytes": 90458148976
+    },
+    {
+      "dataset": "000115",
+      "subject": "sub-montague",
+      "count": 16,
+      "sample_path": "sub-montague/sub-montague_ses-montague-04_behavior+ecephys.nwb",
+      "asset": "5c57cd15-b351-4f44-969c-65680c3753ef",
+      "bytes": 147712111445
+    },
+    {
+      "dataset": "000115",
+      "subject": "sub-roquefort",
+      "count": 16,
+      "sample_path": "sub-roquefort/sub-roquefort_ses-roquefort-12_behavior+ecephys.nwb",
+      "asset": "adafc7c7-7848-4fac-b5b8-8e22ea50e789",
+      "bytes": 142594797331
+    },
+    {
+      "dataset": "000618",
+      "subject": "m108",
+      "count": 2,
+      "sample_path": "sub-paired-english/sub-paired-english_ses-paired-english-m108-191125-163508_ecephys.nwb",
+      "asset": "6864d7f3-08cf-4ae9-bf47-bf29048b7f7b",
+      "bytes": 1954391704
+    },
+    {
+      "dataset": "000618",
+      "subject": "m113",
+      "count": 3,
+      "sample_path": "sub-paired-english/sub-paired-english_ses-paired-english-m113-191125-204935_ecephys.nwb",
+      "asset": "e5844f6e-b5cb-4dd0-8082-89daead209de",
+      "bytes": 617889832
+    },
+    {
+      "dataset": "000618",
+      "subject": "m139",
+      "count": 7,
+      "sample_path": "sub-paired-english/sub-paired-english_ses-paired-english-m139-200114-195433_ecephys.nwb",
+      "asset": "24a55043-6f2b-4807-b13c-3285bfb07d9e",
+      "bytes": 747029080
+    },
+    {
+      "dataset": "000618",
+      "subject": "m14",
+      "count": 2,
+      "sample_path": "sub-paired-english/sub-paired-english_ses-paired-english-m14-190326-155432_ecephys.nwb",
+      "asset": "d640df3f-a20f-4a2e-96d3-7e439273bc5d",
+      "bytes": 571278288
+    },
+    {
+      "dataset": "000618",
+      "subject": "m15",
+      "count": 4,
+      "sample_path": "sub-paired-english/sub-paired-english_ses-paired-english-m15-190315-150831-cell1_ecephys.nwb",
+      "asset": "9b0579dc-b013-437e-838b-ba105bf3438c",
+      "bytes": 883423056
+    },
+    {
+      "dataset": "000618",
+      "subject": "m26",
+      "count": 3,
+      "sample_path": "sub-paired-english/sub-paired-english_ses-paired-english-m26-190524-100859-cell2_ecephys.nwb",
+      "asset": "fa7562ee-e978-425e-a07a-02165a698612",
+      "bytes": 25411520
+    },
+    {
+      "dataset": "000618",
+      "subject": "m52",
+      "count": 2,
+      "sample_path": "sub-paired-english/sub-paired-english_ses-paired-english-m52-190731-145204-cell1_ecephys.nwb",
+      "asset": "2df38d6e-2ef8-43f4-b2ea-0afa584e107e",
+      "bytes": 1526644752
+    },
+    {
+      "dataset": "000618",
+      "subject": "m57",
+      "count": 6,
+      "sample_path": "sub-paired-english/sub-paired-english_ses-paired-english-m57-191105-141906_ecephys.nwb",
+      "asset": "172f686e-2352-452f-9677-bd6d84b5fd4e",
+      "bytes": 387911744
+    }
+  ]
+}

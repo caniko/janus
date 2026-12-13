@@ -1,0 +1,361 @@
+{
+  "command": "for name in gin dandi dense; do systemd-run --user -q --pipe --wait --collect --same-dir -p MemoryMax=8G -p MemorySwapMax=0 --setenv=OMP_NUM_THREADS=1 --setenv=MKL_NUM_THREADS=1 --setenv=OPENBLAS_NUM_THREADS=1 --setenv=PYTHONHASHSEED=0 \"$PWD/.venv/bin/python\" scripts/profile_solver.py \"$name\" </dev/null > \"runs/stages-$name.json\"; done",
+  "fetch": "OPENBLAS_NUM_THREADS=1 .venv/bin/python scripts/fetch_dense.py",
+  "hardware": "AMD Ryzen 9 9950X3D, Linux x86_64; one CPU thread, float64, CPython 3.12.13, Torch 2.15.0+cpu",
+  "environment": "requirements-linux-x86_64-cp312.lock",
+  "solver": "6f98bb716605df96ce22273c19bc003445effb11089c6bb698dfbd9ef689620d",
+  "scope": "One fresh process per source, locally staged acquisition through buffered write, excludes Python startup and network staging. CPython 3.12 local monitoring exclusive stage timers. Includes PCA worker startup and wait; dictionary includes residual discovery bookkeeping. AR/spatial whitening combines discovery noise model and full-ring fit; within-solver likelihood evaluations count under refinement. Output includes residual/STA/CCG and bounded diagnostics. No universal throughput claim; jobs shared the host.",
+  "motion": "Not run. Fixed geometry: no independent calibration of displacement or field gradients.",
+  "bounded_diagnostics": "Shadow waveform/burst update up to four iterations on supported units of the first 2 s per segment; not applied to sorter. Fixed-time uncertainty profiles on first 16 eligible components/segment, <=4 events, <=16 hypotheses. Not exhaustive. Missing support reported. Output hash covers rendered report and events.",
+  "source_digests": {
+    "scripts/profile_solver.py": "18f24377f5f7714d55908868884959b2bec1b0ce1157fb93717a52dbb20617b3",
+    "scripts/fetch_dense.py": "39adea7168236ecb1e0826f28f5cd1a86d732209e8b327ac1407488cd1c99b64",
+    "src/gensort/inference/wideband.py": "ff9fbc9533136f987fd3c3108eefd3fb9950af05d3f8c435568e8793b5b3c8c3",
+    "scripts/real_qualification.py": "9d6d7142d9b4cdfe8d6c4e06830c9a017d843b31e1e97f4a52d86c23ba546fac"
+  },
+  "dense": {
+    "asset": "dfa4d7a6-ae91-4291-afb0-3212d52522e8",
+    "dandiset": "000618 draft",
+    "license": "CC-BY-4.0",
+    "source": "https://dandiarchive.s3.amazonaws.com/blobs/501/653/501653a9-7501-4272-b757-073e5dc54351",
+    "etag": "b955a514974e6c325d9d288eb975ab2d-16",
+    "budget": 167772160,
+    "fetched_bytes": 115868008,
+    "voltage_sha256": "8c283424fbfd1c6f90400e2f75163f810a18b8296f6c9ac48f7555ad8d8a5437",
+    "gain": 1000000.0,
+    "offset": 0.0,
+    "positions": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        18.0,
+        12.5,
+        0.0
+      ],
+      [
+        -18.0,
+        12.5,
+        0.0
+      ],
+      [
+        0.0,
+        25.0,
+        0.0
+      ],
+      [
+        18.0,
+        37.5,
+        0.0
+      ],
+      [
+        -18.0,
+        37.5,
+        0.0
+      ],
+      [
+        0.0,
+        50.0,
+        0.0
+      ],
+      [
+        18.0,
+        62.5,
+        0.0
+      ],
+      [
+        -18.0,
+        62.5,
+        0.0
+      ],
+      [
+        0.0,
+        75.0,
+        0.0
+      ],
+      [
+        18.0,
+        87.5,
+        0.0
+      ],
+      [
+        -18.0,
+        87.5,
+        0.0
+      ],
+      [
+        0.0,
+        100.0,
+        0.0
+      ],
+      [
+        18.0,
+        112.5,
+        0.0
+      ],
+      [
+        -18.0,
+        112.5,
+        0.0
+      ],
+      [
+        0.0,
+        125.0,
+        0.0
+      ],
+      [
+        18.0,
+        137.5,
+        0.0
+      ],
+      [
+        -18.0,
+        137.5,
+        0.0
+      ],
+      [
+        0.0,
+        150.0,
+        0.0
+      ],
+      [
+        18.0,
+        162.5,
+        0.0
+      ],
+      [
+        -18.0,
+        162.5,
+        0.0
+      ],
+      [
+        0.0,
+        175.0,
+        0.0
+      ],
+      [
+        18.0,
+        187.5,
+        0.0
+      ],
+      [
+        -18.0,
+        187.5,
+        0.0
+      ],
+      [
+        0.0,
+        200.0,
+        0.0
+      ],
+      [
+        18.0,
+        212.5,
+        0.0
+      ],
+      [
+        -18.0,
+        212.5,
+        0.0
+      ],
+      [
+        0.0,
+        225.0,
+        0.0
+      ],
+      [
+        18.0,
+        237.5,
+        0.0
+      ],
+      [
+        -18.0,
+        237.5,
+        0.0
+      ],
+      [
+        0.0,
+        250.0,
+        0.0
+      ],
+      [
+        0.0,
+        275.0,
+        0.0
+      ]
+    ],
+    "fetch_s": 22.037689680000767
+  },
+  "dense_limits": "Contiguous 32-channel 60 s 30 kHz public Kampff input. Partition adjacent depth-ordered contacts in quartets only for discovery; fit one 32-contact covariance and joint likelihood. Not a tetrode identity or calibration claim. No Units read. Voltage units per NWB (1 V/count), physical scale unverified.",
+  "recordings": {
+    "gin": {
+      "name": "gin",
+      "segments": [
+        {
+          "frames": 342559,
+          "channels": 4,
+          "seconds": 10.70496875,
+          "units": 0,
+          "proposals": 0,
+          "events": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "output_hash": "0ec1933b81d409e6bb0df8d36acaa5c103e3d567cd951a095557fcb1fa0cfe14",
+          "updates": "insufficient_support",
+          "profiles": 0,
+          "noise": "noise_model_inadequate"
+        },
+        {
+          "frames": 352031,
+          "channels": 4,
+          "seconds": 11.00096875,
+          "units": 1,
+          "proposals": 82,
+          "events": 28,
+          "sha256": "61b295e92e0ce6ca937ae72d111e99d26dee96ed0b34e5532c3d0549871df55a",
+          "output_hash": "56ea4a3dd3578245d760163fcad1f8e182ba0231c5d91b836fd2a735b53457d8",
+          "updates": "insufficient_support",
+          "profiles": 16,
+          "noise": "noise_model_inadequate"
+        },
+        {
+          "frames": 348447,
+          "channels": 4,
+          "seconds": 10.88896875,
+          "units": 2,
+          "proposals": 257,
+          "events": 218,
+          "sha256": "1a9aa99408974739fa5de1faf24cd544009f1b08414bd561b9a5ec4e95107dc7",
+          "output_hash": "198853e4f0520dfba6be0e181f180b7b2d7d02d912d0c492e91f5ccdc4e60410",
+          "updates": "shadow_only",
+          "profiles": 16,
+          "noise": "noise_model_inadequate"
+        },
+        {
+          "frames": 351999,
+          "channels": 4,
+          "seconds": 10.99996875,
+          "units": 2,
+          "proposals": 575,
+          "events": 486,
+          "sha256": "f492d9b35a832f1aefd6a807ef19817b1eebe7ba4c976377fd92314da2bd1bf5",
+          "output_hash": "c9e46674745b23292d2f9a580bcc4e1716d56e2da7ab986962e571772a7b1521",
+          "updates": "shadow_only",
+          "profiles": 16,
+          "noise": "noise_model_inadequate"
+        }
+      ],
+      "timing": {
+        "wall_s": 10.374870697007282,
+        "stage_s": {
+          "input": 0.05027957700076513,
+          "filter": 0.1416936640162021,
+          "whitening": 0.5409119860269129,
+          "pca_isosplit": 0.2568969399726484,
+          "proposal": 0.11732241397839971,
+          "refinement": 8.632230255985633,
+          "dictionary_and_alignment": 0.05209766299230978,
+          "burst_update": 0.06861924199620262,
+          "uncertainty": 0.04112372899544425,
+          "residual_sta_ccg": 0.4457489790220279,
+          "output": 0.003868389962008223
+        },
+        "other_s": 0.024077857058728114,
+        "output_bytes": 351145,
+        "max_rss_kib": 489696,
+        "initializer_fraction": 0.04109130893229663,
+        "refinement_fraction": 0.8320325629191381,
+        "speedup_if_initializer_free": 1.0428521602891545,
+        "acquisition_s": 43.594875,
+        "fetch_s_outside_profile": null
+      }
+    },
+    "dandi": {
+      "name": "dandi",
+      "segments": [
+        {
+          "frames": 1800000,
+          "channels": 8,
+          "seconds": 60.0,
+          "units": 8,
+          "proposals": 2203,
+          "events": 1625,
+          "sha256": "2549bcb609650e09779af8bfc24a333563a8afb005113e10fb787f65a4d72a40",
+          "output_hash": "216971941b9b92d81f33cdea56cfc204dfb2fd5a7f3228b1275b530e46479389",
+          "updates": "shadow_only",
+          "profiles": 16,
+          "noise": "noise_model_inadequate"
+        }
+      ],
+      "timing": {
+        "wall_s": 30.06512934700004,
+        "stage_s": {
+          "input": 0.0507875960029196,
+          "filter": 0.36384929800988175,
+          "whitening": 1.1705790329433512,
+          "pca_isosplit": 0.16932790499413386,
+          "proposal": 0.8162448799994309,
+          "refinement": 21.406012107996503,
+          "dictionary_and_alignment": 0.21145139203872532,
+          "burst_update": 0.16804171801777557,
+          "uncertainty": 0.06613910797750577,
+          "residual_sta_ccg": 5.574002537003253,
+          "output": 0.009246896981494501
+        },
+        "other_s": 0.059446875035064295,
+        "output_bytes": 791691,
+        "max_rss_kib": 890024,
+        "initializer_fraction": 0.03981436977092971,
+        "refinement_fraction": 0.7119880264254522,
+        "speedup_if_initializer_free": 1.0414652839174767,
+        "acquisition_s": 60.0,
+        "fetch_s_outside_profile": 32.094642228999874
+      }
+    },
+    "dense": {
+      "name": "dense",
+      "segments": [
+        {
+          "frames": 1800000,
+          "channels": 32,
+          "seconds": 60.0,
+          "units": 19,
+          "proposals": 5724,
+          "events": 5258,
+          "sha256": "7060b2ad0df3df5ddbf8f1221e1fff2cbc0abbfbe6591464ce8db65a8f516499",
+          "output_hash": "d90e7ac2c0b87c5828788e5e63b186eca6d8391821b9a61efc787a8be13640f3",
+          "updates": "shadow_only",
+          "profiles": 16,
+          "noise": "noise_model_inadequate"
+        }
+      ],
+      "timing": {
+        "wall_s": 85.00925303401891,
+        "stage_s": {
+          "input": 0.8538705880055204,
+          "filter": 7.410364558978472,
+          "whitening": 9.195058957935544,
+          "pca_isosplit": 0.7280547939881217,
+          "proposal": 6.374145387962926,
+          "refinement": 48.350471539015416,
+          "dictionary_and_alignment": 0.9596824420732446,
+          "burst_update": 0.4951193470042199,
+          "uncertainty": 0.15836892198421992,
+          "residual_sta_ccg": 10.21240207500523,
+          "output": 0.024684269999852404
+        },
+        "other_s": 0.2470301520661451,
+        "output_bytes": 2524787,
+        "max_rss_kib": 2347960,
+        "initializer_fraction": 0.09483535422665221,
+        "refinement_fraction": 0.56876716137791,
+        "speedup_if_initializer_free": 1.104771385702573,
+        "acquisition_s": 60.0,
+        "fetch_s_outside_profile": 22.037689680000767
+      }
+    }
+  },
+  "integrity": "GIN and Montague-04 eight-channel event hashes match independent qualification runs. Dense profile measured once. Times are not determinism assertions.",
+  "interpretation": "Initialization bucket = PCA/ISO-SPLIT + dictionary/alignment + proposals. Speedup counterfactual removes only that bucket; it assumes no inference, transfer, fallback or other cost changes. It is not a forecast of reduced refinement iterations."
+}
