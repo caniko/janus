@@ -1,9 +1,11 @@
 """Sparse fixed-bank proposals. Only the proposal stage restricts spatial support."""
 from dataclasses import dataclass,replace
 import numpy as np
+from scipy.signal import find_peaks
 
 from .refine import _components,refine
-from .transfer import matched_seeds
+from .transfer import integer_kernel,matched_seeds,projection
+from ..contracts import Event
 from ..objective import HISTORY
 
 
@@ -48,13 +50,56 @@ def local_candidates(block,atom,*,backend='reference'):
     return matched_seeds(local,[atom.unit],[atom.coefficients()],backend=backend)
 
 
-def dense_core(block,noise,atoms,start,stop,*,max_candidates=512,max_component=8,propose=local_candidates):
+def marginal_proposals(block,noise,atoms):
+    """Local Gaussian score for a direct, temporally white voltage model.
+
+    The proposal uses the marginal covariance, not a cropped precision.
+    For other coordinate maps and temporal models keep the empirical route.
+    """
+    if noise.phi.shape[1] or not np.array_equal(noise.coordinates,np.eye(len(block.channel_ids))):
+        return local_candidates
+    filters = {}
+    for atom in atoms:
+        ix = [block.channel_ids.index(k) for k in atom.unit.support_channel_ids]
+        wave = integer_kernel(atom.unit,atom.coefficients())
+        weight = np.linalg.solve(noise.covariance[np.ix_(ix,ix)],wave.T).T
+        norm = np.sqrt(np.sum(weight*wave))
+        filters[atom.unit.key] = ix,weight/norm,norm
+
+    def propose(window,atom):
+        u = atom.unit
+        ix,kernel,norm = filters[u.key]
+        y = window.raw[:,ix]*np.asarray(window.gain_uv)[ix]
+        y -= np.median(y,axis=0)
+        scores = projection(y,kernel,'reference')
+        # A constrained optimum can sit on the lower amplitude bound
+        # and still beat the null. Do not censor it before model selection.
+        peaks,_ = find_peaks(scores,height=7.,distance=3)
+        margin = len(kernel)//2+2+HISTORY
+        events = []
+        for peak in peaks:
+            if not margin<=peak<len(y)-margin:
+                continue
+            amp = float(np.clip(scores[peak]/norm,.25,4.))
+            if amp*norm*(scores[peak]-.5*amp*norm)<=12.:
+                continue
+            t = window.start+int(peak)
+            events.append(Event(event_id=f'{window.clock.segment_id}:{t}:{u.unit_id}',unit_id=u.unit_id,
+                                template_version=u.template_version,segment_id=window.clock.segment_id,
+                                clock_id=window.clock.clock_id,sample_index=t,fractional_offset=0.,
+                                time_seconds=window.clock.seconds(t),amplitude_rel=amp,status='provisional'))
+        return events
+    return propose
+
+
+def dense_core(block,noise,atoms,start,stop,*,max_candidates=512,max_component=8,propose=None):
     """An explicit core plus bounded context. Evaluate every move on full precision.
 
     Memory: O(C*window + C² + component*knots*C + sum of compact factors).
     No unit-by-time cache. Reject over-budget components, never split them.
     """
-    if not block.start<=start<stop<=block.stop or not block.valid.all() or not 1<=max_component<=16:
+    if (block.operator_id!='measured_uv' or block.clock.rate_hz is None or not block.start<=start<stop<=block.stop
+            or not block.valid.all() or not 1<=max_component<=16):
         raise ValueError('complete contiguous bounded core required')
     bank = {a.unit.key:a for a in atoms}
     if len(bank)!=len(atoms) or len({len(a.temporal) for a in atoms})!=1:
@@ -65,6 +110,8 @@ def dense_core(block,noise,atoms,start,stop,*,max_candidates=512,max_component=8
     guard = tile+pad
     if ((block.start and start-block.start<guard) or (block.stop<block.clock.length and block.stop-stop<guard)):
         raise ValueError('insufficient halo')
+    if propose is None:
+        propose = marginal_proposals(block,noise,atoms)
     candidates = []
     # Estimate proposal center and scale on a fixed clock grid, not the
     # incidental duration of the last I/O window.
