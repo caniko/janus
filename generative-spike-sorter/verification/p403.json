@@ -1,0 +1,65 @@
+{
+  "oe": [
+    {
+      "gui": "0.5.4",
+      "spikeinterface": "0.106.0",
+      "intervals": {
+        "0": [
+          0,
+          8192,
+          "start"
+        ],
+        "1": [
+          8192,
+          16384,
+          "counter gap"
+        ],
+        "2": [
+          16384,
+          16390,
+          "counter reset"
+        ]
+      },
+      "sha256": "d78d0f6f2addfbdf52ceb5ae487a5350e2a8bacfdcbb107767189983fe5bb87f"
+    },
+    {
+      "gui": "0.6.7",
+      "spikeinterface": "0.106.0",
+      "intervals": {
+        "0": [
+          0,
+          8192,
+          "start"
+        ],
+        "1": [
+          8192,
+          16384,
+          "counter gap"
+        ],
+        "2": [
+          16384,
+          16390,
+          "counter reset"
+        ]
+      },
+      "sha256": "d78d0f6f2addfbdf52ceb5ae487a5350e2a8bacfdcbb107767189983fe5bb87f"
+    }
+  ],
+  "gin": {
+    "frames": 1395036,
+    "segments": 4,
+    "invalid": 0,
+    "reads": 44,
+    "sha256": "3717336d3f138c290adcd01fe7740fd25aad3131d90afefcace58fec7e8c2efc"
+  },
+  "replay": {
+    "command": "export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0; for i in 1 2; do .venv/bin/python tests/test_session_readers.py > runs/p403-$i.json; done; cmp runs/p403-{1,2}.json",
+    "gin_command": "export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0;  .venv/bin/python - <<'PY'\nimport json,hashlib\nfrom pathlib import Path\nfrom gensort.session_readers import SessionNCS\nh=hashlib.sha256();n=bad=reads=0\nwith SessionNCS(sorted(Path('data/gate_a/ncs').glob('*.ncs')),clock_id='gin',group_id='CSC',max_frames=32768) as r:\n for sid,c in r.clocks.items():\n  for a in range(0,c.length,32768):\n   x=r.read(sid,a,min(c.length,a+32768),r.channel_ids);n+=len(x.raw);bad+=int((~x.valid).sum());h.update(x.voltage().tobytes());reads+=1\n print(json.dumps(dict(frames=n,segments=len(r.clocks),invalid=bad,reads=reads,sha256=h.hexdigest())))\nPY",
+    "fresh_process_sha256": "8edffc622123bac7c4cddee3c4bc6723697c35dd0b2b93bb585a395fe1f6cfa0",
+    "sources": {
+      "src/gensort/session_readers.py": "a6e7d479ec8b6dbfc05d0244328fea663cf2b814fccfdefb7514dd896fbfe354",
+      "tests/fixtures/open_ephys.py": "9ebc8e73cddb22f5e95fc3c73643377fedfad9bb8918ffea723373940d54761a",
+      "tests/test_session_readers.py": "f2ef8541b60e5f15edf41105cc44a7e5f0ac33b9b51b4dd100a421db63d52aeb"
+    }
+  }
+}
