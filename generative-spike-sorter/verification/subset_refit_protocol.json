@@ -1,0 +1,87 @@
+{
+  "base": "66662010664147acfa1997a3951ac0f16ddb06932099ea4e54e9cc75af6162c5",
+  "version": "subset-refit-1",
+  "scope": "Fixed-bank synthetic development only. No unknown-template discovery, biological validation, training or production changes. Frozen before the fresh matrix. No threshold changes.",
+  "precedent": {
+    "verification/calibrated_transient.json": "7ea0fa0c682fbadf3ded445eb5ff9b3c0456c77ff6d420c02c8bbbef43a73b8a",
+    "verification/calibrated_transient_protocol.json": "e5035f5e2bb54d8a9857cda1413d56bbf4413f8a7c6a49eb51edf9d6e69c1c2d"
+  },
+  "source_sha256": {
+    "scripts/subset_refit.py": "46daf8da914e83271bb3669dc547c03a89d3ec81d0202202e7b7e8f5af2ddbe5",
+    "scripts/subset_controls.py": "b28a7616f8be67af1c4e54217925674d27c506ba70111e98221b6e4c803d5c22",
+    "scripts/calibrated_transient.py": "00cd1be336404a57c16206ad5ced1581096d98a8dfc93f2ff33e1b6989b96133",
+    "scripts/pickup_controls.py": "636ddd452af6953880c9c09a823e455287c379a6bbbfe86650b4802bcce1f5f4",
+    "scripts/shared_transient.py": "2524097fc5827ebefeef1bf766ccdbada0bd42a716a4c9c70cb5795fec83b5ae",
+    "scripts/transient_controls.py": "89aa76e457405730c27d39fb6d62446c69eb53fe61e9dae2dd89d1c81534e02f",
+    "scripts/candidate_trace.py": "00e28ef8cb8a7390f7aef2ea5a94f215f0acb20f95cdeda68891f1b03117abd1",
+    "scripts/proposal_union.py": "c2ef7c8728476f059b1bdfdc0dc9d5d02cf47ed865232869fc173afc7f625a40",
+    "scripts/union_controls.py": "530b7b24e03cbd63d96547cc78ae5aadaf02ec7e7949451c53b1287cd7356136",
+    "scripts/held_whitening.py": "ef2ad7a508b887f8b56b4081cf114578d5a3456fe4bc9eb29bcc3e8675dddc8d",
+    "scripts/independent_eval.py": "aed6557565b86c6c3e55e54eddedb9f156b2e5fc8dfb99604064cb40fbe78c01",
+    "src/gensort/evaluation.py": "8444755572f9bb14e8bf1df9d84ba41a5185a41fc97f6a25ff72f3c80c803694",
+    "src/gensort/contracts.py": "25d6276e73642bfc2d565347d0c94464665b821cce6523582e7730bdeeaf375d",
+    "src/gensort/model.py": "eee2e14e837359b1d948ae4613c2d079f058ff076bc58d75e9182a9999df7e66",
+    "src/gensort/objective.py": "7e06845c28f2f25f7a426bced5bac81c59ac1924b97a3aab58e2686ee9b0cf7c",
+    "src/gensort/inference/transfer.py": "88511e053c5958f5b455ea0889e3ff7940fad392b8590e4ff2bed5c45d3782e3",
+    "src/gensort/inference/refine.py": "4dc9461fb7ff10c3de559cf89bd24fecfb6c5ec4112e428a71f3a894a138ca8b",
+    "src/gensort/inference/quadratic.py": "7d957d5ce60d7e2a28c5af163a66669417556a8da9b5437a0f6ceaba4c07bea6"
+  },
+  "seeds": [
+    1423043,
+    1454057,
+    1485059,
+    1516103,
+    1547119
+  ],
+  "correlations": [
+    0.0,
+    0.5,
+    0.85
+  ],
+  "regimes": [
+    "flat",
+    "unequal"
+  ],
+  "cases": [
+    "noise",
+    "gap_0",
+    "gap_1",
+    "gap_3",
+    "gap_6",
+    "gap_12",
+    "gap_24",
+    "gap_90",
+    "weak_sync",
+    "common",
+    "ringing",
+    "dense",
+    "shared_spike_shape",
+    "sync_plus_common",
+    "weak_plus_ringing",
+    "sync_minus_shared",
+    "gain_skew",
+    "group_delay",
+    "off_support",
+    "off_support_inverted",
+    "drift_only",
+    "drift_with_pair"
+  ],
+  "design": "5 independent seeds x 3 correlations x 2 response regimes x 22 windows. Within each seed reuse background, pulses, gains and phases across conditions. Pilot normals reused across correlations, independent across regimes. Each held window has 2560 samples plus two acquired noise guard samples on each side for witness shifts only. Trim the same guards in all arms. No wrapped observations, masks or excluded trials. Separate 8192-sample noise calibration. Stage only calibration, covariance, drive, responses and voltage.",
+  "known_inputs": "Original oracle-assisted development bank on contacts 0 and 4 (31 coefficients, baseline 20 uV, width 1.30) and physical innovation covariance, unit diagonal with correlation only between those contacts. Zero AR4. Repeat all 12 prior case designs with fresh seeds, width 1.55 analytic injections, uniform +/-0.45 sample phase, independent 0.8-1.2 gains. Twelve occurrences per window, three pairs each for dense. No event labels in fit.",
+  "controls": "Repeat the 20 preceding designs with fresh seeds. Flat replicates the preceding model. Apply the regime-specific transfer to nuisance only on 0 and 4, never to the neural pulses. In unequal, one active contact has gain uniform 0.65 to 0.90 with +1 sample delay and the other 1.10 to 1.35 with -1 delay; swap each seed. Witness contacts remain at gain one and zero relative delay. Both regimes include quartet gain skew, one-sample group lag, inverted cancellation, off-support pickup and mixtures. Add held-only departures drift_only and drift_with_pair: damped oscillation with gain factors (0.8,1.2) and lag changes (+1,-1) beyond calibration on contacts (0,4), without and with synchronous pairs. All enter the same criterion.",
+  "calibration": "Separate pilot drive: eight alternating signed Gaussian pulses, width 3 samples, support +/-12, norm 6 uV, independent unit-variance measurement noise with known contemporaneous covariance. Dimensionless transfer gain in [0.25,2] and delay in {-2,-1,0,1,2} samples relative to the synchronized quartet references. Positive delay is later. The same pilot estimate is frozen for every held window of a session. No held voltage or labels enter calibration.",
+  "uncertainty": "Project each noisy pilot response onto the orthonormal span of the five shifted drives. Invert squared residual <= chi-square(5) 97.5th percentile for each active contact. Bonferroni joint nominal coverage >=95% for the two true responses under stable, known unit Gaussian noise; no such claim under drift or for event probabilities. Per lag intersect the resulting gain interval with the declared bounds. Choose constrained minimum projected RSS, ties by absolute then signed delay. An empty set abstains on every union seed. Record realized pilot coverage descriptively, not as independent binomial trials.",
+  "model": "Two arbitrary synchronous quartet nuisance voltages, one per three non-template witness contacts with known unit response. Subtract the estimated gain times their shifted mean from each active contact. For the zero-AR bank with independent disjoint witnesses, the sufficient residual contrast has covariance V = C_active + diag(g_i^2/3). This profiles the witness waveforms under both the null and spike hypotheses. Off-template physiological voltage, unknown reference gains and temporal noise invalidate the assumptions.",
+  "arms": {
+    "joint": "Frozen raw joint proposals and refinement. Comparator for the original rule.",
+    "equal": "Previous raw bounded union with equal-loading whole-probe shared-transient refinement.",
+    "point": "Raw union unchanged. Quartet-specific point transfer and propagated witness noise in refinement.",
+    "stable": "Frozen whole-overlap abstention comparator. Screen point events over the entire pilot set. If any single-event deletion is not strictly worse for any supported response, label its whole overlapping support unresolved. No redetection, replacement event or refit after abstention.",
+    "subset": "Primary. Keep all stable events. On a vetoed chain, refit only events that individually passed the strict pilot screen, then reapply the screen before accepting any additions. No redetection."
+  },
+  "screen": "Hold the other fitted parameters fixed. For an event s on i, let b_k=<s,x_k-S_k> + I[k=i]||s||^2/2 with uncorrected x, fitted spikes S. Let u_k=<s,w_k delayed by d_k>, v_k=1+g_k^2/3. The determinant-scaled gain over deletion is v_j(b_i-g_i u_i-12v_i) - rho(b_j-g_j u_j) +12 rho^2. Minimize over every lag pair: concave in g_i so check both endpoints, then quadratic in g_j so check endpoints and any interior minimum. Nonpositive minimum vetoes its entire chain of overlapping 35-frame supports. This is a local sign check, not simultaneous subset optimization, a posterior, or a proof of uniqueness.",
+  "subset": "Form connected chains of overlapping 35-frame point waveforms (integer center gaps <=34). Skip chains with no positive margin, more than eight events, or another chain within 38 samples: both fits can move up to one sample from the original seed so two refits can close a gap by at most four. All skipped vetoed events remain unresolved. Empty pilot sets abstain on every union seed. Nonpositive original margins never reenter. Map each eligible point event to its unique same-unit raw union seed within one sample (seeds spaced >=3). Use the original seed time, amplitude, pilot point estimate, covariance, penalty, optimizer and subset budget on the reduced chain. Exactly one refit. Recompute single-deletion margins across the full pilot sets on that fit. Withhold an entire remaining overlapping component if any new margin is nonpositive. Record original unresolved rows for all withheld events. No reintroduction of discarded neighbors, change to previously retained rows or transfer of unresolved rows to accepted counts.",
+  "limits": "Unchanged training-only MAD scores, 7 sigma, 0.25 norm floor, 3-sample peak spacing, 0.8 shifted correlation suppression. Preserve joint seeds; deduplicate same unit/version within two samples and add at most two marginal seeds per component without crossing eight. Refinement: event penalty 12, relative gain [0.25,4], time +/-1 sample, 4 hypotheses plus sparse extensions, 16 iterations, quadratic with existing fallback. No retuning.",
+  "scoring": "Require byte-identical fresh CPU float64 forecasts before separate scoring. Fixed unit ID and one-to-one matching within 3 samples (0.2 ms) including fractional time. Independent earliest-feasible count check and Hungarian count sensitivity. Pool per case and correlation over all five seeds. Every event in a no-spike window is false. No relabeling or dropping controls. Unresolved rows are not detections; reference events still count as missed. Compare per (response regime, correlation, case), not by an aggregate score. Retain all incompletely searched components and failures.",
+  "criterion": "Require strictly higher pooled refined F1 vs joint on gap_0 at 0.85 in BOTH regimes and no extra FP or FN vs joint in ANY of the 132 strata. Retain the same vetoes, including drift and cancellation. Also test whether subset reduces total misses without any FP or FN increase vs stable in any stratum. Report both comparisons and every failure separately. No replacement arm or tuning. Passing both permits further development only, not production or P6."
+}
