@@ -1,0 +1,465 @@
+{
+  "base": "f3a40f05ef806b651409e48f087974ede4656b2a22bb4f1419c1746a3e56f258",
+  "environment": "Linux x86_64 CPython 3.12.13, CPU float64 deterministic, one thread, numpy 2.3.5 scipy 1.17.0 torch 2.15.0+cpu isosplit5 0.2.3. Per-replay MemoryMax 5 GiB, swap disabled. No network.",
+  "source_sha256": {
+    "scripts/probe_competition.py": "6f17db9d402fee06ee96beaefea3adee91f19e2e601632a6c873359d72a7c1b5",
+    "scripts/probe_links.py": "6e8088d1e6dd8571644013cd1958be6f5460bb031b61ab8d0d6e97a21e1ce52d",
+    "src/gensort/inference/wideband.py": "a11949fcf8bde4235957f83da2e012894fae6bf6f82ef21146565168dfcda9e3",
+    "src/gensort/inference/transfer.py": "88511e053c5958f5b455ea0889e3ff7940fad392b8590e4ff2bed5c45d3782e3",
+    "scripts/candidate_trace.py": "00e28ef8cb8a7390f7aef2ea5a94f215f0acb20f95cdeda68891f1b03117abd1",
+    "scripts/long_mixing.py": "8bc51dbac29e96ec983a6e075bd111d07346b313f801ede6166f9e82c02c8470",
+    "scripts/train_mixing.py": "45f43ef11aa8dc7139d5dfa84d3977192fc363b0676166ecbe7bab23a4bbbeb5",
+    "src/gensort/inference/__init__.py": "bd390bc3925fd0210d7bd3d885cdf9b27d4cd8aa74b1f53694f802c3b49b62be",
+    "src/gensort/inference/explicit.py": "be8135c3a7a2869acf1c01b909f4760370a757e6914a77e78eed0a3325fa0096",
+    "src/gensort/inference/proposal_bank.py": "194611c908dfb152bd96511a48cff75d555483b554e3705c0cfb1af9d305a090",
+    "src/gensort/inference/refine.py": "4dc9461fb7ff10c3de559cf89bd24fecfb6c5ec4112e428a71f3a894a138ca8b",
+    "src/gensort/inference/quadratic.py": "7d957d5ce60d7e2a28c5af163a66669417556a8da9b5437a0f6ceaba4c07bea6",
+    "src/gensort/objective.py": "7e06845c28f2f25f7a426bced5bac81c59ac1924b97a3aab58e2686ee9b0cf7c",
+    "src/gensort/model.py": "eee2e14e837359b1d948ae4613c2d079f058ff076bc58d75e9182a9999df7e66"
+  },
+  "inputs": {
+    "prior_receipts": {
+      "paired_range_protocol": "b8af429feca07e06a85900e23d46d93b04675c74b4211784791c5ff1d0685026",
+      "paired_range_seals": "a0da2ab1bdb5508fc5b6b9c0e74209c0fd06dc6c212d5a872c0919c7a3695fea",
+      "long_mixing": "822b9a67133568a009f8bed51e8ab8f7ddfa6c4f17b92481f32efe4b89c38d22"
+    },
+    "files": {
+      "m14": {
+        "acquisition_raw": "2f82a07f75b683a31ca69cd638400154d2217f6e3fc988c63949b22229520775",
+        "range-1": "b3abbd7dbe6f441c2d96ccea6f5f99016056158d404ccca3e38087d1b9558064",
+        "long-3": "ae096d6cb5411752d3b94c73f7b17575e852f1af8a4a429ceb56358090c3af47"
+      },
+      "m113": {
+        "acquisition_raw": "c9cdae315e1ac909c0abc6c05c9c5f86f9ddf97909dd680d972b92f946316687",
+        "range-1": "4e0772d7868a960bf325b2b7f6e27abcf51ded9ac824fa316cdbe81fdf3d5ed4",
+        "long-3": "9301f38330ca99f38c6db5fd73e36add7c672235fc9dad37c8fd19a118ec1b12"
+      }
+    }
+  },
+  "protocol": {
+    "scope": "Mechanism audit of existing development predictions, not paired accuracy, teacher admission, or a proposed topology change. No new voltage, labels, NWB reads or training. Only the scoring job uses the old mapped IDs to mark rows after replay.",
+    "data": "First 900000 frames from each previously exposed DANDI 000618 PAIRED_ENGLISH session. Ordered 32-channel int16 at 30 kHz, header conversion 1 V/count, actual gain unverified. Same 300-6000 Hz zero-phase filtering, /2 polyphase resampling, trim 150 samples per edge. Logical quartets are not verified physical tetrodes.",
+    "anchor": "Both archived arms, no per-recording selection. Replay the full 30 s using the same P1 and AR4 fits. Require exact full-probe seed timestamps and unit assignments. Compare all 41 trains with >=20 complete original events per half and verify full-window transported timestamps. Other trains remain in the full solver. Independent confirmation is not possible on this transductive window.",
+    "path": {
+      "cross": "Use each opposite 15 s half median template on four channels, as in the previous correspondence test. All banks share the same 30 s center, calibration and exposed anchors.",
+      "transport": "Pool both halves for the median template, retaining the seam exclusions.",
+      "original": "Restore the original discovery waveform restricted to the same four contacts. Keep its parent gain convention. Same eligible bank and local calibration.",
+      "complete": "Restore other original competitors in this quartet, keeping the local calibration.",
+      "marginal": "Use the 4-channel marginal of the original full noise fit. This changes background exclusion, estimation and robust weighting.",
+      "joint_core": "Use the complete joint AR innovation metric on 32 contacts, keeping the template zero outside its quartet. Suppress only within origin. This changes score normalization and MAD as well as projection.",
+      "within": "Restore the original extended support (overlap only). Still suppress only within origin.",
+      "matched": "Allow cross-origin duplicate suppression on the very same scored peaks. Require equality with sealed full-probe proposals.",
+      "retained": "Remove the original joint refinement rejections. Compare at the original seed centers.",
+      "final": "Apply archived fractional timing. A minimum 3-sample same-unit seed spacing and <=1 sample displacement ensure unique lineage."
+    },
+    "measurement": "Exclusive one-to-one timestamps per arm and train within 3 samples (0.2 ms); no alignment search or crossing the 15 s seam. Stage rows: [event count, matches to archived final, matches to final circularly delayed by 100 ms within the filtered recording, matches to preceding step or null]. Micro Jaccard uses summed matches / summed union. A shifted control is not a calibrated null. Changes are conditional on this restoration order, not additive causal effects.",
+    "attribution": "no_seed counts proposals left unmatched in a maximum matching to full-probe seeds before refinement. paired counts the rest. Rejected pair bounds: paired minus maximum pairing to retained centers, through maximum pairing to rejected centers. Integer seed fates are distinct from final fractional-time matches.",
+    "intervention": "Group the original matched seeds at <=44 sample links. Within each recording and arm, select up to 96 complete mixed-quartet components of size <=8 by ascending SHA-256 of joined seed IDs, before checking their fates. Replay joint and origin-only on identical 32-channel voltage, templates and noise. Keep the 12 penalty, four nominal hypotheses, sparse extensions, 16 iterations and quadratic backend. Require exact joint selection and fractional positions. Removing other origins can change connectivity and search truncation. No re-matching or threshold adjustment.",
+    "transitions": "First label: original joint result. Second: removal of other origin candidates. Counts cover every seed of sampled components, not just banked trains. Larger chains excluded; do not extrapolate flip rates. Missing counters mean zero.",
+    "limitations": "Coincidence and restored agreement with previous predictions do not identify neurons or improve biological precision. Results are not a fresh paired evaluation. No confidence probabilities. No inference-time speed claims."
+  },
+  "commands": {
+    "baseline_and_final": "set -eo pipefail; export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONHASHSEED=0 PYTHONPATH=runs/sorrel-051; python3 scripts/task.py test 2>&1 | tail -7; python3 scripts/task.py check | jq -ce 'select(.status==\"pass\" and .import_boundaries.errors==[])|[.status,.import_boundaries.errors]'; python3 scripts/task_readiness.py | jq -c \"[.ready_tasks,.gates]\"; git diff --check; git diff --cached --check",
+    "controls": "set -e; export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONHASHSEED=0 PYTHONPATH=scripts:tests; .venv/bin/python - <<'PY'\nfrom dataclasses import replace\nfrom test_refine import example\nfrom gensort.model import fit_coefficients\nfrom gensort.objective import Noise\nfrom gensort.inference.transfer import _score_proposals, _select_seeds\nfrom gensort.inference.refine import refine\nfrom probe_competition import within, intervention, decisions\nfrom probe_links import measure, STEPS, compare\nfrom collections import Counter\nimport numpy as np\nimport torch\ntorch.use_deterministic_algorithms(True); torch.set_num_threads(1)\nfor case in ('same','distinct','correlated','null'):\n b,_,us,cs,_=example(np.zeros((160,2)))\n noise=Noise(np.eye(2),np.zeros((2,4)),np.eye(2))\n us=[replace(u,unit_id=f's:{i}:0') for i,u in enumerate(us)]\n if case!='null': b.raw[85,0]=20.\n if case=='same': cs[1]=cs[0]\n if case=='distinct': b.raw[85,1]=20.\n if case=='correlated': cs[1]=.6*cs[0]+.8*cs[1]\n p=_score_proposals(b,us,cs,7.,'reference',noise,None)\n local=within(b,p); seeds=_select_seeds(b,p)\n assert len(local)==(0 if case=='null' else 2)\n assert len(seeds)=={'same':1,'distinct':2,'correlated':2,'null':0}[case]\n fit=refine(b,noise,us,cs,seeds,hypotheses=4,iterations=16,backend='quadratic',sparse=True)\n kept={(e.unit_id,85):e.sample_index+e.fractional_offset for e in fit.events}\n z=intervention(b,noise,us,cs,seeds,kept); delta=sum(z['transitions'].values(),Counter());print(case,len(local),len(seeds),len(kept),dict(delta))\n assert delta=={'same':{},'null':{},'distinct':{'keep_keep':2},'correlated':{'keep_keep':1,'drop_keep':1}}[case]\nassert compare([0],[3])==1 and compare([0],[3.00001])==0 and compare([224999],[225000])==0\npaths={k:[] for k in STEPS}; paths.update(cross=[100,140],matched=[99,102],retained=[99],final=[100])\nassert measure(paths,[102])['attribution']['cross']==dict(no_seed=1,paired=1,rejected_min=0,rejected_max=1)\nassert decisions(dict(matched={'a':[10,13,16]},rejected={'a':[13]},final={'a':[11,15]}))=={('a',10):11,('a',16):15}\nfor centers,final in [([10,12],[10,12]),([10],[11.01])]:\n try: decisions(dict(matched={'a':centers},rejected={},final={'a':final}))\n except ValueError: pass\n else: raise AssertionError('accepted non-unique or out-of-bounds lineage')\nprint('PASS: ambiguous pair bounds, 0.2 ms tolerance, split boundary and seed lineage')\nPY",
+    "independent_verification": "set -e; export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONHASHSEED=0; .venv/bin/python - <<'PY'\nimport json, hashlib, itertools\nfrom pathlib import Path\nimport numpy as np\nfrom scipy.sparse import csr_matrix\nfrom scipy.sparse.csgraph import maximum_bipartite_matching\n\ndef hits(a,b):\n    if not len(a) or not len(b): return 0\n    x,y=np.array(a),np.array(b)\n    i,j=[],[]\n    for r,(l,h) in enumerate(zip(y.searchsorted(x-3),y.searchsorted(x+3,side='right'))):\n        for c in range(l,h):\n            if (x[r]<225000)==(y[c]<225000): i.append(r); j.append(c)\n    graph=csr_matrix((np.ones(len(i)),(i,j)),shape=(len(x),len(y)))\n    return int(np.count_nonzero(maximum_bipartite_matching(graph,perm_type='column')>=0))\nn,trains=0,0\nfor k in ('m14','m113'):\n    full=json.loads(Path(f'runs/{k}-range-1.json').read_text())['trace']\n    anchors=json.loads(Path(f'runs/{k}-long-3.json').read_text())['groups']\n    forecast=Path(f'runs/{k}-competition-1.json').read_bytes()\n    assert forecast==Path(f'runs/{k}-competition-2.json').read_bytes()\n    report=json.loads(Path(f'runs/{k}-competition-links.json').read_text())\n    assert hashlib.sha256(forecast).hexdigest()==report['sha256']\n    for arm,run in report['arms'].items():\n        v=json.loads(forecast)[arm]['series'];st=full[arm]['stages']\n        assert set(run['trains'])|set(run['excluded'])==set(st['final'])\n        for uid,row in run['trains'].items():\n            trains+=1\n            qs=anchors[int(uid.split(':')[1])][arm][uid]['times']\n            candidates=dict(cross=[t for i in [2,1] for t in qs[i][0] if (i==2)==(t<225000)],transport=qs[0][0])\n            for s in ('original','complete','marginal','joint_core','within'): candidates[s]=v[s].get(uid,[])\n            rejected=st['rejected'].get(uid,[]);final=st['final'][uid];matched=st['matched'][uid]\n            retained=sorted(set(matched)-set(rejected));assert len(retained)==len(final)\n            candidates.update(matched=matched,retained=retained,final=final)\n            prev=None\n            for s,ts in candidates.items():\n                assert row['stages'][s]==[len(ts),hits(ts,final),hits(ts,sorted(150+(t+1350)%449700 for t in final)),None if prev is None else hits(ts,prev)]\n                prev=ts;n+=1\n            for s,attr in row['attribution'].items():\n                q=candidates[s];m=hits(q,matched)\n                assert attr==dict(no_seed=len(q)-m,paired=m,rejected_min=m-hits(q,retained),rejected_max=hits(q,rejected))\nprint('Verified by independent bipartite matching:',trains,'trains,',n,'stage rows and',trains*2,'fate bounds')\nPY",
+    "replay": {"m14": ["set -eC; systemd-run --user -q --pipe --wait --collect --same-dir -p MemoryMax=5G -p MemorySwapMax=0 --setenv=OMP_NUM_THREADS=1 --setenv=MKL_NUM_THREADS=1 --setenv=OPENBLAS_NUM_THREADS=1 --setenv=PYTHONHASHSEED=0 \"$PWD/.venv/bin/python\" scripts/probe_competition.py m14 </dev/null >runs/m14-competition-1.json; sha256sum runs/m14-competition-1.json", "set -eC; systemd-run --user -q --pipe --wait --collect --same-dir -p MemoryMax=5G -p MemorySwapMax=0 --setenv=OMP_NUM_THREADS=1 --setenv=MKL_NUM_THREADS=1 --setenv=OPENBLAS_NUM_THREADS=1 --setenv=PYTHONHASHSEED=0 \"$PWD/.venv/bin/python\" scripts/probe_competition.py m14 </dev/null >runs/m14-competition-2.json; sha256sum runs/m14-competition-2.json; systemd-run --user -q --pipe --wait --collect --same-dir -p MemoryMax=5G -p MemorySwapMax=0 --setenv=OMP_NUM_THREADS=1 --setenv=MKL_NUM_THREADS=1 --setenv=OPENBLAS_NUM_THREADS=1 --setenv=PYTHONHASHSEED=0 \"$PWD/.venv/bin/python\" scripts/probe_links.py m14 runs/m14-competition-1.json runs/m14-competition-2.json </dev/null >runs/m14-competition-links.json; sha256sum runs/m14-competition-links.json"], "m113": ["set -eC; systemd-run --user -q --pipe --wait --collect --same-dir -p MemoryMax=5G -p MemorySwapMax=0 --setenv=OMP_NUM_THREADS=1 --setenv=MKL_NUM_THREADS=1 --setenv=OPENBLAS_NUM_THREADS=1 --setenv=PYTHONHASHSEED=0 \"$PWD/.venv/bin/python\" scripts/probe_competition.py m113 </dev/null >runs/m113-competition-1.json; sha256sum runs/m113-competition-1.json", "set -eC; systemd-run --user -q --pipe --wait --collect --same-dir -p MemoryMax=5G -p MemorySwapMax=0 --setenv=OMP_NUM_THREADS=1 --setenv=MKL_NUM_THREADS=1 --setenv=OPENBLAS_NUM_THREADS=1 --setenv=PYTHONHASHSEED=0 \"$PWD/.venv/bin/python\" scripts/probe_competition.py m113 </dev/null >runs/m113-competition-2.json; sha256sum runs/m113-competition-2.json; systemd-run --user -q --pipe --wait --collect --same-dir -p MemoryMax=5G -p MemorySwapMax=0 --setenv=OMP_NUM_THREADS=1 --setenv=MKL_NUM_THREADS=1 --setenv=OPENBLAS_NUM_THREADS=1 --setenv=PYTHONHASHSEED=0 \"$PWD/.venv/bin/python\" scripts/probe_links.py m113 runs/m113-competition-1.json runs/m113-competition-2.json </dev/null >runs/m113-competition-links.json; sha256sum runs/m113-competition-links.json"]}
+  },
+  "replay_sha256": {
+    "m14": {
+      "forecasts": ["46b43be4028cda9549e71ef7db4c35ea0091f3721ba36927706264450842dd57", "46b43be4028cda9549e71ef7db4c35ea0091f3721ba36927706264450842dd57"],
+      "report": "1cf7dc2a2022463f609e53d1c41b069604f2199d425fa09d6881fee9d2fe23ec"
+    },
+    "m113": {
+      "forecasts": ["b42f1a98255aeee149c9725df7dea6ca65080428813eca9c2d2c35a07e7b2c25", "b42f1a98255aeee149c9725df7dea6ca65080428813eca9c2d2c35a07e7b2c25"],
+      "report": "393663e97afc34f241b109154995aa3a13fa468afc6fcb1c9007d003fa066ac8"
+    }
+  },
+  "checks": ["Shared physical pulse: two separate seeds, one joint. Simultaneous orthogonal pulses: both retained. Correlated competing template: dropped jointly, retained alone. Silence: no seeds.", "Tolerance, half boundary, ambiguous attribution and motion bound checks passed. Independent sparse bipartite solver agreed on 410 stage rows and 82 fate bounds."],
+  "findings": ["Reproduced 34183/34183 full-probe seeds; 41/62 arm-trains met the original transport support rule. Of 32357 opposite-half proposals, 13726 had no one-to-one partner before refinement. Of the 18631 paired, 8932-8950 paired to rejected seeds.", "For the two mapped innovation trains, 340/397 m14 and 90/148 m113 proposals were unmatched at the seed stage. Restoring joint scoring with a fixed core changed same-train Jaccard to the archived final from 0.069 to 0.966 and from 0.183 to 1.000, respectively. Neither needed cross-origin duplicate suppression to reproduce its seed set.", "For m14 overlap, the extended template yielded 2657 proposals before cross-origin suppression, 1058 after, then 371 retained. Of 1002 opposite-half proposals, 437 lacked a match and 468 paired to rejected seeds. For m113 overlap 133/168 lacked a match, only two paired to rejected seeds.", "In 368 sampled mixed neighborhoods, dropping other origins changed 382/1488 seed fates: 339 became retained, 43 became rejected. Of 339 newly retained, 334 were in overlap. Removing competitors is not a fix: it may retain duplicate explanations.", "P6 NO-GO. Next test full-domain transport with the original joint whitening and competing bank frozen on the first window. Compare against marginal whitening on the later voltage without exposing any new reference times. Do not split units based on this audit."],
+  "summary": {
+    "pooled": {
+      "n": 41,
+      "stages": {"cross": [32357, 9688, 260, null], "transport": [34489, 10120, 273, 30799], "original": [34109, 9648, 267, 28986], "complete": [33853, 9621, 266, 33853], "marginal": [32868, 9516, 267, 31915], "joint_core": [25950, 11295, 223, 20093], "within": [38816, 14118, 281, 24847], "matched": [31319, 14118, 243, 31319], "retained": [14118, 14118, 139, 14118], "final": [14118, 14118, 139, 14118]},
+      "to_final": {"cross": 0.26335, "transport": 0.26295, "original": 0.25008, "complete": 0.25087, "marginal": 0.25396, "joint_core": 0.39256, "within": 0.36372, "matched": 0.45078, "retained": 1.0, "final": 1.0},
+      "adjacent": {
+        "cross": null,
+        "transport": 0.85441,
+        "original": 0.73175,
+        "complete": 0.99249,
+        "marginal": 0.91694,
+        "joint_core": 0.51886,
+        "within": 0.62244,
+        "matched": 0.80686,
+        "retained": 0.45078,
+        "final": 1.0
+      },
+      "attribution": {
+        "cross": {"no_seed": 13726, "paired": 18631, "rejected_max": 8950, "rejected_min": 8932},
+        "transport": {"no_seed": 15332, "paired": 19157, "rejected_max": 9043, "rejected_min": 9023}
+      }
+    },
+    "arms": {
+      "m14": {
+        "innovation": {
+          "n": 15,
+          "stages": {"cross": [14248, 5779, 150, null], "transport": [15538, 5932, 160, 13677], "original": [14551, 5272, 155, 12000], "complete": [14551, 5272, 155, 14551], "marginal": [14842, 5217, 155, 14232], "joint_core": [10951, 6991, 126, 7586], "within": [10951, 6991, 126, 10951], "matched": [10951, 6991, 126, 10951], "retained": [6991, 6991, 89, 6991], "final": [6991, 6991, 90, 6991]},
+          "to_final": {"cross": 0.3738, "transport": 0.35741, "original": 0.32403, "complete": 0.32403, "marginal": 0.31397, "joint_core": 0.63839, "within": 0.63839, "matched": 0.63839, "retained": 1.0, "final": 1.0},
+          "adjacent": {
+            "cross": null,
+            "transport": 0.84903,
+            "original": 0.66339,
+            "complete": 1.0,
+            "marginal": 0.93872,
+            "joint_core": 0.41665,
+            "within": 1.0,
+            "matched": 1.0,
+            "retained": 0.63839,
+            "final": 1.0
+          },
+          "attribution": {
+            "cross": {"no_seed": 6139, "paired": 8109, "rejected_max": 2331, "rejected_min": 2321},
+            "transport": {"no_seed": 7093, "paired": 8445, "rejected_max": 2515, "rejected_min": 2502}
+          }
+        },
+        "overlap": {
+          "n": 16,
+          "stages": {"cross": [16327, 3402, 96, null], "transport": [16692, 3498, 97, 15459], "original": [17131, 3638, 93, 15208], "complete": [16875, 3611, 92, 16875], "marginal": [15709, 3581, 94, 15450], "joint_core": [13628, 3422, 82, 11546], "within": [23271, 4967, 129, 12589], "matched": [16621, 4967, 93, 16621], "retained": [4967, 4967, 35, 4967], "final": [4967, 4967, 35, 4967]},
+          "to_final": {"cross": 0.19014, "transport": 0.19261, "original": 0.19707, "complete": 0.19807, "marginal": 0.20948, "joint_core": 0.22553, "within": 0.21344, "matched": 0.29884, "retained": 1.0, "final": 1.0},
+          "adjacent": {
+            "cross": null,
+            "transport": 0.88035,
+            "original": 0.81698,
+            "complete": 0.98506,
+            "marginal": 0.90172,
+            "joint_core": 0.64898,
+            "within": 0.51785,
+            "matched": 0.71424,
+            "retained": 0.29884,
+            "final": 1.0
+          },
+          "attribution": {
+            "cross": {"no_seed": 6510, "paired": 9817, "rejected_max": 6421, "rejected_min": 6413},
+            "transport": {"no_seed": 6915, "paired": 9777, "rejected_max": 6284, "rejected_min": 6277}
+          }
+        }
+      },
+      "m113": {
+        "innovation": {
+          "n": 2,
+          "stages": {"cross": [438, 174, 4, null], "transport": [580, 234, 4, 406], "original": [632, 193, 6, 440], "complete": [632, 193, 6, 632], "marginal": [673, 191, 6, 613], "joint_core": [336, 336, 5, 191], "within": [336, 336, 5, 336], "matched": [336, 336, 5, 336], "retained": [336, 336, 5, 336], "final": [336, 336, 5, 336]},
+          "to_final": {"cross": 0.29, "transport": 0.34311, "original": 0.24903, "complete": 0.24903, "marginal": 0.2335, "joint_core": 1.0, "within": 1.0, "matched": 1.0, "retained": 1.0, "final": 1.0},
+          "adjacent": {
+            "cross": null,
+            "transport": 0.6634,
+            "original": 0.56995,
+            "complete": 1.0,
+            "marginal": 0.88584,
+            "joint_core": 0.2335,
+            "within": 1.0,
+            "matched": 1.0,
+            "retained": 1.0,
+            "final": 1.0
+          },
+          "attribution": {
+            "cross": {"no_seed": 264, "paired": 174, "rejected_min": 0, "rejected_max": 0},
+            "transport": {"no_seed": 346, "paired": 234, "rejected_min": 0, "rejected_max": 0}
+          }
+        },
+        "overlap": {
+          "n": 8,
+          "stages": {"cross": [1344, 333, 10, null], "transport": [1679, 456, 12, 1257], "original": [1795, 545, 13, 1338], "complete": [1795, 545, 13, 1795], "marginal": [1644, 527, 12, 1620], "joint_core": [1035, 546, 10, 770], "within": [4258, 1824, 21, 971], "matched": [3411, 1824, 19, 3411], "retained": [1824, 1824, 10, 1824], "final": [1824, 1824, 9, 1824]},
+          "to_final": {"cross": 0.11746, "transport": 0.14966, "original": 0.17729, "complete": 0.17729, "marginal": 0.17919, "joint_core": 0.23606, "within": 0.42837, "matched": 0.53474, "retained": 1.0, "final": 1.0},
+          "adjacent": {
+            "cross": null,
+            "transport": 0.71178,
+            "original": 0.6264,
+            "complete": 1.0,
+            "marginal": 0.8906,
+            "joint_core": 0.40335,
+            "within": 0.22466,
+            "matched": 0.80108,
+            "retained": 0.53474,
+            "final": 1.0
+          },
+          "attribution": {
+            "cross": {"no_seed": 813, "paired": 531, "rejected_max": 198, "rejected_min": 198},
+            "transport": {"no_seed": 978, "paired": 701, "rejected_max": 244, "rejected_min": 244}
+          }
+        }
+      }
+    },
+    "mapped_only": {
+      "m14": {
+        "innovation": {
+          "uid": "m14:2:0",
+          "n": 1,
+          "stages": {"cross": [397, 55, 0, null], "transport": [564, 100, 4, 338], "original": [579, 58, 4, 336], "complete": [579, 58, 4, 579], "marginal": [612, 56, 5, 547], "joint_core": [264, 255, 1, 57], "within": [264, 255, 1, 264], "matched": [264, 255, 1, 264], "retained": [255, 255, 1, 255], "final": [255, 255, 1, 255]},
+          "to_final": {"cross": 0.09213, "transport": 0.13908, "original": 0.07474, "complete": 0.07474, "marginal": 0.06905, "joint_core": 0.96591, "within": 0.96591, "matched": 0.96591, "retained": 1.0, "final": 1.0},
+          "adjacent": {
+            "cross": null,
+            "transport": 0.54254,
+            "original": 0.41636,
+            "complete": 1.0,
+            "marginal": 0.84938,
+            "joint_core": 0.0696,
+            "within": 1.0,
+            "matched": 1.0,
+            "retained": 0.96591,
+            "final": 1.0
+          },
+          "attribution": {
+            "cross": {"no_seed": 340, "paired": 57, "rejected_max": 2, "rejected_min": 2},
+            "transport": {"no_seed": 462, "paired": 102, "rejected_max": 2, "rejected_min": 2}
+          }
+        },
+        "overlap": {
+          "uid": "m14:2:1",
+          "n": 1,
+          "stages": {"cross": [1002, 97, 5, null], "transport": [1046, 110, 5, 978], "original": [796, 148, 1, 730], "complete": [796, 148, 1, 796], "marginal": [716, 140, 1, 706], "joint_core": [602, 96, 1, 461], "within": [2657, 371, 14, 577], "matched": [1058, 371, 6, 1058], "retained": [371, 371, 5, 371], "final": [371, 371, 4, 371]},
+          "to_final": {"cross": 0.07602, "transport": 0.08416, "original": 0.14524, "complete": 0.14524, "marginal": 0.14784, "joint_core": 0.10946, "within": 0.13963, "matched": 0.35066, "retained": 1.0, "final": 1.0},
+          "adjacent": {
+            "cross": null,
+            "transport": 0.91402,
+            "original": 0.65647,
+            "complete": 1.0,
+            "marginal": 0.87593,
+            "joint_core": 0.53792,
+            "within": 0.21514,
+            "matched": 0.39819,
+            "retained": 0.35066,
+            "final": 1.0
+          },
+          "attribution": {
+            "cross": {"no_seed": 437, "paired": 565, "rejected_max": 468, "rejected_min": 468},
+            "transport": {"no_seed": 463, "paired": 583, "rejected_max": 473, "rejected_min": 473}
+          }
+        }
+      },
+      "m113": {
+        "innovation": {
+          "uid": "m113:1:0",
+          "n": 1,
+          "stages": {"cross": [148, 58, 2, null], "transport": [245, 82, 2, 147], "original": [267, 63, 2, 176], "complete": [267, 63, 2, 267], "marginal": [294, 64, 2, 263], "joint_core": [119, 119, 3, 64], "within": [119, 119, 3, 119], "matched": [119, 119, 3, 119], "retained": [119, 119, 3, 119], "final": [119, 119, 3, 119]},
+          "to_final": {"cross": 0.27751, "transport": 0.29078, "original": 0.19505, "complete": 0.19505, "marginal": 0.18338, "joint_core": 1.0, "within": 1.0, "matched": 1.0, "retained": 1.0, "final": 1.0},
+          "adjacent": {
+            "cross": null,
+            "transport": 0.59756,
+            "original": 0.52381,
+            "complete": 1.0,
+            "marginal": 0.88255,
+            "joint_core": 0.18338,
+            "within": 1.0,
+            "matched": 1.0,
+            "retained": 1.0,
+            "final": 1.0
+          },
+          "attribution": {
+            "cross": {"no_seed": 90, "paired": 58, "rejected_min": 0, "rejected_max": 0},
+            "transport": {"no_seed": 163, "paired": 82, "rejected_min": 0, "rejected_max": 0}
+          }
+        },
+        "overlap": {
+          "uid": "m113:1:1",
+          "n": 1,
+          "stages": {"cross": [168, 33, 2, null], "transport": [244, 60, 4, 154], "original": [238, 62, 3, 205], "complete": [238, 62, 3, 238], "marginal": [201, 58, 3, 197], "joint_core": [100, 93, 2, 54], "within": [243, 202, 2, 98], "matched": [243, 202, 2, 243], "retained": [202, 202, 1, 202], "final": [202, 202, 1, 202]},
+          "to_final": {"cross": 0.09792, "transport": 0.15544, "original": 0.16402, "complete": 0.16402, "marginal": 0.16812, "joint_core": 0.44498, "within": 0.83128, "matched": 0.83128, "retained": 1.0, "final": 1.0},
+          "adjacent": {
+            "cross": null,
+            "transport": 0.5969,
+            "original": 0.74007,
+            "complete": 1.0,
+            "marginal": 0.81405,
+            "joint_core": 0.21862,
+            "within": 0.4,
+            "matched": 1.0,
+            "retained": 0.83128,
+            "final": 1.0
+          },
+          "attribution": {
+            "cross": {"no_seed": 133, "paired": 35, "rejected_max": 2, "rejected_min": 2},
+            "transport": {"no_seed": 180, "paired": 64, "rejected_max": 4, "rejected_min": 4}
+          }
+        }
+      }
+    },
+    "transitions": {"drop_drop": 360, "keep_drop": 43, "keep_keep": 746, "drop_keep": 339},
+    "transitions_by_arm": {
+      "innovation": {"drop_drop": 184, "keep_drop": 41, "keep_keep": 470, "drop_keep": 5},
+      "overlap": {"drop_drop": 176, "drop_keep": 334, "keep_keep": 276, "keep_drop": 2}
+    }
+  },
+  "results": {
+    "m113": {
+      "arms": {
+        "innovation": {
+          "background_rows": 319220,
+          "excluded": ["m113:0:0", "m113:0:1", "m113:3:0", "m113:4:0", "m113:4:1", "m113:5:0", "m113:6:0", "m113:6:1", "m113:7:0", "m113:7:1"],
+          "intervention": {
+            "eligible": 80,
+            "population": {"large": 4, "mixed": 84},
+            "sample_sha256": "f101e48d4abc98ff11acd15e893b2f65fb08703e657f2950883ba3ea08c89ff8",
+            "sampled": 80,
+            "transitions": {
+              "m113:0:0": {"keep_drop": 1, "keep_keep": 10},
+              "m113:0:1": {"drop_drop": 1, "drop_keep": 2, "keep_keep": 10},
+              "m113:1:0": {"keep_keep": 50},
+              "m113:2:0": {"keep_keep": 53},
+              "m113:3:0": {"keep_keep": 1},
+              "m113:4:0": {"keep_keep": 1},
+              "m113:4:1": {"keep_keep": 1},
+              "m113:5:0": {"keep_keep": 10},
+              "m113:6:0": {"drop_drop": 2, "keep_drop": 1, "keep_keep": 27},
+              "m113:6:1": {"drop_drop": 6, "keep_keep": 9},
+              "m113:7:0": {"keep_drop": 1, "keep_keep": 14},
+              "m113:7:1": {"drop_drop": 4, "keep_drop": 1, "keep_keep": 5}
+            }
+          },
+          "matched": 586,
+          "previously_mapped": "m113:1:0",
+          "trains": {
+            "m113:1:0": {"attribution": {"cross": {"no_seed": 90, "paired": 58, "rejected_max": 0, "rejected_min": 0}, "transport": {"no_seed": 163, "paired": 82, "rejected_max": 0, "rejected_min": 0}}, "stages": {"complete": [267, 63, 2, 267], "cross": [148, 58, 2, null], "final": [119, 119, 3, 119], "joint_core": [119, 119, 3, 64], "marginal": [294, 64, 2, 263], "matched": [119, 119, 3, 119], "original": [267, 63, 2, 176], "retained": [119, 119, 3, 119], "transport": [245, 82, 2, 147], "within": [119, 119, 3, 119]}},
+            "m113:2:0": {"attribution": {"cross": {"no_seed": 174, "paired": 116, "rejected_max": 0, "rejected_min": 0}, "transport": {"no_seed": 183, "paired": 152, "rejected_max": 0, "rejected_min": 0}}, "stages": {"complete": [365, 130, 4, 365], "cross": [290, 116, 2, null], "final": [217, 217, 2, 217], "joint_core": [217, 217, 2, 127], "marginal": [379, 127, 4, 350], "matched": [217, 217, 2, 217], "original": [365, 130, 4, 264], "retained": [217, 217, 2, 217], "transport": [335, 152, 2, 259], "within": [217, 217, 2, 217]}}
+          }
+        },
+        "overlap": {
+          "background_rows": 273408,
+          "excluded": ["m113:0:0", "m113:1:3", "m113:4:0"],
+          "intervention": {
+            "eligible": 760,
+            "population": {"large": 32, "mixed": 792},
+            "sample_sha256": "e45f03a0f37252333097a50ab8545c70d6e8ac8c5f8208df5e805c808ac36fae",
+            "sampled": 96,
+            "transitions": {
+              "m113:0:0": {"drop_keep": 9, "keep_keep": 4},
+              "m113:1:0": {"drop_drop": 6, "drop_keep": 16, "keep_keep": 43},
+              "m113:1:1": {"drop_keep": 5, "keep_keep": 11},
+              "m113:1:2": {"drop_drop": 14, "drop_keep": 4, "keep_keep": 11},
+              "m113:1:3": {"drop_drop": 6, "keep_drop": 1, "keep_keep": 1},
+              "m113:2:0": {"drop_keep": 1, "keep_keep": 8},
+              "m113:2:1": {"drop_drop": 15, "drop_keep": 35, "keep_keep": 8},
+              "m113:2:2": {"drop_drop": 28, "drop_keep": 14, "keep_keep": 26},
+              "m113:3:0": {"drop_keep": 4, "keep_keep": 18},
+              "m113:3:1": {"drop_keep": 48, "keep_keep": 4},
+              "m113:4:0": {"drop_keep": 9, "keep_keep": 3}
+            }
+          },
+          "matched": 3693,
+          "previously_mapped": "m113:1:1",
+          "trains": {
+            "m113:1:0": {"attribution": {"cross": {"no_seed": 33, "paired": 125, "rejected_max": 46, "rejected_min": 46}, "transport": {"no_seed": 30, "paired": 146, "rejected_max": 53, "rejected_min": 53}}, "stages": {"complete": [153, 97, 2, 153], "cross": [158, 79, 2, null], "final": [368, 368, 2, 368], "joint_core": [129, 80, 2, 102], "marginal": [147, 94, 2, 145], "matched": [594, 368, 5, 594], "original": [153, 97, 2, 126], "retained": [368, 368, 3, 368], "transport": [176, 93, 1, 151], "within": [594, 368, 5, 126]}},
+            "m113:1:1": {"attribution": {"cross": {"no_seed": 133, "paired": 35, "rejected_max": 2, "rejected_min": 2}, "transport": {"no_seed": 180, "paired": 64, "rejected_max": 4, "rejected_min": 4}}, "stages": {"complete": [238, 62, 3, 238], "cross": [168, 33, 2, null], "final": [202, 202, 1, 202], "joint_core": [100, 93, 2, 54], "marginal": [201, 58, 3, 197], "matched": [243, 202, 2, 243], "original": [238, 62, 3, 205], "retained": [202, 202, 1, 202], "transport": [244, 60, 4, 154], "within": [243, 202, 2, 98]}},
+            "m113:1:2": {"attribution": {"cross": {"no_seed": 86, "paired": 78, "rejected_max": 17, "rejected_min": 17}, "transport": {"no_seed": 140, "paired": 100, "rejected_max": 20, "rejected_min": 20}}, "stages": {"complete": [200, 87, 1, 200], "cross": [164, 61, 0, null], "final": [242, 242, 1, 242], "joint_core": [154, 82, 1, 129], "marginal": [185, 78, 1, 184], "matched": [369, 242, 1, 369], "original": [200, 87, 1, 167], "retained": [242, 242, 1, 242], "transport": [240, 80, 1, 160], "within": [748, 242, 2, 148]}},
+            "m113:2:0": {"attribution": {"cross": {"no_seed": 163, "paired": 6, "rejected_max": 0, "rejected_min": 0}, "transport": {"no_seed": 153, "paired": 10, "rejected_max": 0, "rejected_min": 0}}, "stages": {"complete": [145, 11, 0, 145], "cross": [169, 6, 0, null], "final": [120, 120, 1, 120], "joint_core": [27, 17, 1, 14], "marginal": [120, 11, 0, 119], "matched": [130, 120, 1, 130], "original": [145, 11, 0, 125], "retained": [120, 120, 1, 120], "transport": [163, 10, 0, 152], "within": [323, 120, 1, 20]}},
+            "m113:2:1": {"attribution": {"cross": {"no_seed": 31, "paired": 73, "rejected_max": 58, "rejected_min": 58}, "transport": {"no_seed": 37, "paired": 92, "rejected_max": 73, "rejected_min": 73}}, "stages": {"complete": [234, 37, 0, 234], "cross": [104, 15, 0, null], "final": [67, 67, 0, 67], "joint_core": [168, 34, 0, 139], "marginal": [230, 37, 0, 226], "matched": [466, 67, 1, 466], "original": [234, 37, 0, 96], "retained": [67, 67, 0, 67], "transport": [129, 19, 0, 85], "within": [466, 67, 1, 149]}},
+            "m113:2:2": {"attribution": {"cross": {"no_seed": 132, "paired": 194, "rejected_max": 72, "rejected_min": 72}, "transport": {"no_seed": 146, "paired": 246, "rejected_max": 89, "rejected_min": 89}}, "stages": {"complete": [480, 186, 3, 480], "cross": [326, 122, 1, null], "final": [375, 375, 2, 375], "joint_core": [436, 221, 4, 318], "marginal": [455, 185, 2, 447], "matched": [715, 375, 6, 715], "original": [480, 186, 3, 360], "retained": [375, 375, 2, 375], "transport": [392, 157, 1, 310], "within": [892, 375, 7, 409]}},
+            "m113:3:0": {"attribution": {"cross": {"no_seed": 156, "paired": 16, "rejected_max": 1, "rejected_min": 1}, "transport": {"no_seed": 189, "paired": 35, "rejected_max": 2, "rejected_min": 2}}, "stages": {"complete": [200, 57, 4, 200], "cross": [172, 15, 5, null], "final": [385, 385, 2, 385], "joint_core": [13, 12, 0, 11], "marginal": [179, 56, 4, 175], "matched": [405, 385, 2, 405], "original": [200, 57, 4, 161], "retained": [385, 385, 2, 385], "transport": [224, 32, 5, 169], "within": [503, 385, 2, 13]}},
+            "m113:3:1": {"attribution": {"cross": {"no_seed": 79, "paired": 4, "rejected_max": 2, "rejected_min": 2}, "transport": {"no_seed": 103, "paired": 8, "rejected_max": 3, "rejected_min": 3}}, "stages": {"complete": [145, 8, 0, 145], "cross": [83, 2, 0, null], "final": [65, 65, 0, 65], "joint_core": [8, 7, 0, 3], "marginal": [127, 8, 0, 127], "matched": [489, 65, 1, 489], "original": [145, 8, 0, 98], "retained": [65, 65, 0, 65], "transport": [111, 5, 0, 76], "within": [489, 65, 1, 8]}}
+          }
+        }
+      },
+      "sha256": "b42f1a98255aeee149c9725df7dea6ca65080428813eca9c2d2c35a07e7b2c25"
+    },
+    "m14": {
+      "arms": {
+        "innovation": {
+          "background_rows": 201172,
+          "excluded": ["m14:5:0", "m14:5:1", "m14:6:0"],
+          "intervention": {
+            "eligible": 962,
+            "population": {"large": 292, "mixed": 1254},
+            "sample_sha256": "9531a6352cc674f6e34fb7dc01f31cd952d04da0bdde3887706f5f0363a15339",
+            "sampled": 96,
+            "transitions": {
+              "m14:0:0": {"drop_drop": 71, "keep_drop": 6, "keep_keep": 21},
+              "m14:0:1": {"drop_drop": 28, "drop_keep": 1, "keep_drop": 7, "keep_keep": 5},
+              "m14:0:2": {"drop_drop": 14, "drop_keep": 1, "keep_keep": 22},
+              "m14:0:3": {"drop_drop": 13, "keep_drop": 6, "keep_keep": 26},
+              "m14:0:4": {"drop_drop": 14, "keep_drop": 4, "keep_keep": 51},
+              "m14:1:0": {"drop_drop": 24, "drop_keep": 1, "keep_drop": 13, "keep_keep": 62},
+              "m14:1:1": {"drop_drop": 1},
+              "m14:1:2": {"keep_drop": 1, "keep_keep": 37},
+              "m14:2:0": {"drop_drop": 2, "keep_keep": 5},
+              "m14:2:1": {"keep_keep": 32},
+              "m14:3:0": {"keep_keep": 6},
+              "m14:4:0": {"keep_keep": 3},
+              "m14:5:0": {"keep_keep": 1},
+              "m14:7:0": {"drop_drop": 3, "keep_keep": 3},
+              "m14:7:1": {"drop_drop": 1, "keep_keep": 5}
+            }
+          },
+          "matched": 11111,
+          "previously_mapped": "m14:2:0",
+          "trains": {
+            "m14:0:0": {"attribution": {"cross": {"no_seed": 226, "paired": 1720, "rejected_max": 1074, "rejected_min": 1073}, "transport": {"no_seed": 219, "paired": 1722, "rejected_max": 1071, "rejected_min": 1070}}, "stages": {"complete": [2085, 631, 22, 2085], "cross": [1946, 647, 21, null], "final": [705, 705, 6, 705], "joint_core": [2089, 705, 23, 1760], "marginal": [2067, 626, 22, 2048], "matched": [2089, 705, 23, 2089], "original": [2085, 631, 22, 1808], "retained": [705, 705, 6, 705], "transport": [1941, 652, 21, 1922], "within": [2089, 705, 23, 2089]}},
+            "m14:0:1": {"attribution": {"cross": {"no_seed": 906, "paired": 280, "rejected_max": 175, "rejected_min": 170}, "transport": {"no_seed": 1023, "paired": 283, "rejected_max": 177, "rejected_min": 172}}, "stages": {"complete": [513, 53, 2, 513], "cross": [1186, 105, 2, null], "final": [210, 210, 0, 210], "joint_core": [1012, 210, 1, 136], "marginal": [494, 50, 2, 471], "matched": [1012, 210, 1, 1012], "original": [513, 53, 2, 120], "retained": [210, 210, 0, 210], "transport": [1306, 106, 1, 1113], "within": [1012, 210, 1, 1012]}},
+            "m14:0:2": {"attribution": {"cross": {"no_seed": 348, "paired": 563, "rejected_max": 171, "rejected_min": 171}, "transport": {"no_seed": 585, "paired": 745, "rejected_max": 292, "rejected_min": 292}}, "stages": {"complete": [864, 280, 9, 864], "cross": [911, 392, 8, null], "final": [454, 454, 4, 454], "joint_core": [778, 454, 5, 528], "marginal": [894, 277, 9, 854], "matched": [778, 454, 5, 778], "original": [864, 280, 9, 842], "retained": [454, 454, 3, 454], "transport": [1330, 453, 11, 904], "within": [778, 454, 5, 778]}},
+            "m14:0:3": {"attribution": {"cross": {"no_seed": 357, "paired": 744, "rejected_max": 243, "rejected_min": 243}, "transport": {"no_seed": 541, "paired": 831, "rejected_max": 306, "rejected_min": 306}}, "stages": {"complete": [1019, 462, 5, 1019], "cross": [1101, 500, 7, null], "final": [527, 527, 6, 527], "joint_core": [872, 527, 9, 637], "marginal": [1054, 459, 5, 1010], "matched": [872, 527, 9, 872], "original": [1019, 462, 5, 990], "retained": [527, 527, 5, 527], "transport": [1372, 524, 9, 1096], "within": [872, 527, 9, 872]}},
+            "m14:0:4": {"attribution": {"cross": {"no_seed": 182, "paired": 1389, "rejected_max": 273, "rejected_min": 273}, "transport": {"no_seed": 183, "paired": 1389, "rejected_max": 275, "rejected_min": 275}}, "stages": {"complete": [1552, 1113, 32, 1552], "cross": [1571, 1116, 28, null], "final": [1156, 1156, 24, 1156], "joint_core": [1638, 1156, 30, 1394], "marginal": [1630, 1119, 32, 1548], "matched": [1638, 1156, 30, 1638], "original": [1552, 1113, 32, 1500], "retained": [1156, 1156, 23, 1156], "transport": [1572, 1114, 30, 1562], "within": [1638, 1156, 30, 1638]}},
+            "m14:1:0": {"attribution": {"cross": {"no_seed": 626, "paired": 1635, "rejected_max": 310, "rejected_min": 310}, "transport": {"no_seed": 624, "paired": 1637, "rejected_max": 307, "rejected_min": 307}}, "stages": {"complete": [1953, 1008, 43, 1953], "cross": [2261, 1324, 50, null], "final": [1684, 1684, 39, 1684], "joint_core": [2077, 1684, 45, 1313], "marginal": [1897, 962, 41, 1873], "matched": [2077, 1684, 45, 2077], "original": [1953, 1008, 43, 1769], "retained": [1684, 1684, 40, 1684], "transport": [2261, 1329, 50, 2238], "within": [2077, 1684, 45, 2077]}},
+            "m14:1:1": {"attribution": {"cross": {"no_seed": 161, "paired": 35, "rejected_max": 12, "rejected_min": 9}, "transport": {"no_seed": 190, "paired": 37, "rejected_max": 11, "rejected_min": 7}}, "stages": {"complete": [497, 38, 1, 497], "cross": [196, 24, 0, null], "final": [62, 62, 0, 62], "joint_core": [130, 62, 0, 56], "marginal": [500, 37, 1, 489], "matched": [130, 62, 0, 130], "original": [497, 38, 1, 191], "retained": [62, 62, 0, 62], "transport": [227, 27, 0, 156], "within": [130, 62, 0, 130]}},
+            "m14:1:2": {"attribution": {"cross": {"no_seed": 684, "paired": 713, "rejected_max": 11, "rejected_min": 11}, "transport": {"no_seed": 694, "paired": 713, "rejected_max": 11, "rejected_min": 11}}, "stages": {"complete": [1386, 702, 15, 1386], "cross": [1397, 702, 13, null], "final": [702, 702, 4, 702], "joint_core": [715, 702, 5, 713], "marginal": [1426, 702, 15, 1378], "matched": [715, 702, 5, 715], "original": [1386, 702, 15, 1352], "retained": [702, 702, 5, 702], "transport": [1407, 702, 13, 1389], "within": [715, 702, 5, 715]}},
+            "m14:2:0": {"attribution": {"cross": {"no_seed": 340, "paired": 57, "rejected_max": 2, "rejected_min": 2}, "transport": {"no_seed": 462, "paired": 102, "rejected_max": 2, "rejected_min": 2}}, "stages": {"complete": [579, 58, 4, 579], "cross": [397, 55, 0, null], "final": [255, 255, 1, 255], "joint_core": [264, 255, 1, 57], "marginal": [612, 56, 5, 547], "matched": [264, 255, 1, 264], "original": [579, 58, 4, 336], "retained": [255, 255, 1, 255], "transport": [564, 100, 4, 338], "within": [264, 255, 1, 264]}},
+            "m14:2:1": {"attribution": {"cross": {"no_seed": 556, "paired": 603, "rejected_max": 0, "rejected_min": 0}, "transport": {"no_seed": 472, "paired": 560, "rejected_max": 1, "rejected_min": 1}}, "stages": {"complete": [991, 581, 11, 991], "cross": [1159, 603, 12, null], "final": [634, 634, 4, 634], "joint_core": [635, 634, 4, 582], "marginal": [1016, 582, 11, 966], "matched": [635, 634, 4, 635], "original": [991, 581, 11, 855], "retained": [634, 634, 4, 634], "transport": [1032, 559, 8, 991], "within": [635, 634, 4, 635]}},
+            "m14:3:0": {"attribution": {"cross": {"no_seed": 433, "paired": 115, "rejected_max": 0, "rejected_min": 0}, "transport": {"no_seed": 549, "paired": 140, "rejected_max": 0, "rejected_min": 0}}, "stages": {"complete": [662, 126, 0, 662], "cross": [548, 115, 1, null], "final": [208, 208, 0, 208], "joint_core": [208, 208, 0, 127], "marginal": [769, 127, 1, 652], "matched": [208, 208, 0, 208], "original": [662, 126, 0, 575], "retained": [208, 208, 0, 208], "transport": [689, 140, 1, 521], "within": [208, 208, 0, 208]}},
+            "m14:4:0": {"attribution": {"cross": {"no_seed": 15, "paired": 26, "rejected_max": 0, "rejected_min": 0}, "transport": {"no_seed": 32, "paired": 51, "rejected_max": 0, "rejected_min": 0}}, "stages": {"complete": [67, 39, 0, 67], "cross": [41, 26, 0, null], "final": [94, 94, 0, 94], "joint_core": [94, 94, 0, 37], "marginal": [99, 37, 0, 63], "matched": [94, 94, 0, 94], "original": [67, 39, 0, 46], "retained": [94, 94, 0, 94], "transport": [83, 51, 0, 35], "within": [94, 94, 0, 94]}},
+            "m14:6:1": {"attribution": {"cross": {"no_seed": 210, "paired": 6, "rejected_max": 2, "rejected_min": 2}, "transport": {"no_seed": 231, "paired": 7, "rejected_max": 2, "rejected_min": 2}}, "stages": {"complete": [766, 14, 0, 766], "cross": [216, 4, 0, null], "final": [41, 41, 0, 41], "joint_core": [60, 41, 0, 19], "marginal": [769, 16, 0, 750], "matched": [60, 41, 0, 60], "original": [766, 14, 0, 226], "retained": [41, 41, 0, 41], "transport": [238, 5, 0, 180], "within": [60, 41, 0, 60]}},
+            "m14:7:0": {"attribution": {"cross": {"no_seed": 512, "paired": 102, "rejected_max": 30, "rejected_min": 30}, "transport": {"no_seed": 610, "paired": 106, "rejected_max": 32, "rejected_min": 30}}, "stages": {"complete": [815, 72, 5, 815], "cross": [614, 72, 3, null], "final": [114, 114, 1, 114], "joint_core": [185, 114, 1, 105], "marginal": [808, 72, 5, 793], "matched": [185, 114, 1, 185], "original": [815, 72, 5, 650], "retained": [114, 114, 1, 114], "transport": [716, 75, 6, 564], "within": [185, 114, 1, 185]}},
+            "m14:7:1": {"attribution": {"cross": {"no_seed": 583, "paired": 121, "rejected_max": 28, "rejected_min": 27}, "transport": {"no_seed": 678, "paired": 122, "rejected_max": 28, "rejected_min": 27}}, "stages": {"complete": [802, 95, 6, 802], "cross": [704, 94, 5, null], "final": [145, 145, 1, 145], "joint_core": [194, 145, 2, 122], "marginal": [807, 95, 6, 790], "matched": [194, 145, 2, 194], "original": [802, 95, 6, 740], "retained": [145, 145, 1, 145], "transport": [800, 95, 6, 668], "within": [194, 145, 2, 194]}}
+          }
+        },
+        "overlap": {
+          "background_rows": 179858,
+          "excluded": ["m14:3:1", "m14:4:2", "m14:5:1", "m14:6:0", "m14:7:1"],
+          "intervention": {
+            "eligible": 1244,
+            "population": {"large": 894, "mixed": 2138},
+            "sample_sha256": "9449bcffbdc818a9f0c757f245e0052019662045ef75a1e0242a7443b8eaf412",
+            "sampled": 96,
+            "transitions": {
+              "m14:0:0": {"drop_drop": 17, "drop_keep": 15, "keep_keep": 7},
+              "m14:0:1": {"drop_drop": 29, "drop_keep": 51, "keep_drop": 1, "keep_keep": 4},
+              "m14:0:2": {"drop_drop": 2, "drop_keep": 1, "keep_keep": 1},
+              "m14:0:4": {"drop_drop": 5, "drop_keep": 16, "keep_keep": 24},
+              "m14:1:0": {"drop_drop": 18, "drop_keep": 21, "keep_keep": 38},
+              "m14:1:1": {"drop_drop": 10, "drop_keep": 9, "keep_keep": 23},
+              "m14:1:2": {"drop_drop": 24, "drop_keep": 21, "keep_keep": 8},
+              "m14:1:3": {"drop_drop": 2, "keep_keep": 3},
+              "m14:2:0": {"drop_keep": 20, "keep_keep": 7},
+              "m14:2:1": {"drop_keep": 7, "keep_keep": 11},
+              "m14:3:0": {"drop_keep": 3, "keep_keep": 2},
+              "m14:3:1": {"drop_keep": 1, "keep_keep": 1},
+              "m14:3:2": {"keep_keep": 2},
+              "m14:4:0": {"drop_keep": 1, "keep_keep": 1},
+              "m14:4:1": {"keep_keep": 6},
+              "m14:4:2": {"drop_keep": 17},
+              "m14:5:1": {"drop_keep": 3, "keep_keep": 1},
+              "m14:6:0": {"drop_keep": 1},
+              "m14:7:1": {"drop_keep": 2}
+            }
+          },
+          "matched": 18793,
+          "previously_mapped": "m14:2:1",
+          "trains": {
+            "m14:0:0": {"attribution": {"cross": {"no_seed": 219, "paired": 1655, "rejected_max": 1194, "rejected_min": 1192}, "transport": {"no_seed": 214, "paired": 1659, "rejected_max": 1198, "rejected_min": 1196}}, "stages": {"complete": [1764, 462, 9, 1764], "cross": [1874, 463, 11, null], "final": [467, 467, 1, 467], "joint_core": [1544, 453, 9, 1520], "marginal": [1684, 462, 9, 1682], "matched": [1773, 467, 10, 1773], "original": [1764, 462, 9, 1735], "retained": [467, 467, 1, 467], "transport": [1873, 463, 11, 1853], "within": [1773, 467, 10, 1542]}},
+            "m14:0:1": {"attribution": {"cross": {"no_seed": 213, "paired": 1704, "rejected_max": 1575, "rejected_min": 1574}, "transport": {"no_seed": 244, "paired": 1786, "rejected_max": 1644, "rejected_min": 1643}}, "stages": {"complete": [2078, 147, 6, 2078], "cross": [1917, 130, 4, null], "final": [186, 186, 1, 186], "joint_core": [2040, 157, 6, 1810], "marginal": [2022, 147, 6, 2003], "matched": [2653, 186, 8, 2653], "original": [2078, 147, 6, 1967], "retained": [186, 186, 1, 186], "transport": [2030, 143, 5, 1895], "within": [2653, 186, 8, 2011]}},
+            "m14:0:2": {"attribution": {"cross": {"no_seed": 573, "paired": 651, "rejected_max": 390, "rejected_min": 390}, "transport": {"no_seed": 583, "paired": 652, "rejected_max": 389, "rejected_min": 389}}, "stages": {"complete": [1263, 262, 6, 1263], "cross": [1224, 261, 5, null], "final": [287, 287, 0, 287], "joint_core": [1113, 254, 4, 1057], "marginal": [1171, 262, 5, 1166], "matched": [693, 287, 2, 693], "original": [1263, 262, 6, 1218], "retained": [287, 287, 0, 287], "transport": [1235, 263, 5, 1197], "within": [1139, 287, 4, 1003]}},
+            "m14:0:4": {"attribution": {"cross": {"no_seed": 800, "paired": 727, "rejected_max": 159, "rejected_min": 159}, "transport": {"no_seed": 792, "paired": 732, "rejected_max": 162, "rejected_min": 162}}, "stages": {"complete": [1591, 571, 17, 1591], "cross": [1527, 568, 16, null], "final": [618, 618, 11, 618], "joint_core": [1599, 590, 17, 1344], "marginal": [1564, 567, 19, 1515], "matched": [1158, 618, 15, 1158], "original": [1591, 571, 17, 1502], "retained": [618, 618, 11, 618], "transport": [1524, 570, 16, 1511], "within": [2196, 618, 24, 1586]}},
+            "m14:1:0": {"attribution": {"cross": {"no_seed": 471, "paired": 1502, "rejected_max": 861, "rejected_min": 859}, "transport": {"no_seed": 493, "paired": 1534, "rejected_max": 880, "rejected_min": 878}}, "stages": {"complete": [2159, 692, 22, 2159], "cross": [1973, 643, 20, null], "final": [800, 800, 8, 800], "joint_core": [2016, 688, 19, 1733], "marginal": [2101, 695, 24, 2073], "matched": [2082, 800, 20, 2082], "original": [2159, 692, 22, 1973], "retained": [800, 800, 7, 800], "transport": [2027, 656, 22, 1934], "within": [2687, 800, 24, 1962]}},
+            "m14:1:1": {"attribution": {"cross": {"no_seed": 714, "paired": 1238, "rejected_max": 785, "rejected_min": 784}, "transport": {"no_seed": 717, "paired": 1240, "rejected_max": 787, "rejected_min": 786}}, "stages": {"complete": [1950, 460, 19, 1950], "cross": [1952, 454, 18, null], "final": [512, 512, 8, 512], "joint_core": [1978, 417, 19, 1498], "marginal": [1773, 459, 18, 1769], "matched": [1503, 512, 14, 1503], "original": [1950, 460, 19, 1885], "retained": [512, 512, 8, 512], "transport": [1957, 454, 18, 1931], "within": [2111, 512, 20, 1494]}},
+            "m14:1:2": {"attribution": {"cross": {"no_seed": 250, "paired": 631, "rejected_max": 572, "rejected_min": 572}, "transport": {"no_seed": 283, "paired": 395, "rejected_max": 333, "rejected_min": 333}}, "stages": {"complete": [885, 76, 5, 885], "cross": [881, 59, 4, null], "final": [288, 288, 0, 288], "joint_core": [443, 31, 2, 314], "marginal": [764, 61, 5, 743], "matched": [2145, 288, 9, 2145], "original": [885, 76, 5, 543], "retained": [288, 288, 0, 288], "transport": [678, 62, 3, 486], "within": [2261, 288, 9, 384]}},
+            "m14:1:3": {"attribution": {"cross": {"no_seed": 684, "paired": 571, "rejected_max": 241, "rejected_min": 241}, "transport": {"no_seed": 571, "paired": 502, "rejected_max": 198, "rejected_min": 198}}, "stages": {"complete": [824, 269, 3, 824], "cross": [1255, 330, 9, null], "final": [370, 370, 1, 370], "joint_core": [707, 257, 2, 572], "marginal": [812, 273, 3, 745], "matched": [661, 370, 2, 661], "original": [824, 269, 3, 728], "retained": [370, 370, 1, 370], "transport": [1073, 304, 7, 1044], "within": [1220, 370, 7, 706]}},
+            "m14:2:0": {"attribution": {"cross": {"no_seed": 908, "paired": 205, "rejected_max": 136, "rejected_min": 135}, "transport": {"no_seed": 971, "paired": 250, "rejected_max": 167, "rejected_min": 166}}, "stages": {"complete": [1296, 90, 4, 1296], "cross": [1113, 68, 3, null], "final": [230, 230, 1, 230], "joint_core": [891, 70, 2, 821], "marginal": [1233, 89, 4, 1222], "matched": [915, 230, 4, 915], "original": [1296, 90, 4, 1164], "retained": [230, 230, 1, 230], "transport": [1221, 82, 4, 1091], "within": [2195, 230, 5, 843]}},
+            "m14:2:1": {"attribution": {"cross": {"no_seed": 437, "paired": 565, "rejected_max": 468, "rejected_min": 468}, "transport": {"no_seed": 463, "paired": 583, "rejected_max": 473, "rejected_min": 473}}, "stages": {"complete": [796, 148, 1, 796], "cross": [1002, 97, 5, null], "final": [371, 371, 4, 371], "joint_core": [602, 96, 1, 461], "marginal": [716, 140, 1, 706], "matched": [1058, 371, 6, 1058], "original": [796, 148, 1, 730], "retained": [371, 371, 5, 371], "transport": [1046, 110, 5, 978], "within": [2657, 371, 14, 577]}},
+            "m14:3:0": {"attribution": {"cross": {"no_seed": 136, "paired": 88, "rejected_max": 31, "rejected_min": 31}, "transport": {"no_seed": 194, "paired": 107, "rejected_max": 45, "rejected_min": 45}}, "stages": {"complete": [501, 68, 0, 501], "cross": [224, 57, 0, null], "final": [126, 126, 0, 126], "joint_core": [147, 81, 1, 82], "marginal": [421, 68, 0, 406], "matched": [1042, 126, 1, 1042], "original": [501, 68, 0, 269], "retained": [126, 126, 0, 126], "transport": [301, 62, 0, 197], "within": [1042, 126, 1, 102]}},
+            "m14:3:2": {"attribution": {"cross": {"no_seed": 630, "paired": 136, "rejected_max": 3, "rejected_min": 3}, "transport": {"no_seed": 643, "paired": 138, "rejected_max": 3, "rejected_min": 3}}, "stages": {"complete": [420, 110, 0, 420], "cross": [766, 133, 1, null], "final": [214, 214, 0, 214], "joint_core": [137, 38, 0, 79], "marginal": [396, 110, 0, 388], "matched": [347, 214, 2, 347], "original": [676, 137, 1, 631], "retained": [214, 214, 0, 214], "transport": [781, 135, 1, 753], "within": [746, 214, 3, 72]}},
+            "m14:4:0": {"attribution": {"cross": {"no_seed": 56, "paired": 36, "rejected_max": 3, "rejected_min": 3}, "transport": {"no_seed": 89, "paired": 50, "rejected_max": 3, "rejected_min": 3}}, "stages": {"complete": [140, 59, 0, 140], "cross": [92, 33, 0, null], "final": [149, 149, 0, 149], "joint_core": [44, 31, 0, 32], "marginal": [95, 58, 0, 92], "matched": [171, 149, 0, 171], "original": [140, 59, 0, 102], "retained": [149, 149, 0, 149], "transport": [139, 47, 0, 89], "within": [171, 149, 0, 34]}},
+            "m14:4:1": {"attribution": {"cross": {"no_seed": 14, "paired": 91, "rejected_max": 1, "rejected_min": 1}, "transport": {"no_seed": 22, "paired": 118, "rejected_max": 0, "rejected_min": 0}}, "stages": {"complete": [202, 157, 0, 202], "cross": [105, 90, 0, null], "final": [219, 219, 0, 219], "joint_core": [234, 180, 0, 184], "marginal": [199, 155, 0, 196], "matched": [223, 219, 0, 223], "original": [202, 157, 0, 140], "retained": [219, 219, 0, 219], "transport": [140, 118, 0, 96], "within": [223, 219, 0, 181]}},
+            "m14:5:0": {"attribution": {"cross": {"no_seed": 104, "paired": 3, "rejected_max": 1, "rejected_min": 0}, "transport": {"no_seed": 249, "paired": 11, "rejected_max": 1, "rejected_min": 1}}, "stages": {"complete": [389, 21, 0, 389], "cross": [107, 3, 0, null], "final": [62, 62, 0, 62], "joint_core": [48, 28, 0, 16], "marginal": [276, 16, 0, 272], "matched": [92, 62, 0, 92], "original": [389, 21, 0, 235], "retained": [62, 62, 0, 62], "transport": [260, 10, 0, 102], "within": [92, 62, 0, 33]}},
+            "m14:7:0": {"attribution": {"cross": {"no_seed": 301, "paired": 14, "rejected_max": 1, "rejected_min": 1}, "transport": {"no_seed": 387, "paired": 20, "rejected_max": 1, "rejected_min": 1}}, "stages": {"complete": [617, 19, 0, 617], "cross": [315, 13, 0, null], "final": [68, 68, 0, 68], "joint_core": [85, 51, 0, 23], "marginal": [482, 19, 0, 472], "matched": [105, 68, 0, 105], "original": [617, 19, 0, 386], "retained": [68, 68, 0, 68], "transport": [407, 19, 0, 302], "within": [105, 68, 0, 59]}}
+          }
+        }
+      },
+      "sha256": "46b43be4028cda9549e71ef7db4c35ea0091f3721ba36927706264450842dd57"
+    }
+  }
+}

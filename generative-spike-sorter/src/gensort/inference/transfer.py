@@ -41,6 +41,11 @@ def _innovations(y, block, noise):
 def matched_seeds(block, units, coefficients, *, min_snr=7., backend='reference', noise=None,
                   calibration=None):
     """Project on the integer grid. Freeze center and score MAD on calibration if supplied."""
+    proposals = _score_proposals(block,units,coefficients,min_snr,backend,noise,calibration)
+    return _select_seeds(block,proposals)
+
+
+def _score_proposals(block, units, coefficients, min_snr, backend, noise, calibration):
     if (block.operator_id != 'measured_uv' or not block.valid.all() or block.clock.rate_hz is None
             or not np.isfinite(min_snr) or min_snr<=0):
         raise ValueError('regular complete measured block and positive threshold required')
@@ -84,6 +89,10 @@ def matched_seeds(block, units, coefficients, *, min_snr=7., backend='reference'
         for t in peaks:
             if margin<=t<len(y)-margin:
                 proposals.append((scores[t],int(t),unit,kernel,float(min(scores[t]/norm,4.))))
+    return proposals
+
+
+def _select_seeds(block, proposals):
     accepted = []
     # Compare atoms on the voltage clock, not their local template grids:
     # opposite trigger lobes can yield different origins for the same pulse.

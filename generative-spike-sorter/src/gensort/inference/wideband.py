@@ -121,13 +121,8 @@ def _representatives(block, discoveries, units, coeff):
     return [units[i] for i in indices],[coeff[i] for i in indices]
 
 
-def sort_ring(block, *, innovation=False, neighborhood='local', sparse=False):
-    """Local unknown dictionaries, joint AR covariance and collision hypotheses.
-
-    Contrast and overlap use a common-median proposal view on multi-group
-    recordings. Only overlap extends support. The noise fit and every final
-    hypothesis use the original voltage.
-    """
+def _ring_bank(block, neighborhood):
+    """Fit the dictionary and joint noise without matching or refinement."""
     units,coeff,discoveries = [],[],[]
     clean = np.ones(len(block.raw),bool)
     groups = tuple(dict.fromkeys(block.group_ids))
@@ -169,6 +164,17 @@ def sort_ring(block, *, innovation=False, neighborhood='local', sparse=False):
     if neighborhood=='overlap':
         units,coeff = _representatives(block,discoveries,units,coeff)
     noise,n = fit_noise(block.voltage(),block.valid,clean)
+    return discoveries,noise,n,units,coeff
+
+
+def sort_ring(block, *, innovation=False, neighborhood='local', sparse=False):
+    """Local unknown dictionaries, joint AR covariance and collision hypotheses.
+
+    Contrast and overlap use a common-median proposal view on multi-group
+    recordings. Only overlap extends support. The noise fit and every final
+    hypothesis use the original voltage.
+    """
+    discoveries,noise,n,units,coeff = _ring_bank(block,neighborhood)
     seeds = matched_seeds(block,units,coeff,noise=noise if innovation else None)
     result = refine(block,noise,units,coeff,seeds,hypotheses=4,iterations=16,backend='quadratic',sparse=sparse)
     return Ring(tuple(discoveries),noise,n,tuple(units),tuple(coeff),tuple(seeds),result)

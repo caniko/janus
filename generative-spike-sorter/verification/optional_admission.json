@@ -1,6 +1,6 @@
 {
-  "after": "2d1a2d3f85eb4b2807165e1c82bf4e9979d0802f9471b5e48c52e4ff9dfaf348",
-  "previous": {"file":"optional_admission_pre_long.json","sha256":"136be3bc0e63e29637941c268eddcec3b26eaa8a8f1c660504a027126a2bbeb8"},
+  "after": "f3a40f05ef806b651409e48f087974ede4656b2a22bb4f1419c1746a3e56f258",
+  "previous": {"file":"optional_admission_pre_competition.json","sha256":"a23ab60aa51cfc92ca34de5582179ea182cc727b8ba588b9ac417a0d27d720bb"},
   "recommendation": "NO-GO",
   "review": {
     "scope": "Admission audit only. No training, partition freeze, P6-01 execution or gate change.",
@@ -9,9 +9,11 @@
     "data": "Exclude m14, m26, m57, m113 and their session siblings from future sealed evaluations. English path tokens in DANDI 000618 are not verified animal identities. DANDI 000115 injections are not biological truth. No audited four-way grouped manifests.",
     "mixing": "All four previously mapped trains lacked support for a split test. Eight of 13 independently refitted m14 trains had repeatable waveform contrasts, five after removing nearby events. None of five m113 trains replicated, four lacked support. Best held-window Jaccard against the mapped trains was only 0.111 rounded. Do not infer multiple cells or transfer assignments.",
     "longer_windows": "On 90 seconds each of m14 and m113, 29 of 41 eligible trains agreed across both later windows but only three also tracked the original predictions. None of the four previously mapped trains did. Adding a discrete state worsened prediction in both later windows for all four after accounting for continuous spatial variation. No stable train passed both the full and isolated tests.",
-    "reconsider": "Trace where quartet projections diverge from full-probe proposals and competing assignments. Do not split or use these trains as labels. Require fresh paired evaluation, grouped manifests and a stage profile before P6."
+    "competition": "The four-channel diagnostic changed the score before refinement. Restoring joint scoring reproduced the two mapped innovation seed sets. For m14 overlap, 437 of 1002 opposite-half proposals lacked a full-probe match and 468 matched rejected seeds. Removing other origins changed 382 of 1488 sampled decisions across both methods. Those changes do not establish which assignments were correct.",
+    "reconsider": "Compare joint and marginal whitening on later voltage with the original full bank and competition frozen. Do not split or use these trains as labels. Require fresh paired evaluation, grouped manifests and a stage profile before P6."
   },
   "evidence": {
+    "probe_competition": "18accfd7c40d2fd6f6842b734fec59efe8767541d1b3f00fec555b23abf9512a",
     "long_mixing": "822b9a67133568a009f8bed51e8ab8f7ddfa6c4f17b92481f32efe4b89c38d22",
     "train_mixing": "08faa301b33ff54ac1d5cb750b5ee8605642d288e7f8f9188565696828d4fc5e",
     "m57_cascade": "d797bef44c99512588d4c153516e204f3107b5b32a256893aca1f58a416ec379",
