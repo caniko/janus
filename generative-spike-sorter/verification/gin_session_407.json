@@ -1,0 +1,183 @@
+{
+  "command": "export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0; export PYTHONPATH=src; runs/cpu-release-env/bin/python scripts/sort_ncs.py --ncs data/gate_a/ncs/CSC{1,2,4,5}.ncs --group CSC --clock gin-574 --output runs/gin-session-407",
+  "status": "real unlabeled; incomplete, not evidence of silence",
+  "result": {
+    "amplitude_convention": "relative_to_unit_baseline",
+    "channel_ids": [
+      "0",
+      "1",
+      "3",
+      "4"
+    ],
+    "configuration": "51482de6dbd3bc3a246bb7a12138d6332807e46e629baf535be9cf57630f0d0f",
+    "declared_inversion": [
+      "True",
+      "True",
+      "True",
+      "True"
+    ],
+    "gain_uv": [
+      0.030517578125,
+      0.030517578125,
+      0.030517578125,
+      0.030517578125
+    ],
+    "schema_version": 2,
+    "scope": "engineering prototype; fixed geometry; uncalibrated profile scores; no cross-gap identity",
+    "segments": [
+      {
+        "adaptation_frames": 320000,
+        "boundary": "start",
+        "candidates": 168,
+        "clock": {
+          "clock_id": "gin-574",
+          "length": 342559,
+          "origin_s": 8129.220669,
+          "rate_hz": 32000.0,
+          "segment_id": "0",
+          "timestamp_start": 0,
+          "timestamps": null
+        },
+        "discovery": "no_supported_units",
+        "events": 0,
+        "flags": [
+          "one_window_per_center_v1"
+        ],
+        "processed_frames": 0,
+        "reason": null,
+        "status": "abstain_no_bank",
+        "units": 0
+      },
+      {
+        "adaptation_frames": 320000,
+        "boundary": "timestamp discontinuity (>1 us)",
+        "candidates": 42,
+        "center_uv": [
+          -0.701904296875,
+          -0.91552734375,
+          -1.068115234375,
+          -0.91552734375
+        ],
+        "clock": {
+          "clock_id": "gin-574",
+          "length": 352031,
+          "origin_s": 8142.930669,
+          "rate_hz": 32000.0,
+          "segment_id": "1",
+          "timestamp_start": 0,
+          "timestamps": null
+        },
+        "discovery": "provisional",
+        "events": 0,
+        "flags": [
+          "one_window_per_center_v1",
+          "identity_unresolved_within_cluster"
+        ],
+        "invalid_frames": 0,
+        "noise_rows": 317774,
+        "processed_frames": 352031,
+        "reason": null,
+        "segment_sha256": "cd5bbf551e808d940661de0756ae7e0c543b842de9fd97a24f084e2f42bd027f",
+        "status": "processed",
+        "truncated": 0,
+        "units": 1
+      },
+      {
+        "adaptation_frames": 320000,
+        "boundary": "timestamp discontinuity (>1 us)",
+        "candidates": 331,
+        "center_uv": [
+          0.030517578125,
+          -0.244140625,
+          -0.0152587890625,
+          0.67138671875
+        ],
+        "clock": {
+          "clock_id": "gin-574",
+          "length": 348447,
+          "origin_s": 8158.379669,
+          "rate_hz": 32000.0,
+          "segment_id": "2",
+          "timestamp_start": 0,
+          "timestamps": null
+        },
+        "discovery": "provisional",
+        "events": 0,
+        "flags": [
+          "one_window_per_center_v1",
+          "identity_unresolved_within_cluster"
+        ],
+        "invalid_frames": 0,
+        "noise_rows": 313233,
+        "processed_frames": 348447,
+        "reason": null,
+        "segment_sha256": "93bc4f71247371341065d64cc7911e21e0e5522318f6e76eb09d15736a9de4ee",
+        "status": "processed",
+        "truncated": 0,
+        "units": 1
+      },
+      {
+        "adaptation_frames": 320000,
+        "boundary": "timestamp discontinuity (>1 us)",
+        "candidates": 316,
+        "clock": {
+          "clock_id": "gin-574",
+          "length": 351999,
+          "origin_s": 8173.472669,
+          "rate_hz": 32000.0,
+          "segment_id": "3",
+          "timestamp_start": 0,
+          "timestamps": null
+        },
+        "discovery": "no_supported_units",
+        "events": 0,
+        "flags": [
+          "one_window_per_center_v1"
+        ],
+        "processed_frames": 0,
+        "reason": null,
+        "status": "abstain_no_bank",
+        "units": 0
+      }
+    ],
+    "status": "incomplete_abstentions",
+    "stored_polarity": true
+  },
+  "configuration": {
+    "adapt": 320000,
+    "backend": "cpu",
+    "clock": "gin-574",
+    "command_sha256": "929eb228979ece716af173fb2c2e407ae48773ea9667c6c9ad17ea53611e6747",
+    "core": 16384,
+    "group": "CSC",
+    "halo": 256,
+    "inputs": [
+      {
+        "name": "CSC1.ncs",
+        "sha256": "40697597c98455229b6ea251995b60b2af65badafc68ebef84866d523e40726b"
+      },
+      {
+        "name": "CSC2.ncs",
+        "sha256": "00b82573c76c63980b62d8b11d04504365ddd41b20d69d68230b413ef1743ec7"
+      },
+      {
+        "name": "CSC4.ncs",
+        "sha256": "2f780a61db177cea235782918cfab4abd86e7dd599297b261b0a5a3b46cf7450"
+      },
+      {
+        "name": "CSC5.ncs",
+        "sha256": "b6b1a2ae4d5f06703d2244391dbe20d6636fe22fbd115b53bd6c5ffa92755f73"
+      }
+    ],
+    "machine": "x86_64",
+    "precision": "float64",
+    "python": "3.12.13",
+    "source": "5aef482fcc3475cf79564ecc83c3cb5fdfc32e5679152aacb7920f87e53ead5f",
+    "versions": {
+      "isosplit5": "0.2.3",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "torch": "2.15.0+cpu"
+    }
+  }
+}

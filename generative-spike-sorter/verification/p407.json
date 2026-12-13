@@ -1,0 +1,105 @@
+{
+  "amplitude_convention": "relative_to_unit_baseline",
+  "channel_ids": [
+    "0",
+    "1",
+    "2",
+    "3"
+  ],
+  "configuration": "c18c98ade6704723651359eb5c2610e6d0405e136142b6626917e4bccc513cf9",
+  "declared_inversion": [
+    "False",
+    "False",
+    "False",
+    "False"
+  ],
+  "gain_uv": [
+    0.09999999999999999,
+    0.09999999999999999,
+    0.09999999999999999,
+    0.09999999999999999
+  ],
+  "schema_version": 2,
+  "scope": "engineering prototype; fixed geometry; uncalibrated profile scores; no cross-gap identity",
+  "segments": [
+    {
+      "adaptation_frames": 49152,
+      "boundary": "start",
+      "candidates": 270,
+      "center_uv": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "clock": {
+        "clock_id": "adc",
+        "length": 49152,
+        "origin_s": 1.0,
+        "rate_hz": 20000.0,
+        "segment_id": "0",
+        "timestamp_start": 0,
+        "timestamps": null
+      },
+      "discovery": "provisional",
+      "events": 270,
+      "flags": [
+        "one_window_per_center_v1",
+        "identity_unresolved_within_cluster"
+      ],
+      "invalid_frames": 0,
+      "noise_rows": 30514,
+      "processed_frames": 49152,
+      "reason": null,
+      "segment_sha256": "ad0f463c7683d68f79e2ae17c493362f531a73d00f9666df96b4e33958134656",
+      "status": "processed",
+      "truncated": 0,
+      "units": 2
+    },
+    {
+      "adaptation_frames": 49152,
+      "boundary": "timestamp discontinuity (>1 us)",
+      "candidates": 270,
+      "center_uv": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "clock": {
+        "clock_id": "adc",
+        "length": 49152,
+        "origin_s": 4.0,
+        "rate_hz": 20000.0,
+        "segment_id": "1",
+        "timestamp_start": 0,
+        "timestamps": null
+      },
+      "discovery": "provisional",
+      "events": 270,
+      "flags": [
+        "one_window_per_center_v1",
+        "identity_unresolved_within_cluster"
+      ],
+      "invalid_frames": 0,
+      "noise_rows": 30514,
+      "processed_frames": 49152,
+      "reason": null,
+      "segment_sha256": "0f65606b5cdfc718cfa583ebb7b50bdf887bac4b9777e2fa3ee0d17647297640",
+      "status": "processed",
+      "truncated": 0,
+      "units": 2
+    }
+  ],
+  "status": "complete",
+  "stored_polarity": true,
+  "replay": {
+    "command": "export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0; export PYTHONPATH=src; for i in 1 2; do runs/cpu-release-env/bin/python tests/test_cpu_app.py > runs/p407-$i.json; done; cmp runs/p407-{1,2}.json",
+    "environment": "requirements-linux-x86_64-cp312.lock",
+    "fresh_process_sha256": "8beb7c4ddd0d76b745b8b660e63eda71f323cdeb4b6c11fab33beb9afb442978",
+    "sources": {
+      "scripts/sort_ncs.py": "929eb228979ece716af173fb2c2e407ae48773ea9667c6c9ad17ea53611e6747",
+      "tests/test_cpu_app.py": "5c83c4b4d3fb66ee13677696761bbf8f607881928af775cf744efa2f9d588f3d"
+    }
+  }
+}
