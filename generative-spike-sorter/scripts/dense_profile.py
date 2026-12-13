@@ -74,20 +74,21 @@ def scan(path,ids,shanks,atoms,permutation,propose=local_candidates):
                     max_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
         output.seek(0)
         # Evaluation only; no full-duration event accumulation by the worker.
-        observed = [(e['unit_id'],e['sample_index']+e['fractional_offset']) for line in output for e in json.loads(line)]
+        observed = [e for line in output for e in json.loads(line)]
     return observed,dict(frames=n,channels=d,units=len(atoms),peak_frames=peak,events=total,sha256=h.hexdigest()),perf
 
 
-def measure(n,d,shanks,seed,*,permuted=False,propose=local_candidates):
+def measure(n,d,shanks,seed,*,permuted=False,propose=local_candidates,full=False):
     with tempfile.TemporaryDirectory() as root:
         path = Path(root)/'voltage.dat'
         ids,groups,atoms,truth = fixture(path,n,d,shanks,seed)
         order = np.random.default_rng(seed).permutation(d) if permuted else np.arange(d)
-        pred,row,perf = scan(path,ids,groups,atoms,order,propose)
+        events,row,perf = scan(path,ids,groups,atoms,order,propose)
+        pred = [(e['unit_id'],e['sample_index']+e['fractional_offset']) for e in events]
         row.update(shanks=shanks,seed=seed,oracle='known bank',permuted=permuted,
                    correct_ids=[k for k,_ in pred]==[k for k,_ in truth],reference_count=len(truth),
                    max_timing_error=max((abs(t-u) for (_,t),(_,u) in zip(pred,truth)),default=None))
-        return row,perf,pred
+        return row,perf,events if full else pred
 
 
 if __name__=='__main__':

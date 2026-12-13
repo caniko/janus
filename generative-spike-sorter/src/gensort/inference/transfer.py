@@ -6,7 +6,23 @@ from ..contracts import Event
 from ..objective import HISTORY
 
 
-def matched_seeds(block, units, coefficients, *, min_snr=7.):
+def projection(y, kernel, backend):
+    """Zero-padded, centered odd-grid correlation; never silently change devices."""
+    if backend == 'reference':
+        return sum(correlate(a,b,mode='same',method='direct') for a,b in zip(y.T,kernel.T))
+    if backend not in ('cpu','cuda'):
+        raise ValueError('unknown projection backend')
+    import torch
+    if not torch.are_deterministic_algorithms_enabled() or torch.is_deterministic_algorithms_warn_only_enabled():
+        raise RuntimeError('strict deterministic algorithms required; select reference for CPU fallback')
+    if backend == 'cuda' and not torch.cuda.is_available():
+        raise RuntimeError('CUDA unavailable; select reference for CPU fallback')
+    signal = torch.as_tensor(y.T,device=backend,dtype=torch.float64)
+    weights = torch.as_tensor(kernel.T,device=backend,dtype=torch.float64)
+    return torch.nn.functional.conv1d(signal[None],weights[None],padding=len(kernel)//2)[0,0].cpu().numpy()
+
+
+def matched_seeds(block, units, coefficients, *, min_snr=7., backend='reference'):
     """Integer-grid projection, not a significance test. Preserve dissimilar co-triggers."""
     if (block.operator_id != 'measured_uv' or not block.valid.all() or block.clock.rate_hz is None
             or not np.isfinite(min_snr) or min_snr<=0):
@@ -26,7 +42,7 @@ def matched_seeds(block, units, coefficients, *, min_snr=7.):
             continue
         kernel /= norm
         margin = len(kernel)//2+2+HISTORY
-        scores = sum(correlate(a,b,mode='same',method='direct') for a,b in zip(y.T,kernel.T))
+        scores = projection(y,kernel,backend)
         sigma = np.median(abs(scores-np.median(scores)))/.67448975
         peaks,_ = find_peaks(scores,height=max(.25*norm,min_snr*sigma),distance=3)
         for t in peaks:

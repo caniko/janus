@@ -1,0 +1,183 @@
+{
+  "scientific": {
+    "torch": "2.15.0+cpu",
+    "cuda_available": false,
+    "runs": [
+      {
+        "frames": 4096,
+        "channels": 32,
+        "units": 4,
+        "peak_frames": 2240,
+        "events": 8,
+        "sha256": "eaf6350e0c5116f156ab113aab025723f0af4424a0eb8914f2dcc564529d02a9",
+        "shanks": 1,
+        "seed": 93413,
+        "oracle": "known bank",
+        "permuted": false,
+        "correct_ids": true,
+        "reference_count": 8,
+        "max_timing_error": 0.06774182706931242,
+        "device": "reference",
+        "candidates_including_halos": 10,
+        "trial": "first",
+        "max_dt_samples": 0.0,
+        "max_da_rel": 0.0,
+        "within_tolerance": true
+      },
+      {
+        "frames": 4096,
+        "channels": 32,
+        "units": 4,
+        "peak_frames": 2240,
+        "events": 8,
+        "sha256": "eaf6350e0c5116f156ab113aab025723f0af4424a0eb8914f2dcc564529d02a9",
+        "shanks": 1,
+        "seed": 93413,
+        "oracle": "known bank",
+        "permuted": false,
+        "correct_ids": true,
+        "reference_count": 8,
+        "max_timing_error": 0.06774182706931242,
+        "device": "reference",
+        "candidates_including_halos": 10,
+        "trial": "warm",
+        "max_dt_samples": 0.0,
+        "max_da_rel": 0.0,
+        "within_tolerance": true
+      },
+      {
+        "frames": 4096,
+        "channels": 32,
+        "units": 4,
+        "peak_frames": 2240,
+        "events": 8,
+        "sha256": "9ad3dee82d41b6ba632f8332ab97fb8ddafc4ccdc40006ac11eafdb33f4475ec",
+        "shanks": 1,
+        "seed": 93413,
+        "oracle": "known bank",
+        "permuted": false,
+        "correct_ids": true,
+        "reference_count": 8,
+        "max_timing_error": 0.06774182706931242,
+        "device": "cpu",
+        "candidates_including_halos": 10,
+        "trial": "first",
+        "max_dt_samples": 7.105427357601002e-15,
+        "max_da_rel": 2.220446049250313e-16,
+        "within_tolerance": true
+      },
+      {
+        "frames": 4096,
+        "channels": 32,
+        "units": 4,
+        "peak_frames": 2240,
+        "events": 8,
+        "sha256": "9ad3dee82d41b6ba632f8332ab97fb8ddafc4ccdc40006ac11eafdb33f4475ec",
+        "shanks": 1,
+        "seed": 93413,
+        "oracle": "known bank",
+        "permuted": false,
+        "correct_ids": true,
+        "reference_count": 8,
+        "max_timing_error": 0.06774182706931242,
+        "device": "cpu",
+        "candidates_including_halos": 10,
+        "trial": "warm",
+        "max_dt_samples": 7.105427357601002e-15,
+        "max_da_rel": 2.220446049250313e-16,
+        "within_tolerance": true
+      }
+    ]
+  },
+  "timings": [
+    [
+      {
+        "elapsed_s": 0.06532827598857693,
+        "recording_s_per_wall_s": 3.1349365477792586,
+        "output_bytes": 3564,
+        "max_rss_kib": 635328,
+        "peak_vram_bytes": null,
+        "device": "reference",
+        "trial": "first"
+      },
+      {
+        "elapsed_s": 0.06325352200656198,
+        "recording_s_per_wall_s": 3.237764372689854,
+        "output_bytes": 3564,
+        "max_rss_kib": 635328,
+        "peak_vram_bytes": null,
+        "device": "reference",
+        "trial": "warm"
+      },
+      {
+        "elapsed_s": 0.06629101300495677,
+        "recording_s_per_wall_s": 3.089408212613775,
+        "output_bytes": 3564,
+        "max_rss_kib": 635328,
+        "peak_vram_bytes": null,
+        "device": "cpu",
+        "trial": "first"
+      },
+      {
+        "elapsed_s": 0.0654916359926574,
+        "recording_s_per_wall_s": 3.12711687371745,
+        "output_bytes": 3564,
+        "max_rss_kib": 635328,
+        "peak_vram_bytes": null,
+        "device": "cpu",
+        "trial": "warm"
+      }
+    ],
+    [
+      {
+        "elapsed_s": 0.06381545899785124,
+        "recording_s_per_wall_s": 3.2092537328125452,
+        "output_bytes": 3564,
+        "max_rss_kib": 635328,
+        "peak_vram_bytes": null,
+        "device": "reference",
+        "trial": "first"
+      },
+      {
+        "elapsed_s": 0.06186383400927298,
+        "recording_s_per_wall_s": 3.3104964035902116,
+        "output_bytes": 3564,
+        "max_rss_kib": 635328,
+        "peak_vram_bytes": null,
+        "device": "reference",
+        "trial": "warm"
+      },
+      {
+        "elapsed_s": 0.06380387899116613,
+        "recording_s_per_wall_s": 3.2098361923787624,
+        "output_bytes": 3564,
+        "max_rss_kib": 635328,
+        "peak_vram_bytes": null,
+        "device": "cpu",
+        "trial": "first"
+      },
+      {
+        "elapsed_s": 0.06599515400012024,
+        "recording_s_per_wall_s": 3.103258157403904,
+        "output_bytes": 3564,
+        "max_rss_kib": 635328,
+        "peak_vram_bytes": null,
+        "device": "cpu",
+        "trial": "warm"
+      }
+    ]
+  ],
+  "scope": "Ryzen 9 9950X3D, 20 kHz float64; fixed bank, 32 refinement iterations maximum. Includes I/O and transfers. First and warm per backend within process, cumulative process peak RSS. Compare ordered unit/count exact and time (samples), relative amplitude within 1e-6 absolute. CUDA not qualified.",
+  "replay": {
+    "command": "export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0; for i in 1 2; do .venv/bin/python scripts/accelerator_benchmark.py > runs/p502-$i.json 2> runs/p502-timing-$i.json; done; cmp runs/p502-{1,2}.json",
+    "fresh_process_sha256": "586e3047be4c9ce0e8137c7f40219e9e7d67de4221e7a801e685e3016180dbce",
+    "environment": "requirements-linux-x86_64-cp312.lock",
+    "sources": {
+      "src/gensort/inference/transfer.py": "0dd94c07a9e5a5d6e04a3c0711f2b8d454ee07ebb5a67b0472ac1ae3bd9cd3d7",
+      "src/gensort/inference/dense.py": "078ed44fc56691baa15550cbbfcd9c5b25184a0e73660d2514bf75e7ddc548f6",
+      "scripts/dense_profile.py": "1d1786070d7733acf655d631faa6b49b735649661868ca41730d3add4e3ecab5",
+      "scripts/accelerator_benchmark.py": "8fd6fec1c32b228e97188addcde06386df7522a82bb2d31702c34f2cdb39c7fa",
+      "tests/test_acceleration.py": "1997ba917687be7821eefe05c7d58caa37f07175e039de0a591d056573879262"
+    }
+  }
+}

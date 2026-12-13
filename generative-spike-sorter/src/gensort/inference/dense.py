@@ -39,13 +39,13 @@ def neighbors(positions,shanks,anchor,*,radius_um,max_contacts):
     return tuple(k for _,k in sorted(distances)[:max_contacts])
 
 
-def local_candidates(block,atom):
+def local_candidates(block,atom,*,backend='reference'):
     ids = atom.unit.support_channel_ids
     ix = [block.channel_ids.index(k) for k in ids]
     local = replace(block,channel_ids=ids,group_ids=tuple(block.group_ids[i] for i in ix),
                     raw=block.raw[:,ix],valid=block.valid[:,ix],gain_uv=tuple(block.gain_uv[i] for i in ix),
                     offset_uv=tuple(block.offset_uv[i] for i in ix))
-    return matched_seeds(local,[atom.unit],[atom.coefficients()])
+    return matched_seeds(local,[atom.unit],[atom.coefficients()],backend=backend)
 
 
 def dense_core(block,noise,atoms,start,stop,*,max_candidates=512,max_component=8,propose=local_candidates):
