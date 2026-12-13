@@ -15,17 +15,19 @@ from gensort.model import fit_coefficients
 from gensort.objective import Noise
 
 
-def fixture(path,n,d,shank_count,seed):
+def fixture(path,n,d,shank_count,seed,*,staggered=False,stress=False):
     rng = np.random.default_rng(seed)
     ids = tuple(f'c{i}' for i in range(d))
     shanks = {k:str(i%shank_count) for i,k in enumerate(ids)}
-    pos = {k:[(i%shank_count)*250.,0.,(i//shank_count)*20.] for i,k in enumerate(ids)}
+    pos = {k:[(i%shank_count)*250.,16.*((i//shank_count)%2) if staggered else 0.,
+              (i//shank_count)*(15. if staggered else 20.)] for i,k in enumerate(ids)}
     atoms,truth = [],[]
     for i in range(0,d,8):
-        keys = neighbors(pos,shanks,ids[i],radius_um=41.,max_contacts=4)
+        anchor = ids[i+(i//8)%shank_count]
+        keys = neighbors(pos,shanks,anchor,radius_um=41.,max_contacts=4)
         unit = Unit(unit_id=str(i),template_version='v',baseline_amplitude_uv=45.,reference_grid_id='physical',
                     baseline_status='declared_reference',calibration_record_id='fixed-bank',support_channel_ids=keys,
-                    group_ids=(shanks[ids[i]],))
+                    group_ids=(shanks[anchor],))
         pulse = np.exp(-.5*(np.arange(-10,11)/1.5)**2)[:,None]
         spatial = np.array([[-1.,-.35,.15,-.1]])[:,:len(keys)]
         atoms.append(Atom(unit,fit_coefficients(pulse/np.linalg.norm(pulse)),spatial/np.linalg.norm(spatial)))
@@ -33,12 +35,18 @@ def fixture(path,n,d,shank_count,seed):
         for start in range(0,n,2048):
             y = rng.normal(size=(min(2048,n-start),d))+.25*rng.normal(size=(min(2048,n-start),1))
             for i,a in enumerate(atoms):
-                t = 150+i*163
+                t = 150+(i//2)*326+(i%2)*2 if stress else 150+i*163
                 if t+16>=len(y):
                     continue
                 at = t+rng.uniform(-.45,.45)
                 ix = [ids.index(k) for k in a.unit.support_channel_ids]
-                y[t-10:t+11,ix] += 27.*np.exp(-.5*((np.arange(t-10,t+11)-at)/1.5)**2)[:,None]*a.spatial
+                x = np.arange(t-10,t+11)-at
+                if stress:
+                    # Heavy tails, rebound and weak followers, not the bank's Gaussian.
+                    pulse = (6. if i%2 else 24.)*(1/(1+(x/1.6)**2)-.3*np.exp(-.5*((x-4)/2)**2))
+                else:
+                    pulse = 27.*np.exp(-.5*(x/1.5)**2)
+                y[t-10:t+11,ix] += pulse[:,None]*a.spatial
                 truth.append((a.unit.unit_id,start+at))
             y.tofile(f)
     return ids,shanks,atoms,truth

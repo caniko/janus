@@ -22,3 +22,11 @@ class Dense(unittest.TestCase):
         self.assertLess(long['max_timing_error'],.2)
         self.assertLessEqual(long['peak_frames'],2432)
         self.assertEqual(a,b[:len(a)])
+
+    def test_interleaved_shanks_with_shuffled_input(self):
+        from scripts.dense_profile import measure
+        natural,_,a = measure(2048,32,4,34781)
+        shuffled,_,b = measure(2048,32,4,34781,permuted=True)
+        self.assertTrue(natural['correct_ids'] and shuffled['correct_ids'])
+        self.assertEqual(len(a),4)
+        np.testing.assert_allclose([t for _,t in a],[t for _,t in b],atol=1e-6,rtol=0.)
