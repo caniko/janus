@@ -1,0 +1,45 @@
+{
+  "after": "0c7fe0209768e67ac2f36b02bcbb84d1bf89351e9b000e06ab307a6cb337cecc",
+  "previous": {"file":"optional_admission_pre_hardening.json","sha256":"0b8e5c4a3fa522096790d0c908a9d24a3949706c0c21f00dfb82c372c4465f52"},
+  "recommendation": "NO-GO",
+  "review": {
+    "scope": "Admission audit only. No training, partition freeze, P6-01 execution or gate change.",
+    "runtime": "Initialization plus proposals took 4.11% GIN, 3.98% Montague and 9.48% Kampff. Refinement took 83.20%, 71.20% and 56.88%. Eliminating initialization alone cannot meet the proposed 2x end-to-end benefit.",
+    "teacher": "Seed 79631 and ten fresh collision cases reached 1.000 at 0.2 ms. The second five burst cases averaged 0.626. Dense recovery reached 37/40 but 17 amplitudes hit the floor. All real residual screens failed. GIN hybrid collision recall was 2/78. The sealed English reference matched 1/354 spikes versus 0/354 for MountainSort5.",
+    "data": "000115 subjects Despereaux, Jaq and Roquefort are distinct metadata candidates outside exposed Montague. They do not establish paired truth. 000618 English m57 is a separate candidate under 500 MB, subject to identity and overlap checks. Exclude all m26 session siblings. No untouched four-way grouped manifests.",
+    "reconsider": "First fix burst identity splits and real-background collisions, diagnose reference timing and calibrated noise on development recordings, and demonstrate useful paired recovery on new unseen subjects. Profile refinement before proposing learning. Require independently audited grouped data and a measurable speed or accuracy hypothesis."
+  },
+  "evidence": {
+    "collision_hardening": "4f2ed9b6aa7b1400409bfbb717344587c714fb69079c459c6c6001970b92a6a6",
+    "real_data_qualification": "faf2f2c3c0202adc2cb9b5301caba59c91a1180f09b8349f6a2274b6646b1660",
+    "dense_overlap_curve": "9c554e0477e2410dc687710f6f4e97a31303820dd25c84d4869e3a3d273e9258",
+    "comparator_benchmark": "b15830665308d552673a8081fb8c216bcd07d5649b815e07a66662a7543574ae",
+    "solver_profile": "3ba9ab773de9dd2879b5f92cc2de116af66ccc764de8c91241e555610761397c",
+    "public_inventory": "154daf938f7e019dd07aa9089e8747c41be304d48116603a328eaa11ebfac6c3",
+    "p406": "a90f670f091be79477ec32a4f54895c575c5f56fffe5935769c1657330e4e7ac",
+    "gin_session_407": "c2f834988ca5d0147ad0066c6b43ac139973173e2ef76efb2cb41017e1116dc3",
+    "p502": "79168d3d1b279d3b9eda6a4f9132792372e463e0df5de78c29bb31174f56d1aa",
+    "p503": "0e62119d63d63104a13ee91d89f087b81cfc5f08b301a3d4a5992303c4dc33b2"
+  },
+  "P6_01": {
+    "decision": "blocked",
+    "conditions": [
+      "The only paired session evaluated here is now exposed. No independently grouped training, validation, calibration and sealed test corpus.",
+      "Measured cost is dominated by refinement, not initialization.",
+      "Collision, burst, noise and paired failures disqualify unfiltered pseudo-labels."
+    ],
+    "dependent_tasks": [
+      "P6-02",
+      "P6-03",
+      "P6-04",
+      "P7-01"
+    ]
+  },
+  "P7_02": {
+    "decision": "admit separate replay-only experiment",
+    "need": "Offline dense 128-frame tile alone takes 6.4 ms at 20 kHz before context or compute. Test whether a 5 ms event-age budget is feasible for causal proposals, not validated sorting.",
+    "protocol": "20 kHz fixed disjoint frozen templates, 21 coefficients, integer-grid causal matched filter, predeclared zero baseline and projected noise SD; score threshold max(7 SD, 0.25 norm); three-sample local peak, three-frame holdoff. No motion, birth, death or adaptation. Emit immutable provisional rows, no revisions or final biological assignment. Explicit offline fallback only.",
+    "schedule": "1-32 frames per hop. 23-frame zero-extended cubic kernel + adjacent peaks, 24-frame retained history. First center after 25 acquired samples. Event uses at most 12 later samples, output waits up to 31 more for packet. No padding on stop. Gaps or dropped packets reset state, invalid packets rejected. New instance per segment.",
+    "evaluation": "Paced synthetic source clock including packet fill, scheduling and processing, 5 ms from sample center; count misses, no deadline-dependent dropping. Compare uncalibrated proposals to offline matched seeds and known injected times within one sample. Separate long unpaced replay checks bounded state and stability; no live hardware claim."
+  }
+}

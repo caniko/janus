@@ -1,0 +1,87 @@
+{
+  "solver_commit": "3a50514992bec1716b6c1628c4561d570e32c9d6fdfb23bd3926d1642fa23f78",
+  "protocol": "verification/m57_protocol.json",
+  "protocol_sha256": "a98d850210c7f38fbb2630775c04b282783f8faf97ce89368eff19ce0463b56f",
+  "predictions_sha256": "13324095e171b3f0109760a973d82b544facdd773c249e838b87c75bb681efe7",
+  "prediction_runs": 2,
+  "score": {
+    "command": "export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONHASHSEED=0; for i in 1 2; do .venv/bin/python scripts/paired_followup.py score runs/m57-pred-1.json runs/m57-pred-2.json 13324095e171b3f0109760a973d82b544facdd773c249e838b87c75bb681efe7 > runs/m57-score-$i.json; done; cmp runs/m57-score-{1,2}.json",
+    "sha256": "318e005f85422e92808b84b77875b3bd674668c2bd2097ab64e5bdfc4981023d",
+    "lock": "requirements-linux-x86_64-cp312.lock",
+    "sources": {
+      "scripts/frozen_comparison.py": "abbe9d1374fc3e7e50ad7d76b3ac0d083e7ba8b0e545e907882c9c5feeaa4611",
+      "scripts/paired_followup.py": "7501548b6be1b4aeb959bb3d2e0ab2f5892d1d66b7aeac4cb07808f7b5c8a799"
+    }
+  },
+  "measurement": {
+    "raw_sha256": "804860783ea1aa29bceec00320a95fa56997bb6dbdf7e73627efaed9dfad4967",
+    "results": {
+      "voltage_sha256": "b499f0a192b5079e301b7b6dc041fd3346b6c84de5384aadc410be3d325692f1",
+      "rate": 15000.0,
+      "start": 150,
+      "frames": 449700,
+      "explicit": {
+        "trains": 11,
+        "events": 229,
+        "scores": {
+          "tp": 2,
+          "fn": 102,
+          "mapping": {
+            "1": "m57:3:0"
+          },
+          "missed": [],
+          "mapped_events": 21,
+          "mapped_precision": 0.09523809523809523,
+          "recall": 0.019230769230769232,
+          "mapped_f1": 0.032,
+          "median_us": 57.499258282769006,
+          "per_unit_f1": {
+            "1": 0.032
+          }
+        }
+      },
+      "mountainsort5": {
+        "trains": 8,
+        "events": 2283,
+        "scores": {
+          "tp": 91,
+          "fn": 13,
+          "mapping": {
+            "1": "3"
+          },
+          "missed": [],
+          "mapped_events": 136,
+          "mapped_precision": 0.6691176470588235,
+          "recall": 0.875,
+          "mapped_f1": 0.7583333333333333,
+          "median_us": 33.333333333333336,
+          "per_unit_f1": {
+            "1": 0.7583333333333333
+          }
+        }
+      },
+      "truncated": 189,
+      "candidates": 6274,
+      "rejected": 6045,
+      "reference_counts": {
+        "1": 104
+      }
+    },
+    "options": {
+      "scheme": "1",
+      "filter": false,
+      "whiten": true,
+      "whitening_seed": 113,
+      "progress_bar": false,
+      "n_jobs": 1
+    },
+    "versions": {
+      "numpy": "2.3.5",
+      "torch": "2.15.0+cpu",
+      "isosplit5": "0.2.3",
+      "spikeinterface": "0.106.0",
+      "mountainsort5": "0.5.10"
+    }
+  },
+  "limits": "Predictions frozen and compared before reading Units. Partial paired truth for one cell, [0.010,29.990) seconds. No population precision or tuning. After scoring, exclude the entire session and its siblings from future sealed evaluation. Large candidate rejection and truncation counts do not identify the cause of the misses."
+}

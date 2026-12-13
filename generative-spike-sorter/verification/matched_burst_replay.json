@@ -1,0 +1,239 @@
+{
+  "scope": "Ten previously exposed clips. Each acquisition SHA matched collision_hardening or comparator_benchmark. Only the score step reconstructs references for evaluation. Same 0.2 ms tolerance.",
+  "replay": {
+    "command": "export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONHASHSEED=0; for i in 1 2; do export PYTHONPATH=scripts; .venv/bin/python -c 'import json,sys,torch\nfrom collision_audit import fixture,measured,fit,trains,SEEDS,hard\nfrom frozen_comparison import SEEDS as TESTED\nfrom hashlib import sha256\ntorch.set_num_threads(1)\ntorch.use_deterministic_algorithms(True)\npred={}\nfor s in SEEDS+TESTED:\n y,_=fixture(s,'\"'\"'burst'\"'\"')\n pred[str(s)]={'\"'\"'hash'\"'\"':sha256(y).hexdigest(),'\"'\"'out'\"'\"':trains(fit(measured(y)).refinement.events)}\nassert not {'\"'\"'gensort.evaluation'\"'\"','\"'\"'gensort.synthetic'\"'\"','\"'\"'gensort.legacy_v1'\"'\"'}.intersection(sys.modules)\nfor seed,d in pred.items():\n _,ref=fixture(int(seed),'\"'\"'burst'\"'\"')\n d['\"'\"'scores'\"'\"']=hard(ref,d.pop('\"'\"'out'\"'\"'),4.)\nprint(json.dumps(pred,allow_nan=False))' > runs/paired-burst-replay-$i.json; done; cmp runs/paired-burst-replay-{1,2}.json",
+    "sha256": "50b5bc9efca3173b9fc35b562b857234e7e38342dfe8d29d0a3453f3ee286c1a",
+    "lock": "requirements-linux-x86_64-cp312.lock",
+    "sources": {
+      "scripts/collision_audit.py": "70f5d410220a809e80d9435c5eaa3dd7042427b8d095c5f93a60f86c499b5833",
+      "scripts/frozen_comparison.py": "abbe9d1374fc3e7e50ad7d76b3ac0d083e7ba8b0e545e907882c9c5feeaa4611",
+      "src/gensort/inference/explicit.py": "be8135c3a7a2869acf1c01b909f4760370a757e6914a77e78eed0a3325fa0096",
+      "src/gensort/inference/wideband.py": "d73f845201cc4ea82568478c1c9aec2cedefa1888d0eaa89014786fdabc3f678",
+      "src/gensort/inference/proposal_bank.py": "194611c908dfb152bd96511a48cff75d555483b554e3705c0cfb1af9d305a090",
+      "src/gensort/inference/refine.py": "4113fdc3e42ab28085b40c2ac61de1db6283e08826da0745a2b6a101c9242460",
+      "src/gensort/inference/quadratic.py": "7d957d5ce60d7e2a28c5af163a66669417556a8da9b5437a0f6ceaba4c07bea6"
+    }
+  },
+  "results": {
+    "115283": {
+      "hash": "a6fd6f85b56d8564cd92e2c8b494aa21080064a31c96c02e7a38b0b4835cb128",
+      "scores": {
+        "mapping": {
+          "0": "clip:g:0",
+          "1": "clip:g:2"
+        },
+        "unmatched": [],
+        "missed": [],
+        "tp": 504,
+        "fp": 0,
+        "fn": 0,
+        "per_unit_f1": {
+          "0": 1.0,
+          "1": 1.0
+        },
+        "macro_f1": 1.0,
+        "micro_f1": 1.0,
+        "median_absolute_samples": 0.054199593462044504
+      },
+      "before_micro_f1": 0.5714285714285714
+    },
+    "128873": {
+      "hash": "7c838e9c19df2cf322b96ee4ca11baf6118879b2e4b45df6b5217ff16e0caf83",
+      "scores": {
+        "mapping": {
+          "0": "clip:g:0",
+          "1": "clip:g:2"
+        },
+        "unmatched": [],
+        "missed": [],
+        "tp": 504,
+        "fp": 0,
+        "fn": 0,
+        "per_unit_f1": {
+          "0": 1.0,
+          "1": 1.0
+        },
+        "macro_f1": 1.0,
+        "micro_f1": 1.0,
+        "median_absolute_samples": 0.04720334051671671
+      },
+      "before_micro_f1": 0.6130952380952381
+    },
+    "174137": {
+      "hash": "61ec2a4b758097ff3b49b24f04a0a19c3a63d666b997650d024c7be9941b99a3",
+      "scores": {
+        "mapping": {
+          "0": "clip:g:0",
+          "1": "clip:g:2"
+        },
+        "unmatched": [],
+        "missed": [],
+        "tp": 504,
+        "fp": 0,
+        "fn": 0,
+        "per_unit_f1": {
+          "0": 1.0,
+          "1": 1.0
+        },
+        "macro_f1": 1.0,
+        "micro_f1": 1.0,
+        "median_absolute_samples": 0.05179692198930752
+      },
+      "before_micro_f1": 0.6031746031746031
+    },
+    "205019": {
+      "hash": "2dfec502bab406770b3ff843377f99b4fdf2b8e914098681d866a9bb5e21b4d6",
+      "scores": {
+        "mapping": {
+          "0": "clip:g:0",
+          "1": "clip:g:2"
+        },
+        "unmatched": [],
+        "missed": [],
+        "tp": 504,
+        "fp": 0,
+        "fn": 0,
+        "per_unit_f1": {
+          "0": 1.0,
+          "1": 1.0
+        },
+        "macro_f1": 1.0,
+        "micro_f1": 1.0,
+        "median_absolute_samples": 0.044835467062739554
+      },
+      "before_micro_f1": 0.6051587301587301
+    },
+    "236677": {
+      "hash": "3c907d60ca9eb08a47e43eabc369d1fb41a4ce9e362e668ddcbfc525766499cd",
+      "scores": {
+        "mapping": {
+          "0": "clip:g:0",
+          "1": "clip:g:2"
+        },
+        "unmatched": [],
+        "missed": [],
+        "tp": 504,
+        "fp": 0,
+        "fn": 0,
+        "per_unit_f1": {
+          "0": 1.0,
+          "1": 1.0
+        },
+        "macro_f1": 1.0,
+        "micro_f1": 1.0,
+        "median_absolute_samples": 0.044883475009555696
+      },
+      "before_micro_f1": 0.6150793650793651
+    },
+    "316033": {
+      "hash": "e5641f9ea7832ec840cfb8d59e009c781df9c272a2ca6f54c88265cd487ef486",
+      "scores": {
+        "mapping": {
+          "0": "clip:g:0",
+          "1": "clip:g:2"
+        },
+        "unmatched": [],
+        "missed": [],
+        "tp": 504,
+        "fp": 0,
+        "fn": 0,
+        "per_unit_f1": {
+          "0": 1.0,
+          "1": 1.0
+        },
+        "macro_f1": 1.0,
+        "micro_f1": 1.0,
+        "median_absolute_samples": 0.054936576896579936
+      },
+      "before_micro_f1": 0.6031746031746031
+    },
+    "355193": {
+      "hash": "b8098ea160b83355018a2328cea3ef5de265359012608a4c6e3d8b8927128e56",
+      "scores": {
+        "mapping": {
+          "0": "clip:g:0",
+          "1": "clip:g:3"
+        },
+        "unmatched": [],
+        "missed": [],
+        "tp": 504,
+        "fp": 0,
+        "fn": 0,
+        "per_unit_f1": {
+          "0": 1.0,
+          "1": 1.0
+        },
+        "macro_f1": 1.0,
+        "micro_f1": 1.0,
+        "median_absolute_samples": 0.05069630516209145
+      },
+      "before_micro_f1": 0.6309523809523809
+    },
+    "394321": {
+      "hash": "b59801024f2d836fe5b8b4bae5a20c47aa17a1d60022caeb16d118f8f6370b08",
+      "scores": {
+        "mapping": {
+          "0": "clip:g:0",
+          "1": "clip:g:2"
+        },
+        "unmatched": [],
+        "missed": [],
+        "tp": 504,
+        "fp": 0,
+        "fn": 0,
+        "per_unit_f1": {
+          "0": 1.0,
+          "1": 1.0
+        },
+        "macro_f1": 1.0,
+        "micro_f1": 1.0,
+        "median_absolute_samples": 0.048521940290356724
+      },
+      "before_micro_f1": 0.6130952380952381
+    },
+    "427169": {
+      "hash": "5e862b7e8b58879f008bc2960814a484a110c87994fdaea951293df65b645f20",
+      "scores": {
+        "mapping": {
+          "0": "clip:g:0",
+          "1": "clip:g:2"
+        },
+        "unmatched": [],
+        "missed": [],
+        "tp": 504,
+        "fp": 0,
+        "fn": 0,
+        "per_unit_f1": {
+          "0": 1.0,
+          "1": 1.0
+        },
+        "macro_f1": 1.0,
+        "micro_f1": 1.0,
+        "median_absolute_samples": 0.047521570201297436
+      },
+      "before_micro_f1": 0.6329365079365079
+    },
+    "466037": {
+      "hash": "690420598bd2cd35ca07e81eded35468ea72b5d8a0d51bb4fc6d2cffa553fd02",
+      "scores": {
+        "mapping": {
+          "0": "clip:g:0",
+          "1": "clip:g:2"
+        },
+        "unmatched": [],
+        "missed": [],
+        "tp": 504,
+        "fp": 0,
+        "fn": 0,
+        "per_unit_f1": {
+          "0": 1.0,
+          "1": 1.0
+        },
+        "macro_f1": 1.0,
+        "micro_f1": 1.0,
+        "median_absolute_samples": 0.05129678346202127
+      },
+      "before_micro_f1": 0.6488095238095238
+    }
+  }
+}
