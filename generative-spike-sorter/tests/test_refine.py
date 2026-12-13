@@ -52,3 +52,38 @@ class RefinementTests(unittest.TestCase):
         self.assertTrue(result.trace[0]['truncated'])
         self.assertEqual(result.trace[0]['before'],result.trace[0]['after'])
         self.assertEqual([e.fractional_offset for e in result.events],[0.,0.])
+
+    def test_sparse_joint_alternative_recovers_two_events_inside_a_chain(self):
+        from dataclasses import replace
+        b,_,units,c,events = example(np.zeros((100,2)))
+        # Two real events, three incompatible candidates. Every four-of-five
+        # subset must pay for at least two spurious events.
+        noise = Noise(np.eye(2),np.zeros((2,4)),np.eye(2))
+        b.raw[50,0] = b.raw[51,1] = 7.
+        for t in (41,60,70):
+            events.append(replace(events[0],event_id=str(t),sample_index=t,time_seconds=b.clock.seconds(t)))
+        args = b,noise,units,c,events
+        baseline = refine(*args,hypotheses=4)
+        self.assertFalse(baseline.events)
+        for backend in ('quadratic','autograd'):
+            r = refine(*args,hypotheses=4,sparse=True,backend=backend)
+            self.assertEqual([e.event_id for e in r.events],['0','1'])
+            self.assertLess(r.trace[0]['after'],baseline.trace[0]['after'])
+            self.assertTrue(r.trace[0]['truncated'])
+            self.assertAlmostEqual(r.events[0].amplitude_rel,.35,places=3)
+
+    def test_matched_innovation_uses_same_metric_and_center_as_likelihood(self):
+        from gensort.inference.transfer import matched_seeds
+        b,_,units,c,_ = example(np.zeros((100,2)))
+        noise = Noise(np.array([[1.,-.3],[.2,1.]]),np.array([[.4,-.1],[-.25,.1]]),np.array([[1.,.4],[.4,1.2]]))
+        ones = torch.ones(1,dtype=torch.float64)
+        b.raw[:] = render(b.clock,torch.tensor([50]),ones*0,ones*1.6,ones*20,
+                          torch.from_numpy(np.stack(c[:1]))).numpy()
+        b.raw[51,1] += 3.
+        event, = matched_seeds(b,units[:1],c[:1],noise=noise)
+        self.assertEqual(event.sample_index,50)
+        objective = noise.condition(b.valid)
+        white = next(objective.whiten(torch.from_numpy(b.raw)))
+        atom = render(b.clock,torch.tensor([50]),ones*0,ones,ones*20,torch.from_numpy(np.stack(c[:1])))
+        z = next(objective.whiten(atom))
+        self.assertAlmostEqual(event.amplitude_rel,float((z*white).sum()/z.square().sum()),places=11)

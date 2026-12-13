@@ -1,0 +1,170 @@
+{
+  "baseline": "003aa578b6f784d4e0bc470e0d8e897f66ad3e837cc8acdd207a71ac6ade5878",
+  "scope": "Exposed session. Classic replay only, not a validation set or a source for choosing settings.",
+  "prediction_seal": "13324095e171b3f0109760a973d82b544facdd773c249e838b87c75bb681efe7",
+  "trace_sha256": "9905d15cf1471ed7141b77e1bfc4e908165397839ce970d50c7ab00c2aad68d6",
+  "repeat_sha256": "9905d15cf1471ed7141b77e1bfc4e908165397839ce970d50c7ab00c2aad68d6",
+  "score_sha256": "2ea83fe347efdb93689d0b9a2302921cc973b1f1d546a0c53b54e9c33951848b",
+  "command": "systemd-run --user -q --pipe --wait --collect --same-dir -p MemoryMax=8G -p MemorySwapMax=0 --setenv=OMP_NUM_THREADS=1 --setenv=MKL_NUM_THREADS=1 --setenv=OPENBLAS_NUM_THREADS=1 --setenv=PYTHONHASHSEED=0 \"$PWD/.venv/bin/python\" scripts/candidate_trace.py predict </dev/null >runs/m57-cascade-v1.json; systemd-run --user -q --pipe --wait --collect --same-dir -p MemoryMax=8G -p MemorySwapMax=0 --setenv=OMP_NUM_THREADS=1 --setenv=MKL_NUM_THREADS=1 --setenv=OPENBLAS_NUM_THREADS=1 --setenv=PYTHONHASHSEED=0 \"$PWD/.venv/bin/python\" scripts/candidate_trace.py predict </dev/null >runs/m57-cascade-v2.json; cmp runs/m57-cascade-{v1,v2}.json; sha256sum runs/m57-cascade-v2.json; .venv/bin/python scripts/candidate_trace.py score runs/m57-cascade-v1.json >runs/m57-coverage-streaming.json",
+  "metric": "Earliest feasible one-to-one pairs within 0.2 ms, unshifted. Same coverage counts as Hungarian on all stages. Trigger is before voltage extremum alignment. Cluster is P1 before the proposal bank.",
+  "result": {
+    "voltage": "b499f0a192b5079e301b7b6dc041fd3346b6c84de5384aadc410be3d325692f1",
+    "rate": 15000.0,
+    "start": 150,
+    "stop": 449850,
+    "component_sizes": {
+      "1": 58,
+      "11": 20,
+      "9": 11,
+      "26": 2,
+      "102": 1,
+      "4": 11,
+      "45": 1,
+      "43": 2,
+      "15": 3,
+      "3": 7,
+      "8": 7,
+      "10": 6,
+      "5": 7,
+      "2": 23,
+      "28": 2,
+      "7": 6,
+      "36": 3,
+      "310": 1,
+      "22": 5,
+      "54": 2,
+      "20": 3,
+      "100": 1,
+      "23": 2,
+      "47": 2,
+      "29": 2,
+      "13": 13,
+      "21": 4,
+      "49": 1,
+      "108": 1,
+      "191": 1,
+      "30": 4,
+      "24": 5,
+      "6": 3,
+      "71": 2,
+      "67": 1,
+      "40": 1,
+      "27": 3,
+      "56": 1,
+      "65": 1,
+      "14": 3,
+      "83": 1,
+      "126": 1,
+      "18": 1,
+      "64": 2,
+      "37": 1,
+      "275": 1,
+      "62": 2,
+      "42": 2,
+      "85": 1,
+      "12": 1,
+      "17": 3,
+      "57": 1,
+      "184": 1,
+      "91": 1,
+      "119": 1,
+      "16": 1,
+      "90": 1,
+      "96": 2,
+      "234": 1,
+      "78": 1,
+      "32": 2,
+      "199": 1,
+      "34": 1,
+      "48": 1,
+      "25": 1,
+      "59": 1,
+      "53": 1,
+      "52": 1,
+      "68": 1,
+      "31": 1,
+      "144": 1
+    },
+    "null_winners": 201,
+    "truncated": 189,
+    "median_spike_band_correlation": 0.9331009198676075,
+    "groups": [
+      {
+        "units": 2,
+        "status": "provisional"
+      },
+      {
+        "units": 1,
+        "status": "provisional"
+      },
+      {
+        "units": 1,
+        "status": "provisional"
+      },
+      {
+        "units": 1,
+        "status": "provisional"
+      },
+      {
+        "units": 2,
+        "status": "provisional"
+      },
+      {
+        "units": 1,
+        "status": "provisional"
+      },
+      {
+        "units": 1,
+        "status": "provisional"
+      },
+      {
+        "units": 2,
+        "status": "provisional"
+      }
+    ],
+    "reference": 104,
+    "coverage": {
+      "trigger": {
+        "events": 34276,
+        "any_train_matches": 100,
+        "best_single_train_matches": 100
+      },
+      "cluster": {
+        "events": 15274,
+        "any_train_matches": 96,
+        "best_single_train_matches": 93
+      },
+      "matched": {
+        "events": 6274,
+        "any_train_matches": 8,
+        "best_single_train_matches": 8
+      },
+      "truncated": {
+        "events": 6170,
+        "any_train_matches": 8,
+        "best_single_train_matches": 8
+      },
+      "null_component": {
+        "events": 6029,
+        "any_train_matches": 6,
+        "best_single_train_matches": 6
+      },
+      "no_singleton": {
+        "events": 6170,
+        "any_train_matches": 8,
+        "best_single_train_matches": 8
+      },
+      "rejected": {
+        "events": 6045,
+        "any_train_matches": 7,
+        "best_single_train_matches": 6
+      },
+      "final": {
+        "events": 229,
+        "any_train_matches": 2,
+        "best_single_train_matches": 2
+      }
+    },
+    "note": "Any-train coverage ignores identity; counts include chance matches. Truncated, null, no-singleton and rejected sets overlap. These are not disjoint losses or causal attributions."
+  }
+}

@@ -9,7 +9,7 @@ import torch
 from ..contracts import Clock, canonical
 from ..model import render
 from ..objective import HISTORY
-from .quadratic import compile_component
+from .quadratic import compile_component, _whitened_knots
 
 
 @dataclass(frozen=True)
@@ -36,6 +36,43 @@ def _components(events, radius):
         yield component
 
 
+def _sparse(group, bank, cache, noise, target, start, penalty):
+    """Rank by bounded single-event gain, then take one residual pursuit pass.
+
+    Integer centers only for proposals. Use local slices, not a dense Gram
+    matrix on long chains. All proposals still face the full continuous fit.
+    """
+    residual = target.numpy().copy()
+    ranked = []
+    for i,e in enumerate(group):
+        unit,c = bank[e.key]
+        if e.key not in cache:
+            cache[e.key] = _whitened_knots(noise,unit,c)
+        p = np.pad(cache[e.key],((2,2),(0,0)))
+        kernel = (p[:-2]+4*p[1:-1]+p[2:])/6
+        begin = e.sample_index-start-HISTORY-len(c)//2-1
+        window = residual[begin:begin+len(kernel)]
+        energy = float(np.sum(kernel*kernel))
+        if not energy:
+            continue
+        dot = float(np.sum(window*kernel))
+        amp = min(4.,max(.25,dot/energy))
+        ranked.append((amp*(.5*amp*energy-dot),i,energy,kernel,window))
+    if not ranked:
+        return
+    ranked.sort(key=lambda row:row[:2])
+    yield (ranked[0][1],)
+    chosen = []
+    for _,i,energy,kernel,window in ranked:
+        dot = float(np.sum(window*kernel))
+        amp = min(4.,max(.25,dot/energy))
+        if amp*(dot-.5*amp*energy)>penalty:
+            window -= amp*kernel
+            chosen.append(i)
+    if chosen:
+        yield tuple(sorted(chosen))
+
+
 def _hypotheses(n, budget):
     yield ()
     yield tuple(range(n))
@@ -49,13 +86,15 @@ def _hypotheses(n, budget):
 
 
 def refine(block, noise, units, coefficients, candidates, *, penalty=12., hypotheses=16, iterations=32,
-           backend='autograd'):
+           backend='autograd', sparse=False):
     """One fixed, centered measured-voltage block; at most +/-1 sample from each seed.
 
     Compare current, null, joint and bounded leave-out sets. A complete prefix
     and tail are required; incomplete components are retained but not optimized.
     The quadratic backend uses the identical cubic and likelihood on small
     complete components. The autograd oracle handles larger neighborhoods.
+    With sparse=True a truncated search may try two extra subsets. Never
+    displace an existing alternative or change the event penalty.
     """
     if (block.clock.rate_hz is None or block.operator_id!='measured_uv' or not np.isfinite(penalty)
             or backend not in ('autograd','quadratic') or penalty < 0 or hypotheses < 2 or iterations < 1
@@ -96,7 +135,12 @@ def refine(block, noise, units, coefficients, candidates, *, penalty=12., hypoth
             shapes = torch.from_numpy(np.stack([bank[e.key][1] for e in group]))
         seed = np.array([[_position(e)-start,e.amplitude_rel] for e in group],dtype=np.float64)
         alternatives = []
-        for subset in _hypotheses(len(group), hypotheses):
+        subsets = list(_hypotheses(len(group), hypotheses))
+        if sparse and len(subsets)<2**len(group):
+            for subset in _sparse(group,bank,cache,noise,target,start,penalty):
+                if subset not in subsets:
+                    subsets.append(subset)
+        for subset in subsets:
             if not subset:
                 best_loss = float(.5*target.square().sum()+objective.normalization)
                 best = []

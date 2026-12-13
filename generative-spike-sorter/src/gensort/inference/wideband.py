@@ -8,9 +8,9 @@ from . import discover
 from .explicit import background
 from .proposal_bank import proposal_bank
 from .refine import refine
-from .transfer import matched_seeds
+from .transfer import integer_kernel, matched_seeds
 from ..contracts import Block,Clock
-from ..model import render
+from ..model import fit_coefficients, render
 from ..objective import fit_noise
 
 
@@ -45,17 +45,112 @@ class Ring:
     refinement: object
 
 
-def sort_ring(block):
-    """Local unknown dictionaries, joint AR covariance and collision hypotheses."""
+def _extend(block, r, parent_key, unit, coeff, ix, voltage, scale):
+    """Screen off-core contacts without moving the trigger or assigning identity.
+
+    Predict each half's snippets using the other half's median. Require
+    positive savings in both directions plus the same per-parameter BIC
+    charge as discovery. Never let a snippet straddle the split.
+    """
+    times = np.asarray([e.sample_index-block.start for e in r.events if e.key==parent_key])
+    h = len(coeff)//2
+    split = len(voltage)//2
+    left,right = times[times+h<split],times[times-h>=split]
+    outside = np.ones(voltage.shape[1],bool)
+    outside[ix] = False
+    audit = dict(kind='cross_support',parent=unit.unit_id,early=len(left),late=len(right),added=[])
+    r.diagnostics.append(audit)
+    if min(len(left),len(right))<8:
+        return unit,coeff
+    offsets = np.arange(-h,h+1)
+    a,b = (voltage[t[:,None]+offsets] for t in (left,right))
+    ma,mb = np.median(a,axis=0),np.median(b,axis=0)
+    def gain(x,w):
+        return len(x)*np.sum((x.mean(axis=0)-.5*w)*w,axis=0)
+    early,late = gain(a,mb),gain(b,ma)
+    cost = .5*len(coeff)*np.log(len(left)+len(right))*scale**2
+    add = outside & (early>0) & (late>0) & (early+late>cost)
+    if not add.any():
+        return unit,coeff
+    audit['added'] = [block.channel_ids[i] for i in np.flatnonzero(add)]
+    wave = integer_kernel(unit,coeff)[1:-1]
+    wave[:,add] = np.median(voltage[(times[:,None]+offsets)[:,:,None],np.flatnonzero(add)],axis=0)
+    # The physical core waveform at gain one is unchanged by the gauge change.
+    norm = float(np.linalg.norm(wave))
+    return replace(unit,baseline_amplitude_uv=norm,template_version='cross-support-1',
+                   calibration_record_id=unit.calibration_record_id+':extended_l2'),fit_coefficients(wave/norm)
+
+
+def _representatives(block, discoveries, units, coeff):
+    """Keep a fixed proposal origin when overlapping windows repeatedly agree.
+
+    Compare only at zero shift. No transitive closure: each alias must
+    agree directly with its representative. Keep the P1 records intact.
+    """
+    times = {u.unit_id:[] for u in units}
+    owners = {}
+    for r in discoveries:
+        for e in r.events:
+            if e.unit_id in times:
+                times[e.unit_id].append(e.sample_index)
+                owners[e.unit_id] = r
+    mid = block.start+len(block.raw)//2
+    def halves(t):
+        j = np.searchsorted(t,mid)
+        return set(t[:j]),set(t[j:])
+    support = [halves(times[u.unit_id]) for u in units]
+    keep = {}
+    for i in sorted(range(len(units)),key=lambda i:(-len(times[units[i].unit_id]),units[i].key)):
+        u = units[i]
+        wave = integer_kernel(u,coeff[i])[1:-1]/u.baseline_amplitude_uv
+        for j,other in keep.items():
+            peer = units[j]
+            if owners[u.unit_id] is owners[peer.unit_id]:
+                continue
+            cosine = float(np.sum(other*wave))
+            if cosine<.95:
+                continue
+            if all(min(len(a),len(b))>=8 and 2*len(a&b)>max(len(a),len(b))
+                   for a,b in zip(support[i],support[j])):
+                owners[u.unit_id].diagnostics.append(dict(kind='shared_proposal_origin',
+                    parent=u.unit_id,representative=peer.unit_id,cosine=cosine,identity='unresolved'))
+                break
+        else:
+            keep[i] = wave
+    indices = sorted(keep)
+    return [units[i] for i in indices],[coeff[i] for i in indices]
+
+
+def sort_ring(block, *, innovation=False, neighborhood='local', sparse=False):
+    """Local unknown dictionaries, joint AR covariance and collision hypotheses.
+
+    Contrast and overlap use a common-median proposal view on multi-group
+    recordings. Only overlap extends support. The noise fit and every final
+    hypothesis use the original voltage.
+    """
     units,coeff,discoveries = [],[],[]
     clean = np.ones(len(block.raw),bool)
     groups = tuple(dict.fromkeys(block.group_ids))
+    view = block
+    if neighborhood not in ('local','contrast','overlap'):
+        raise ValueError('unknown proposal neighborhood')
+    if neighborhood!='local':
+        if len(groups)<2 or not block.valid.all() or block.operator_id!='measured_uv':
+            raise ValueError('contrast requires complete multi-group voltage')
+        v = block.voltage()
+        v -= np.median(v,axis=1,keepdims=True)
+        v -= np.median(v,axis=0)
+        if neighborhood=='overlap':
+            scale = np.median(abs(v),axis=0)/.67448975
+        view = replace(block,raw=v,gain_uv=(1.,)*v.shape[1],offset_uv=(0.,)*v.shape[1])
     for group in groups:
         ix = [i for i,g in enumerate(block.group_ids) if g==group]
-        local = replace(block,raw=block.raw[:,ix],valid=block.valid[:,ix],group_ids=(group,)*len(ix),
+        local = replace(view,raw=view.raw[:,ix],valid=view.valid[:,ix],group_ids=(group,)*len(ix),
                         channel_ids=tuple(block.channel_ids[i] for i in ix),
-                        gain_uv=tuple(block.gain_uv[i] for i in ix),offset_uv=tuple(block.offset_uv[i] for i in ix))
+                        gain_uv=tuple(view.gain_uv[i] for i in ix),offset_uv=tuple(view.offset_uv[i] for i in ix))
         r = discover(local,align_extrema=True)
+        if neighborhood!='local':
+            r.flags.append('common_median_proposals_v1')
         discoveries.append(r)
         clean &= background(block,r.candidates)
         indices,audit = proposal_bank(local,r)
@@ -64,11 +159,18 @@ def sort_ring(block):
             unit,c = r.units[i],r.coefficients[i]
             full = np.zeros((len(c),len(block.channel_ids)))
             full[:,ix] = c
+            if neighborhood!='local':
+                unit = replace(unit,template_version='common-median-1',
+                               calibration_record_id=unit.calibration_record_id+':common_median')
+            if neighborhood=='overlap':
+                unit,full = _extend(block,r,r.units[i].key,unit,full,ix,v,scale)
             units.append(replace(unit,support_channel_ids=block.channel_ids,group_ids=groups))
             coeff.append(full)
+    if neighborhood=='overlap':
+        units,coeff = _representatives(block,discoveries,units,coeff)
     noise,n = fit_noise(block.voltage(),block.valid,clean)
-    seeds = matched_seeds(block,units,coeff)
-    result = refine(block,noise,units,coeff,seeds,hypotheses=4,iterations=16,backend='quadratic')
+    seeds = matched_seeds(block,units,coeff,noise=noise if innovation else None)
+    result = refine(block,noise,units,coeff,seeds,hypotheses=4,iterations=16,backend='quadratic',sparse=sparse)
     return Ring(tuple(discoveries),noise,n,tuple(units),tuple(coeff),tuple(seeds),result)
 
 

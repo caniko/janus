@@ -1,0 +1,1075 @@
+{
+  "after": "003aa578b6f784d4e0bc470e0d8e897f66ad3e837cc8acdd207a71ac6ade5878",
+  "status": "Overlap v2 switches winning atom from event to event. Not promoted.",
+  "reproduction": "Identical development case: 176/178 shared exact trigger centers per group. Two near-identical full footprints alternate on final train, 103 and 75 events. Two halves of a common template are not two identified neurons.",
+  "command": "i=2; set -eC; for k in boundary identical transient white common dandi dense; do systemd-run --user -q --pipe --wait --collect --same-dir -p MemoryMax=6G -p MemorySwapMax=0 --setenv=OMP_NUM_THREADS=1 --setenv=MKL_NUM_THREADS=1 --setenv=OPENBLAS_NUM_THREADS=1 --setenv=PYTHONHASHSEED=0 \"$PWD/.venv/bin/python\" scripts/neighborhood_audit.py \"$k\" </dev/null >\"runs/neighbor-$i-$k.json\"; done",
+  "code": {
+    "src/gensort/inference/refine.py": "4dc9461fb7ff10c3de559cf89bd24fecfb6c5ec4112e428a71f3a894a138ca8b",
+    "src/gensort/inference/wideband.py": "2ec441b75d11392f12efa9dd2f81caf592a77dd2fdda6df96db4b65bb07187d9",
+    "src/gensort/inference/transfer.py": "f5527a5fe3c0d8246b872437994d479f4cbaf312952c323496667faa2378f170",
+    "scripts/development_audit.py": "ee954d57d3e748e973125aff712567a6bcb2e0d7ca3c0a968ea33c9114eea59d",
+    "scripts/candidate_trace.py": "44995124a05d67cd23e5b50092c68593722bcdc30539ab788ff430465dc50f55",
+    "scripts/neighborhood_audit.py": "9fe8c2260e2e0b0cc1cbd9b9f3baa28e7c4668718655cc624d5da29f1320b431"
+  },
+  "sha256": {
+    "boundary": "470304168270f79b947ac10e17238a55f8afe2b3e49c8c0410f7e8475c1a95f6",
+    "identical": "54996f7091d3c8e322b389cf85e9ee4a282d8f7538612510669abc896a7ceb33",
+    "transient": "b49a9022ef62fba3f5e26058b49ada014a6dcf1bcf4f32aba2a2fd71c5a6a6fa",
+    "white": "e405c7515b92859d2fd7cacc50bf574ef990613c7e3550b21229f8d659e790e4",
+    "common": "66e314004ff5c2c8ad9cde12b8d3e5aa894701b1d5a474144973e9b5bb321a89",
+    "dandi": "d8442e237ba0004bbc7a599159ab25ea6c5770cfe6d344708ec640c11794864d",
+    "dense": "620e2c42bb845aeb6f7ea2ed79041f31de9f0bcdd7d83ecc598980d6a2169d9c"
+  },
+  "repeat_sha256": {
+    "boundary": "470304168270f79b947ac10e17238a55f8afe2b3e49c8c0410f7e8475c1a95f6",
+    "identical": "54996f7091d3c8e322b389cf85e9ee4a282d8f7538612510669abc896a7ceb33",
+    "transient": "b49a9022ef62fba3f5e26058b49ada014a6dcf1bcf4f32aba2a2fd71c5a6a6fa",
+    "white": "e405c7515b92859d2fd7cacc50bf574ef990613c7e3550b21229f8d659e790e4",
+    "common": "66e314004ff5c2c8ad9cde12b8d3e5aa894701b1d5a474144973e9b5bb321a89",
+    "dandi": "d8442e237ba0004bbc7a599159ab25ea6c5770cfe6d344708ec640c11794864d",
+    "dense": "620e2c42bb845aeb6f7ea2ed79041f31de9f0bcdd7d83ecc598980d6a2169d9c"
+  },
+  "results": {
+    "boundary": {
+      "voltage_sha256": "a9cd1e21f12a9cf2274b0e61fdc06a0afdb501297ffe8061ea7df92a6a7cf931",
+      "segment": "development",
+      "rate": 15000.0,
+      "reference": 238,
+      "profiles": {
+        "classic": {
+          "bank": 0,
+          "extended": 0,
+          "triggers": 14,
+          "clustered": 0,
+          "candidates": 0,
+          "rejected": 0,
+          "events": 0,
+          "trains": 0,
+          "truncated": 0,
+          "extra_winners": 0,
+          "event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "proposal": {
+            "tp": 0,
+            "fn": 238,
+            "mapped_precision": null,
+            "recall": 0.0,
+            "mapped_f1": 0.0,
+            "by_type_recall": {
+              "isolated": 0.0,
+              "burst": 0.0,
+              "collision": 0.0
+            },
+            "median_us": null,
+            "exhaustive_f1": 0.0
+          },
+          "refined": {
+            "tp": 0,
+            "fn": 238,
+            "mapped_precision": null,
+            "recall": 0.0,
+            "mapped_f1": 0.0,
+            "by_type_recall": {
+              "isolated": 0.0,
+              "burst": 0.0,
+              "collision": 0.0
+            },
+            "median_us": null,
+            "exhaustive_f1": 0.0
+          }
+        },
+        "sparse": {
+          "bank": 0,
+          "extended": 0,
+          "triggers": 14,
+          "clustered": 0,
+          "candidates": 0,
+          "rejected": 0,
+          "events": 0,
+          "trains": 0,
+          "truncated": 0,
+          "extra_winners": 0,
+          "event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "proposal": {
+            "tp": 0,
+            "fn": 238,
+            "mapped_precision": null,
+            "recall": 0.0,
+            "mapped_f1": 0.0,
+            "by_type_recall": {
+              "isolated": 0.0,
+              "burst": 0.0,
+              "collision": 0.0
+            },
+            "median_us": null,
+            "exhaustive_f1": 0.0
+          },
+          "refined": {
+            "tp": 0,
+            "fn": 238,
+            "mapped_precision": null,
+            "recall": 0.0,
+            "mapped_f1": 0.0,
+            "by_type_recall": {
+              "isolated": 0.0,
+              "burst": 0.0,
+              "collision": 0.0
+            },
+            "median_us": null,
+            "exhaustive_f1": 0.0
+          }
+        },
+        "innovation": {
+          "bank": 0,
+          "extended": 0,
+          "triggers": 14,
+          "clustered": 0,
+          "candidates": 0,
+          "rejected": 0,
+          "events": 0,
+          "trains": 0,
+          "truncated": 0,
+          "extra_winners": 0,
+          "event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "proposal": {
+            "tp": 0,
+            "fn": 238,
+            "mapped_precision": null,
+            "recall": 0.0,
+            "mapped_f1": 0.0,
+            "by_type_recall": {
+              "isolated": 0.0,
+              "burst": 0.0,
+              "collision": 0.0
+            },
+            "median_us": null,
+            "exhaustive_f1": 0.0
+          },
+          "refined": {
+            "tp": 0,
+            "fn": 238,
+            "mapped_precision": null,
+            "recall": 0.0,
+            "mapped_f1": 0.0,
+            "by_type_recall": {
+              "isolated": 0.0,
+              "burst": 0.0,
+              "collision": 0.0
+            },
+            "median_us": null,
+            "exhaustive_f1": 0.0
+          }
+        },
+        "contrast": {
+          "bank": 3,
+          "extended": 0,
+          "triggers": 587,
+          "clustered": 355,
+          "candidates": 320,
+          "rejected": 0,
+          "events": 320,
+          "trains": 3,
+          "truncated": 30,
+          "extra_winners": 0,
+          "event_sha256": "6ba329e1800eb945a1742ee279809fe1d7b69cad3499cf700d833da723518c10",
+          "proposal": {
+            "tp": 230,
+            "fn": 8,
+            "mapped_precision": 1.0,
+            "recall": 0.9663865546218487,
+            "mapped_f1": 0.9829059829059829,
+            "by_type_recall": {
+              "isolated": 1.0,
+              "burst": 0.9333333333333333,
+              "collision": 1.0
+            },
+            "median_us": 7.274881321063731,
+            "exhaustive_f1": 0.8243727598566308
+          },
+          "refined": {
+            "tp": 230,
+            "fn": 8,
+            "mapped_precision": 1.0,
+            "recall": 0.9663865546218487,
+            "mapped_f1": 0.9829059829059829,
+            "by_type_recall": {
+              "isolated": 1.0,
+              "burst": 0.9333333333333333,
+              "collision": 1.0
+            },
+            "median_us": 4.477472398502869,
+            "exhaustive_f1": 0.8243727598566308
+          }
+        },
+        "overlap": {
+          "bank": 3,
+          "extended": 3,
+          "triggers": 587,
+          "clustered": 355,
+          "candidates": 238,
+          "rejected": 0,
+          "events": 238,
+          "trains": 3,
+          "truncated": 0,
+          "extra_winners": 0,
+          "event_sha256": "0d660a6b6de137bbcc6c79e4d87a9225d8c3e8ae6ab867ac4da2f68c743ba65c",
+          "proposal": {
+            "tp": 180,
+            "fn": 58,
+            "mapped_precision": 1.0,
+            "recall": 0.7563025210084033,
+            "mapped_f1": 0.861244019138756,
+            "by_type_recall": {
+              "isolated": 0.7333333333333333,
+              "burst": 0.7166666666666667,
+              "collision": 0.8620689655172413
+            },
+            "median_us": 7.218061700162555,
+            "exhaustive_f1": 0.7563025210084033
+          },
+          "refined": {
+            "tp": 180,
+            "fn": 58,
+            "mapped_precision": 1.0,
+            "recall": 0.7563025210084033,
+            "mapped_f1": 0.861244019138756,
+            "by_type_recall": {
+              "isolated": 0.7333333333333333,
+              "burst": 0.7166666666666667,
+              "collision": 0.8620689655172413
+            },
+            "median_us": 4.991439608177946,
+            "exhaustive_f1": 0.7563025210084033
+          }
+        }
+      }
+    },
+    "identical": {
+      "voltage_sha256": "5dd0ed8fca1473b4fe8ec30b578e4918807ff1b226ed257441e1f560016c713c",
+      "segment": "development",
+      "rate": 15000.0,
+      "reference": 178,
+      "profiles": {
+        "classic": {
+          "bank": 0,
+          "extended": 0,
+          "triggers": 15,
+          "clustered": 0,
+          "candidates": 0,
+          "rejected": 0,
+          "events": 0,
+          "trains": 0,
+          "truncated": 0,
+          "extra_winners": 0,
+          "event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "proposal": {
+            "tp": 0,
+            "fn": 178,
+            "mapped_precision": null,
+            "recall": 0.0,
+            "mapped_f1": 0.0,
+            "by_type_recall": {
+              "isolated": 0.0
+            },
+            "median_us": null,
+            "exhaustive_f1": 0.0,
+            "pooled_single_f1": 0.0
+          },
+          "refined": {
+            "tp": 0,
+            "fn": 178,
+            "mapped_precision": null,
+            "recall": 0.0,
+            "mapped_f1": 0.0,
+            "by_type_recall": {
+              "isolated": 0.0
+            },
+            "median_us": null,
+            "exhaustive_f1": 0.0,
+            "pooled_single_f1": 0.0
+          }
+        },
+        "sparse": {
+          "bank": 0,
+          "extended": 0,
+          "triggers": 15,
+          "clustered": 0,
+          "candidates": 0,
+          "rejected": 0,
+          "events": 0,
+          "trains": 0,
+          "truncated": 0,
+          "extra_winners": 0,
+          "event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "proposal": {
+            "tp": 0,
+            "fn": 178,
+            "mapped_precision": null,
+            "recall": 0.0,
+            "mapped_f1": 0.0,
+            "by_type_recall": {
+              "isolated": 0.0
+            },
+            "median_us": null,
+            "exhaustive_f1": 0.0,
+            "pooled_single_f1": 0.0
+          },
+          "refined": {
+            "tp": 0,
+            "fn": 178,
+            "mapped_precision": null,
+            "recall": 0.0,
+            "mapped_f1": 0.0,
+            "by_type_recall": {
+              "isolated": 0.0
+            },
+            "median_us": null,
+            "exhaustive_f1": 0.0,
+            "pooled_single_f1": 0.0
+          }
+        },
+        "innovation": {
+          "bank": 0,
+          "extended": 0,
+          "triggers": 15,
+          "clustered": 0,
+          "candidates": 0,
+          "rejected": 0,
+          "events": 0,
+          "trains": 0,
+          "truncated": 0,
+          "extra_winners": 0,
+          "event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "proposal": {
+            "tp": 0,
+            "fn": 178,
+            "mapped_precision": null,
+            "recall": 0.0,
+            "mapped_f1": 0.0,
+            "by_type_recall": {
+              "isolated": 0.0
+            },
+            "median_us": null,
+            "exhaustive_f1": 0.0,
+            "pooled_single_f1": 0.0
+          },
+          "refined": {
+            "tp": 0,
+            "fn": 178,
+            "mapped_precision": null,
+            "recall": 0.0,
+            "mapped_f1": 0.0,
+            "by_type_recall": {
+              "isolated": 0.0
+            },
+            "median_us": null,
+            "exhaustive_f1": 0.0,
+            "pooled_single_f1": 0.0
+          }
+        },
+        "contrast": {
+          "bank": 2,
+          "extended": 0,
+          "triggers": 486,
+          "clustered": 356,
+          "candidates": 356,
+          "rejected": 0,
+          "events": 356,
+          "trains": 2,
+          "truncated": 0,
+          "extra_winners": 0,
+          "event_sha256": "f2e5d38aed3233d2f0815ee5ca4e899aa1a4bb5c1743eca5d2156ef1505feca7",
+          "proposal": {
+            "tp": 178,
+            "fn": 0,
+            "mapped_precision": 0.5,
+            "recall": 1.0,
+            "mapped_f1": 0.6666666666666666,
+            "by_type_recall": {
+              "isolated": 1.0
+            },
+            "median_us": 7.013651614154999,
+            "exhaustive_f1": 0.6666666666666666,
+            "pooled_single_f1": 0.6666666666666666
+          },
+          "refined": {
+            "tp": 178,
+            "fn": 0,
+            "mapped_precision": 0.5,
+            "recall": 1.0,
+            "mapped_f1": 0.6666666666666666,
+            "by_type_recall": {
+              "isolated": 1.0
+            },
+            "median_us": 4.905613415394328,
+            "exhaustive_f1": 0.6666666666666666,
+            "pooled_single_f1": 0.6666666666666666
+          }
+        },
+        "overlap": {
+          "bank": 2,
+          "extended": 2,
+          "triggers": 486,
+          "clustered": 356,
+          "candidates": 178,
+          "rejected": 0,
+          "events": 178,
+          "trains": 2,
+          "truncated": 0,
+          "extra_winners": 0,
+          "event_sha256": "39d486dc84ac35c02ebe48c877509b3fdba3d1a13b1ce622b1472c66e279ffa3",
+          "proposal": {
+            "tp": 96,
+            "fn": 82,
+            "mapped_precision": 0.5393258426966292,
+            "recall": 0.5393258426966292,
+            "mapped_f1": 0.5393258426966292,
+            "by_type_recall": {
+              "isolated": 0.5393258426966292
+            },
+            "median_us": 6.612627743167347,
+            "exhaustive_f1": 0.5393258426966292,
+            "pooled_single_f1": 0.5786516853932584
+          },
+          "refined": {
+            "tp": 96,
+            "fn": 82,
+            "mapped_precision": 0.5393258426966292,
+            "recall": 0.5393258426966292,
+            "mapped_f1": 0.5393258426966292,
+            "by_type_recall": {
+              "isolated": 0.5393258426966292
+            },
+            "median_us": 3.6850990927026337,
+            "exhaustive_f1": 0.5393258426966292,
+            "pooled_single_f1": 0.5786516853932584
+          }
+        }
+      }
+    },
+    "transient": {
+      "voltage_sha256": "9f95cf99c85b0dda8d76cbf409d9383b3b086b0903a441183d11e804415fd1a2",
+      "segment": "development",
+      "rate": 15000.0,
+      "reference": 0,
+      "profiles": {
+        "classic": {
+          "bank": 3,
+          "extended": 0,
+          "triggers": 1481,
+          "clustered": 297,
+          "candidates": 297,
+          "rejected": 0,
+          "events": 297,
+          "trains": 3,
+          "truncated": 99,
+          "extra_winners": 0,
+          "event_sha256": "8675538f44a8135ddd262f469b0f2d15ffde689c98e25c71f5e7a5f6648a9b6f"
+        },
+        "sparse": {
+          "bank": 3,
+          "extended": 0,
+          "triggers": 1481,
+          "clustered": 297,
+          "candidates": 297,
+          "rejected": 0,
+          "events": 297,
+          "trains": 3,
+          "truncated": 99,
+          "extra_winners": 0,
+          "event_sha256": "8675538f44a8135ddd262f469b0f2d15ffde689c98e25c71f5e7a5f6648a9b6f"
+        },
+        "innovation": {
+          "bank": 3,
+          "extended": 0,
+          "triggers": 1481,
+          "clustered": 297,
+          "candidates": 0,
+          "rejected": 0,
+          "events": 0,
+          "trains": 0,
+          "truncated": 0,
+          "extra_winners": 0,
+          "event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "contrast": {
+          "bank": 0,
+          "extended": 0,
+          "triggers": 2,
+          "clustered": 0,
+          "candidates": 0,
+          "rejected": 0,
+          "events": 0,
+          "trains": 0,
+          "truncated": 0,
+          "extra_winners": 0,
+          "event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "overlap": {
+          "bank": 0,
+          "extended": 0,
+          "triggers": 2,
+          "clustered": 0,
+          "candidates": 0,
+          "rejected": 0,
+          "events": 0,
+          "trains": 0,
+          "truncated": 0,
+          "extra_winners": 0,
+          "event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      }
+    },
+    "white": {
+      "voltage_sha256": "5f2477fe30e376c591daba8ad5b5d6eac2fb2145c0c6d11db62459de1272e21d",
+      "segment": "development",
+      "rate": 15000.0,
+      "reference": 0,
+      "profiles": {
+        "classic": {
+          "bank": 0,
+          "extended": 0,
+          "triggers": 0,
+          "clustered": 0,
+          "candidates": 0,
+          "rejected": 0,
+          "events": 0,
+          "trains": 0,
+          "truncated": 0,
+          "extra_winners": 0,
+          "event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "sparse": {
+          "bank": 0,
+          "extended": 0,
+          "triggers": 0,
+          "clustered": 0,
+          "candidates": 0,
+          "rejected": 0,
+          "events": 0,
+          "trains": 0,
+          "truncated": 0,
+          "extra_winners": 0,
+          "event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "innovation": {
+          "bank": 0,
+          "extended": 0,
+          "triggers": 0,
+          "clustered": 0,
+          "candidates": 0,
+          "rejected": 0,
+          "events": 0,
+          "trains": 0,
+          "truncated": 0,
+          "extra_winners": 0,
+          "event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "contrast": {
+          "bank": 0,
+          "extended": 0,
+          "triggers": 2,
+          "clustered": 0,
+          "candidates": 0,
+          "rejected": 0,
+          "events": 0,
+          "trains": 0,
+          "truncated": 0,
+          "extra_winners": 0,
+          "event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "overlap": {
+          "bank": 0,
+          "extended": 0,
+          "triggers": 2,
+          "clustered": 0,
+          "candidates": 0,
+          "rejected": 0,
+          "events": 0,
+          "trains": 0,
+          "truncated": 0,
+          "extra_winners": 0,
+          "event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      }
+    },
+    "common": {
+      "voltage_sha256": "68e02a2d9ee55685b78ac8b7f2bd9d99c85dbbb69f50197808f66cf5c29d828f",
+      "segment": "development",
+      "rate": 15000.0,
+      "reference": 0,
+      "profiles": {
+        "classic": {
+          "bank": 0,
+          "extended": 0,
+          "triggers": 1,
+          "clustered": 0,
+          "candidates": 0,
+          "rejected": 0,
+          "events": 0,
+          "trains": 0,
+          "truncated": 0,
+          "extra_winners": 0,
+          "event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "sparse": {
+          "bank": 0,
+          "extended": 0,
+          "triggers": 1,
+          "clustered": 0,
+          "candidates": 0,
+          "rejected": 0,
+          "events": 0,
+          "trains": 0,
+          "truncated": 0,
+          "extra_winners": 0,
+          "event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "innovation": {
+          "bank": 0,
+          "extended": 0,
+          "triggers": 1,
+          "clustered": 0,
+          "candidates": 0,
+          "rejected": 0,
+          "events": 0,
+          "trains": 0,
+          "truncated": 0,
+          "extra_winners": 0,
+          "event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "contrast": {
+          "bank": 0,
+          "extended": 0,
+          "triggers": 2,
+          "clustered": 0,
+          "candidates": 0,
+          "rejected": 0,
+          "events": 0,
+          "trains": 0,
+          "truncated": 0,
+          "extra_winners": 0,
+          "event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "overlap": {
+          "bank": 0,
+          "extended": 0,
+          "triggers": 2,
+          "clustered": 0,
+          "candidates": 0,
+          "rejected": 0,
+          "events": 0,
+          "trains": 0,
+          "truncated": 0,
+          "extra_winners": 0,
+          "event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        }
+      }
+    },
+    "dandi": {
+      "voltage_sha256": "e71ccd8cd70f3992117c92f3170c136d7b3ec3a69f61b392e482caa82949246f",
+      "segment": "0",
+      "rate": 15000.0,
+      "reference": 238,
+      "profiles": {
+        "classic": {
+          "bank": 3,
+          "extended": 0,
+          "triggers": 1203,
+          "clustered": 703,
+          "candidates": 130,
+          "rejected": 6,
+          "events": 124,
+          "trains": 3,
+          "truncated": 3,
+          "extra_winners": 0,
+          "event_sha256": "275e8c74d7b971ed9fb2da0144dde2276bce02bd0efe0031c6072ab6a7809d8d",
+          "proposal": {
+            "tp": 94,
+            "fn": 144,
+            "mapped_precision": 0.8468468468468469,
+            "recall": 0.3949579831932773,
+            "mapped_f1": 0.5386819484240688,
+            "by_type_recall": {
+              "isolated": 0.5333333333333333,
+              "burst": 0.275,
+              "collision": 0.5
+            },
+            "median_us": 7.470882639184613
+          },
+          "refined": {
+            "tp": 94,
+            "fn": 144,
+            "mapped_precision": 0.8952380952380953,
+            "recall": 0.3949579831932773,
+            "mapped_f1": 0.5481049562682215,
+            "by_type_recall": {
+              "isolated": 0.5333333333333333,
+              "burst": 0.275,
+              "collision": 0.5
+            },
+            "median_us": 7.902303448039068
+          }
+        },
+        "sparse": {
+          "bank": 3,
+          "extended": 0,
+          "triggers": 1203,
+          "clustered": 703,
+          "candidates": 130,
+          "rejected": 10,
+          "events": 120,
+          "trains": 3,
+          "truncated": 3,
+          "extra_winners": 2,
+          "event_sha256": "4db75087c56713cf581138bb39d912220405d1cde9ae443ee2cf150f02f5d56f",
+          "proposal": {
+            "tp": 94,
+            "fn": 144,
+            "mapped_precision": 0.8468468468468469,
+            "recall": 0.3949579831932773,
+            "mapped_f1": 0.5386819484240688,
+            "by_type_recall": {
+              "isolated": 0.5333333333333333,
+              "burst": 0.275,
+              "collision": 0.5
+            },
+            "median_us": 7.470882639184613
+          },
+          "refined": {
+            "tp": 94,
+            "fn": 144,
+            "mapped_precision": 0.9215686274509803,
+            "recall": 0.3949579831932773,
+            "mapped_f1": 0.5529411764705883,
+            "by_type_recall": {
+              "isolated": 0.5333333333333333,
+              "burst": 0.275,
+              "collision": 0.5
+            },
+            "median_us": 7.902303448039068
+          }
+        },
+        "innovation": {
+          "bank": 3,
+          "extended": 0,
+          "triggers": 1203,
+          "clustered": 703,
+          "candidates": 352,
+          "rejected": 0,
+          "events": 352,
+          "trains": 3,
+          "truncated": 19,
+          "extra_winners": 0,
+          "event_sha256": "6da05cf6585b697240a0ab8c1937a3a0a809221e842b31a19ec5b214b41504eb",
+          "proposal": {
+            "tp": 223,
+            "fn": 15,
+            "mapped_precision": 0.9911111111111112,
+            "recall": 0.9369747899159664,
+            "mapped_f1": 0.9632829373650108,
+            "by_type_recall": {
+              "isolated": 1.0,
+              "burst": 0.875,
+              "collision": 1.0
+            },
+            "median_us": 6.6291818977333605
+          },
+          "refined": {
+            "tp": 223,
+            "fn": 15,
+            "mapped_precision": 0.9911111111111112,
+            "recall": 0.9369747899159664,
+            "mapped_f1": 0.9632829373650108,
+            "by_type_recall": {
+              "isolated": 1.0,
+              "burst": 0.875,
+              "collision": 1.0
+            },
+            "median_us": 9.560763426755633
+          }
+        },
+        "contrast": {
+          "bank": 3,
+          "extended": 0,
+          "triggers": 1737,
+          "clustered": 863,
+          "candidates": 282,
+          "rejected": 0,
+          "events": 282,
+          "trains": 3,
+          "truncated": 11,
+          "extra_winners": 0,
+          "event_sha256": "7e40ba3196de56460979fe15a87ffbf9d258fcf80874e0cbc050b41114bc1192",
+          "proposal": {
+            "tp": 123,
+            "fn": 115,
+            "mapped_precision": 0.4979757085020243,
+            "recall": 0.5168067226890757,
+            "mapped_f1": 0.5072164948453608,
+            "by_type_recall": {
+              "isolated": 0.5,
+              "burst": 0.49166666666666664,
+              "collision": 0.5862068965517241
+            },
+            "median_us": 6.163949095450032
+          },
+          "refined": {
+            "tp": 123,
+            "fn": 115,
+            "mapped_precision": 0.4979757085020243,
+            "recall": 0.5168067226890757,
+            "mapped_f1": 0.5072164948453608,
+            "by_type_recall": {
+              "isolated": 0.5,
+              "burst": 0.49166666666666664,
+              "collision": 0.5862068965517241
+            },
+            "median_us": 4.605127081837661
+          }
+        },
+        "overlap": {
+          "bank": 3,
+          "extended": 3,
+          "triggers": 1737,
+          "clustered": 863,
+          "candidates": 251,
+          "rejected": 0,
+          "events": 251,
+          "trains": 3,
+          "truncated": 5,
+          "extra_winners": 0,
+          "event_sha256": "8719d7a16a65cf9858176e0b73aaf4b847050e218ab3e6455f84cad239497019",
+          "proposal": {
+            "tp": 123,
+            "fn": 115,
+            "mapped_precision": 0.5540540540540541,
+            "recall": 0.5168067226890757,
+            "mapped_f1": 0.5347826086956522,
+            "by_type_recall": {
+              "isolated": 0.5,
+              "burst": 0.49166666666666664,
+              "collision": 0.5862068965517241
+            },
+            "median_us": 6.163949095450032
+          },
+          "refined": {
+            "tp": 123,
+            "fn": 115,
+            "mapped_precision": 0.5540540540540541,
+            "recall": 0.5168067226890757,
+            "mapped_f1": 0.5347826086956522,
+            "by_type_recall": {
+              "isolated": 0.5,
+              "burst": 0.49166666666666664,
+              "collision": 0.5862068965517241
+            },
+            "median_us": 8.711111223783519
+          }
+        }
+      }
+    },
+    "dense": {
+      "voltage_sha256": "026c27870783ea38ff05afc314cafd23f6b620f28bbc884a643acf807f1b55d2",
+      "segment": "0",
+      "rate": 15000.0,
+      "reference": 238,
+      "profiles": {
+        "classic": {
+          "bank": 11,
+          "extended": 0,
+          "triggers": 4383,
+          "clustered": 1693,
+          "candidates": 406,
+          "rejected": 23,
+          "events": 383,
+          "trains": 11,
+          "truncated": 44,
+          "extra_winners": 0,
+          "event_sha256": "c770c5d570564eca8f61acc32eb9b540891e13a396672680c94cada810f48001",
+          "proposal": {
+            "tp": 113,
+            "fn": 125,
+            "mapped_precision": 0.6766467065868264,
+            "recall": 0.47478991596638653,
+            "mapped_f1": 0.5580246913580247,
+            "by_type_recall": {
+              "isolated": 0.5833333333333334,
+              "burst": 0.4,
+              "collision": 0.5172413793103449
+            },
+            "median_us": 7.201288147795519
+          },
+          "refined": {
+            "tp": 113,
+            "fn": 125,
+            "mapped_precision": 0.773972602739726,
+            "recall": 0.47478991596638653,
+            "mapped_f1": 0.5885416666666666,
+            "by_type_recall": {
+              "isolated": 0.5833333333333334,
+              "burst": 0.4,
+              "collision": 0.5172413793103449
+            },
+            "median_us": 4.1515133578892955
+          }
+        },
+        "sparse": {
+          "bank": 11,
+          "extended": 0,
+          "triggers": 4383,
+          "clustered": 1693,
+          "candidates": 406,
+          "rejected": 58,
+          "events": 348,
+          "trains": 11,
+          "truncated": 44,
+          "extra_winners": 21,
+          "event_sha256": "3d69de7067caa0edf7cff1dd38a549eb8f73613e1c7dea74ecdf55b6bbfccb6f",
+          "proposal": {
+            "tp": 113,
+            "fn": 125,
+            "mapped_precision": 0.6766467065868264,
+            "recall": 0.47478991596638653,
+            "mapped_f1": 0.5580246913580247,
+            "by_type_recall": {
+              "isolated": 0.5833333333333334,
+              "burst": 0.4,
+              "collision": 0.5172413793103449
+            },
+            "median_us": 7.201288147795519
+          },
+          "refined": {
+            "tp": 113,
+            "fn": 125,
+            "mapped_precision": 0.9186991869918699,
+            "recall": 0.47478991596638653,
+            "mapped_f1": 0.6260387811634349,
+            "by_type_recall": {
+              "isolated": 0.5833333333333334,
+              "burst": 0.4,
+              "collision": 0.5172413793103449
+            },
+            "median_us": 4.1515133578892955
+          }
+        },
+        "innovation": {
+          "bank": 11,
+          "extended": 0,
+          "triggers": 4383,
+          "clustered": 1693,
+          "candidates": 655,
+          "rejected": 42,
+          "events": 613,
+          "trains": 11,
+          "truncated": 79,
+          "extra_winners": 15,
+          "event_sha256": "65e50e765274984708740b7f58c575cb68aac2666f461394961226e3a622f5e1",
+          "proposal": {
+            "tp": 226,
+            "fn": 12,
+            "mapped_precision": 0.8968253968253969,
+            "recall": 0.9495798319327731,
+            "mapped_f1": 0.9224489795918367,
+            "by_type_recall": {
+              "isolated": 1.0,
+              "burst": 0.9,
+              "collision": 1.0
+            },
+            "median_us": 6.839821425091941
+          },
+          "refined": {
+            "tp": 226,
+            "fn": 12,
+            "mapped_precision": 0.9826086956521739,
+            "recall": 0.9495798319327731,
+            "mapped_f1": 0.9658119658119658,
+            "by_type_recall": {
+              "isolated": 1.0,
+              "burst": 0.9,
+              "collision": 1.0
+            },
+            "median_us": 4.835720331539051
+          }
+        },
+        "contrast": {
+          "bank": 13,
+          "extended": 0,
+          "triggers": 5415,
+          "clustered": 2176,
+          "candidates": 798,
+          "rejected": 61,
+          "events": 737,
+          "trains": 13,
+          "truncated": 78,
+          "extra_winners": 19,
+          "event_sha256": "1d4efbe8d60e619edcd88f122bdf00c152b1bf10c058e601f2c8e438350efdf3",
+          "proposal": {
+            "tp": 236,
+            "fn": 2,
+            "mapped_precision": 0.8939393939393939,
+            "recall": 0.9915966386554622,
+            "mapped_f1": 0.9402390438247012,
+            "by_type_recall": {
+              "isolated": 1.0,
+              "burst": 0.9833333333333333,
+              "collision": 1.0
+            },
+            "median_us": 6.675923670748792
+          },
+          "refined": {
+            "tp": 236,
+            "fn": 2,
+            "mapped_precision": 0.959349593495935,
+            "recall": 0.9915966386554622,
+            "mapped_f1": 0.9752066115702479,
+            "by_type_recall": {
+              "isolated": 1.0,
+              "burst": 0.9833333333333333,
+              "collision": 1.0
+            },
+            "median_us": 3.5083434416568102
+          }
+        },
+        "overlap": {
+          "bank": 13,
+          "extended": 13,
+          "triggers": 5415,
+          "clustered": 2176,
+          "candidates": 1340,
+          "rejected": 571,
+          "events": 769,
+          "trains": 13,
+          "truncated": 72,
+          "extra_winners": 53,
+          "event_sha256": "98d93355f3559c751125999d0d5dd89da61bf80b478fe06f7649c8cc34264ae8",
+          "proposal": {
+            "tp": 198,
+            "fn": 40,
+            "mapped_precision": 0.8284518828451883,
+            "recall": 0.8319327731092437,
+            "mapped_f1": 0.8301886792452831,
+            "by_type_recall": {
+              "isolated": 0.85,
+              "burst": 0.7416666666666667,
+              "collision": 1.0
+            },
+            "median_us": 6.978704029810008
+          },
+          "refined": {
+            "tp": 198,
+            "fn": 40,
+            "mapped_precision": 0.9519230769230769,
+            "recall": 0.8319327731092437,
+            "mapped_f1": 0.8878923766816144,
+            "by_type_recall": {
+              "isolated": 0.85,
+              "burst": 0.7416666666666667,
+              "collision": 1.0
+            },
+            "median_us": 3.568566854179759
+          }
+        }
+      }
+    }
+  }
+}

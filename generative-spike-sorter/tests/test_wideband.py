@@ -38,3 +38,51 @@ class Wideband(unittest.TestCase):
         b.valid[12000] = False
         with self.assertRaises(ValueError):
             spike_band(b)
+
+    def test_cross_support_requires_reproduction_and_preserves_core_scale(self):
+        from gensort.inference.wideband import sort_ring
+        from gensort.inference.transfer import integer_kernel
+        y = np.random.default_rng(43307).normal(size=(48000,8))
+        t = np.arange(200,len(y)-200,320)
+        y[t,3] -= 28.
+        y[t,4] -= 8.
+        y[t[:60],6] += 12.  # no second-half support
+        b = Block(Clock('s','adc',50000,2.,20000.),2000,tuple('abcdefgh'),('a',)*4+('b',)*4,
+                  y,np.ones_like(y,bool),(1.,)*8,(0.,)*8)
+        fit = sort_ring(b,neighborhood='overlap',innovation=True,sparse=True)
+        unit = fit.units[0]
+        self.assertEqual(unit.template_version,'cross-support-1')
+        physical = integer_kernel(unit,fit.coefficients[0])[1:-1]
+        core = fit.discoveries[0]
+        expected = integer_kernel(core.units[0],core.coefficients[0])[1:-1]
+        np.testing.assert_allclose(physical[:,:4],expected,atol=1e-12)
+        self.assertAlmostEqual(np.linalg.norm(physical),unit.baseline_amplitude_uv)
+        self.assertGreater(abs(physical[:,4]).max(),5.)
+        self.assertFalse(physical[:,6].any())
+        self.assertEqual(unit.support_channel_ids,b.channel_ids)
+        self.assertEqual(unit.group_ids,('a','b'))
+        self.assertGreater(len(fit.refinement.events),140)
+        b.valid[3,1] = False
+        with self.assertRaises(ValueError):
+            sort_ring(b,neighborhood='overlap')
+
+    def test_overlap_keeps_one_origin_without_claiming_identity(self):
+        from gensort.inference.wideband import sort_ring
+        y = np.random.default_rng(814091).normal(size=(48000,12))
+        t = np.arange(200,len(y)-200,320)
+        y[t,3] -= 29.
+        y[t,4] -= 22.
+        # A third footprint has some synchronous events and independent support.
+        other = t.copy()
+        other[np.arange(len(t))%4!=0] += 100
+        y[other,10] -= 30.
+        b = Block(Clock('s','adc',len(y),0.,20000.),0,tuple(map(str,range(12))),
+                  ('a',)*4+('b',)*4+('c',)*4,y,np.ones_like(y,bool),(1.,)*12,(0.,)*12)
+        fit = sort_ring(b,neighborhood='overlap',innovation=True,sparse=True)
+        self.assertTrue(all(d.events for d in fit.discoveries))
+        aliases = [a for d in fit.discoveries for a in d.diagnostics if a.get('kind')=='shared_proposal_origin']
+        self.assertEqual([a['identity'] for a in aliases],['unresolved'])
+        active = {e.unit_id for e in fit.refinement.events}
+        self.assertNotIn(aliases[0]['parent'],active)
+        self.assertIn(aliases[0]['representative'],active)
+        self.assertTrue(active.intersection(e.unit_id for e in fit.discoveries[2].events))
