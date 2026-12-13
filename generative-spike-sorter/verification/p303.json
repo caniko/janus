@@ -1,0 +1,3126 @@
+{
+  "runs": {
+    "12979": {
+      "stationary": {
+        "selected": "fixed",
+        "models": {
+          "rigid": {
+            "rows": [
+              {
+                "velocity": 0.001,
+                "stiffness": 0.0,
+                "template": "fixed",
+                "status": "retain_fixed",
+                "rank": 6,
+                "min_singular": 2.335880560432677,
+                "gain": 0.0,
+                "prior": 0.00014339511484366162
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.0,
+                "template": "profile_gain",
+                "status": "retain_fixed",
+                "rank": 6,
+                "min_singular": 2.1671895761946436,
+                "gain": 0.0,
+                "prior": 0.00014339511484366162
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.0,
+                "template": "fixed",
+                "status": "retain_fixed",
+                "rank": 6,
+                "min_singular": 2.335880560432677,
+                "gain": 0.0,
+                "prior": 0.006897108682740437
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.0,
+                "template": "profile_gain",
+                "status": "retain_fixed",
+                "rank": 6,
+                "min_singular": 2.1671895761946436,
+                "gain": 0.0,
+                "prior": 0.006897108682740437
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.0,
+                "template": "fixed",
+                "status": "retain_fixed",
+                "rank": 6,
+                "min_singular": 2.335880560432677,
+                "gain": 0.0,
+                "prior": 0.08139395702244916
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.0,
+                "template": "profile_gain",
+                "status": "retain_fixed",
+                "rank": 6,
+                "min_singular": 2.1671895761946436,
+                "gain": 0.0,
+                "prior": 0.08139395702244916
+              }
+            ],
+            "spread_um": 0.0,
+            "stable": false
+          },
+          "flex": {
+            "rows": [
+              {
+                "velocity": 0.001,
+                "stiffness": 0.01,
+                "template": "fixed",
+                "status": "retain_fixed",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 0.0,
+                "prior": 0.0006382310380759453
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.01,
+                "template": "profile_gain",
+                "status": "retain_fixed",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 0.0,
+                "prior": 0.0006382310380759453
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.1,
+                "template": "fixed",
+                "status": "retain_fixed",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 0.0,
+                "prior": 0.0031357996878518153
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.1,
+                "template": "profile_gain",
+                "status": "retain_fixed",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 0.0,
+                "prior": 0.0031357996878518153
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 1.0,
+                "template": "fixed",
+                "status": "retain_fixed",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 0.0,
+                "prior": 0.0269972564717927
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 1.0,
+                "template": "profile_gain",
+                "status": "retain_fixed",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 0.0,
+                "prior": 0.0269972564717927
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.01,
+                "template": "fixed",
+                "status": "retain_fixed",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 0.0,
+                "prior": 0.017267762216046152
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.01,
+                "template": "profile_gain",
+                "status": "retain_fixed",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 0.0,
+                "prior": 0.017267762216046152
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.1,
+                "template": "fixed",
+                "status": "retain_fixed",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 0.0,
+                "prior": 0.019684822389127558
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.1,
+                "template": "profile_gain",
+                "status": "retain_fixed",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 0.0,
+                "prior": 0.019684822389127558
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 1.0,
+                "template": "fixed",
+                "status": "retain_fixed",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 0.0,
+                "prior": 0.04278063686256999
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 1.0,
+                "template": "profile_gain",
+                "status": "retain_fixed",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 0.0,
+                "prior": 0.04278063686256999
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.01,
+                "template": "fixed",
+                "status": "retain_fixed",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 0.0,
+                "prior": 0.18532407013372468
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.01,
+                "template": "profile_gain",
+                "status": "retain_fixed",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 0.0,
+                "prior": 0.18532407013372468
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.1,
+                "template": "fixed",
+                "status": "retain_fixed",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 0.0,
+                "prior": 0.18698188687738387
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.1,
+                "template": "profile_gain",
+                "status": "retain_fixed",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 0.0,
+                "prior": 0.18698188687738387
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 1.0,
+                "template": "fixed",
+                "status": "retain_fixed",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 0.0,
+                "prior": 0.20283548826323256
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 1.0,
+                "template": "profile_gain",
+                "status": "retain_fixed",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 0.0,
+                "prior": 0.20283548826323256
+              }
+            ],
+            "spread_um": 0.0,
+            "stable": false
+          }
+        },
+        "sha256": "5a7ae77c3b7bca84ba07025a8d83ac8bf1e77c5f547db25d4fac43873ea187dc"
+      },
+      "rigid": {
+        "selected": "rigid",
+        "models": {
+          "rigid": {
+            "rows": [
+              {
+                "velocity": 0.001,
+                "stiffness": 0.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 6,
+                "min_singular": 2.335880560432677,
+                "gain": 2700.813869269188,
+                "prior": 0.020267569883764085
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.0,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 6,
+                "min_singular": 2.1671895761946436,
+                "gain": 2700.813869269188,
+                "prior": 0.020267569883764085
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 6,
+                "min_singular": 2.335880560432677,
+                "gain": 2700.882558166886,
+                "prior": 1.0089052331935495
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.0,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 6,
+                "min_singular": 2.1671895761946436,
+                "gain": 2700.882558166886,
+                "prior": 1.0089052331935495
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 6,
+                "min_singular": 2.335880560432677,
+                "gain": 2701.7172256313515,
+                "prior": 18.95587374244278
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.0,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 6,
+                "min_singular": 2.1671895761946436,
+                "gain": 2701.7172256313515,
+                "prior": 18.95587374244278
+              }
+            ],
+            "spread_um": 0.20699723357743996,
+            "stable": true
+          },
+          "flex": {
+            "rows": [
+              {
+                "velocity": 0.001,
+                "stiffness": 0.01,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 2696.311051843026,
+                "prior": 0.020812701976838942
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.01,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 2696.311051843026,
+                "prior": 0.020812701976838942
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.1,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 2696.3229669059656,
+                "prior": 0.023310060229850906
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.1,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 2696.3229669059656,
+                "prior": 0.023310060229850906
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 1.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 2696.438881317099,
+                "prior": 0.04716948373183861
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 1.0,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 2696.438881317099,
+                "prior": 0.04716948373183861
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.01,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 2696.4243664756486,
+                "prior": 1.0218834635699519
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.01,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 2696.4243664756486,
+                "prior": 1.0218834635699519
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.1,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 2696.4360621954766,
+                "prior": 1.0242894842505292
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.1,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 2696.4360621954766,
+                "prior": 1.0242894842505292
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 1.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 2696.549868112863,
+                "prior": 1.047278650879093
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 1.0,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 2696.549868112863,
+                "prior": 1.047278650879093
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.01,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 2697.856492532059,
+                "prior": 19.10749960371464
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.01,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 2697.856492532059,
+                "prior": 19.10749960371464
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.1,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 2697.8656533313715,
+                "prior": 19.10896812876844
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.1,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 2697.8656533313715,
+                "prior": 19.10896812876844
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 1.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 2697.9549903969873,
+                "prior": 19.122988672634257
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 1.0,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 2697.9549903969873,
+                "prior": 19.122988672634257
+              }
+            ],
+            "spread_um": 0.20677790242306698,
+            "stable": true
+          }
+        },
+        "sha256": "37342369f85dd636005530ea3cb24b116cf4589205b25ac7349e0226fc5f2e71",
+        "rmse_um": 0.0919739765549884
+      },
+      "bend": {
+        "selected": "flex",
+        "models": {
+          "rigid": {
+            "rows": [
+              {
+                "velocity": 0.001,
+                "stiffness": 0.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 6,
+                "min_singular": 2.335880560432677,
+                "gain": 2881.4608011674427,
+                "prior": 0.021569591548135814
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.0,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 6,
+                "min_singular": 2.1671895761946436,
+                "gain": 2881.4608011674427,
+                "prior": 0.021569591548135814
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 6,
+                "min_singular": 2.335880560432677,
+                "gain": 2881.5314475182677,
+                "prior": 1.073607252607628
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.0,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 6,
+                "min_singular": 2.1671895761946436,
+                "gain": 2881.5314475182677,
+                "prior": 1.073607252607628
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 6,
+                "min_singular": 2.335880560432677,
+                "gain": 2882.362303190119,
+                "prior": 20.148817259965178
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.0,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 6,
+                "min_singular": 2.1671895761946436,
+                "gain": 2882.362303190119,
+                "prior": 20.148817259965178
+              }
+            ],
+            "spread_um": 0.21642233490110108,
+            "stable": true
+          },
+          "flex": {
+            "rows": [
+              {
+                "velocity": 0.001,
+                "stiffness": 0.01,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 3589.021341688145,
+                "prior": 0.20428983701849487
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.01,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 3589.021341688145,
+                "prior": 0.20428983701849487
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.1,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 3589.0095251031707,
+                "prior": 1.6721484552726313
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.1,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 3589.0095251031707,
+                "prior": 1.6721484552726313
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 1.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 3588.56989246842,
+                "prior": 15.695777492757914
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 1.0,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 3588.56989246842,
+                "prior": 15.695777492757914
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.01,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 3588.9969108310324,
+                "prior": 2.1429663141465496
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.01,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 3588.9969108310324,
+                "prior": 2.1429663141465496
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.1,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 3588.9816848343435,
+                "prior": 3.603200397336438
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.1,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 3588.9816848343435,
+                "prior": 3.603200397336438
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 1.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 3588.51035432595,
+                "prior": 17.55440282213402
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 1.0,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 3588.51035432595,
+                "prior": 17.55440282213402
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.01,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 3585.833905932637,
+                "prior": 34.06454589658795
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.01,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 3585.833905932637,
+                "prior": 34.06454589658795
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.1,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 3585.778064825987,
+                "prior": 35.414637770162514
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.1,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 3585.778064825987,
+                "prior": 35.414637770162514
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 1.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 3584.931844696468,
+                "prior": 48.31838071885842
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 1.0,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 3584.931844696468,
+                "prior": 48.31838071885842
+              }
+            ],
+            "spread_um": 0.33391418344283696,
+            "stable": true
+          }
+        },
+        "sha256": "68392758f8a5d62fd2ab55299558f256cea79dd8aedc8715919cad566161eaa0",
+        "rmse_um": 0.11420432795019847
+      },
+      "waveform_mimic": {
+        "selected": "fixed",
+        "models": {
+          "rigid": {
+            "rows": [
+              {
+                "velocity": 0.001,
+                "stiffness": 0.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 6,
+                "min_singular": 2.4027761951142383,
+                "gain": 2959.8772216663892,
+                "prior": 0.021695716781050936
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.0,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 1.2949623202865492e-15,
+                "gain": 0.0,
+                "prior": 0.021695716781050936
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 6,
+                "min_singular": 2.4027761951142383,
+                "gain": 2960.1090191990443,
+                "prior": 1.075810272445456
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.0,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 1.2949623202865492e-15,
+                "gain": 0.0,
+                "prior": 1.075810272445456
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 6,
+                "min_singular": 2.4027761951142383,
+                "gain": 2962.371514855873,
+                "prior": 19.37678982986904
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.0,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 1.2949623202865492e-15,
+                "gain": 0.0,
+                "prior": 19.37678982986904
+              }
+            ],
+            "spread_um": 4.180905112916511,
+            "stable": false
+          },
+          "flex": {
+            "rows": [
+              {
+                "velocity": 0.001,
+                "stiffness": 0.01,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1550990877604976,
+                "gain": 2955.445349429938,
+                "prior": 0.0222703387331353
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.01,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 6,
+                "min_singular": 1.252749344144776e-15,
+                "gain": 0.0,
+                "prior": 0.0222703387331353
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.1,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1550990877604976,
+                "gain": 2955.4573426819225,
+                "prior": 0.02496364262235858
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.1,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 6,
+                "min_singular": 1.252749344144776e-15,
+                "gain": 0.0,
+                "prior": 0.02496364262235858
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 1.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1550990877604976,
+                "gain": 2955.573967509328,
+                "prior": 0.05069127905936993
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 1.0,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 6,
+                "min_singular": 1.252749344144776e-15,
+                "gain": 0.0,
+                "prior": 0.05069127905936993
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.01,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1550990877604976,
+                "gain": 2955.71548872136,
+                "prior": 1.0893435699754588
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.01,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 6,
+                "min_singular": 1.252749344144776e-15,
+                "gain": 0.0,
+                "prior": 1.0893435699754588
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.1,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1550990877604976,
+                "gain": 2955.727288201,
+                "prior": 1.091945036304156
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.1,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 6,
+                "min_singular": 1.252749344144776e-15,
+                "gain": 0.0,
+                "prior": 1.091945036304156
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 1.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1550990877604976,
+                "gain": 2955.842051851987,
+                "prior": 1.1167972232748213
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 1.0,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 6,
+                "min_singular": 1.252749344144776e-15,
+                "gain": 0.0,
+                "prior": 1.1167972232748213
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.01,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1550990877604976,
+                "gain": 2958.554495164317,
+                "prior": 19.54937266002605
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.01,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 6,
+                "min_singular": 1.252749344144776e-15,
+                "gain": 0.0,
+                "prior": 19.54937266002605
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.1,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1550990877604976,
+                "gain": 2958.5637526221835,
+                "prior": 19.550928900822193
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.1,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 6,
+                "min_singular": 1.252749344144776e-15,
+                "gain": 0.0,
+                "prior": 19.550928900822193
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 1.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1550990877604976,
+                "gain": 2958.65400036109,
+                "prior": 19.565779431606977
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 1.0,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 6,
+                "min_singular": 1.252749344144776e-15,
+                "gain": 0.0,
+                "prior": 19.565779431606977
+              }
+            ],
+            "spread_um": 4.1857577247293225,
+            "stable": false
+          }
+        },
+        "sha256": "5a7ae77c3b7bca84ba07025a8d83ac8bf1e77c5f547db25d4fac43873ea187dc"
+      },
+      "flat_tetrode": {
+        "selected": "fixed",
+        "models": {
+          "rigid": {
+            "rows": [
+              {
+                "velocity": 0.001,
+                "stiffness": 0.0,
+                "template": "fixed",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 1.1757802310484167e-31
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.0,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 1.1757802310484167e-31
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.0,
+                "template": "fixed",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 7.414830285890874e-33
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.0,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 7.414830285890874e-33
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.0,
+                "template": "fixed",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 2.6288943740885797e-32
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.0,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 2.6288943740885797e-32
+              }
+            ],
+            "spread_um": 0.0,
+            "stable": false
+          },
+          "flex": {
+            "rows": [
+              {
+                "velocity": 0.001,
+                "stiffness": 0.01,
+                "template": "fixed",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 7.703719777548941e-32
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.01,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 7.703719777548941e-32
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.1,
+                "template": "fixed",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 7.549645381997998e-32
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.1,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 7.549645381997998e-32
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 1.0,
+                "template": "fixed",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 1.309632362183301e-31
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 1.0,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 1.309632362183301e-31
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.01,
+                "template": "fixed",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 1.0111132208032991e-32
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.01,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 1.0111132208032991e-32
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.1,
+                "template": "fixed",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 5.787419482883646e-32
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.1,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 5.787419482883646e-32
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 1.0,
+                "template": "fixed",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 4.468157470978373e-32
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 1.0,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 4.468157470978373e-32
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.01,
+                "template": "fixed",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 1.456243779199794e-31
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.01,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 1.456243779199794e-31
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.1,
+                "template": "fixed",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 3.1431176692399615e-31
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.1,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 3.1431176692399615e-31
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 1.0,
+                "template": "fixed",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 3.1123027901297828e-31
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 1.0,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 3.1123027901297828e-31
+              }
+            ],
+            "spread_um": 0.0,
+            "stable": false
+          }
+        },
+        "sha256": "5a7ae77c3b7bca84ba07025a8d83ac8bf1e77c5f547db25d4fac43873ea187dc"
+      },
+      "step": {
+        "selected": "unsupported_break",
+        "models": {
+          "rigid": {
+            "rows": [
+              {
+                "velocity": 0.001,
+                "stiffness": 0.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 6,
+                "min_singular": 2.335880560432677,
+                "gain": 2568.430325789561,
+                "prior": 0.01986184613673482
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.0,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 6,
+                "min_singular": 2.1671895761946436,
+                "gain": 2568.430325789561,
+                "prior": 0.01986184613673482
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 6,
+                "min_singular": 2.335880560432677,
+                "gain": 2568.4634135483248,
+                "prior": 0.9777069991702847
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.0,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 6,
+                "min_singular": 2.1671895761946436,
+                "gain": 2568.4634135483248,
+                "prior": 0.9777069991702847
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 6,
+                "min_singular": 2.335880560432677,
+                "gain": 2567.4038905023117,
+                "prior": 15.922954637556565
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.0,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 6,
+                "min_singular": 2.1671895761946436,
+                "gain": 2567.4038905023117,
+                "prior": 15.922954637556565
+              }
+            ],
+            "spread_um": 0.2661782430031785,
+            "stable": true
+          },
+          "flex": {
+            "rows": [
+              {
+                "velocity": 0.001,
+                "stiffness": 0.01,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 2563.9272906975057,
+                "prior": 0.020313774400364644
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.01,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 2563.9272906975057,
+                "prior": 0.020313774400364644
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.1,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 2563.939206411482,
+                "prior": 0.022811522652553012
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.1,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 2563.939206411482,
+                "prior": 0.022811522652553012
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 1.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 2564.055127142932,
+                "prior": 0.04667471507657254
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 1.0,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 2564.055127142932,
+                "prior": 0.04667471507657254
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.01,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 2563.993912378399,
+                "prior": 0.9857960820432637
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.01,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 2563.993912378399,
+                "prior": 0.9857960820432637
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.1,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 2564.0056424566756,
+                "prior": 0.9882226932350043
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.1,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 2564.0056424566756,
+                "prior": 0.9882226932350043
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 1.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 2564.119781821595,
+                "prior": 1.0114107964485854
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 1.0,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 2564.119781821595,
+                "prior": 1.0114107964485854
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.01,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 2563.321035737268,
+                "prior": 15.989782043602528
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.01,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 2563.321035737268,
+                "prior": 15.989782043602528
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.1,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 2563.3307903146524,
+                "prior": 15.991571002025648
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.1,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 2563.3307903146524,
+                "prior": 15.991571002025648
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 1.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 2563.4259090684536,
+                "prior": 16.00869723950887
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 1.0,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 2563.4259090684536,
+                "prior": 16.00869723950887
+              }
+            ],
+            "spread_um": 0.2668997246465148,
+            "stable": true
+          }
+        },
+        "sha256": "5a7ae77c3b7bca84ba07025a8d83ac8bf1e77c5f547db25d4fac43873ea187dc"
+      }
+    },
+    "97327": {
+      "stationary": {
+        "selected": "fixed",
+        "models": {
+          "rigid": {
+            "rows": [
+              {
+                "velocity": 0.001,
+                "stiffness": 0.0,
+                "template": "fixed",
+                "status": "retain_fixed",
+                "rank": 6,
+                "min_singular": 2.335880560432677,
+                "gain": 0.0,
+                "prior": 0.0005080218546841298
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.0,
+                "template": "profile_gain",
+                "status": "retain_fixed",
+                "rank": 6,
+                "min_singular": 2.1671895761946436,
+                "gain": 0.0,
+                "prior": 0.0005080218546841298
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.0,
+                "template": "fixed",
+                "status": "retain_fixed",
+                "rank": 6,
+                "min_singular": 2.335880560432677,
+                "gain": 0.0,
+                "prior": 0.024850478882897587
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.0,
+                "template": "profile_gain",
+                "status": "retain_fixed",
+                "rank": 6,
+                "min_singular": 2.1671895761946436,
+                "gain": 0.0,
+                "prior": 0.024850478882897587
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.0,
+                "template": "fixed",
+                "status": "retain_fixed",
+                "rank": 6,
+                "min_singular": 2.335880560432677,
+                "gain": 0.0,
+                "prior": 0.3617951250150912
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.0,
+                "template": "profile_gain",
+                "status": "retain_fixed",
+                "rank": 6,
+                "min_singular": 2.1671895761946436,
+                "gain": 0.0,
+                "prior": 0.3617951250150912
+              }
+            ],
+            "spread_um": 0.0,
+            "stable": false
+          },
+          "flex": {
+            "rows": [
+              {
+                "velocity": 0.001,
+                "stiffness": 0.01,
+                "template": "fixed",
+                "status": "retain_fixed",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 0.0,
+                "prior": 0.0013494445231200043
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.01,
+                "template": "profile_gain",
+                "status": "retain_fixed",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 0.0,
+                "prior": 0.0013494445231200043
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.1,
+                "template": "fixed",
+                "status": "retain_fixed",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 0.0,
+                "prior": 0.002929942163627654
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.1,
+                "template": "profile_gain",
+                "status": "retain_fixed",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 0.0,
+                "prior": 0.002929942163627654
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 1.0,
+                "template": "fixed",
+                "status": "retain_fixed",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 0.0,
+                "prior": 0.018028890530256064
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 1.0,
+                "template": "profile_gain",
+                "status": "retain_fixed",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 0.0,
+                "prior": 0.018028890530256064
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.01,
+                "template": "fixed",
+                "status": "retain_fixed",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 0.0,
+                "prior": 0.05300637131302425
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.01,
+                "template": "profile_gain",
+                "status": "retain_fixed",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 0.0,
+                "prior": 0.05300637131302425
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.1,
+                "template": "fixed",
+                "status": "retain_fixed",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 0.0,
+                "prior": 0.05436112241969126
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.1,
+                "template": "profile_gain",
+                "status": "retain_fixed",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 0.0,
+                "prior": 0.05436112241969126
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 1.0,
+                "template": "fixed",
+                "status": "retain_fixed",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 0.0,
+                "prior": 0.06731215704503905
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 1.0,
+                "template": "profile_gain",
+                "status": "retain_fixed",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 0.0,
+                "prior": 0.06731215704503905
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.01,
+                "template": "fixed",
+                "status": "retain_fixed",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 0.0,
+                "prior": 0.47601451475717266
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.01,
+                "template": "profile_gain",
+                "status": "retain_fixed",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 0.0,
+                "prior": 0.47601451475717266
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.1,
+                "template": "fixed",
+                "status": "retain_fixed",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 0.0,
+                "prior": 0.47658636153972883
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.1,
+                "template": "profile_gain",
+                "status": "retain_fixed",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 0.0,
+                "prior": 0.47658636153972883
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 1.0,
+                "template": "fixed",
+                "status": "retain_fixed",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 0.0,
+                "prior": 0.4820421640246487
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 1.0,
+                "template": "profile_gain",
+                "status": "retain_fixed",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 0.0,
+                "prior": 0.4820421640246487
+              }
+            ],
+            "spread_um": 0.0,
+            "stable": false
+          }
+        },
+        "sha256": "5a7ae77c3b7bca84ba07025a8d83ac8bf1e77c5f547db25d4fac43873ea187dc"
+      },
+      "rigid": {
+        "selected": "rigid",
+        "models": {
+          "rigid": {
+            "rows": [
+              {
+                "velocity": 0.001,
+                "stiffness": 0.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 6,
+                "min_singular": 2.335880560432677,
+                "gain": 2894.277373937164,
+                "prior": 0.020288134876826916
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.0,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 6,
+                "min_singular": 2.1671895761946436,
+                "gain": 2894.277373937164,
+                "prior": 0.020288134876826916
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 6,
+                "min_singular": 2.335880560432677,
+                "gain": 2894.3566694942947,
+                "prior": 1.0097476881073923
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.0,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 6,
+                "min_singular": 2.1671895761946436,
+                "gain": 2894.3566694942947,
+                "prior": 1.0097476881073923
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 6,
+                "min_singular": 2.335880560432677,
+                "gain": 2895.187476422783,
+                "prior": 18.86770729116511
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.0,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 6,
+                "min_singular": 2.1671895761946436,
+                "gain": 2895.187476422783,
+                "prior": 18.86770729116511
+              }
+            ],
+            "spread_um": 0.20833739126701395,
+            "stable": true
+          },
+          "flex": {
+            "rows": [
+              {
+                "velocity": 0.001,
+                "stiffness": 0.01,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 2894.7059674278244,
+                "prior": 0.02120114351210807
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.01,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 2894.7059674278244,
+                "prior": 0.02120114351210807
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.1,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 2894.706652722598,
+                "prior": 0.022781340794714753
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.1,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 2894.706652722598,
+                "prior": 0.022781340794714753
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 1.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 2894.7130015023376,
+                "prior": 0.03787738676992809
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 1.0,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 2894.7130015023376,
+                "prior": 0.03787738676992809
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.01,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 2894.8079441850296,
+                "prior": 1.0407825980582759
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.01,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 2894.8079441850296,
+                "prior": 1.0407825980582759
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.1,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 2894.8084177826495,
+                "prior": 1.0421260569498298
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.1,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 2894.8084177826495,
+                "prior": 1.0421260569498298
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 1.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 2894.812754053941,
+                "prior": 1.0549677076949766
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 1.0,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 2894.812754053941,
+                "prior": 1.0549677076949766
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.01,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 2895.434015097426,
+                "prior": 18.992118293444115
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.01,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 2895.434015097426,
+                "prior": 18.992118293444115
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.1,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 2895.4346908723055,
+                "prior": 18.992639994340706
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.1,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 2895.4346908723055,
+                "prior": 18.992639994340706
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 1.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 2895.4411011522207,
+                "prior": 18.99761092867006
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 1.0,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 2895.4411011522207,
+                "prior": 18.99761092867006
+              }
+            ],
+            "spread_um": 0.21482164379486768,
+            "stable": true
+          }
+        },
+        "sha256": "dcd559d52c96d62719c029e6a4e7654bfa0c49d07f706c072a46935db9dcd5f1",
+        "rmse_um": 0.1068986260570574
+      },
+      "bend": {
+        "selected": "flex",
+        "models": {
+          "rigid": {
+            "rows": [
+              {
+                "velocity": 0.001,
+                "stiffness": 0.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 6,
+                "min_singular": 2.335880560432677,
+                "gain": 3081.282864392828,
+                "prior": 0.021591631284603088
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.0,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 6,
+                "min_singular": 2.1671895761946436,
+                "gain": 3081.282864392828,
+                "prior": 0.021591631284603088
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 6,
+                "min_singular": 2.335880560432677,
+                "gain": 3081.36365322888,
+                "prior": 1.0745230032712294
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.0,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 6,
+                "min_singular": 2.1671895761946436,
+                "gain": 3081.36365322888,
+                "prior": 1.0745230032712294
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 6,
+                "min_singular": 2.335880560432677,
+                "gain": 3082.1778923560996,
+                "prior": 20.059721732502084
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.0,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 6,
+                "min_singular": 2.1671895761946436,
+                "gain": 3082.1778923560996,
+                "prior": 20.059721732502084
+              }
+            ],
+            "spread_um": 0.21776249259067548,
+            "stable": true
+          },
+          "flex": {
+            "rows": [
+              {
+                "velocity": 0.001,
+                "stiffness": 0.01,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 3812.348855237089,
+                "prior": 0.20330967591871427
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.01,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 3812.348855237089,
+                "prior": 0.20330967591871427
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.1,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 3812.289369985574,
+                "prior": 1.6726624104502472
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.1,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 3812.289369985574,
+                "prior": 1.6726624104502472
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 1.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 3811.383462221307,
+                "prior": 15.710565439625784
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 1.0,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 3811.383462221307,
+                "prior": 15.710565439625784
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.01,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 3812.438643626154,
+                "prior": 2.10727200454689
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.01,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 3812.438643626154,
+                "prior": 2.10727200454689
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.1,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 3812.3754249369067,
+                "prior": 3.56928183149167
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.1,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 3812.3754249369067,
+                "prior": 3.56928183149167
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 1.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 3811.4346596026553,
+                "prior": 17.537447817948824
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 1.0,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 3811.4346596026553,
+                "prior": 17.537447817948824
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.01,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 3813.1328335186445,
+                "prior": 34.75248349112877
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.01,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 3813.1328335186445,
+                "prior": 34.75248349112877
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.1,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 3813.0095867046693,
+                "prior": 36.0979992347622
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.1,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 3813.0095867046693,
+                "prior": 36.0979992347622
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 1.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 3811.5073541878446,
+                "prior": 48.95839614783826
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 1.0,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 3811.5073541878446,
+                "prior": 48.95839614783826
+              }
+            ],
+            "spread_um": 0.23886327787660994,
+            "stable": true
+          }
+        },
+        "sha256": "e5310ecc37ca472bfc8b0cfaa113479a44f249a2abd02de4bc75e914fd7d7173",
+        "rmse_um": 0.11956918079620978
+      },
+      "waveform_mimic": {
+        "selected": "fixed",
+        "models": {
+          "rigid": {
+            "rows": [
+              {
+                "velocity": 0.001,
+                "stiffness": 0.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 6,
+                "min_singular": 2.4027761951142383,
+                "gain": 2902.777963312694,
+                "prior": 0.018890410843492713
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.0,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 1.2949623202865492e-15,
+                "gain": 0.0,
+                "prior": 0.018890410843492713
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 6,
+                "min_singular": 2.4027761951142383,
+                "gain": 2902.8183669369027,
+                "prior": 0.9408327666770973
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.0,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 1.2949623202865492e-15,
+                "gain": 0.0,
+                "prior": 0.9408327666770973
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 6,
+                "min_singular": 2.4027761951142383,
+                "gain": 2903.22659019789,
+                "prior": 17.782548282731792
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.0,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 1.2949623202865492e-15,
+                "gain": 0.0,
+                "prior": 17.782548282731792
+              }
+            ],
+            "spread_um": 3.9956418061113275,
+            "stable": false
+          },
+          "flex": {
+            "rows": [
+              {
+                "velocity": 0.001,
+                "stiffness": 0.01,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1550990877604976,
+                "gain": 2902.988695239648,
+                "prior": 0.019761730161879237
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.01,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 6,
+                "min_singular": 1.252749344144776e-15,
+                "gain": 0.0,
+                "prior": 0.019761730161879237
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.1,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1550990877604976,
+                "gain": 2902.9898178975945,
+                "prior": 0.021325475922449714
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.1,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 6,
+                "min_singular": 1.252749344144776e-15,
+                "gain": 0.0,
+                "prior": 0.021325475922449714
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 1.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1550990877604976,
+                "gain": 2903.000443732224,
+                "prior": 0.0362623082854401
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 1.0,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 6,
+                "min_singular": 1.252749344144776e-15,
+                "gain": 0.0,
+                "prior": 0.0362623082854401
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.01,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1550990877604976,
+                "gain": 2903.0542728393048,
+                "prior": 0.9700819468700832
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.01,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 6,
+                "min_singular": 1.252749344144776e-15,
+                "gain": 0.0,
+                "prior": 0.9700819468700832
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.1,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1550990877604976,
+                "gain": 2903.055180973868,
+                "prior": 0.971423240693557
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.1,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 6,
+                "min_singular": 1.252749344144776e-15,
+                "gain": 0.0,
+                "prior": 0.971423240693557
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 1.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1550990877604976,
+                "gain": 2903.0637649539567,
+                "prior": 0.984241792201971
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 1.0,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 6,
+                "min_singular": 1.252749344144776e-15,
+                "gain": 0.0,
+                "prior": 0.984241792201971
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.01,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1550990877604976,
+                "gain": 2903.3157274696605,
+                "prior": 17.899306554194364
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.01,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 6,
+                "min_singular": 1.252749344144776e-15,
+                "gain": 0.0,
+                "prior": 17.899306554194364
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.1,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1550990877604976,
+                "gain": 2903.3166653344742,
+                "prior": 17.899872818189785
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.1,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 6,
+                "min_singular": 1.252749344144776e-15,
+                "gain": 0.0,
+                "prior": 17.899872818189785
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 1.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1550990877604976,
+                "gain": 2903.3256431485606,
+                "prior": 17.90527018600821
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 1.0,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 6,
+                "min_singular": 1.252749344144776e-15,
+                "gain": 0.0,
+                "prior": 17.90527018600821
+              }
+            ],
+            "spread_um": 3.9997185828036472,
+            "stable": false
+          }
+        },
+        "sha256": "5a7ae77c3b7bca84ba07025a8d83ac8bf1e77c5f547db25d4fac43873ea187dc"
+      },
+      "flat_tetrode": {
+        "selected": "fixed",
+        "models": {
+          "rigid": {
+            "rows": [
+              {
+                "velocity": 0.001,
+                "stiffness": 0.0,
+                "template": "fixed",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 5.893345629824936e-32
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.0,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 5.893345629824936e-32
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.0,
+                "template": "fixed",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 1.6177811532852816e-31
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.0,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 1.6177811532852816e-31
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.0,
+                "template": "fixed",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 2.4651903288156616e-32
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.0,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 2.4651903288156616e-32
+              }
+            ],
+            "spread_um": 0.0,
+            "stable": false
+          },
+          "flex": {
+            "rows": [
+              {
+                "velocity": 0.001,
+                "stiffness": 0.01,
+                "template": "fixed",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 7.65299073109203e-32
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.01,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 7.65299073109203e-32
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.1,
+                "template": "fixed",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 1.6657572124059639e-31
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.1,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 1.6657572124059639e-31
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 1.0,
+                "template": "fixed",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 6.582304086810039e-31
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 1.0,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 6.582304086810039e-31
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.01,
+                "template": "fixed",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 7.160246421367167e-32
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.01,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 7.160246421367167e-32
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.1,
+                "template": "fixed",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 1.8162121228679227e-31
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.1,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 1.8162121228679227e-31
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 1.0,
+                "template": "fixed",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 2.9264268755350683e-31
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 1.0,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 2.9264268755350683e-31
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.01,
+                "template": "fixed",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 7.319135641779158e-32
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.01,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 7.319135641779158e-32
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.1,
+                "template": "fixed",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 3.979212006347072e-31
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.1,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 3.979212006347072e-31
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 1.0,
+                "template": "fixed",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 2.7493251809235544e-31
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 1.0,
+                "template": "profile_gain",
+                "status": "nonidentifiable",
+                "rank": 0,
+                "min_singular": 0.0,
+                "gain": 0.0,
+                "prior": 2.7493251809235544e-31
+              }
+            ],
+            "spread_um": 0.0,
+            "stable": false
+          }
+        },
+        "sha256": "5a7ae77c3b7bca84ba07025a8d83ac8bf1e77c5f547db25d4fac43873ea187dc"
+      },
+      "step": {
+        "selected": "unsupported_break",
+        "models": {
+          "rigid": {
+            "rows": [
+              {
+                "velocity": 0.001,
+                "stiffness": 0.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 6,
+                "min_singular": 2.335880560432677,
+                "gain": 2722.294271005154,
+                "prior": 0.02415962146835517
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.0,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 6,
+                "min_singular": 2.1671895761946436,
+                "gain": 2722.294271005154,
+                "prior": 0.02415962146835517
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 6,
+                "min_singular": 2.335880560432677,
+                "gain": 2722.517904511329,
+                "prior": 1.1902175191179198
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.0,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 6,
+                "min_singular": 2.1671895761946436,
+                "gain": 2722.517904511329,
+                "prior": 1.1902175191179198
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 6,
+                "min_singular": 2.335880560432677,
+                "gain": 2724.528718536427,
+                "prior": 19.469389854541124
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.0,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 6,
+                "min_singular": 2.1671895761946436,
+                "gain": 2724.528718536427,
+                "prior": 19.469389854541124
+              }
+            ],
+            "spread_um": 0.26483808531360875,
+            "stable": true
+          },
+          "flex": {
+            "rows": [
+              {
+                "velocity": 0.001,
+                "stiffness": 0.01,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 2722.722667628628,
+                "prior": 0.024943902149642844
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.01,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 2722.722667628628,
+                "prior": 0.024943902149642844
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.1,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 2722.7233536053263,
+                "prior": 0.026524639920264444
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 0.1,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 2722.7233536053263,
+                "prior": 0.026524639920264444
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 1.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 2722.729708990475,
+                "prior": 0.041625908566265676
+              },
+              {
+                "velocity": 0.001,
+                "stiffness": 1.0,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 2722.729708990475,
+                "prior": 0.041625908566265676
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.01,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 2722.9612230306593,
+                "prior": 1.21629039789097
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.01,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 2722.9612230306593,
+                "prior": 1.21629039789097
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.1,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 2722.961721244701,
+                "prior": 1.2176528714590173
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 0.1,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 2722.961721244701,
+                "prior": 1.2176528714590173
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 1.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 2722.966296736082,
+                "prior": 1.2306788494850083
+              },
+              {
+                "velocity": 0.05,
+                "stiffness": 1.0,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 2722.966296736082,
+                "prior": 1.2306788494850083
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.01,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 2724.7737525297744,
+                "prior": 19.580364052697245
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.01,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 2724.7737525297744,
+                "prior": 19.580364052697245
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.1,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 2724.7744166080884,
+                "prior": 19.580953462914724
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 0.1,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 2724.7744166080884,
+                "prior": 19.580953462914724
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 1.0,
+                "template": "fixed",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1574434272506091,
+                "gain": 2724.780711253399,
+                "prior": 19.586578681107962
+              },
+              {
+                "velocity": 1.0,
+                "stiffness": 1.0,
+                "template": "profile_gain",
+                "status": "supported_local",
+                "rank": 12,
+                "min_singular": 1.1554028995603534,
+                "gain": 2724.780711253399,
+                "prior": 19.586578681107962
+              }
+            ],
+            "spread_um": 0.2587794883453025,
+            "stable": true
+          }
+        },
+        "sha256": "5a7ae77c3b7bca84ba07025a8d83ac8bf1e77c5f547db25d4fac43873ea187dc"
+      }
+    }
+  },
+  "negative_controls": true,
+  "synthetic_support": {
+    "rigid": true,
+    "flex": true
+  },
+  "production": "fixed",
+  "scope": "Known local fields and event drive. Reject step without a new segment. No measured GIN field.",
+  "replay": {
+    "command": "export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0; for i in 1 2; do .venv/bin/python scripts/motion_competition.py > runs/p303-$i.json; done; cmp runs/p303-{1,2}.json",
+    "environment": "requirements-linux-x86_64-cp312.lock",
+    "fresh_process_sha256": "7c60aa782e67f7caebfddb82d10105cbc477b1de654e394e2cc1afe45d816a96",
+    "sources": {
+      "scripts/motion_competition.py": "4a345bc5e8fde6d70d078f2ff5e62dc0f34f40363fa61210318519c4e6c65dfc",
+      "configs/motion_competition.json": "bed05fc30fb5990108ff87f31ffb6d6429552da92a6accf6f5de627501d8dcba",
+      "src/gensort/inference/motion.py": "8aa76a66bc2f163493f7d27bcf48f0f4c57236f5296e6898ea8e0fbc7c4f2683",
+      "src/gensort/inference/mechanics.py": "17d198fe32dc0d8e3d412ec52343301b8d443a06f56c9dc2fa0c9361d97d8b6a"
+    }
+  }
+}
