@@ -6,6 +6,12 @@ from ..contracts import Event
 from ..objective import HISTORY
 
 
+def integer_kernel(unit, coefficients):
+    """Cubic B-spline at integer offsets, with zero-extended knots."""
+    pad = np.pad(coefficients,((2,2),(0,0)))
+    return (pad[:-2]+4*pad[1:-1]+pad[2:])*(unit.baseline_amplitude_uv/6)
+
+
 def projection(y, kernel, backend):
     """Zero-padded, centered odd-grid correlation; never silently change devices."""
     if backend == 'reference':
@@ -34,9 +40,7 @@ def matched_seeds(block, units, coefficients, *, min_snr=7., backend='reference'
         if (unit.support_channel_ids != block.channel_ids or c.shape[1]!=y.shape[1]
                 or c.shape!=coefficients[0].shape or len(c)%2!=1 or not np.isfinite(c).all()):
             raise ValueError('project bank onto measured contacts and a common odd grid first')
-        # Cubic B-spline at integer offsets, with zero-extended knots.
-        pad = np.pad(c,((2,2),(0,0)))
-        kernel = (pad[:-2]+4*pad[1:-1]+pad[2:])*(unit.baseline_amplitude_uv/6)
+        kernel = integer_kernel(unit,c)
         norm = np.linalg.norm(kernel)
         if norm==0:
             continue

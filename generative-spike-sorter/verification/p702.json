@@ -1,0 +1,85 @@
+{
+  "scientific": {
+    "seed": 45109,
+    "paced": {
+      "frames": 32000,
+      "cycles": 1,
+      "first_count": 82,
+      "min_count": 82,
+      "max_count": 82,
+      "sha256": "a6ef7057c8a4be776533bde5a7aebfc7396b69bee51bcc50348468211ccf990e",
+      "state_array_bytes": 2528,
+      "dropped": 0
+    },
+    "unpaced": {
+      "frames": 1280000,
+      "cycles": 40,
+      "first_count": 82,
+      "min_count": 82,
+      "max_count": 82,
+      "sha256": "369654868812b198549f3500526f2be58cc21489e685fa7edabeef8cbfc59986",
+      "state_array_bytes": 2528,
+      "dropped": 0
+    },
+    "causal": {
+      "hits": 82,
+      "events": 82,
+      "truth": 89,
+      "precision": 1.0,
+      "recall": 0.9213483146067416
+    },
+    "offline": {
+      "hits": 82,
+      "events": 82,
+      "truth": 89,
+      "precision": 1.0,
+      "recall": 0.9213483146067416
+    }
+  },
+  "timings": [
+    {
+      "paced": {
+        "elapsed_s": 1.6004040230182,
+        "peak_rss_kib": 635328,
+        "rss_peak_after_first_cycle_kib": 635328,
+        "median_ms": 1.482010516896795,
+        "p99_ms": 2.238025125397387,
+        "worst_ms": 2.241870997566675,
+        "misses_5ms": 0
+      },
+      "unpaced": {
+        "elapsed_s": 0.735270675009815,
+        "peak_rss_kib": 635328,
+        "rss_peak_after_first_cycle_kib": 635328
+      }
+    },
+    {
+      "paced": {
+        "elapsed_s": 1.6004302430083044,
+        "peak_rss_kib": 635328,
+        "rss_peak_after_first_cycle_kib": 635328,
+        "median_ms": 1.4866645061410444,
+        "p99_ms": 2.2517473762245213,
+        "worst_ms": 2.2796470155939526,
+        "misses_5ms": 0
+      },
+      "unpaced": {
+        "elapsed_s": 0.7293867800035514,
+        "peak_rss_kib": 635328,
+        "rss_peak_after_first_cycle_kib": 635328
+      }
+    }
+  ],
+  "scope": "Protocol 66983cb: 20 kHz float64 four-channel replay, one frozen unit; provisional scores only. Packet completion on synthetic acquisition schedule to push return, including packet fill from event center. No live I/O or general real-time claim. 64 s unpaced repeat stability, not independent trials.",
+  "replay": {
+    "command": "export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0; for i in 1 2; do .venv/bin/python scripts/causal_replay.py > runs/p702-$i.json 2> runs/p702-timing-$i.json; done; cmp runs/p702-{1,2}.json",
+    "fresh_process_sha256": "7eade180d196e9d6ee09f93eb5b0e47396b53f81b790ed143225e20dcb97c314",
+    "environment": "requirements-linux-x86_64-cp312.lock",
+    "sources": {
+      "src/gensort/inference/causal.py": "96aa8ad9fe36d72762749646a9c888aefa437619062c15a8eecb6460daedd124",
+      "src/gensort/inference/transfer.py": "2807eeea603ce528d0b1f8d710cd5d0dc68eb664058aeedea3403916820ee767",
+      "scripts/causal_replay.py": "5cce82ca24c9bc1b05d3137691b1333ef7f93af06736a8b2558e8f3e7a206969",
+      "tests/test_causal.py": "781c187146a5f19157a0a8bf9f27c28a049f31b608197277a6e2a3ba89bfe79e"
+    }
+  }
+}

@@ -1,11 +1,13 @@
+from importlib.util import find_spec
 import unittest
 import numpy as np
-import torch
-from gensort.inference.transfer import projection
 
 
+@unittest.skipUnless(find_spec('torch'),'requires torch')
 class ProjectionTests(unittest.TestCase):
     def test_strict_or_explicit_reference(self):
+        import torch
+        from gensort.inference.transfer import projection
         self.addCleanup(torch.set_deterministic_debug_mode,torch.get_deterministic_debug_mode())
         rng = np.random.default_rng(772)
         for n in (5,186):
