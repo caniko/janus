@@ -1,0 +1,954 @@
+{
+  "scope": "CPU independent SpikeInterface MountainSort5 scheme 1. Two separate prediction runs matched byte-for-byte before reference scoring. Reported paired mapping is descriptive best one-to-one assignment, not a significance test.",
+  "scientific": {
+    "results": {
+      "paired": {
+        "voltage_sha256": "99e47cb7a320cee4e39c627d64c7896700d54f8442ebb389752739a5fb7779aa",
+        "rate": 15000.0,
+        "start": 150,
+        "frames": 1574700,
+        "explicit": {
+          "units": 2,
+          "events": 3169,
+          "trains_sha256": "24237ed301573b105881dffaf8cba61dc0057bde59f97b2bc34a5b3563939332",
+          "mapping": {
+            "1": "clip:g:0"
+          },
+          "unmatched": [
+            "clip:g:1"
+          ],
+          "missed": [],
+          "tp": 1,
+          "fp": 3168,
+          "fn": 353,
+          "per_unit_f1": {
+            "1": 0.0010851871947911015
+          },
+          "macro_f1": 0.0010851871947911015,
+          "micro_f1": 0.0005676979846721544,
+          "median_absolute_samples": 1.4317837227135897,
+          "mapped_precision": 0.000671591672263264,
+          "recall": 0.002824858757062147,
+          "mapped_f1": 0.0010851871947911015,
+          "mapped_events": 1489,
+          "median_us": 95.45224818090598
+        },
+        "mountainsort5": {
+          "units": 3,
+          "events": 291,
+          "trains_sha256": "aad1b02a27dd5f6292fd23155a8adbf0d919b8c9b20e3021ea24db6ae1d6b8fa",
+          "mapping": {},
+          "unmatched": [
+            "1",
+            "2",
+            "3"
+          ],
+          "missed": [
+            "1"
+          ],
+          "tp": 0,
+          "fp": 291,
+          "fn": 354,
+          "per_unit_f1": {
+            "1": 0.0
+          },
+          "macro_f1": 0.0,
+          "micro_f1": 0.0,
+          "median_absolute_samples": null,
+          "mapped_precision": null,
+          "recall": 0.0,
+          "mapped_f1": 0.0,
+          "mapped_events": 0,
+          "median_us": null
+        },
+        "truncated": 429,
+        "candidates": 3447,
+        "rejected": 278
+      },
+      "gin": {
+        "voltage_sha256": "63b44f17cb04cf447da03a3c6f96e299e874f29daf53a58bb30c6ff304912d88",
+        "rate": 16000.0,
+        "start": 160,
+        "frames": 95680,
+        "explicit": {
+          "units": 5,
+          "events": 309,
+          "trains_sha256": "9047261add941e3163e31313dc5ccc492e1bb9fcbc242fe7face3da35868fa24",
+          "mapping": {
+            "a": "3:CSC:1",
+            "b": "3:CSC:2"
+          },
+          "unmatched": [
+            "3:CSC:3",
+            "3:CSC:4",
+            "3:CSC:5"
+          ],
+          "missed": [],
+          "tp": 200,
+          "fp": 109,
+          "fn": 112,
+          "per_unit_f1": {
+            "a": 0.8350877192982457,
+            "b": 0.680672268907563
+          },
+          "macro_f1": 0.7578799941029044,
+          "micro_f1": 0.644122383252818,
+          "median_absolute_samples": 0.04929771578008513,
+          "mapped_precision": 0.9478672985781991,
+          "recall": 0.6410256410256411,
+          "mapped_f1": 0.7648183556405354,
+          "mapped_events": 211,
+          "median_us": 3.0811072362553205,
+          "by_type_recall": {
+            "isolated": 0.9358974358974359,
+            "burst": 0.8012820512820513,
+            "collision": 0.02564102564102564
+          }
+        },
+        "mountainsort5": {
+          "units": 6,
+          "events": 284,
+          "trains_sha256": "3ce60368be50ec644a11992e28bacd7e524b51bf2095291b404dddc09706d2f8",
+          "mapping": {
+            "a": "1",
+            "b": "4"
+          },
+          "unmatched": [
+            "2",
+            "3",
+            "5",
+            "6"
+          ],
+          "missed": [],
+          "tp": 156,
+          "fp": 128,
+          "fn": 156,
+          "per_unit_f1": {
+            "a": 0.6666666666666666,
+            "b": 0.6666666666666666
+          },
+          "macro_f1": 0.6666666666666666,
+          "micro_f1": 0.5234899328859061,
+          "median_absolute_samples": 0.10122772852992057,
+          "mapped_precision": 1.0,
+          "recall": 0.5,
+          "mapped_f1": 0.6666666666666666,
+          "mapped_events": 156,
+          "median_us": 6.3267330331200355,
+          "by_type_recall": {
+            "isolated": 1.0,
+            "burst": 0.5,
+            "collision": 0.0
+          }
+        },
+        "truncated": 38,
+        "candidates": 509,
+        "rejected": 200
+      },
+      "dandi": {
+        "voltage_sha256": "8dc5e957517038a65d1d083a2a419a13df94c9ecb1f97825dceda21169b865f7",
+        "rate": 15000.0,
+        "start": 150,
+        "frames": 89700,
+        "explicit": {
+          "units": 6,
+          "events": 353,
+          "trains_sha256": "39b1d49a9c10c84ba14add98c49efe7b77097811d5161d330e76ec5e4d45e757",
+          "mapping": {
+            "a": "0:0:1",
+            "b": "0:0:2"
+          },
+          "unmatched": [
+            "0:0:0",
+            "0:0:3",
+            "0:0:4",
+            "0:0:5"
+          ],
+          "missed": [],
+          "tp": 235,
+          "fp": 118,
+          "fn": 77,
+          "per_unit_f1": {
+            "a": 0.7619047619047619,
+            "b": 0.9391891891891891
+          },
+          "macro_f1": 0.8505469755469754,
+          "micro_f1": 0.706766917293233,
+          "median_absolute_samples": 0.12042666674460634,
+          "mapped_precision": 0.9957627118644068,
+          "recall": 0.7532051282051282,
+          "mapped_f1": 0.8576642335766423,
+          "mapped_events": 236,
+          "median_us": 8.028444449640423,
+          "by_type_recall": {
+            "isolated": 0.9102564102564102,
+            "burst": 0.75,
+            "collision": 0.6025641025641025
+          }
+        },
+        "mountainsort5": {
+          "units": 6,
+          "events": 295,
+          "trains_sha256": "cd3b0792d356a2837df80fc0f844a6fa9e934c1acf42f131f771c6858314de17",
+          "mapping": {
+            "a": "1",
+            "b": "5"
+          },
+          "unmatched": [
+            "2",
+            "3",
+            "4",
+            "6"
+          ],
+          "missed": [],
+          "tp": 155,
+          "fp": 140,
+          "fn": 157,
+          "per_unit_f1": {
+            "a": 0.6666666666666666,
+            "b": 0.6581196581196581
+          },
+          "macro_f1": 0.6623931623931624,
+          "micro_f1": 0.5107084019769358,
+          "median_absolute_samples": 0.11399282560159918,
+          "mapped_precision": 0.9935897435897436,
+          "recall": 0.4967948717948718,
+          "mapped_f1": 0.6623931623931624,
+          "mapped_events": 156,
+          "median_us": 7.599521706773278,
+          "by_type_recall": {
+            "isolated": 0.9871794871794872,
+            "burst": 0.5,
+            "collision": 0.0
+          }
+        },
+        "truncated": 68,
+        "candidates": 527,
+        "rejected": 174
+      },
+      "316033:collision": {
+        "voltage_sha256": "854d3ac4e6f3827f5e265911b4f30c8a0dda3536a70042a465d4293a80dbec93",
+        "rate": 20000.0,
+        "start": 0,
+        "frames": 46000,
+        "explicit": {
+          "units": 2,
+          "events": 252,
+          "trains_sha256": "2d27ee9d1349ea772f10ac56689c4239b68d0e473d354943f82537f47afe55b2",
+          "mapping": {
+            "0": "clip:g:0",
+            "1": "clip:g:1"
+          },
+          "unmatched": [],
+          "missed": [],
+          "tp": 252,
+          "fp": 0,
+          "fn": 0,
+          "per_unit_f1": {
+            "0": 1.0,
+            "1": 1.0
+          },
+          "macro_f1": 1.0,
+          "micro_f1": 1.0,
+          "median_absolute_samples": 0.04579069512521983,
+          "mapped_precision": 1.0,
+          "recall": 1.0,
+          "mapped_f1": 1.0,
+          "mapped_events": 252,
+          "median_us": 2.2895347562609913
+        },
+        "mountainsort5": {
+          "units": 3,
+          "events": 210,
+          "trains_sha256": "5602338bf8895b08553c6b4390f66ee609f1b9631d1e62907cea51b12a206e0b",
+          "mapping": {
+            "0": "1",
+            "1": "3"
+          },
+          "unmatched": [
+            "2"
+          ],
+          "missed": [],
+          "tp": 191,
+          "fp": 19,
+          "fn": 61,
+          "per_unit_f1": {
+            "0": 0.8648648648648649,
+            "1": 0.8597285067873304
+          },
+          "macro_f1": 0.8622966858260976,
+          "micro_f1": 0.8268398268398268,
+          "median_absolute_samples": 0.19189498517459924,
+          "mapped_precision": 1.0,
+          "recall": 0.7579365079365079,
+          "mapped_f1": 0.8623024830699775,
+          "mapped_events": 191,
+          "median_us": 9.594749258729962
+        },
+        "truncated": 0,
+        "candidates": 252,
+        "rejected": 0
+      },
+      "316033:burst": {
+        "voltage_sha256": "e5641f9ea7832ec840cfb8d59e009c781df9c272a2ca6f54c88265cd487ef486",
+        "rate": 20000.0,
+        "start": 0,
+        "frames": 46000,
+        "explicit": {
+          "units": 4,
+          "events": 504,
+          "trains_sha256": "6e18cd186513f055f31635567f850e58c326c2cfeddf3820d6f597dd40fa381d",
+          "mapping": {
+            "0": "clip:g:0",
+            "1": "clip:g:2"
+          },
+          "unmatched": [
+            "clip:g:1",
+            "clip:g:3"
+          ],
+          "missed": [],
+          "tp": 304,
+          "fp": 200,
+          "fn": 200,
+          "per_unit_f1": {
+            "0": 0.749379652605459,
+            "1": 0.7555555555555555
+          },
+          "macro_f1": 0.7524676040805073,
+          "micro_f1": 0.6031746031746031,
+          "median_absolute_samples": 0.050778695462213363,
+          "mapped_precision": 1.0,
+          "recall": 0.6031746031746031,
+          "mapped_f1": 0.7524752475247525,
+          "mapped_events": 304,
+          "median_us": 2.538934773110668
+        },
+        "mountainsort5": {
+          "units": 4,
+          "events": 324,
+          "trains_sha256": "baed752ea1c3ced84cf66371ab03fb9aa602bf6b0f136fb36476f0c85965f6b0",
+          "mapping": {
+            "0": "1",
+            "1": "3"
+          },
+          "unmatched": [
+            "2",
+            "4"
+          ],
+          "missed": [],
+          "tp": 252,
+          "fp": 72,
+          "fn": 252,
+          "per_unit_f1": {
+            "0": 0.6666666666666666,
+            "1": 0.6666666666666666
+          },
+          "macro_f1": 0.6666666666666666,
+          "micro_f1": 0.6086956521739131,
+          "median_absolute_samples": 0.2114030740722228,
+          "mapped_precision": 1.0,
+          "recall": 0.5,
+          "mapped_f1": 0.6666666666666666,
+          "mapped_events": 252,
+          "median_us": 10.57015370361114
+        },
+        "truncated": 0,
+        "candidates": 504,
+        "rejected": 0
+      },
+      "355193:collision": {
+        "voltage_sha256": "bae0dbba4cf2715d49722dda48467ae2534b6acecbda5f0fd605063f1cb6abb2",
+        "rate": 20000.0,
+        "start": 0,
+        "frames": 46000,
+        "explicit": {
+          "units": 2,
+          "events": 252,
+          "trains_sha256": "035475e214bd4ee26c3b47a59416b6610f18ff8a45238cad795f777e33f09946",
+          "mapping": {
+            "0": "clip:g:1",
+            "1": "clip:g:0"
+          },
+          "unmatched": [],
+          "missed": [],
+          "tp": 252,
+          "fp": 0,
+          "fn": 0,
+          "per_unit_f1": {
+            "0": 1.0,
+            "1": 1.0
+          },
+          "macro_f1": 1.0,
+          "micro_f1": 1.0,
+          "median_absolute_samples": 0.052236204406654,
+          "mapped_precision": 1.0,
+          "recall": 1.0,
+          "mapped_f1": 1.0,
+          "mapped_events": 252,
+          "median_us": 2.6118102203327
+        },
+        "mountainsort5": {
+          "units": 4,
+          "events": 210,
+          "trains_sha256": "0d70f0445d07a62e03e2bc4f1200ad8af5b1ffd97933a3d0b69bb34f674d944a",
+          "mapping": {
+            "0": "2",
+            "1": "4"
+          },
+          "unmatched": [
+            "1",
+            "3"
+          ],
+          "missed": [],
+          "tp": 182,
+          "fp": 28,
+          "fn": 70,
+          "per_unit_f1": {
+            "0": 0.8113207547169812,
+            "1": 0.8648648648648649
+          },
+          "macro_f1": 0.838092809790923,
+          "micro_f1": 0.7878787878787878,
+          "median_absolute_samples": 0.22839065488005872,
+          "mapped_precision": 1.0,
+          "recall": 0.7222222222222222,
+          "mapped_f1": 0.8387096774193549,
+          "mapped_events": 182,
+          "median_us": 11.419532744002936
+        },
+        "truncated": 0,
+        "candidates": 252,
+        "rejected": 0
+      },
+      "355193:burst": {
+        "voltage_sha256": "b8098ea160b83355018a2328cea3ef5de265359012608a4c6e3d8b8927128e56",
+        "rate": 20000.0,
+        "start": 0,
+        "frames": 46000,
+        "explicit": {
+          "units": 4,
+          "events": 504,
+          "trains_sha256": "61bd8cfd5d4dac6d374069dad6719476fa9426a1c0e7150fb4e214a0ddfd285e",
+          "mapping": {
+            "0": "clip:g:0",
+            "1": "clip:g:3"
+          },
+          "unmatched": [
+            "clip:g:1",
+            "clip:g:2"
+          ],
+          "missed": [],
+          "tp": 318,
+          "fp": 186,
+          "fn": 186,
+          "per_unit_f1": {
+            "0": 0.7737226277372263,
+            "1": 0.7737226277372263
+          },
+          "macro_f1": 0.7737226277372263,
+          "micro_f1": 0.6309523809523809,
+          "median_absolute_samples": 0.04413955155359872,
+          "mapped_precision": 1.0,
+          "recall": 0.6309523809523809,
+          "mapped_f1": 0.7737226277372263,
+          "mapped_events": 318,
+          "median_us": 2.206977577679936
+        },
+        "mountainsort5": {
+          "units": 4,
+          "events": 321,
+          "trains_sha256": "1564a6b7cb326dcd4075ce6f07929d728f9ba24e32f129418a90fdf35b2ec50b",
+          "mapping": {
+            "0": "1",
+            "1": "3"
+          },
+          "unmatched": [
+            "2",
+            "4"
+          ],
+          "missed": [],
+          "tp": 252,
+          "fp": 69,
+          "fn": 252,
+          "per_unit_f1": {
+            "0": 0.6666666666666666,
+            "1": 0.6666666666666666
+          },
+          "macro_f1": 0.6666666666666666,
+          "micro_f1": 0.610909090909091,
+          "median_absolute_samples": 0.2427870200426696,
+          "mapped_precision": 1.0,
+          "recall": 0.5,
+          "mapped_f1": 0.6666666666666666,
+          "mapped_events": 252,
+          "median_us": 12.13935100213348
+        },
+        "truncated": 0,
+        "candidates": 504,
+        "rejected": 0
+      },
+      "394321:collision": {
+        "voltage_sha256": "69c441bd6120e6f023fca05bfefb25ceeb032b5b42db323bbad87fed91cd841b",
+        "rate": 20000.0,
+        "start": 0,
+        "frames": 46000,
+        "explicit": {
+          "units": 2,
+          "events": 252,
+          "trains_sha256": "6bf269d6df4790e600030055d4a6381cb92bf4dd2db4466b99ac4807a1464181",
+          "mapping": {
+            "0": "clip:g:0",
+            "1": "clip:g:1"
+          },
+          "unmatched": [],
+          "missed": [],
+          "tp": 252,
+          "fp": 0,
+          "fn": 0,
+          "per_unit_f1": {
+            "0": 1.0,
+            "1": 1.0
+          },
+          "macro_f1": 1.0,
+          "micro_f1": 1.0,
+          "median_absolute_samples": 0.04396711075605708,
+          "mapped_precision": 1.0,
+          "recall": 1.0,
+          "mapped_f1": 1.0,
+          "mapped_events": 252,
+          "median_us": 2.198355537802854
+        },
+        "mountainsort5": {
+          "units": 2,
+          "events": 210,
+          "trains_sha256": "3d488ca18a3196f4c9b2eb05fc969936c88c925394e1efb2a9284e402d8b6ad3",
+          "mapping": {
+            "0": "1",
+            "1": "2"
+          },
+          "unmatched": [],
+          "missed": [],
+          "tp": 210,
+          "fp": 0,
+          "fn": 42,
+          "per_unit_f1": {
+            "0": 0.9276595744680851,
+            "1": 0.8898678414096917
+          },
+          "macro_f1": 0.9087637079388884,
+          "micro_f1": 0.9090909090909091,
+          "median_absolute_samples": 0.247139660299581,
+          "mapped_precision": 1.0,
+          "recall": 0.8333333333333334,
+          "mapped_f1": 0.9090909090909091,
+          "mapped_events": 210,
+          "median_us": 12.35698301497905
+        },
+        "truncated": 0,
+        "candidates": 252,
+        "rejected": 0
+      },
+      "394321:burst": {
+        "voltage_sha256": "b59801024f2d836fe5b8b4bae5a20c47aa17a1d60022caeb16d118f8f6370b08",
+        "rate": 20000.0,
+        "start": 0,
+        "frames": 46000,
+        "explicit": {
+          "units": 4,
+          "events": 504,
+          "trains_sha256": "e4c107306340378560593287f60f1537a2a83313de74ecc6faec3bfff14627bb",
+          "mapping": {
+            "0": "clip:g:0",
+            "1": "clip:g:2"
+          },
+          "unmatched": [
+            "clip:g:1",
+            "clip:g:3"
+          ],
+          "missed": [],
+          "tp": 309,
+          "fp": 195,
+          "fn": 195,
+          "per_unit_f1": {
+            "0": 0.7647058823529411,
+            "1": 0.7555555555555555
+          },
+          "macro_f1": 0.7601307189542483,
+          "micro_f1": 0.6130952380952381,
+          "median_absolute_samples": 0.04596168074931484,
+          "mapped_precision": 1.0,
+          "recall": 0.6130952380952381,
+          "mapped_f1": 0.7601476014760148,
+          "mapped_events": 309,
+          "median_us": 2.298084037465742
+        },
+        "mountainsort5": {
+          "units": 4,
+          "events": 326,
+          "trains_sha256": "8913aafba68e7bf4b1c53376d3cf57a76a7697b6ca0d47108052b08bdfa0bd11",
+          "mapping": {
+            "0": "1",
+            "1": "3"
+          },
+          "unmatched": [
+            "2",
+            "4"
+          ],
+          "missed": [],
+          "tp": 252,
+          "fp": 74,
+          "fn": 252,
+          "per_unit_f1": {
+            "0": 0.6666666666666666,
+            "1": 0.6666666666666666
+          },
+          "macro_f1": 0.6666666666666666,
+          "micro_f1": 0.6072289156626506,
+          "median_absolute_samples": 0.20774383562002185,
+          "mapped_precision": 1.0,
+          "recall": 0.5,
+          "mapped_f1": 0.6666666666666666,
+          "mapped_events": 252,
+          "median_us": 10.387191781001093
+        },
+        "truncated": 0,
+        "candidates": 504,
+        "rejected": 0
+      },
+      "427169:collision": {
+        "voltage_sha256": "5117feefa247d59bac31e3bab21123d819d5febaddbd727b90de1b0043b91114",
+        "rate": 20000.0,
+        "start": 0,
+        "frames": 46000,
+        "explicit": {
+          "units": 2,
+          "events": 252,
+          "trains_sha256": "069f356aa85b604015c2e01d39d999c4257b796eba397b668316b42e70f3784d",
+          "mapping": {
+            "0": "clip:g:0",
+            "1": "clip:g:1"
+          },
+          "unmatched": [],
+          "missed": [],
+          "tp": 252,
+          "fp": 0,
+          "fn": 0,
+          "per_unit_f1": {
+            "0": 1.0,
+            "1": 1.0
+          },
+          "macro_f1": 1.0,
+          "micro_f1": 1.0,
+          "median_absolute_samples": 0.04764279971413998,
+          "mapped_precision": 1.0,
+          "recall": 1.0,
+          "mapped_f1": 1.0,
+          "mapped_events": 252,
+          "median_us": 2.382139985706999
+        },
+        "mountainsort5": {
+          "units": 2,
+          "events": 210,
+          "trains_sha256": "4fafd5bcbaa53edb5237c0020d71f44d051e181870349be1f45a717c29f8484d",
+          "mapping": {
+            "0": "1",
+            "1": "2"
+          },
+          "unmatched": [],
+          "missed": [],
+          "tp": 210,
+          "fp": 0,
+          "fn": 42,
+          "per_unit_f1": {
+            "0": 0.9367088607594937,
+            "1": 0.88
+          },
+          "macro_f1": 0.9083544303797468,
+          "micro_f1": 0.9090909090909091,
+          "median_absolute_samples": 0.20814176099065662,
+          "mapped_precision": 1.0,
+          "recall": 0.8333333333333334,
+          "mapped_f1": 0.9090909090909091,
+          "mapped_events": 210,
+          "median_us": 10.407088049532831
+        },
+        "truncated": 0,
+        "candidates": 252,
+        "rejected": 0
+      },
+      "427169:burst": {
+        "voltage_sha256": "5e862b7e8b58879f008bc2960814a484a110c87994fdaea951293df65b645f20",
+        "rate": 20000.0,
+        "start": 0,
+        "frames": 46000,
+        "explicit": {
+          "units": 4,
+          "events": 504,
+          "trains_sha256": "a5af85ec20463009f36056e293e9aa32298064f1de31522b85774afb0a90c583",
+          "mapping": {
+            "0": "clip:g:0",
+            "1": "clip:g:2"
+          },
+          "unmatched": [
+            "clip:g:1",
+            "clip:g:3"
+          ],
+          "missed": [],
+          "tp": 319,
+          "fp": 185,
+          "fn": 185,
+          "per_unit_f1": {
+            "0": 0.7707317073170732,
+            "1": 0.7796610169491526
+          },
+          "macro_f1": 0.7751963621331128,
+          "micro_f1": 0.6329365079365079,
+          "median_absolute_samples": 0.04195165515466215,
+          "mapped_precision": 1.0,
+          "recall": 0.6329365079365079,
+          "mapped_f1": 0.7752126366950183,
+          "mapped_events": 319,
+          "median_us": 2.0975827577331074
+        },
+        "mountainsort5": {
+          "units": 4,
+          "events": 323,
+          "trains_sha256": "f4afdcff63bc82f97ae0fcdab47f49791aa0a36060dda2547430401dfd20391d",
+          "mapping": {
+            "0": "1",
+            "1": "3"
+          },
+          "unmatched": [
+            "2",
+            "4"
+          ],
+          "missed": [],
+          "tp": 252,
+          "fp": 71,
+          "fn": 252,
+          "per_unit_f1": {
+            "0": 0.6666666666666666,
+            "1": 0.6666666666666666
+          },
+          "macro_f1": 0.6666666666666666,
+          "micro_f1": 0.6094316807738815,
+          "median_absolute_samples": 0.2377700201495827,
+          "mapped_precision": 1.0,
+          "recall": 0.5,
+          "mapped_f1": 0.6666666666666666,
+          "mapped_events": 252,
+          "median_us": 11.888501007479135
+        },
+        "truncated": 0,
+        "candidates": 504,
+        "rejected": 0
+      },
+      "466037:collision": {
+        "voltage_sha256": "28b2b8e69a858049b11c067a98e33e4902c8e60d4c140488db2961881e7cfd6c",
+        "rate": 20000.0,
+        "start": 0,
+        "frames": 46000,
+        "explicit": {
+          "units": 2,
+          "events": 252,
+          "trains_sha256": "8e290fea5f2ad70f5020c44e42e86cae14421f77bb1bca43d8f0f3cfb62bf6d3",
+          "mapping": {
+            "0": "clip:g:1",
+            "1": "clip:g:0"
+          },
+          "unmatched": [],
+          "missed": [],
+          "tp": 252,
+          "fp": 0,
+          "fn": 0,
+          "per_unit_f1": {
+            "0": 1.0,
+            "1": 1.0
+          },
+          "macro_f1": 1.0,
+          "micro_f1": 1.0,
+          "median_absolute_samples": 0.04729321464401437,
+          "mapped_precision": 1.0,
+          "recall": 1.0,
+          "mapped_f1": 1.0,
+          "mapped_events": 252,
+          "median_us": 2.3646607322007185
+        },
+        "mountainsort5": {
+          "units": 3,
+          "events": 210,
+          "trains_sha256": "79130286b15c959e949e7bd0e3550f1dbfc0ed49e631f083e6fa3e3eb67e54dd",
+          "mapping": {
+            "0": "1",
+            "1": "3"
+          },
+          "unmatched": [
+            "2"
+          ],
+          "missed": [],
+          "tp": 197,
+          "fp": 13,
+          "fn": 55,
+          "per_unit_f1": {
+            "0": 0.88,
+            "1": 0.875
+          },
+          "macro_f1": 0.8775,
+          "micro_f1": 0.8528138528138528,
+          "median_absolute_samples": 0.22105947696763906,
+          "mapped_precision": 1.0,
+          "recall": 0.7817460317460317,
+          "mapped_f1": 0.8775055679287305,
+          "mapped_events": 197,
+          "median_us": 11.052973848381953
+        },
+        "truncated": 0,
+        "candidates": 252,
+        "rejected": 0
+      },
+      "466037:burst": {
+        "voltage_sha256": "690420598bd2cd35ca07e81eded35468ea72b5d8a0d51bb4fc6d2cffa553fd02",
+        "rate": 20000.0,
+        "start": 0,
+        "frames": 46000,
+        "explicit": {
+          "units": 4,
+          "events": 504,
+          "trains_sha256": "523034460a5ffa403425ef35b3a70f884c067afdd14ca9790dd354d0f606270a",
+          "mapping": {
+            "0": "clip:g:0",
+            "1": "clip:g:2"
+          },
+          "unmatched": [
+            "clip:g:1",
+            "clip:g:3"
+          ],
+          "missed": [],
+          "tp": 327,
+          "fp": 177,
+          "fn": 177,
+          "per_unit_f1": {
+            "0": 0.7796610169491526,
+            "1": 0.7942583732057417
+          },
+          "macro_f1": 0.7869596950774471,
+          "micro_f1": 0.6488095238095238,
+          "median_absolute_samples": 0.04112373031239258,
+          "mapped_precision": 1.0,
+          "recall": 0.6488095238095238,
+          "mapped_f1": 0.7870036101083032,
+          "mapped_events": 327,
+          "median_us": 2.056186515619629
+        },
+        "mountainsort5": {
+          "units": 4,
+          "events": 327,
+          "trains_sha256": "bfb1b41cf15b21c9ee2c0a0f2be580ae0976e0dada082b84e4b490a63b5aa41c",
+          "mapping": {
+            "0": "1",
+            "1": "3"
+          },
+          "unmatched": [
+            "2",
+            "4"
+          ],
+          "missed": [],
+          "tp": 252,
+          "fp": 75,
+          "fn": 252,
+          "per_unit_f1": {
+            "0": 0.6666666666666666,
+            "1": 0.6666666666666666
+          },
+          "macro_f1": 0.6666666666666666,
+          "micro_f1": 0.6064981949458483,
+          "median_absolute_samples": 0.21219077156820276,
+          "mapped_precision": 1.0,
+          "recall": 0.5,
+          "mapped_f1": 0.6666666666666666,
+          "mapped_events": 252,
+          "median_us": 10.609538578410138
+        },
+        "truncated": 0,
+        "candidates": 504,
+        "rejected": 0
+      }
+    },
+    "options": {
+      "scheme": "1",
+      "filter": false,
+      "whiten": true,
+      "whitening_seed": 113,
+      "progress_bar": false,
+      "n_jobs": 1
+    },
+    "versions": {
+      "spikeinterface": "0.106.0",
+      "mountainsort5": "0.5.10",
+      "isosplit5": "0.2.3",
+      "isosplit6": "0.1.4",
+      "scikit-learn": "1.8.0",
+      "numpy": "2.3.5",
+      "torch": "2.15.0+cpu"
+    }
+  },
+  "replay": {
+    "command": "export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONHASHSEED=0; export PYTHONPATH=runs/ms5-stack; for i in 1 2; do .venv/bin/python scripts/frozen_comparison.py --score runs/frozen-$i.json > runs/harden4-$i.json; done; cmp runs/harden4-{1,2}.json",
+    "sha256": "0e70d9a6262147ef86ce2cc980095ac6bb64be970f700a8e327fffa22624dc19",
+    "lock": "requirements-linux-x86_64-cp312.lock",
+    "sources": {
+      "scripts/fetch_paired.py": "fa6f0e8d545a097ba172e5c8f88c9cd0865f16619c53435500ec5397f9428334",
+      "scripts/frozen_comparison.py": "2811830b52de177bed542095501cf32cd9a203d9e4dd217d81354ce1476d658e",
+      "tests/test_partial_metrics.py": "4185668a10657b3fb48a09330b4b4a4d2f50e4a85ccb64558109a1d6ee16f188"
+    }
+  },
+  "install": ".venv/bin/python -m pip install --no-deps --build-constraint constraints-research.txt --target runs/ms5-stack 'cloudpickle==3.1.3' 'isosplit6==0.1.4' 'joblib==1.6.0' 'mountainsort5==0.5.10' 'scikit-learn==1.8.0'",
+  "acquisition": ".venv/bin/python scripts/fetch_paired.py",
+  "source": {
+    "dandiset": "000618 draft",
+    "asset": "fa7562ee-e978-425e-a07a-02165a698612",
+    "url": "https://dandiarchive.org/dandiset/000618/draft",
+    "name": "SpikeForest PAIRED_ENGLISH m26_190524_100859_cell2",
+    "license": "CC-BY-4.0",
+    "bytes": 25411520,
+    "sha256": "fc3cdd30632a8fb4011fd47cafb06e44b3c5fb726d1001fb358a20af0d85a8e1",
+    "scale": "int16, conversion=1 V/count as declared. Absolute physical calibration not verified; no amplitude claim. 105 s four-channel 30 kHz -> 15 kHz, 10 ms trimmed per end."
+  },
+  "freeze": "Both methods receive identical four-channel doubles and sample support. SI internal whitening float32 seed 113 and detector defaults, filter disabled. Logical complete graph only; no physical location assumption. Native isosplit6 is a comparator dependency only. No fitted bank, paired unit labels or evaluation matches given to either sorter. Only the score command reads Units. No subsequent tuning.",
+  "metric": "Hungarian mapping at 0.2 ms. Use micro F1 for exhaustive synthetic labels; mapped precision and mapped F1 for paired and hybrid partial references. Unmatched predictions are not known errors in extracellular recordings. No population inference.",
+  "adapter_reproduction": "from spikeinterface.core import NumpyRecording\nimport numpy as np\nimport tempfile\nr=NumpyRecording(np.zeros((256,4)),20000.)\nprint('serializable',r.check_serializability('json'))\ntry:r.set_dummy_probe_from_locations(np.zeros((4,2)))\nexcept ValueError as exc:print(str(exc))\n",
+  "adapter_failures": [
+    "SI rejected nonserializable NumpyRecording; materialize to temporary folder.",
+    "ProbeInterface rejects coincident logical positions; use distinct logical node indices all within both radii."
+  ],
+  "frozen_solver": "6f98bb716605df96ce22273c19bc003445effb11089c6bb698dfbd9ef689620d",
+  "prediction_command": "for i in 1 2; do systemd-run --user -q --pipe --wait --collect --same-dir -p MemoryMax=6G -p MemorySwapMax=0 --setenv=OMP_NUM_THREADS=1 --setenv=MKL_NUM_THREADS=1 --setenv=OPENBLAS_NUM_THREADS=1 --setenv=PYTHONHASHSEED=0 --setenv=PYTHONPATH=\"$PWD/runs/ms5-stack\" \"$PWD/.venv/bin/python\" scripts/frozen_comparison.py </dev/null > runs/frozen-$i.json 2> runs/frozen-$i.log; done; cmp runs/frozen-{1,2}.json",
+  "sealed_prediction_hash": "9d2dbcf15c89391b7c2da891841631b8ad88d7dab92d3215f44ce988db7a6396",
+  "synthetic_mean_micro_f1": {
+    "collision": {
+      "explicit": 1.0,
+      "mountainsort5": 0.8571428571428571
+    },
+    "burst": {
+      "explicit": 0.6257936507936508,
+      "mountainsort5": 0.608552706893077
+    }
+  },
+  "paired_reference": {
+    "count": 354,
+    "interval_s": [
+      0.01,
+      104.99
+    ],
+    "first_s": 1.2193333333333334,
+    "last_s": 103.62123333333334,
+    "unit": "1",
+    "finding": "Both methods failed to recover this reference cell. One coincidence is not evidence of useful recovery. No tuning or reference shift applied."
+  },
+  "hybrid_equality": "Both inputs and explicit mapped scores equal the independent qualification receipt.",
+  "failure_modes": [
+    "Explicit solver fragments burst amplitude classes.",
+    "Both solvers miss hybrid collisions. Other units can be native events.",
+    "Paired output does not establish a biological identity or an exhaustive false positive count."
+  ]
+}
