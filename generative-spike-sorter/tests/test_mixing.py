@@ -45,6 +45,26 @@ class Mixing(unittest.TestCase):
         with self.assertRaises(ValueError):
             screen(blocks,15000.)
 
+    def test_smooth_response_is_not_a_discrete_step(self):
+        windows = self.windows()
+        for t,a,x,y in windows:
+            theta = np.linspace(-.9,.9,len(t))
+            x[:] = a[:,None]*np.column_stack((np.cos(theta),np.sin(theta)))
+            y[:,1] = 20*x[:,1]
+        self.assertEqual(screen(windows,15000.)['decision'],'repeatable_contrast')
+        report = screen(windows,15000.,continuous=True)
+        self.assertEqual(report['decision'],'not_replicated')
+        for fold in report['windows']:
+            self.assertAlmostEqual(fold['gain'],0.)
+        for _,a,x,y in windows:
+            y[:,1] += 25*a*np.sign(x[:,1])
+        self.assertEqual(screen(windows,15000.,continuous=True)['decision'],'repeatable_contrast')
+
+    def test_exact_binary_contrast_also_has_a_continuous_explanation(self):
+        result = screen(self.windows(),15000.,continuous=True)
+        self.assertEqual(result['decision'],'not_replicated')
+        self.assertAlmostEqual(result['windows'][0]['gain'],0.)
+
     @unittest.skipUnless(find_spec('torch'),'requires torch')
     def test_frozen_calibration_does_not_follow_late_outliers(self):
         from test_refine import example

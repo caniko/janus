@@ -31,12 +31,14 @@ def _features(times, amplitude, witness, rate):
     return design,direction,isi
 
 
-def screen(windows,rate):
+def screen(windows,rate,*,continuous=False):
     """One fit window and two independent replications, each in acquisition order.
 
     Rows: local fractional samples, positive gains, witness spatial projections,
     response-only innovations flattened in time-major order. All detection,
     alignment and assignment must be blind to the response channels.
+    With continuous=True, both models allow a linear response to the
+    gain-scaled spatial direction. Test only the additional discrete step.
     """
     if len(windows)!=3 or not np.isfinite(rate) or rate<=0:
         raise ValueError('require train and two replication windows')
@@ -57,6 +59,10 @@ def screen(windows,rate):
     for i,(times,amp,witness,response) in enumerate(windows):
         design,features,isi = _features(times,amp,witness,rate)
         state = (features-design@nuisance)@axis>cut
+        if continuous:
+            # Scale the direction itself: multiplying the residual by gain
+            # would introduce gain-squared nuisance terms into the predictor.
+            design = np.column_stack((design,amp[:,None]*features))
         support = [int((state==s).sum()) for s in (False,True)]
         short = isi[1:]<1.
         fold = dict(support=support,sub_ms=int(short.sum()),

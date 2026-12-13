@@ -1,6 +1,6 @@
 {
-  "after": "e5f589bc5966bb082832edbe6e2beccf6cfee4c9a5957cc03e6ed5487cc3dfd4",
-  "previous": {"file":"optional_admission_pre_mixing.json","sha256":"cfdd839a65f0595f74818ff665d0dcba9391e5c9f0ab8bbbfc0abc18da502c82"},
+  "after": "2d1a2d3f85eb4b2807165e1c82bf4e9979d0802f9471b5e48c52e4ff9dfaf348",
+  "previous": {"file":"optional_admission_pre_long.json","sha256":"136be3bc0e63e29637941c268eddcec3b26eaa8a8f1c660504a027126a2bbeb8"},
   "recommendation": "NO-GO",
   "review": {
     "scope": "Admission audit only. No training, partition freeze, P6-01 execution or gate change.",
@@ -8,9 +8,11 @@
     "teacher": "On m57, classic coverage fell from 96/104 after clustering to 8/104 at matched proposals. Innovation plus sparse search improved hybrid recovery, but mapped F1 was 0.078 on m14 and 0.247 on m113. Exploratory overlap matched 19/371 and 78/202 events in the mapped trains, with unstable Montague injection recovery. Rotated AR8 lowered held NLL on three recordings but failed every adequacy screen. No calibrated probabilities or teacher promotion.",
     "data": "Exclude m14, m26, m57, m113 and their session siblings from future sealed evaluations. English path tokens in DANDI 000618 are not verified animal identities. DANDI 000115 injections are not biological truth. No audited four-way grouped manifests.",
     "mixing": "All four previously mapped trains lacked support for a split test. Eight of 13 independently refitted m14 trains had repeatable waveform contrasts, five after removing nearby events. None of five m113 trains replicated, four lacked support. Best held-window Jaccard against the mapped trains was only 0.111 rounded. Do not infer multiple cells or transfer assignments.",
-    "reconsider": "Test longer development recordings with reliable train correspondence and adequate support in each window. Compare variation within one source against multiple sources before splitting. Require fresh paired evaluation, grouped manifests and a stage profile before P6."
+    "longer_windows": "On 90 seconds each of m14 and m113, 29 of 41 eligible trains agreed across both later windows but only three also tracked the original predictions. None of the four previously mapped trains did. Adding a discrete state worsened prediction in both later windows for all four after accounting for continuous spatial variation. No stable train passed both the full and isolated tests.",
+    "reconsider": "Trace where quartet projections diverge from full-probe proposals and competing assignments. Do not split or use these trains as labels. Require fresh paired evaluation, grouped manifests and a stage profile before P6."
   },
   "evidence": {
+    "long_mixing": "822b9a67133568a009f8bed51e8ab8f7ddfa6c4f17b92481f32efe4b89c38d22",
     "train_mixing": "08faa301b33ff54ac1d5cb750b5ee8605642d288e7f8f9188565696828d4fc5e",
     "m57_cascade": "d797bef44c99512588d4c153516e204f3107b5b32a256893aca1f58a416ec379",
     "neighborhood_pilot": "b6d114597db24f8dc85ee9e3e551993870fde296aaf8c1466e2c0ecfd56cd876",
