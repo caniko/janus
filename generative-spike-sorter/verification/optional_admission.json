@@ -1,15 +1,22 @@
 {
-  "after": "3a50514992bec1716b6c1628c4561d570e32c9d6fdfb23bd3926d1642fa23f78",
-  "previous": {"file":"optional_admission_pre_explicit_followup.json","sha256":"0969023a65c162435825fcb9c9a9ee4cf93af278f69c29ad3ca5797420dc5443"},
+  "after": "2423303d14c51723426a49ac99d12be8297bcbe1389aa3903b1f6b7d7a75fe24",
+  "previous": {"file":"optional_admission_pre_neighborhood.json","sha256":"800d8c9b0a3aa264cb2055957b22c5f1df1f64bdca8c8775be390bac197b5579"},
   "recommendation": "NO-GO",
   "review": {
     "scope": "Admission audit only. No training, partition freeze, P6-01 execution or gate change.",
-    "runtime": "Initialization including alignment and proposals took 15.96% GIN, 15.61% Montague and 12.75% Kampff after optimizing refinement. Eliminating it entirely would yield at most 1.19x on these runs. Stage times are local, not network throughput.",
-    "teacher": "All ten prior and five new burst fixtures scored 1.000. The original GIN and Montague injections each recovered 78/78 collision events, but the additional Montague windows missed 18/234. Alternating below-floor amplitudes scored 0.667. All real innovation screens failed. On the new m57 reference the solver matched 2/104 spikes against 91/104 for MountainSort5.",
-    "data": "The m26 and m57 sessions in 000618 are both exposed. Exclude all session siblings. English path tokens are not verified animal identities. Other metadata candidates in 000115 do not establish paired truth. No audited four-way grouped manifests.",
-    "reconsider": "Trace candidate retention on development voltage through discovery, local support, joint likelihood and beam truncation. Test a new noise model and overlapping neighborhoods on unexposed paired sessions only after freezing the solver. Require useful paired recovery, audited grouped data and a measurable speed or accuracy hypothesis."
+    "runtime": "Prior classic profiles: initialization including alignment and proposals took 15.96% GIN, 15.61% Montague and 12.75% Kampff. At most 1.19x even if free. Not timings of the experimental arms. No demonstrated end-to-end need for an encoder.",
+    "teacher": "On m57, classic coverage fell from 96/104 after clustering to 8/104 at matched proposals. Innovation plus sparse search improved hybrid recovery, but mapped F1 was 0.078 on m14 and 0.247 on m113. Exploratory overlap matched 19/371 and 78/202 events in the mapped trains, with unstable Montague injection recovery. Rotated AR8 lowered held NLL on three recordings but failed every adequacy screen. No calibrated probabilities or teacher promotion.",
+    "data": "Exclude m14, m26, m57, m113 and their session siblings from future sealed evaluations. English path tokens in DANDI 000618 are not verified animal identities. DANDI 000115 injections are not biological truth. No audited four-way grouped manifests.",
+    "reconsider": "First test whether one proposed train mixes multiple sources using disjoint-window footprint and timing stability, null controls and held-voltage prediction. Verify on fresh paired cells after a new freeze. Require grouped manifests and a stage profile of any proposed replacement."
   },
   "evidence": {
+    "m57_cascade": "d797bef44c99512588d4c153516e204f3107b5b32a256893aca1f58a416ec379",
+    "neighborhood_pilot": "b6d114597db24f8dc85ee9e3e551993870fde296aaf8c1466e2c0ecfd56cd876",
+    "neighborhood_split": "7caec6646b4c374d1676902dff9aabb451c3bfbb6e4fd250f7fb34570f84e0e7",
+    "neighborhood_development": "6e3c2f36a5f3639dab5fdfed2e5571402defcfffa7d6d2cabe7ea251ebdc5430",
+    "paired_range_protocol": "b8af429feca07e06a85900e23d46d93b04675c74b4211784791c5ff1d0685026",
+    "paired_range_seals": "a0da2ab1bdb5508fc5b6b9c0e74209c0fd06dc6c212d5a872c0919c7a3695fea",
+    "paired_range_result": "f6cf135641fdc57ede5a59eac75fefeac10be450b63f06e135b7846d54f343a6",
     "development_audit": "70b3c2a5878a959cb3bf4befb9bdb25ea89ddfef2b7ba9b538c3d292461dc35d",
     "identity_followup": "6005a5b5ad58d5e0e1ee7e4eda43ef034b3ea881a4403cf33928393dd95d9b6e",
     "matched_burst_replay": "c1b03ac8c301f644428b420e0490b846aa0e02afd2c0a2c24bb3257ca1d13d9a",

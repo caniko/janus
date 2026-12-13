@@ -1,0 +1,1019 @@
+{
+  "solver_commit": "2423303d14c51723426a49ac99d12be8297bcbe1389aa3903b1f6b7d7a75fe24",
+  "protocol": "paired_range_protocol.json",
+  "protocol_sha256": "b8af429feca07e06a85900e23d46d93b04675c74b4211784791c5ff1d0685026",
+  "predictions": "paired_range_seals.json",
+  "predictions_sha256": "a0da2ab1bdb5508fc5b6b9c0e74209c0fd06dc6c212d5a872c0919c7a3695fea",
+  "score_sha256": {
+    "m14": [
+      "c5585fc63be4a6232e3ce8b40843ef905b3345f1ef26382dd8259f11069102bc",
+      "c5585fc63be4a6232e3ce8b40843ef905b3345f1ef26382dd8259f11069102bc"
+    ],
+    "m113": [
+      "f4b4a692b66663ac626159c5b6c84ce1a5c1b189da0b400be8682a6db585248c",
+      "f4b4a692b66663ac626159c5b6c84ce1a5c1b189da0b400be8682a6db585248c"
+    ]
+  },
+  "command": "For each k in m14 m113, seal=predictions[k].sha256[0] from paired_range_seals.json. Run paired_range_protocol.json:score_per_k_and_seal then repeat with -score-2.json.",
+  "observed_download_body_bytes": 121717752,
+  "bytes_scope": "One successful acquisition stage and two score runs per asset, excluding metadata reconnaissance. Bounded HTTP ranges; no trading of data access between sorters.",
+  "limits": "Each reference covers one observed cell. The mapping maximizes matched count, not F1. No precision for the full recording. Stage coverage pools all trains and can include chance hits, particularly in dense outputs. Neither truncated components nor extra winners establish a causal accuracy gain. No retraining or per-recording arm selection.",
+  "conclusion": "The primary arm improved over classic on both sessions but trailed MS5 on m113. Diagnostic overlap recovered 19/26 and 78/100, yet just 19/371 and 78/202 events in the mapped trains were matched. Do not promote it to a teacher. Treat both sessions and siblings as exposed.",
+  "measurement": {
+    "m14": {
+      "source": "2f82a07f75b683a31ca69cd638400154d2217f6e3fc988c63949b22229520775",
+      "key": "m14",
+      "trace": {
+        "classic": {
+          "voltage": "aa08630bd98786fb28ebf099e2aa6419d34e502a7593f0415e006873553112e8",
+          "rate": 15000.0,
+          "start": 150,
+          "stop": 449850,
+          "component_sizes": {
+            "4": 289,
+            "1": 552,
+            "11": 15,
+            "9": 18,
+            "8": 15,
+            "2": 242,
+            "14": 10,
+            "6": 44,
+            "3": 91,
+            "5": 63,
+            "31": 4,
+            "44": 1,
+            "22": 1,
+            "15": 10,
+            "126": 1,
+            "7": 35,
+            "20": 2,
+            "50": 3,
+            "13": 12,
+            "12": 11,
+            "16": 4,
+            "17": 6,
+            "26": 6,
+            "10": 11,
+            "45": 1,
+            "323": 1,
+            "138": 1,
+            "106": 1,
+            "19": 7,
+            "25": 4,
+            "27": 3,
+            "23": 2,
+            "141": 1,
+            "521": 1,
+            "33": 1,
+            "32": 2,
+            "24": 2,
+            "36": 3,
+            "35": 4,
+            "30": 1,
+            "34": 1,
+            "66": 2,
+            "29": 1,
+            "52": 1,
+            "100": 2,
+            "21": 4,
+            "151": 1,
+            "57": 1,
+            "38": 2,
+            "18": 5,
+            "193": 1,
+            "147": 1,
+            "83": 1,
+            "101": 2,
+            "70": 1,
+            "42": 3,
+            "37": 3,
+            "47": 2,
+            "56": 1,
+            "46": 1,
+            "43": 2,
+            "217": 1,
+            "88": 1,
+            "78": 1,
+            "74": 1,
+            "326": 1,
+            "109": 1,
+            "185": 1,
+            "41": 2,
+            "71": 1,
+            "79": 1,
+            "140": 1,
+            "149": 1,
+            "55": 1,
+            "127": 1,
+            "39": 1,
+            "90": 1,
+            "103": 1,
+            "93": 1
+          },
+          "null_winners": 167,
+          "truncated": 744,
+          "median_spike_band_correlation": 0.7888725312741762,
+          "groups": [
+            {
+              "units": 5,
+              "status": "provisional"
+            },
+            {
+              "units": 3,
+              "status": "provisional"
+            },
+            {
+              "units": 2,
+              "status": "provisional"
+            },
+            {
+              "units": 1,
+              "status": "provisional"
+            },
+            {
+              "units": 1,
+              "status": "provisional"
+            },
+            {
+              "units": 2,
+              "status": "provisional"
+            },
+            {
+              "units": 2,
+              "status": "provisional"
+            },
+            {
+              "units": 2,
+              "status": "provisional"
+            }
+          ],
+          "extended": 0,
+          "aliases": [],
+          "extra_winners": 0,
+          "counts": {
+            "trigger": 45801,
+            "cluster": 28676,
+            "matched": 11533,
+            "truncated": 10497,
+            "null_component": 3194,
+            "no_singleton": 10497,
+            "rejected": 3369,
+            "final": 8164
+          },
+          "coverage": {
+            "trigger": {
+              "1": 26
+            },
+            "cluster": {
+              "1": 25
+            },
+            "matched": {
+              "1": 10
+            },
+            "truncated": {
+              "1": 10
+            },
+            "null_component": {
+              "1": 0
+            },
+            "no_singleton": {
+              "1": 10
+            },
+            "rejected": {
+              "1": 0
+            },
+            "final": {
+              "1": 9
+            }
+          }
+        },
+        "innovation": {
+          "voltage": "aa08630bd98786fb28ebf099e2aa6419d34e502a7593f0415e006873553112e8",
+          "rate": 15000.0,
+          "start": 150,
+          "stop": 449850,
+          "component_sizes": {
+            "7": 160,
+            "3": 321,
+            "2": 328,
+            "6": 156,
+            "9": 70,
+            "4": 165,
+            "1": 600,
+            "13": 16,
+            "10": 54,
+            "8": 109,
+            "5": 147,
+            "11": 55,
+            "15": 15,
+            "12": 20,
+            "24": 5,
+            "29": 1,
+            "14": 23,
+            "18": 2,
+            "42": 1,
+            "66": 1,
+            "21": 2,
+            "31": 1,
+            "16": 7,
+            "17": 5,
+            "32": 1,
+            "28": 2,
+            "19": 2,
+            "460": 1,
+            "46": 1,
+            "326": 1,
+            "39": 1,
+            "112": 1,
+            "22": 2,
+            "20": 3,
+            "23": 1
+          },
+          "null_winners": 0,
+          "truncated": 1352,
+          "median_spike_band_correlation": 0.7888725312741762,
+          "groups": [
+            {
+              "units": 5,
+              "status": "provisional"
+            },
+            {
+              "units": 3,
+              "status": "provisional"
+            },
+            {
+              "units": 2,
+              "status": "provisional"
+            },
+            {
+              "units": 1,
+              "status": "provisional"
+            },
+            {
+              "units": 1,
+              "status": "provisional"
+            },
+            {
+              "units": 2,
+              "status": "provisional"
+            },
+            {
+              "units": 2,
+              "status": "provisional"
+            },
+            {
+              "units": 2,
+              "status": "provisional"
+            }
+          ],
+          "extended": 0,
+          "aliases": [],
+          "extra_winners": 998,
+          "counts": {
+            "trigger": 45801,
+            "cluster": 28676,
+            "matched": 11111,
+            "truncated": 9855,
+            "null_component": 0,
+            "no_singleton": 0,
+            "rejected": 4017,
+            "final": 7094
+          },
+          "coverage": {
+            "trigger": {
+              "1": 26
+            },
+            "cluster": {
+              "1": 25
+            },
+            "matched": {
+              "1": 23
+            },
+            "truncated": {
+              "1": 22
+            },
+            "null_component": {
+              "1": 0
+            },
+            "no_singleton": {
+              "1": 0
+            },
+            "rejected": {
+              "1": 14
+            },
+            "final": {
+              "1": 22
+            }
+          }
+        },
+        "overlap": {
+          "voltage": "aa08630bd98786fb28ebf099e2aa6419d34e502a7593f0415e006873553112e8",
+          "rate": 15000.0,
+          "start": 150,
+          "stop": 449850,
+          "component_sizes": {
+            "9": 237,
+            "11": 102,
+            "5": 197,
+            "10": 191,
+            "3": 225,
+            "1": 290,
+            "7": 143,
+            "2": 189,
+            "19": 18,
+            "15": 45,
+            "6": 236,
+            "4": 165,
+            "12": 50,
+            "14": 45,
+            "21": 14,
+            "8": 110,
+            "22": 9,
+            "20": 11,
+            "16": 30,
+            "13": 43,
+            "26": 5,
+            "18": 23,
+            "25": 2,
+            "17": 25,
+            "27": 7,
+            "23": 7,
+            "70": 1,
+            "55": 1,
+            "38": 1,
+            "32": 2,
+            "33": 1,
+            "35": 1,
+            "24": 8,
+            "28": 1,
+            "46": 2,
+            "433": 1,
+            "135": 1,
+            "29": 2,
+            "301": 1,
+            "90": 1,
+            "185": 1,
+            "34": 2,
+            "30": 2,
+            "39": 1
+          },
+          "null_winners": 0,
+          "truncated": 1970,
+          "median_spike_band_correlation": 0.7888725312741762,
+          "groups": [
+            {
+              "units": 5,
+              "status": "provisional"
+            },
+            {
+              "units": 4,
+              "status": "provisional"
+            },
+            {
+              "units": 3,
+              "status": "provisional"
+            },
+            {
+              "units": 3,
+              "status": "provisional"
+            },
+            {
+              "units": 3,
+              "status": "provisional"
+            },
+            {
+              "units": 2,
+              "status": "provisional"
+            },
+            {
+              "units": 1,
+              "status": "provisional"
+            },
+            {
+              "units": 2,
+              "status": "provisional"
+            }
+          ],
+          "extended": 21,
+          "aliases": [
+            {
+              "kind": "shared_proposal_origin",
+              "parent": "m14:0:3",
+              "representative": "m14:1:3",
+              "cosine": 0.9996450434316085,
+              "identity": "unresolved"
+            },
+            {
+              "kind": "shared_proposal_origin",
+              "parent": "m14:2:2",
+              "representative": "m14:1:3",
+              "cosine": 0.9812716105802044,
+              "identity": "unresolved"
+            }
+          ],
+          "extra_winners": 1913,
+          "counts": {
+            "trigger": 30987,
+            "cluster": 19794,
+            "matched": 18793,
+            "truncated": 18125,
+            "null_component": 0,
+            "no_singleton": 0,
+            "rejected": 13755,
+            "final": 5038
+          },
+          "coverage": {
+            "trigger": {
+              "1": 26
+            },
+            "cluster": {
+              "1": 26
+            },
+            "matched": {
+              "1": 26
+            },
+            "truncated": {
+              "1": 24
+            },
+            "null_component": {
+              "1": 0
+            },
+            "no_singleton": {
+              "1": 0
+            },
+            "rejected": {
+              "1": 14
+            },
+            "final": {
+              "1": 25
+            }
+          }
+        }
+      },
+      "arms": {
+        "classic": {},
+        "innovation": {
+          "innovation": true,
+          "sparse": true
+        },
+        "overlap": {
+          "innovation": true,
+          "sparse": true,
+          "neighborhood": "overlap"
+        }
+      },
+      "options": {
+        "scheme": "1",
+        "filter": false,
+        "whiten": true,
+        "whitening_seed": 113,
+        "progress_bar": false,
+        "n_jobs": 1
+      },
+      "versions": {
+        "numpy": "2.3.5",
+        "torch": "2.15.0+cpu",
+        "isosplit5": "0.2.3",
+        "spikeinterface": "0.106.0",
+        "mountainsort5": "0.5.10"
+      },
+      "reference": {
+        "1": 26
+      },
+      "bytes_for_reference": 524288,
+      "seal": "b3abbd7dbe6f441c2d96ccea6f5f99016056158d404ccca3e38087d1b9558064",
+      "classic": {
+        "trains": 18,
+        "events": 8164,
+        "scores": {
+          "mapping": {
+            "1": "m14:2:0"
+          },
+          "missed": [],
+          "tp": 5,
+          "fn": 21,
+          "mapped_events": 374,
+          "mapped_precision": 0.013368983957219251,
+          "recall": 0.19230769230769232,
+          "mapped_f1": 0.025,
+          "median_us": 52.5284605139556,
+          "per_unit_f1": {
+            "1": 0.025
+          }
+        }
+      },
+      "innovation": {
+        "trains": 18,
+        "events": 7094,
+        "scores": {
+          "mapping": {
+            "1": "m14:2:0"
+          },
+          "missed": [],
+          "tp": 11,
+          "fn": 15,
+          "mapped_events": 255,
+          "mapped_precision": 0.043137254901960784,
+          "recall": 0.4230769230769231,
+          "mapped_f1": 0.07829181494661921,
+          "median_us": 45.357105178603284,
+          "per_unit_f1": {
+            "1": 0.07829181494661921
+          }
+        }
+      },
+      "overlap": {
+        "trains": 21,
+        "events": 5038,
+        "scores": {
+          "mapping": {
+            "1": "m14:2:1"
+          },
+          "missed": [],
+          "tp": 19,
+          "fn": 7,
+          "mapped_events": 371,
+          "mapped_precision": 0.05121293800539083,
+          "recall": 0.7307692307692307,
+          "mapped_f1": 0.09571788413098237,
+          "median_us": 41.781597530158855,
+          "per_unit_f1": {
+            "1": 0.09571788413098237
+          }
+        }
+      },
+      "mountainsort5": {
+        "trains": 11,
+        "events": 3561,
+        "scores": {
+          "mapping": {
+            "1": "8"
+          },
+          "missed": [],
+          "tp": 6,
+          "fn": 20,
+          "mapped_events": 227,
+          "mapped_precision": 0.02643171806167401,
+          "recall": 0.23076923076923078,
+          "mapped_f1": 0.04743083003952569,
+          "median_us": 66.66666666666667,
+          "per_unit_f1": {
+            "1": 0.04743083003952569
+          }
+        }
+      }
+    },
+    "m113": {
+      "source": "c9cdae315e1ac909c0abc6c05c9c5f86f9ddf97909dd680d972b92f946316687",
+      "key": "m113",
+      "trace": {
+        "classic": {
+          "voltage": "061ac114c4bd399ce34273732dc84f7fcd211ecdabcc31fc7cea030704957cb8",
+          "rate": 15000.0,
+          "start": 150,
+          "stop": 449850,
+          "component_sizes": {
+            "1": 47,
+            "12": 26,
+            "4": 18,
+            "5": 18,
+            "2": 29,
+            "6": 19,
+            "13": 7,
+            "23": 6,
+            "10": 12,
+            "3": 21,
+            "18": 3,
+            "14": 7,
+            "15": 1,
+            "8": 18,
+            "29": 2,
+            "17": 7,
+            "11": 14,
+            "303": 1,
+            "44": 1,
+            "30": 3,
+            "39": 2,
+            "16": 2,
+            "50": 1,
+            "137": 1,
+            "63": 1,
+            "64": 2,
+            "9": 9,
+            "25": 2,
+            "7": 15,
+            "26": 2,
+            "120": 1,
+            "68": 1,
+            "57": 1,
+            "42": 1,
+            "125": 1,
+            "130": 1,
+            "183": 1,
+            "34": 2,
+            "80": 1,
+            "20": 2,
+            "55": 1,
+            "28": 2,
+            "35": 2,
+            "19": 2,
+            "46": 2,
+            "40": 1,
+            "109": 1,
+            "153": 1,
+            "41": 1,
+            "33": 1,
+            "37": 1,
+            "22": 2,
+            "36": 1,
+            "49": 1,
+            "299": 1,
+            "24": 1
+          },
+          "null_winners": 282,
+          "truncated": 254,
+          "median_spike_band_correlation": 0.7812075374151366,
+          "groups": [
+            {
+              "units": 2,
+              "status": "provisional"
+            },
+            {
+              "units": 1,
+              "status": "provisional"
+            },
+            {
+              "units": 1,
+              "status": "provisional"
+            },
+            {
+              "units": 1,
+              "status": "provisional"
+            },
+            {
+              "units": 2,
+              "status": "provisional"
+            },
+            {
+              "units": 1,
+              "status": "provisional"
+            },
+            {
+              "units": 2,
+              "status": "provisional"
+            },
+            {
+              "units": 2,
+              "status": "provisional"
+            }
+          ],
+          "extended": 0,
+          "aliases": [],
+          "extra_winners": 0,
+          "counts": {
+            "trigger": 15393,
+            "cluster": 8964,
+            "matched": 5049,
+            "truncated": 4944,
+            "null_component": 3594,
+            "no_singleton": 4944,
+            "rejected": 3618,
+            "final": 1431
+          },
+          "coverage": {
+            "trigger": {
+              "1": 67
+            },
+            "cluster": {
+              "1": 62
+            },
+            "matched": {
+              "1": 11
+            },
+            "truncated": {
+              "1": 8
+            },
+            "null_component": {
+              "1": 5
+            },
+            "no_singleton": {
+              "1": 8
+            },
+            "rejected": {
+              "1": 5
+            },
+            "final": {
+              "1": 6
+            }
+          }
+        },
+        "innovation": {
+          "voltage": "061ac114c4bd399ce34273732dc84f7fcd211ecdabcc31fc7cea030704957cb8",
+          "rate": 15000.0,
+          "start": 150,
+          "stop": 449850,
+          "component_sizes": {
+            "1": 251,
+            "2": 69,
+            "3": 8,
+            "4": 6,
+            "7": 3,
+            "22": 1,
+            "5": 3,
+            "8": 1,
+            "11": 2,
+            "61": 1
+          },
+          "null_winners": 0,
+          "truncated": 25,
+          "median_spike_band_correlation": 0.7812075374151366,
+          "groups": [
+            {
+              "units": 2,
+              "status": "provisional"
+            },
+            {
+              "units": 1,
+              "status": "provisional"
+            },
+            {
+              "units": 1,
+              "status": "provisional"
+            },
+            {
+              "units": 1,
+              "status": "provisional"
+            },
+            {
+              "units": 2,
+              "status": "provisional"
+            },
+            {
+              "units": 1,
+              "status": "provisional"
+            },
+            {
+              "units": 2,
+              "status": "provisional"
+            },
+            {
+              "units": 2,
+              "status": "provisional"
+            }
+          ],
+          "extended": 0,
+          "aliases": [],
+          "extra_winners": 11,
+          "counts": {
+            "trigger": 15393,
+            "cluster": 8964,
+            "matched": 586,
+            "truncated": 197,
+            "null_component": 0,
+            "no_singleton": 0,
+            "rejected": 38,
+            "final": 548
+          },
+          "coverage": {
+            "trigger": {
+              "1": 67
+            },
+            "cluster": {
+              "1": 62
+            },
+            "matched": {
+              "1": 29
+            },
+            "truncated": {
+              "1": 3
+            },
+            "null_component": {
+              "1": 0
+            },
+            "no_singleton": {
+              "1": 0
+            },
+            "rejected": {
+              "1": 2
+            },
+            "final": {
+              "1": 29
+            }
+          }
+        },
+        "overlap": {
+          "voltage": "061ac114c4bd399ce34273732dc84f7fcd211ecdabcc31fc7cea030704957cb8",
+          "rate": 15000.0,
+          "start": 150,
+          "stop": 449850,
+          "component_sizes": {
+            "1": 550,
+            "10": 6,
+            "6": 50,
+            "5": 97,
+            "4": 211,
+            "3": 167,
+            "2": 241,
+            "22": 1,
+            "14": 2,
+            "8": 9,
+            "11": 3,
+            "7": 14,
+            "9": 12,
+            "12": 5,
+            "24": 1,
+            "13": 2
+          },
+          "null_winners": 0,
+          "truncated": 580,
+          "median_spike_band_correlation": 0.7812075374151366,
+          "groups": [
+            {
+              "units": 1,
+              "status": "provisional"
+            },
+            {
+              "units": 4,
+              "status": "provisional"
+            },
+            {
+              "units": 3,
+              "status": "provisional"
+            },
+            {
+              "units": 2,
+              "status": "provisional"
+            },
+            {
+              "units": 1,
+              "status": "provisional"
+            },
+            {
+              "units": 0,
+              "status": "no_supported_units"
+            },
+            {
+              "units": 0,
+              "status": "no_supported_units"
+            },
+            {
+              "units": 0,
+              "status": "low_support"
+            }
+          ],
+          "extended": 10,
+          "aliases": [],
+          "extra_winners": 510,
+          "counts": {
+            "trigger": 6364,
+            "cluster": 5413,
+            "matched": 3693,
+            "truncated": 2661,
+            "null_component": 0,
+            "no_singleton": 0,
+            "rejected": 1808,
+            "final": 1885
+          },
+          "coverage": {
+            "trigger": {
+              "1": 83
+            },
+            "cluster": {
+              "1": 83
+            },
+            "matched": {
+              "1": 83
+            },
+            "truncated": {
+              "1": 56
+            },
+            "null_component": {
+              "1": 0
+            },
+            "no_singleton": {
+              "1": 0
+            },
+            "rejected": {
+              "1": 63
+            },
+            "final": {
+              "1": 83
+            }
+          }
+        }
+      },
+      "arms": {
+        "classic": {},
+        "innovation": {
+          "innovation": true,
+          "sparse": true
+        },
+        "overlap": {
+          "innovation": true,
+          "sparse": true,
+          "neighborhood": "overlap"
+        }
+      },
+      "options": {
+        "scheme": "1",
+        "filter": false,
+        "whiten": true,
+        "whitening_seed": 113,
+        "progress_bar": false,
+        "n_jobs": 1
+      },
+      "versions": {
+        "numpy": "2.3.5",
+        "torch": "2.15.0+cpu",
+        "isosplit5": "0.2.3",
+        "spikeinterface": "0.106.0",
+        "mountainsort5": "0.5.10"
+      },
+      "reference": {
+        "1": 100
+      },
+      "bytes_for_reference": 524288,
+      "seal": "4e0772d7868a960bf325b2b7f6e27abcf51ded9ac824fa316cdbe81fdf3d5ed4",
+      "classic": {
+        "trains": 12,
+        "events": 1431,
+        "scores": {
+          "mapping": {
+            "1": "m113:1:0"
+          },
+          "missed": [],
+          "tp": 4,
+          "fn": 96,
+          "mapped_events": 127,
+          "mapped_precision": 0.031496062992125984,
+          "recall": 0.04,
+          "mapped_f1": 0.03524229074889868,
+          "median_us": 57.87006983106645,
+          "per_unit_f1": {
+            "1": 0.03524229074889868
+          }
+        }
+      },
+      "innovation": {
+        "trains": 12,
+        "events": 548,
+        "scores": {
+          "mapping": {
+            "1": "m113:1:0"
+          },
+          "missed": [],
+          "tp": 27,
+          "fn": 73,
+          "mapped_events": 119,
+          "mapped_precision": 0.226890756302521,
+          "recall": 0.27,
+          "mapped_f1": 0.2465753424657534,
+          "median_us": 57.765995212442554,
+          "per_unit_f1": {
+            "1": 0.2465753424657534
+          }
+        }
+      },
+      "overlap": {
+        "trains": 11,
+        "events": 1885,
+        "scores": {
+          "mapping": {
+            "1": "m113:1:1"
+          },
+          "missed": [],
+          "tp": 78,
+          "fn": 22,
+          "mapped_events": 202,
+          "mapped_precision": 0.38613861386138615,
+          "recall": 0.78,
+          "mapped_f1": 0.5165562913907285,
+          "median_us": 88.85968145720351,
+          "per_unit_f1": {
+            "1": 0.5165562913907285
+          }
+        }
+      },
+      "mountainsort5": {
+        "trains": 4,
+        "events": 840,
+        "scores": {
+          "mapping": {
+            "1": "1"
+          },
+          "missed": [],
+          "tp": 45,
+          "fn": 55,
+          "mapped_events": 113,
+          "mapped_precision": 0.39823008849557523,
+          "recall": 0.45,
+          "mapped_f1": 0.4225352112676056,
+          "median_us": 66.66666666666667,
+          "per_unit_f1": {
+            "1": 0.4225352112676056
+          }
+        }
+      }
+    }
+  }
+}
