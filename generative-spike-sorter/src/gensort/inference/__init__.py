@@ -133,7 +133,7 @@ def _detect(score, valid, h, block):
     return candidates
 
 
-def discover(block: Block, *, shared_windows=False) -> Result:
+def discover(block: Block, *, shared_windows=False, align_extrema=False) -> Result:
     """One group/regular segment. Entire provided block is unsupervised development voltage."""
     from ..model import fit_coefficients
     if block.operator_id != 'measured_uv' or block.clock.rate_hz is None or len(set(block.group_ids)) != 1:
@@ -150,7 +150,24 @@ def discover(block: Block, *, shared_windows=False) -> Result:
     result.noise, voltage, score, innovation = prepared
     result.candidates = _detect(score, valid, h, block)
     eligible = [i for i, x in enumerate(result.candidates) if x['status'] == 'eligible']
-    if shared_windows:
+    if align_extrema:
+        # An innovation peak can be a rebound. Anchor on the triggering
+        # contact, not the largest channel of a potentially colliding pair.
+        result.flags.append('local_voltage_extremum_v1')
+        radius = h//2
+        for i in eligible:
+            trigger = result.candidates[i]
+            t = trigger['sample_index']-block.start
+            c = block.channel_ids.index(trigger['channel_id'])
+            peak = t-radius+int(np.argmax(abs(voltage[t-radius:t+radius+1,c])))
+            trigger['trigger_index'] = trigger['sample_index']
+            if peak<h+2 or peak+h+2>=len(valid) or not valid[peak-h-2:peak+h+3].all():
+                trigger['status'] = 'incomplete_support'
+            else:
+                trigger['sample_index'] = block.start+peak
+        result.candidates.sort(key=lambda x:(x['sample_index'],x['channel_id']))
+        eligible = [i for i,x in enumerate(result.candidates) if x['status']=='eligible']
+    if shared_windows or align_extrema:
         # A training observation is a complete multichannel window, not a
         # contact. Retain every trigger, including simultaneous rival origins.
         result.flags.append('one_window_per_center_v1')
@@ -194,7 +211,8 @@ def discover(block: Block, *, shared_windows=False) -> Result:
         a, b = (s.mean(axis=0) for s in (snippets[::2], snippets[1::2]))
         norm = np.linalg.norm(a)*np.linalg.norm(b)
         similarity = float(np.sum(a*b)/norm) if norm else 0.
-        waveform = snippets.mean(axis=0)
+        # Sparse collisions bias the mean toward a composite dictionary atom.
+        waveform = np.median(snippets,axis=0) if align_extrema else snippets.mean(axis=0)
         scale = result.noise['scale']
         # Fixed diagonal, zero-variation model vs. no-event on the same snippets.
         gain = .5*len(member)*np.sum((waveform/scale)**2)
