@@ -1,4 +1,4 @@
-"""Local input only. Readers own handles; Blocks own detached windows."""
+"""Readers own HDF5/file handles; callers own supplied streams. Blocks own detached windows."""
 from bisect import bisect_right
 from contextlib import ExitStack
 from pathlib import Path
@@ -123,8 +123,8 @@ def _local(group, path):
 
 
 class NWB(ExitStack):
-    """NWB2 ElectricalSeries. Explicit times need a declared maximum within-run interval."""
-    def __init__(self, path, series_path, *, role, max_step_s=None):
+    """Index only the requested prefix. Explicit times need a maximum within-run interval."""
+    def __init__(self, path, series_path, *, role, max_step_s=None, prefix_frames=None):
         import h5py
         super().__init__()
         if not series_path.startswith('/') or role not in ('raw', 'ap', 'lfp'):
@@ -139,6 +139,9 @@ class NWB(ExitStack):
             self.filtering = series.attrs.get('filtering', 'unknown')
             if d.attrs.get('unit') != 'volts' or d.ndim not in (1, 2) or not len(d):
                 raise ValueError('expected nonempty time by electrode data in volts')
+            length = len(d) if prefix_frames is None else prefix_frames
+            if type(length) is not int or not 1 <= length <= len(d):
+                raise ValueError('invalid series prefix')
             n = d.shape[1] if d.ndim == 2 else 1
             region = _local(series, 'electrodes')
             table = _local(f, 'general/extracellular_ephys/electrodes')
@@ -171,8 +174,8 @@ class NWB(ExitStack):
                 self.times = times = _local(series, 'timestamps')
                 if times.shape != (len(d),) or times.attrs.get('unit') != 'seconds':
                     raise ValueError('timestamp length or units')
-                for i in range(1, len(d), 8192):
-                    part = times[i-1:i+8192]
+                for i in range(1, length, 8192):
+                    part = times[i-1:min(length, i+8192)]
                     if not np.isfinite(part).all():
                         raise ValueError('nonfinite timestamp')
                     dt = np.diff(part)
@@ -181,8 +184,8 @@ class NWB(ExitStack):
                 t = _local(series, 'starting_time')
                 if t.attrs.get('unit') != 'seconds':
                     raise ValueError('time units')
-                self.regular = Clock('0', self.reference, len(d), float(t[()]), float(t.attrs['rate']))
-            edges.append(len(d))
+                self.regular = Clock('0', self.reference, length, float(t[()]), float(t.attrs['rate']))
+            edges.append(length)
             self.intervals = {str(i): pair for i, pair in enumerate(zip(edges, edges[1:]))}
             self.enter_context(stack.pop_all())
 

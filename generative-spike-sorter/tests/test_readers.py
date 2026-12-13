@@ -66,6 +66,16 @@ class Lab(unittest.TestCase):
             np.testing.assert_allclose(f.read('1', 0, 1, ('808',)).voltage(), [[5]])
             with self.assertRaises(ValueError):
                 f.read('0', 2, 4, ('808',))
+        with NWB(path, '/acquisition/explicit', role='raw', max_step_s=.002, prefix_frames=3) as f:
+            self.assertEqual(f.intervals, {'0': (0, 3)})
+            b = f.read('0', 0, 2, ('808',))
+            with self.assertRaises(ValueError):
+                f.read('0', 0, 4, ('808',))
+        np.testing.assert_array_equal(b.clock.timestamps, [1., 1.001, 1.0021])
+        with NWB(path, '/acquisition/regular', role='raw', prefix_frames=2) as f:
+            self.assertEqual(f.read('0', 1, 2, ('31',)).clock.length, 2)
+        with self.assertRaises(ValueError):
+            NWB(path, '/acquisition/regular', role='raw', prefix_frames=7)
         with self.assertRaises(ValueError):
             NWB(path, '/acquisition/explicit', role='raw')
         import h5py

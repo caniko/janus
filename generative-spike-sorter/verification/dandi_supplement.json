@@ -1,0 +1,130 @@
+{
+  "scope": "supplemental only; no NCS waiver, fit, accuracy estimate or gate decision",
+  "source": {
+    "citation": "Gillespie et al. (2021)",
+    "doi": "10.48324/dandi.000115/0.210914.1732",
+    "license": "CC-BY-4.0",
+    "access": "public",
+    "asset": "5c57cd15-b351-4f44-969c-65680c3753ef",
+    "path": "sub-montague/sub-montague_ses-montague-04_behavior+ecephys.nwb",
+    "size": 147712111445,
+    "dandi_etag": "9309cd36c7abf8aa14837de559578d24-2202",
+    "verified_s3_etag": "9309cd36c7abf8aa14837de559578d24-2202",
+    "series": "/acquisition/e-series",
+    "shape": [
+      455757523,
+      128
+    ],
+    "chunks": [
+      222538,
+      1
+    ],
+    "role": "raw",
+    "filtering": "unknown"
+  },
+  "transport": {
+    "fetched_bytes": 9696085,
+    "hits": 324,
+    "page_bytes": 262144,
+    "cache_pages": 32,
+    "budget_bytes": 16777216,
+    "disk_cache_bytes": 0,
+    "retries": 0
+  },
+  "clock": {
+    "reference": "1970-01-01T00:00:00+00:00",
+    "start_s": 1595352625.1299999,
+    "stop_exclusive_s": 1595352635.1299999,
+    "frames": 300000,
+    "max_step_s": 5e-05,
+    "min_dt_s": 3.314018249511719e-05,
+    "max_dt_s": 3.361701965332031e-05,
+    "gaps": 0,
+    "resets": 0,
+    "resampled": false
+  },
+  "electrodes": [
+    "0",
+    "1",
+    "2",
+    "3"
+  ],
+  "groups": [
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "rows": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "gain_uv": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "offset_uv": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "dtype": "<i2",
+  "median_uv": [
+    2.0,
+    -2.0,
+    0.0,
+    -2.0
+  ],
+  "mad_uv": [
+    116.0,
+    115.0,
+    120.0,
+    119.0
+  ],
+  "centered_lag1_moment_uv2": [
+    [
+      29802.09443364811,
+      28903.062223540746,
+      30620.466211554038,
+      30275.85337617792
+    ],
+    [
+      28912.00844336148,
+      29260.081093603647,
+      30102.90483301611,
+      30206.753262510876
+    ],
+    [
+      30632.19232064107,
+      30103.732172440574,
+      31788.42884142947,
+      31470.776712589042
+    ],
+    [
+      30299.704692348976,
+      30219.64558881863,
+      31483.68791895973,
+      31534.240354134512
+    ]
+  ],
+  "sha256_scope": "C-order selected arrays only; whole object not verified",
+  "counts_sha256": "aed92184a2274f226af2b59993327aefe99e421ba29bf431421d9fbd21cd97da",
+  "seconds_with_endpoint_sha256": "e410587b38ac0817188ed22d46a11ee7c57c96bfe078ca522468bbd244be6221",
+  "replay": {
+    "command": "export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0; for id in 01 02; do .venv/bin/python scripts/dandi_supplement.py --output runs/dandi-$id; done; cmp runs/dandi-{01,02}/report.json",
+    "environment": "requirements-linux-x86_64-cp312.lock",
+    "fresh_process_report_sha256": [
+      "6a453ab8b05e6f01edd1816d02aafde23faf36b5c52572c5e2d25c899f38adca",
+      "6a453ab8b05e6f01edd1816d02aafde23faf36b5c52572c5e2d25c899f38adca"
+    ],
+    "code_sha256": {
+      "scripts/dandi_supplement.py": "3feb58ac7a9f0c4a8cdd1ca4ec5cde51c18e6d37cb69d83dbf7e581d0d5f5538",
+      "src/gensort/readers.py": "4eff12379e4f839765c3a434a2ec06512038dd40dc34eb65534eb6c702239f2a"
+    }
+  }
+}
