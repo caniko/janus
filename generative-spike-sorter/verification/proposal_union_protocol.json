@@ -1,0 +1,37 @@
+{
+  "base": "cef00f5d12936d6d2563df907f476af95d292267680f82e0337eefcffd5f33cb",
+  "version": "bounded-union-1",
+  "scope": "Development-only fixed-bank mechanism check. Frozen before the fresh matrix. Neither unknown-template discovery nor biological accuracy. No new public recordings, model training, calibration claims or changes to the production sorter.",
+  "source_sha256": {
+    "scripts/proposal_union.py": "c2ef7c8728476f059b1bdfdc0dc9d5d02cf47ed865232869fc173afc7f625a40",
+    "scripts/union_controls.py": "530b7b24e03cbd63d96547cc78ae5aadaf02ec7e7949451c53b1287cd7356136",
+    "scripts/held_whitening.py": "ef2ad7a508b887f8b56b4081cf114578d5a3456fe4bc9eb29bcc3e8675dddc8d",
+    "scripts/independent_eval.py": "aed6557565b86c6c3e55e54eddedb9f156b2e5fc8dfb99604064cb40fbe78c01",
+    "src/gensort/evaluation.py": "8444755572f9bb14e8bf1df9d84ba41a5185a41fc97f6a25ff72f3c80c803694",
+    "src/gensort/contracts.py": "25d6276e73642bfc2d565347d0c94464665b821cce6523582e7730bdeeaf375d",
+    "src/gensort/model.py": "eee2e14e837359b1d948ae4613c2d079f058ff076bc58d75e9182a9999df7e66",
+    "src/gensort/objective.py": "7e06845c28f2f25f7a426bced5bac81c59ac1924b97a3aab58e2686ee9b0cf7c",
+    "src/gensort/inference/transfer.py": "88511e053c5958f5b455ea0889e3ff7940fad392b8590e4ff2bed5c45d3782e3",
+    "src/gensort/inference/refine.py": "4dc9461fb7ff10c3de559cf89bd24fecfb6c5ec4112e428a71f3a894a138ca8b",
+    "src/gensort/inference/quadratic.py": "7d957d5ce60d7e2a28c5af163a66669417556a8da9b5437a0f6ceaba4c07bea6"
+  },
+  "precedent": {
+    "held_whitening": "df7f36fb4d477c5018729de922afccc7068cd9086301f009ec1a1f49f1e5b5d5",
+    "probe_competition": "18accfd7c40d2fd6f6842b734fec59efe8767541d1b3f00fec555b23abf9512a"
+  },
+  "seeds": [
+    1012013,
+    1022027,
+    1033069,
+    1044071,
+    1055081
+  ],
+  "matrix": "5 seeds x known innovation correlations 0, 0.5, 0.85 x 12 windows. Independent 8192-sample calibration. Each 2560-frame window has 8 contacts at 15 kHz, identity gain and offset zero. Reuse noise, phase and gains across cases and underlying normals across correlations. No gaps or masked artifacts. Independent draws only across seeds. All estimable trials retained.",
+  "oracle": "Known bank: two contact-specific templates on channels 0 and 4, nominal norm 20, width 1.30 and positive rebound, frozen cubic coefficients. Physical AR4 coefficients zero. Known unit-variance covariance, shared only between 0 and 4. Inject analytically at width 1.55, uniform shared phase +/-0.45 samples per occurrence and independent gains 0.8–1.2. No hidden event times, counts or reference matching in prediction.",
+  "cases": "12 pairs per window. Gaps 0, 1, 3, 6, 12, 24 samples are overlapping; 90 is isolated (6 ms). Weak synchronous: second gain times 0.55. Dense: three synchronous pairs 24 samples apart per occurrence. Nulls: noise alone, common broad pulse or damped oscillation on all eight contacts without a mask. Score every candidate or retained event in nulls as false.",
+  "arms": "Joint or direct-sum quartet covariance for matched filtering with separate training-only MADs. Both use the same seven-sigma and 0.25 norm thresholds, gain cap 4, spacing 3 samples and native shifted-kernel suppression >0.8. The third arm retains every joint seed, discards marginal duplicates only for the same unit/version within two samples and adds marginal seeds ranked by descending score, earlier time then key.",
+  "budget": "Compute components once on all joint seeds plus nonduplicate additions, including any bridges. With 31 coefficients, link gaps <=44 samples. Per component add at most two and never raise its size past eight. No pruning of original joint seeds, even on overflow. Keep counts of duplicates and budget rejections.",
+  "refine": "All arms use unchanged full joint refinement: amplitude 0.25–4, +/-1 sample, 12 penalty, 4 hypotheses plus existing bounded sparse extensions, 16 iterations, quadratic backend with existing larger-chain fallback. Exact duplicate rosters reuse their identical result. Gain vs null includes penalties on that arm’s own support only.",
+  "scoring": "Require two byte-identical fresh CPU float64 single-thread predictions before separate scoring. No labels stored in voltage archive. Match by known unit ID, one-to-one within 3 samples (0.2 ms) including fractional positions; also report count-max Hungarian matches. Per-unit [TP,FP,FN], precision, recall and F1 use all events, macro averages over defined units. Undefined ratios are null. No independent selection per seed.",
+  "criterion": "Advance only to a further development trial if the union strictly improves pooled refined F1 vs joint on 0.85 synchrony and introduces no extra FP or FN vs joint per correlation and case, including isolated and negative controls. Report budget hits, all failures and marginal-only results regardless. Even a pass does not promote the sorter or admit P6."
+}

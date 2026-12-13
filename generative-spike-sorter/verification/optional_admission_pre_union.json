@@ -1,0 +1,66 @@
+{
+  "after": "004d6efe9426612f2de446814cdcd9778889cb2551c4209eda9fcc21512a3e66",
+  "previous": {"file":"optional_admission_pre_whitening.json","sha256":"f2c8d6d9d3fa2087f54bbc8f05ad23a5e3fba538634a2e27de13449a701b0f6e"},
+  "recommendation": "NO-GO",
+  "review": {
+    "scope": "Admission audit only. No training, partition freeze, P6-01 execution or gate change.",
+    "runtime": "Prior classic profiles: initialization including alignment and proposals took 15.96% GIN, 15.61% Montague and 12.75% Kampff. At most 1.19x even if free. Not timings of the experimental arms. No demonstrated end-to-end need for an encoder.",
+    "teacher": "On m57, classic coverage fell from 96/104 after clustering to 8/104 at matched proposals. Innovation plus sparse search improved hybrid recovery, but mapped F1 was 0.078 on m14 and 0.247 on m113. Exploratory overlap matched 19/371 and 78/202 events in the mapped trains, with unstable Montague injection recovery. Rotated AR8 lowered held NLL on three recordings but failed every adequacy screen. No calibrated probabilities or teacher promotion.",
+    "data": "Exclude m14, m26, m57, m113 and their session siblings from future sealed evaluations. English path tokens in DANDI 000618 are not verified animal identities. DANDI 000115 injections are not biological truth. No audited four-way grouped manifests.",
+    "mixing": "All four previously mapped trains lacked support for a split test. Eight of 13 independently refitted m14 trains had repeatable waveform contrasts, five after removing nearby events. None of five m113 trains replicated, four lacked support. Best held-window Jaccard against the mapped trains was only 0.111 rounded. Do not infer multiple cells or transfer assignments.",
+    "longer_windows": "On 90 seconds each of m14 and m113, 29 of 41 eligible trains agreed across both later windows but only three also tracked the original predictions. None of the four previously mapped trains did. Adding a discrete state worsened prediction in both later windows for all four after accounting for continuous spatial variation. No stable train passed both the full and isolated tests.",
+    "competition": "The four-channel diagnostic changed the score before refinement. Restoring joint scoring reproduced the two mapped innovation seed sets. For m14 overlap, 437 of 1002 opposite-half proposals lacked a full-probe match and 468 matched rejected seeds. Removing other origins changed 382 of 1488 sampled decisions across both methods. Those changes do not establish which assignments were correct.",
+    "held_whitening": "Joint whitening gave lower conditional NLL in all eight held comparisons, but neither model passed any adequacy screen on unsorted voltage. With suppression geometry fixed, seed agreement was only 0.426 Jaccard. At 0.85 noise correlation the joint proposal step missed all 1014 simultaneous synthetic events. This does not identify a better sorter on biological recordings.",
+    "reconsider": "Test a bounded union of joint and marginal proposals under unchanged joint refinement on fresh collision, isolated, noise and correlated-artifact controls. Require fresh paired evaluation, grouped manifests and a stage profile before P6."
+  },
+  "evidence": {
+    "held_whitening": "df7f36fb4d477c5018729de922afccc7068cd9086301f009ec1a1f49f1e5b5d5",
+    "probe_competition": "18accfd7c40d2fd6f6842b734fec59efe8767541d1b3f00fec555b23abf9512a",
+    "long_mixing": "822b9a67133568a009f8bed51e8ab8f7ddfa6c4f17b92481f32efe4b89c38d22",
+    "train_mixing": "08faa301b33ff54ac1d5cb750b5ee8605642d288e7f8f9188565696828d4fc5e",
+    "m57_cascade": "d797bef44c99512588d4c153516e204f3107b5b32a256893aca1f58a416ec379",
+    "neighborhood_pilot": "b6d114597db24f8dc85ee9e3e551993870fde296aaf8c1466e2c0ecfd56cd876",
+    "neighborhood_split": "7caec6646b4c374d1676902dff9aabb451c3bfbb6e4fd250f7fb34570f84e0e7",
+    "neighborhood_development": "6e3c2f36a5f3639dab5fdfed2e5571402defcfffa7d6d2cabe7ea251ebdc5430",
+    "paired_range_protocol": "b8af429feca07e06a85900e23d46d93b04675c74b4211784791c5ff1d0685026",
+    "paired_range_seals": "a0da2ab1bdb5508fc5b6b9c0e74209c0fd06dc6c212d5a872c0919c7a3695fea",
+    "paired_range_result": "f6cf135641fdc57ede5a59eac75fefeac10be450b63f06e135b7846d54f343a6",
+    "development_audit": "70b3c2a5878a959cb3bf4befb9bdb25ea89ddfef2b7ba9b538c3d292461dc35d",
+    "identity_followup": "6005a5b5ad58d5e0e1ee7e4eda43ef034b3ea881a4403cf33928393dd95d9b6e",
+    "matched_burst_replay": "c1b03ac8c301f644428b420e0490b846aa0e02afd2c0a2c24bb3257ca1d13d9a",
+    "refinement_followup": "8b2f8f0ca81a06b02056e338c840cfb0d8e5a0a4bcb05454afc252261cbbf208",
+    "m57_protocol": "a98d850210c7f38fbb2630775c04b282783f8faf97ce89368eff19ce0463b56f",
+    "m57_result": "6769c5405bb7f3f8e0053577d71a897b297b8c7b96dada17821920e07c074b32",
+    "collision_hardening": "4f2ed9b6aa7b1400409bfbb717344587c714fb69079c459c6c6001970b92a6a6",
+    "real_data_qualification": "faf2f2c3c0202adc2cb9b5301caba59c91a1180f09b8349f6a2274b6646b1660",
+    "dense_overlap_curve": "9c554e0477e2410dc687710f6f4e97a31303820dd25c84d4869e3a3d273e9258",
+    "comparator_benchmark": "b15830665308d552673a8081fb8c216bcd07d5649b815e07a66662a7543574ae",
+    "solver_profile": "3ba9ab773de9dd2879b5f92cc2de116af66ccc764de8c91241e555610761397c",
+    "public_inventory": "154daf938f7e019dd07aa9089e8747c41be304d48116603a328eaa11ebfac6c3",
+    "p406": "a90f670f091be79477ec32a4f54895c575c5f56fffe5935769c1657330e4e7ac",
+    "gin_session_407": "c2f834988ca5d0147ad0066c6b43ac139973173e2ef76efb2cb41017e1116dc3",
+    "p502": "79168d3d1b279d3b9eda6a4f9132792372e463e0df5de78c29bb31174f56d1aa",
+    "p503": "0e62119d63d63104a13ee91d89f087b81cfc5f08b301a3d4a5992303c4dc33b2"
+  },
+  "P6_01": {
+    "decision": "blocked",
+    "conditions": [
+      "No independently grouped training, validation, calibration and sealed test corpus.",
+      "Measured initialization cost cannot justify the proposed end-to-end speedup.",
+      "Paired recovery, noise adequacy and weak-event failures disqualify unfiltered pseudo-labels."
+    ],
+    "dependent_tasks": [
+      "P6-02",
+      "P6-03",
+      "P6-04",
+      "P7-01"
+    ]
+  },
+  "P7_02": {
+    "decision": "admit separate replay-only experiment",
+    "need": "Offline dense 128-frame tile alone takes 6.4 ms at 20 kHz before context or compute. Test whether a 5 ms event-age budget is feasible for causal proposals, not validated sorting.",
+    "protocol": "20 kHz fixed disjoint frozen templates, 21 coefficients, integer-grid causal matched filter, predeclared zero baseline and projected noise SD; score threshold max(7 SD, 0.25 norm); three-sample local peak, three-frame holdoff. No motion, birth, death or adaptation. Emit immutable provisional rows, no revisions or final biological assignment. Explicit offline fallback only.",
+    "schedule": "1-32 frames per hop. 23-frame zero-extended cubic kernel + adjacent peaks, 24-frame retained history. First center after 25 acquired samples. Event uses at most 12 later samples, output waits up to 31 more for packet. No padding on stop. Gaps or dropped packets reset state, invalid packets rejected. New instance per segment.",
+    "evaluation": "Paced synthetic source clock including packet fill, scheduling and processing, 5 ms from sample center; count misses, no deadline-dependent dropping. Compare uncalibrated proposals to offline matched seeds and known injected times within one sample. Separate long unpaced replay checks bounded state and stability; no live hardware claim."
+  }
+}
