@@ -1,0 +1,33 @@
+{
+  "dataset_id": "biexponential-tetrode-v1",
+  "rights": "original synthetic",
+  "rate": 20000,
+  "frames": 46000,
+  "test_seeds": [
+    50287,
+    79631
+  ],
+  "development": "Gate A, P2/P3 synthetic and GIN only; no fit or tuning using test labels",
+  "adaptation": "within-recording unlabeled voltage, transductive",
+  "cases": [
+    "separable",
+    "collision",
+    "attenuated",
+    "noise"
+  ],
+  "methods": [
+    "negative peaks at 6 robust sigma, dominant contacts independently",
+    "frozen P1 shared windows",
+    "AR4 full fixed-bank transfer and bounded refinement"
+  ],
+  "tolerances_ms": [
+    0.1,
+    0.2,
+    0.4
+  ],
+  "partial": "reference unit 0 only, 0.9 independent membership on each candidate. Same PCG64 bank per test clip for all methods and tolerances. No biological claim.",
+  "draws": 1000,
+  "reference_seed": 23359,
+  "lock_sha256": "01eb5b384b3b25c8437ef6621861d376afd3fc4b2536fe2f6d188b82b4acc5cf",
+  "paired_data": "pending: no permission-cleared biological reference in supplied sources"
+}
