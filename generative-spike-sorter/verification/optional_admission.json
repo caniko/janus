@@ -1,6 +1,6 @@
 {
-  "after": "66662010664147acfa1997a3951ac0f16ddb06932099ea4e54e9cc75af6162c5",
-  "previous": {"file":"optional_admission_pre_subset.json","sha256":"c0caf8e994fd9a374a1695d8120111761e32060ee3f3152cd3ed27a33b8f6ca0"},
+  "after": "01527dd33d028d17fd91a13acb82ccbfa5a40e7080d0ced7567c0470fa5ea718",
+  "previous": {"file":"optional_admission_pre_local_pilot.json","sha256":"7fa4ac9899178e022ecea014e57f63a2caf26faeca1c766eb6a6c6a8d7f571cd"},
   "recommendation": "NO-GO",
   "review": {
     "scope": "Admission audit only. No training, partition freeze, P6-01 execution or gate change.",
@@ -15,9 +15,11 @@
     "shared_transient": "With raw union candidates fixed, a competing shared voltage passed the relative development rule across 60 synthetic strata. It rejected all 1080 false union events on equal-loading controls, but retained 233 false events under gain or delay mismatch. Cancellation prevented 350 of 360 events from reaching refinement. Redetecting on contrasts failed seven strata. No production or teacher promotion.",
     "calibrated_transient": "Reject both pilot-based variants. The conservative screen added misses in 15 of 132 synthetic comparisons against joint proposals. It removed 531 false events but also 705 matched point estimates, including 325 rejected only because a neighbor was uncertain. All 384 remaining false events occurred under drift. Pilot coverage is not event calibration.",
     "subset_refit": "Reject the bounded refit. It recovered 226 more matches than whole-overlap abstention but added 126 false events across nine drift strata. It missed more events than joint proposals in 12 of 132 comparisons. A stale calibration can make an artifact-only recording identical to one with synchronous spikes.",
-    "reconsider": "Test independent time-local pilot measurements for drift detection and recalibration on fresh controls without relaxing the vetoes. Require fresh paired evaluation, grouped manifests and a stage profile before P6."
+    "local_pilot": "Reject pre-window recalibration. The monitor caught all 60 changes before the pulses but none of the 60 paired changes afterward. False events fell from 544 to zero for early changes but stayed at 544 for late changes. Misses exceeded joint proposals in 13 of 132 primary comparisons and whole-overlap abstention in one. Synthetic evidence only.",
+    "reconsider": "Test independent pilots before and after the window, including changes that revert between measurements. Keep both vetoes. Require fresh paired evaluation, grouped manifests and a stage profile before P6."
   },
   "evidence": {
+    "local_pilot": "c69fe27381b767fcbe67e7c4435457e67234631d3bb88a0371a59da73ad42e12",
     "subset_refit": "54cbf8d89977608233a8bc5c3e93ed64664c23de71c91ffe9ad81f99bdf81303",
     "calibrated_transient": "7ea0fa0c682fbadf3ded445eb5ff9b3c0456c77ff6d420c02c8bbbef43a73b8a",
     "shared_transient": "1869507516b50f5f8337f48f3dd546f40b90a9159f923227d9d0fbfbd55f3b85",
