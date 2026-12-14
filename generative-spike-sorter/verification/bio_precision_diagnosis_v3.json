@@ -1,0 +1,4903 @@
+{
+  "baseline": "570a730bcfab952a41f683e91517670375e8f9b104a4c35b3e387a7a028c5113",
+  "command": "With the 570a730 solver and v2 single-thread environment, run .venv/bin/python scripts/bio_diagnosis.py KEY separately for each opened key. The run cached fits, comparator trains and opened references separately before analyze().",
+  "method": "Same acquisition and spike-band hashes as sealed_paired_v2.json. One-to-one Hungarian at 3 analysis ticks (0.2 ms). Nonmatch means not assigned to the paired neuron. Excluded means no mapped Lupin call within 3 ticks, not no Lupin detection. Unlabeled cells, overlap and artifacts cannot be distinguished individually.",
+  "event_fields": "15 kHz tick; origin: nearby provisional parent event, otherwise another provisional cluster, raw trigger alone or no trigger. Rival: other matched seed. Low: peak <= circular 100 ms shift p95. Peak: max common-median contrast within +/-3 ticks divided by per-channel median absolute filtered voltage / 0.67448975. Amplitude: fitted relative gain. RMS: 17-sample contrast minus scaled parent kernel, normalized as peak, includes neighbors. Cosine to measured paired-triggered contrast mean (descriptive, in-sample). Unbanked: nearby discovery IDs absent from retained dictionary. Margin: best tested score omitting this event minus selected component score in nats, not a single-event Bayes factor. Quantiles 10/50/90%.",
+  "misses": "Check mapped timing (3 < |error| <= 7.5 ticks), surviving sibling, rejected parent seed, other final, other rejected seed, trigger/cluster without seed, then no detection. All nearby lists use +/-3 ticks. Other final calls are not automatically siblings. No timing exemption.",
+  "snr": "Mean measured extracellular waveform aligned by linear interpolation at NWB paired spike_times, +/-8 ticks. Largest absolute channel/time mean divided by single-sample robust noise, no sqrt(N) multiplier. Signed means at that peak by chronological half. Compare the same maximum for 199 circular shifts spanning 0.1 to 29.8 s. Not a calibrated detection probability or an intracellular voltage measurement.",
+  "findings": {
+    "m108": "Only ten reference hits shared despite equal recall. Zero sub-ms intervals vetoed spatial splitting. 99/193 exclusions already coincide with the parent; 90 with another cluster only. Target median gain 0.389 vs 0.790 for nonmatches. Raising an amplitude floor would preferentially lose targets.",
+    "m14": "21/66 exclusions already coincide with the parent, 44 with other clusters only. 43 had competing seeds. Target and nonmatch peak and gain distributions overlap; a global residual cut would reject genuine hits.",
+    "m57": "18 mapped seeds lost refinement to other origins, 3 siblings, 2 trigger-only/no seed and 3 never triggered. Zero timing-only misses. All 21 sibling/refinement cases matched by Lupin.",
+    "m113": "Two provisional spatial modes leave overlapping gain and shape distributions. 13/24 misses have no nearby trigger.",
+    "m139": "Reproducible negative STA (channel 8, 3.66 SD vs shifted p95 0.41); not signal-free. 95/126 misses lack a seed. Single-event separability is not established by the average.",
+    "decision": "Test provisional spatiotemporal modes with repeated evidence even without refractory conflicts. Neither high residual nor a missing template alone explains inclusion. Only 5 m108 and 0 m14 exclusions lack both a parent discovery call and rival seed while coinciding with an unbanked cluster."
+  },
+  "opened": {
+    "m108": {
+      "scores": {
+        "before": {
+          "mapping": {
+            "1": "m108:3:2"
+          },
+          "tp": 13,
+          "fn": 5,
+          "mapped_events": 206,
+          "mapped_precision": 0.06310679611650485,
+          "recall": 0.7222222222222222,
+          "mapped_f1": 0.11607142857142858,
+          "median_us": 22.89336211591338
+        },
+        "lupin": {
+          "mapping": {
+            "1": "49"
+          },
+          "tp": 13,
+          "fn": 5,
+          "mapped_events": 16,
+          "mapped_precision": 0.8125,
+          "recall": 0.7222222222222222,
+          "mapped_f1": 0.7647058823529411,
+          "median_us": 9.701276818911235e-10
+        },
+        "mountainsort5": {
+          "mapping": {
+            "1": "11"
+          },
+          "tp": 2,
+          "fn": 16,
+          "mapped_events": 92,
+          "mapped_precision": 0.021739130434782608,
+          "recall": 0.1111111111111111,
+          "mapped_f1": 0.03636363636363636,
+          "median_us": 33.333333333333336
+        }
+      },
+      "paired_hits_in_common": 10,
+      "triggered": {
+        "peak_sd": 5.9195879937535425,
+        "channel": 12,
+        "lag_ticks": 0,
+        "split_signed_sd": [
+          -5.661866452859397,
+          -6.177309534647689
+        ],
+        "shift_peak_p95_sd": 1.070496614960135,
+        "shift_rank_p": 0.005,
+        "peak_channel_sta_sd": [
+          -0.134,
+          0.079,
+          0.328,
+          0.596,
+          0.306,
+          -0.874,
+          -2.191,
+          -4.152,
+          -5.92,
+          -5.474,
+          -3.594,
+          -1.627,
+          0.074,
+          1.326,
+          2.103,
+          2.54,
+          2.58
+        ]
+      },
+      "template_version": "cross-support-1",
+      "parent_sub_ms": 0,
+      "spatial_split": false,
+      "shift_p95": 6.091937964237621,
+      "lupin_cosine_median": 0.6890544264202496,
+      "lupin_near_mapped": 10,
+      "hit_quantiles": {
+        "peak": [
+          4.248,
+          5.032,
+          6.825
+        ],
+        "amplitude": [
+          0.332,
+          0.389,
+          0.445
+        ],
+        "rms": [
+          0.822,
+          1.055,
+          1.495
+        ],
+        "cosine": [
+          0.551,
+          0.71,
+          0.799
+        ]
+      },
+      "nonmatch_quantiles": {
+        "peak": [
+          4.417,
+          8.889,
+          10.625
+        ],
+        "amplitude": [
+          0.26,
+          0.79,
+          1.04
+        ],
+        "rms": [
+          0.657,
+          1.004,
+          1.492
+        ],
+        "cosine": [
+          0.254,
+          0.537,
+          0.688
+        ]
+      },
+      "excluded_by_lupin": {
+        "n": 193,
+        "origin": {
+          "other_cluster": 90,
+          "parent": 99,
+          "no_trigger": 2,
+          "trigger_only": 2
+        },
+        "rival": 81,
+        "low": 36,
+        "missing_bank": 108,
+        "events": [
+          {
+            "tick": 2121.3692,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 7.061,
+            "amplitude": 0.25,
+            "rms": 0.892,
+            "cosine": 0.251,
+            "unbanked": [],
+            "margin": 2.254
+          },
+          {
+            "tick": 2213.0556,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 9.156,
+            "amplitude": 0.25,
+            "rms": 0.97,
+            "cosine": 0.274,
+            "unbanked": [],
+            "margin": 3.456
+          },
+          {
+            "tick": 7198.8907,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": true,
+            "peak": 5.076,
+            "amplitude": 0.25,
+            "rms": 1.222,
+            "cosine": 0.294,
+            "unbanked": [],
+            "margin": 524.516
+          },
+          {
+            "tick": 7268.7968,
+            "origin": "parent",
+            "rival": true,
+            "low": false,
+            "peak": 11.355,
+            "amplitude": 1.015,
+            "rms": 1.069,
+            "cosine": 0.613,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 852.049
+          },
+          {
+            "tick": 7318.7027,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 9.158,
+            "amplitude": 0.97,
+            "rms": 0.724,
+            "cosine": 0.638,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 261.879
+          },
+          {
+            "tick": 11128.7587,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 8.628,
+            "amplitude": 0.259,
+            "rms": 1.853,
+            "cosine": 0.106,
+            "unbanked": [],
+            "margin": 13.282
+          },
+          {
+            "tick": 11183.6838,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 13.814,
+            "amplitude": 0.3,
+            "rms": 1.903,
+            "cosine": 0.319,
+            "unbanked": [],
+            "margin": 304.098
+          },
+          {
+            "tick": 11905.3951,
+            "origin": "no_trigger",
+            "rival": false,
+            "low": true,
+            "peak": 3.764,
+            "amplitude": 0.303,
+            "rms": 1.053,
+            "cosine": 0.388,
+            "unbanked": [],
+            "margin": 13.951
+          },
+          {
+            "tick": 15056.7086,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": true,
+            "peak": 4.42,
+            "amplitude": 0.346,
+            "rms": 1.08,
+            "cosine": 0.571,
+            "unbanked": [],
+            "margin": 22.772
+          },
+          {
+            "tick": 16012.8376,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 10.566,
+            "amplitude": 1.05,
+            "rms": 0.639,
+            "cosine": 0.65,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 1425.296
+          },
+          {
+            "tick": 16051.5158,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 9.701,
+            "amplitude": 1.005,
+            "rms": 1.179,
+            "cosine": 0.537,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 1103.248
+          },
+          {
+            "tick": 16081.8127,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 9.195,
+            "amplitude": 0.945,
+            "rms": 0.72,
+            "cosine": 0.686,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 1103.248
+          },
+          {
+            "tick": 16112.7831,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 8.365,
+            "amplitude": 0.84,
+            "rms": 1.002,
+            "cosine": 0.688,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 1103.248
+          },
+          {
+            "tick": 16146.5535,
+            "origin": "parent",
+            "rival": true,
+            "low": false,
+            "peak": 9.841,
+            "amplitude": 0.747,
+            "rms": 1.289,
+            "cosine": 0.431,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 1103.248
+          },
+          {
+            "tick": 27905.7494,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": true,
+            "peak": 3.556,
+            "amplitude": 0.347,
+            "rms": 0.729,
+            "cosine": 0.475,
+            "unbanked": [],
+            "margin": 23.544
+          },
+          {
+            "tick": 32868.5957,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": true,
+            "peak": 3.295,
+            "amplitude": 0.373,
+            "rms": 0.637,
+            "cosine": 0.581,
+            "unbanked": [],
+            "margin": 27.482
+          },
+          {
+            "tick": 32923.1265,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 7.196,
+            "amplitude": 0.258,
+            "rms": 0.875,
+            "cosine": 0.26,
+            "unbanked": [],
+            "margin": 6.733
+          },
+          {
+            "tick": 38779.3792,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 10.225,
+            "amplitude": 1.057,
+            "rms": 0.719,
+            "cosine": 0.686,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 1345.589
+          },
+          {
+            "tick": 38812.5913,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 9.191,
+            "amplitude": 0.963,
+            "rms": 0.883,
+            "cosine": 0.634,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 1038.668
+          },
+          {
+            "tick": 38841.3982,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 9.394,
+            "amplitude": 0.935,
+            "rms": 0.704,
+            "cosine": 0.609,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 1038.668
+          },
+          {
+            "tick": 38871.5332,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 9.359,
+            "amplitude": 0.911,
+            "rms": 0.91,
+            "cosine": 0.619,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 1038.668
+          },
+          {
+            "tick": 38909.4357,
+            "origin": "parent",
+            "rival": true,
+            "low": false,
+            "peak": 9.322,
+            "amplitude": 1.001,
+            "rms": 1.168,
+            "cosine": 0.565,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 227.379
+          },
+          {
+            "tick": 44765.5948,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 9.978,
+            "amplitude": 1.036,
+            "rms": 0.804,
+            "cosine": 0.652,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 292.183
+          },
+          {
+            "tick": 46750.579,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": true,
+            "peak": 3.813,
+            "amplitude": 0.353,
+            "rms": 0.705,
+            "cosine": 0.475,
+            "unbanked": [],
+            "margin": 23.192
+          },
+          {
+            "tick": 46806.4708,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 8.223,
+            "amplitude": 0.282,
+            "rms": 1.392,
+            "cosine": 0.344,
+            "unbanked": [],
+            "margin": 7.994
+          },
+          {
+            "tick": 47170.9889,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": true,
+            "peak": 3.846,
+            "amplitude": 0.32,
+            "rms": 0.993,
+            "cosine": 0.262,
+            "unbanked": [],
+            "margin": 64.448
+          },
+          {
+            "tick": 47389.3959,
+            "origin": "trigger_only",
+            "rival": false,
+            "low": true,
+            "peak": 4.316,
+            "amplitude": 0.369,
+            "rms": 1.364,
+            "cosine": 0.598,
+            "unbanked": [],
+            "margin": 63.318
+          },
+          {
+            "tick": 52583.4091,
+            "origin": "no_trigger",
+            "rival": false,
+            "low": true,
+            "peak": 3.265,
+            "amplitude": 0.288,
+            "rms": 1.218,
+            "cosine": 0.515,
+            "unbanked": [],
+            "margin": 25.059
+          },
+          {
+            "tick": 70357.5289,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 8.118,
+            "amplitude": 0.295,
+            "rms": 2.043,
+            "cosine": 0.294,
+            "unbanked": [],
+            "margin": 19.131
+          },
+          {
+            "tick": 70626.1047,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": true,
+            "peak": 3.94,
+            "amplitude": 0.378,
+            "rms": 0.669,
+            "cosine": 0.523,
+            "unbanked": [],
+            "margin": 32.047
+          },
+          {
+            "tick": 76937.2742,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 6.994,
+            "amplitude": 0.25,
+            "rms": 1.351,
+            "cosine": 0.529,
+            "unbanked": [],
+            "margin": 16.327
+          },
+          {
+            "tick": 98695.4476,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": true,
+            "peak": 3.45,
+            "amplitude": 0.348,
+            "rms": 0.591,
+            "cosine": 0.507,
+            "unbanked": [],
+            "margin": 22.058
+          },
+          {
+            "tick": 102528.4582,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 8.703,
+            "amplitude": 0.25,
+            "rms": 1.097,
+            "cosine": 0.34,
+            "unbanked": [],
+            "margin": 2.585
+          },
+          {
+            "tick": 111323.8897,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": true,
+            "peak": 5.45,
+            "amplitude": 0.494,
+            "rms": 1.007,
+            "cosine": 0.408,
+            "unbanked": [],
+            "margin": 424.085
+          },
+          {
+            "tick": 114223.7517,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": true,
+            "peak": 4.922,
+            "amplitude": 0.384,
+            "rms": 0.918,
+            "cosine": 0.429,
+            "unbanked": [],
+            "margin": 31.653
+          },
+          {
+            "tick": 117194.3277,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": true,
+            "peak": 3.917,
+            "amplitude": 0.273,
+            "rms": 1.363,
+            "cosine": 0.486,
+            "unbanked": [],
+            "margin": 8.848
+          },
+          {
+            "tick": 119032.5585,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 10.503,
+            "amplitude": 1.032,
+            "rms": 0.723,
+            "cosine": 0.696,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 991.18
+          },
+          {
+            "tick": 119072.5026,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": false,
+            "peak": 10.032,
+            "amplitude": 1.027,
+            "rms": 1.046,
+            "cosine": 0.52,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 280.006
+          },
+          {
+            "tick": 119102.4059,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 9.688,
+            "amplitude": 0.965,
+            "rms": 0.64,
+            "cosine": 0.733,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 251.658
+          },
+          {
+            "tick": 119160.7976,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 10.542,
+            "amplitude": 0.996,
+            "rms": 0.566,
+            "cosine": 0.741,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 1096.918
+          },
+          {
+            "tick": 119200.7999,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 8.881,
+            "amplitude": 0.894,
+            "rms": 0.549,
+            "cosine": 0.687,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 811.583
+          },
+          {
+            "tick": 119261.4411,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 10.507,
+            "amplitude": 1.037,
+            "rms": 0.779,
+            "cosine": 0.506,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 811.583
+          },
+          {
+            "tick": 119294.697,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 7.955,
+            "amplitude": 0.79,
+            "rms": 0.665,
+            "cosine": 0.495,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 177.504
+          },
+          {
+            "tick": 121802.6924,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 8.868,
+            "amplitude": 0.949,
+            "rms": 0.882,
+            "cosine": 0.687,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 249.455
+          },
+          {
+            "tick": 121857.4942,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": true,
+            "peak": 4.706,
+            "amplitude": 0.417,
+            "rms": 0.789,
+            "cosine": 0.489,
+            "unbanked": [],
+            "margin": 259.393
+          },
+          {
+            "tick": 121910.7623,
+            "origin": "trigger_only",
+            "rival": false,
+            "low": true,
+            "peak": 5.068,
+            "amplitude": 0.336,
+            "rms": 0.876,
+            "cosine": 0.238,
+            "unbanked": [],
+            "margin": 259.393
+          },
+          {
+            "tick": 123692.4576,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 10.231,
+            "amplitude": 1.116,
+            "rms": 0.995,
+            "cosine": 0.686,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 345.51
+          },
+          {
+            "tick": 123872.3579,
+            "origin": "parent",
+            "rival": true,
+            "low": false,
+            "peak": 11.06,
+            "amplitude": 0.916,
+            "rms": 1.473,
+            "cosine": 0.563,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 190.9
+          },
+          {
+            "tick": 123920.4709,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 9.669,
+            "amplitude": 0.985,
+            "rms": 0.586,
+            "cosine": 0.679,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 834.879
+          },
+          {
+            "tick": 123953.652,
+            "origin": "parent",
+            "rival": true,
+            "low": false,
+            "peak": 7.908,
+            "amplitude": 0.744,
+            "rms": 1.001,
+            "cosine": 0.67,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 571.749
+          },
+          {
+            "tick": 123990.7516,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 7.475,
+            "amplitude": 0.813,
+            "rms": 1.051,
+            "cosine": 0.381,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 571.749
+          },
+          {
+            "tick": 124554.1951,
+            "origin": "parent",
+            "rival": true,
+            "low": false,
+            "peak": 10.035,
+            "amplitude": 0.761,
+            "rms": 1.57,
+            "cosine": 0.387,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 163.215
+          },
+          {
+            "tick": 126005.6837,
+            "origin": "parent",
+            "rival": true,
+            "low": false,
+            "peak": 9.933,
+            "amplitude": 0.822,
+            "rms": 1.21,
+            "cosine": 0.56,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 585.326
+          },
+          {
+            "tick": 126696.7359,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": true,
+            "peak": 4.568,
+            "amplitude": 0.371,
+            "rms": 1.004,
+            "cosine": 0.33,
+            "unbanked": [],
+            "margin": 28.528
+          },
+          {
+            "tick": 127616.7806,
+            "origin": "parent",
+            "rival": true,
+            "low": false,
+            "peak": 10.628,
+            "amplitude": 1.077,
+            "rms": 1.499,
+            "cosine": 0.431,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 780.705
+          },
+          {
+            "tick": 129381.5498,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": true,
+            "peak": 3.413,
+            "amplitude": 0.349,
+            "rms": 1.667,
+            "cosine": 0.325,
+            "unbanked": [],
+            "margin": 331.105
+          },
+          {
+            "tick": 131674.7574,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": false,
+            "peak": 8.232,
+            "amplitude": 0.78,
+            "rms": 1.272,
+            "cosine": 0.55,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 189.089
+          },
+          {
+            "tick": 132954.4054,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 10.389,
+            "amplitude": 0.25,
+            "rms": 1.577,
+            "cosine": 0.256,
+            "unbanked": [],
+            "margin": 2.06
+          },
+          {
+            "tick": 137081.249,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 7.907,
+            "amplitude": 0.334,
+            "rms": 1.845,
+            "cosine": 0.076,
+            "unbanked": [],
+            "margin": 615.052
+          },
+          {
+            "tick": 139709.5884,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 10.115,
+            "amplitude": 0.353,
+            "rms": 1.236,
+            "cosine": 0.346,
+            "unbanked": [],
+            "margin": 19.928
+          },
+          {
+            "tick": 140889.6088,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 8.565,
+            "amplitude": 0.972,
+            "rms": 0.789,
+            "cosine": 0.606,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 256.615
+          },
+          {
+            "tick": 140993.3712,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 8.656,
+            "amplitude": 0.25,
+            "rms": 1.248,
+            "cosine": 0.269,
+            "unbanked": [],
+            "margin": 1.926
+          },
+          {
+            "tick": 142209.613,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 10.43,
+            "amplitude": 1.112,
+            "rms": 1.153,
+            "cosine": 0.702,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 475.848
+          },
+          {
+            "tick": 142330.3577,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 10.164,
+            "amplitude": 0.966,
+            "rms": 1.058,
+            "cosine": 0.66,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 357.377
+          },
+          {
+            "tick": 145720.6208,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 9.891,
+            "amplitude": 0.911,
+            "rms": 1.445,
+            "cosine": 0.58,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 1403.049
+          },
+          {
+            "tick": 145770.7804,
+            "origin": "parent",
+            "rival": true,
+            "low": false,
+            "peak": 8.985,
+            "amplitude": 0.885,
+            "rms": 1.415,
+            "cosine": 0.567,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 1638.685
+          },
+          {
+            "tick": 145808.3883,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 8.632,
+            "amplitude": 0.9,
+            "rms": 1.244,
+            "cosine": 0.616,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 1403.049
+          },
+          {
+            "tick": 145852.6073,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 7.939,
+            "amplitude": 0.83,
+            "rms": 0.744,
+            "cosine": 0.673,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 1403.049
+          },
+          {
+            "tick": 145886.3326,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": false,
+            "peak": 7.924,
+            "amplitude": 0.713,
+            "rms": 1.138,
+            "cosine": 0.622,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 186.15
+          },
+          {
+            "tick": 146996.5101,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 10.138,
+            "amplitude": 0.965,
+            "rms": 0.947,
+            "cosine": 0.726,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 249.642
+          },
+          {
+            "tick": 147068.6873,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 9.099,
+            "amplitude": 0.988,
+            "rms": 1.087,
+            "cosine": 0.543,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 1023.38
+          },
+          {
+            "tick": 147099.5722,
+            "origin": "parent",
+            "rival": true,
+            "low": false,
+            "peak": 8.916,
+            "amplitude": 0.859,
+            "rms": 1.161,
+            "cosine": 0.569,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 751.31
+          },
+          {
+            "tick": 147144.1719,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 10.379,
+            "amplitude": 0.935,
+            "rms": 0.765,
+            "cosine": 0.661,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 262.223
+          },
+          {
+            "tick": 147175.5022,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 9.059,
+            "amplitude": 0.783,
+            "rms": 0.806,
+            "cosine": 0.611,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 170.158
+          },
+          {
+            "tick": 147224.5971,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 8.88,
+            "amplitude": 0.86,
+            "rms": 0.607,
+            "cosine": 0.679,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 302.408
+          },
+          {
+            "tick": 147296.3571,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 8.4,
+            "amplitude": 0.88,
+            "rms": 0.8,
+            "cosine": 0.692,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 209.51
+          },
+          {
+            "tick": 147328.4259,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": false,
+            "peak": 6.23,
+            "amplitude": 0.505,
+            "rms": 0.81,
+            "cosine": 0.45,
+            "unbanked": [],
+            "margin": 59.896
+          },
+          {
+            "tick": 147395.4973,
+            "origin": "parent",
+            "rival": true,
+            "low": false,
+            "peak": 8.775,
+            "amplitude": 0.949,
+            "rms": 0.925,
+            "cosine": 0.65,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 272.34
+          },
+          {
+            "tick": 148164.1319,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 8.947,
+            "amplitude": 0.25,
+            "rms": 1.003,
+            "cosine": 0.258,
+            "unbanked": [],
+            "margin": 2.928
+          },
+          {
+            "tick": 152642.7733,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": true,
+            "peak": 4.207,
+            "amplitude": 0.25,
+            "rms": 1.474,
+            "cosine": 0.375,
+            "unbanked": [],
+            "margin": 4.301
+          },
+          {
+            "tick": 153578.3439,
+            "origin": "parent",
+            "rival": true,
+            "low": false,
+            "peak": 10.481,
+            "amplitude": 1.072,
+            "rms": 0.766,
+            "cosine": 0.671,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 447.509
+          },
+          {
+            "tick": 156379.6645,
+            "origin": "parent",
+            "rival": true,
+            "low": false,
+            "peak": 10.43,
+            "amplitude": 1.05,
+            "rms": 1.012,
+            "cosine": 0.634,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 276.699
+          },
+          {
+            "tick": 156469.5475,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 10.183,
+            "amplitude": 0.98,
+            "rms": 0.51,
+            "cosine": 0.679,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 258.494
+          },
+          {
+            "tick": 162723.2936,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 8.411,
+            "amplitude": 0.25,
+            "rms": 1.305,
+            "cosine": 0.302,
+            "unbanked": [],
+            "margin": 195.327
+          },
+          {
+            "tick": 163953.3372,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 7.551,
+            "amplitude": 0.331,
+            "rms": 1.089,
+            "cosine": 0.345,
+            "unbanked": [],
+            "margin": 86.644
+          },
+          {
+            "tick": 166944.4176,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": true,
+            "peak": 5.439,
+            "amplitude": 0.385,
+            "rms": 1.239,
+            "cosine": 0.585,
+            "unbanked": [],
+            "margin": 172.588
+          },
+          {
+            "tick": 171394.7838,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 9.814,
+            "amplitude": 0.964,
+            "rms": 1.02,
+            "cosine": 0.476,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 439.743
+          },
+          {
+            "tick": 172991.5873,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": true,
+            "peak": 4.634,
+            "amplitude": 0.288,
+            "rms": 0.986,
+            "cosine": 0.588,
+            "unbanked": [],
+            "margin": 10.749
+          },
+          {
+            "tick": 173143.2943,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": true,
+            "peak": 4.878,
+            "amplitude": 0.362,
+            "rms": 1.334,
+            "cosine": 0.288,
+            "unbanked": [],
+            "margin": 26.099
+          },
+          {
+            "tick": 175792.7395,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 6.157,
+            "amplitude": 0.286,
+            "rms": 1.384,
+            "cosine": 0.347,
+            "unbanked": [],
+            "margin": 9.351
+          },
+          {
+            "tick": 179510.8133,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 8.868,
+            "amplitude": 0.321,
+            "rms": 1.373,
+            "cosine": 0.297,
+            "unbanked": [],
+            "margin": 16.789
+          },
+          {
+            "tick": 184328.5988,
+            "origin": "parent",
+            "rival": true,
+            "low": false,
+            "peak": 9.391,
+            "amplitude": 1.016,
+            "rms": 0.974,
+            "cosine": 0.533,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 372.915
+          },
+          {
+            "tick": 185906.6925,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 6.875,
+            "amplitude": 0.288,
+            "rms": 1.011,
+            "cosine": 0.158,
+            "unbanked": [],
+            "margin": 9.926
+          },
+          {
+            "tick": 199108.4453,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 7.294,
+            "amplitude": 0.365,
+            "rms": 0.917,
+            "cosine": 0.254,
+            "unbanked": [],
+            "margin": 106.584
+          },
+          {
+            "tick": 201209.5953,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 10.414,
+            "amplitude": 1.054,
+            "rms": 0.636,
+            "cosine": 0.685,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 308.596
+          },
+          {
+            "tick": 202714.5977,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": true,
+            "peak": 3.355,
+            "amplitude": 0.358,
+            "rms": 0.768,
+            "cosine": 0.445,
+            "unbanked": [],
+            "margin": 180.338
+          },
+          {
+            "tick": 204793.373,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 10.738,
+            "amplitude": 0.976,
+            "rms": 1.044,
+            "cosine": 0.634,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 574.819
+          },
+          {
+            "tick": 206129.5484,
+            "origin": "parent",
+            "rival": true,
+            "low": false,
+            "peak": 11.36,
+            "amplitude": 1.051,
+            "rms": 1.057,
+            "cosine": 0.691,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 302.728
+          },
+          {
+            "tick": 213321.6729,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 7.645,
+            "amplitude": 0.359,
+            "rms": 1.178,
+            "cosine": 0.394,
+            "unbanked": [],
+            "margin": 144.049
+          },
+          {
+            "tick": 214899.4134,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 8.889,
+            "amplitude": 0.329,
+            "rms": 1.099,
+            "cosine": 0.295,
+            "unbanked": [],
+            "margin": 15.825
+          },
+          {
+            "tick": 216523.696,
+            "origin": "parent",
+            "rival": true,
+            "low": false,
+            "peak": 10.424,
+            "amplitude": 1.04,
+            "rms": 0.556,
+            "cosine": 0.699,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 268.788
+          },
+          {
+            "tick": 219727.3858,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": true,
+            "peak": 3.934,
+            "amplitude": 0.25,
+            "rms": 1.148,
+            "cosine": 0.604,
+            "unbanked": [],
+            "margin": 1.703
+          },
+          {
+            "tick": 228138.4205,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 7.123,
+            "amplitude": 0.286,
+            "rms": 0.931,
+            "cosine": 0.188,
+            "unbanked": [],
+            "margin": 109.933
+          },
+          {
+            "tick": 232205.9189,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 9.257,
+            "amplitude": 0.275,
+            "rms": 1.116,
+            "cosine": 0.113,
+            "unbanked": [],
+            "margin": 318.377
+          },
+          {
+            "tick": 234539.0796,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 8.668,
+            "amplitude": 0.25,
+            "rms": 1.152,
+            "cosine": 0.25,
+            "unbanked": [],
+            "margin": 1.577
+          },
+          {
+            "tick": 237845.7194,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": true,
+            "peak": 4.0,
+            "amplitude": 0.377,
+            "rms": 1.192,
+            "cosine": 0.32,
+            "unbanked": [],
+            "margin": 29.589
+          },
+          {
+            "tick": 238788.6541,
+            "origin": "parent",
+            "rival": true,
+            "low": false,
+            "peak": 12.989,
+            "amplitude": 1.114,
+            "rms": 1.73,
+            "cosine": 0.505,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 1049.586
+          },
+          {
+            "tick": 238870.3849,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 10.567,
+            "amplitude": 1.018,
+            "rms": 0.671,
+            "cosine": 0.68,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 282.809
+          },
+          {
+            "tick": 241045.3837,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": true,
+            "peak": 5.637,
+            "amplitude": 0.359,
+            "rms": 1.02,
+            "cosine": 0.645,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 41.418
+          },
+          {
+            "tick": 243524.5769,
+            "origin": "parent",
+            "rival": true,
+            "low": false,
+            "peak": 10.319,
+            "amplitude": 1.066,
+            "rms": 0.966,
+            "cosine": 0.47,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 732.179
+          },
+          {
+            "tick": 243622.4911,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 10.025,
+            "amplitude": 0.944,
+            "rms": 0.83,
+            "cosine": 0.705,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 1446.724
+          },
+          {
+            "tick": 243656.6622,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 8.357,
+            "amplitude": 0.9,
+            "rms": 1.517,
+            "cosine": 0.223,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 1446.724
+          },
+          {
+            "tick": 243706.5348,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 9.419,
+            "amplitude": 0.984,
+            "rms": 0.604,
+            "cosine": 0.669,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 1707.219
+          },
+          {
+            "tick": 243737.4422,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 9.099,
+            "amplitude": 0.865,
+            "rms": 0.593,
+            "cosine": 0.728,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 1446.724
+          },
+          {
+            "tick": 243776.4846,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 9.513,
+            "amplitude": 0.89,
+            "rms": 0.698,
+            "cosine": 0.676,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 1446.724
+          },
+          {
+            "tick": 243808.4337,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": false,
+            "peak": 6.804,
+            "amplitude": 0.675,
+            "rms": 1.013,
+            "cosine": 0.594,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 1446.724
+          },
+          {
+            "tick": 243853.6135,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 8.049,
+            "amplitude": 0.768,
+            "rms": 0.721,
+            "cosine": 0.552,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 155.273
+          },
+          {
+            "tick": 246316.4343,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 8.48,
+            "amplitude": 0.25,
+            "rms": 1.159,
+            "cosine": 0.225,
+            "unbanked": [],
+            "margin": 1.172
+          },
+          {
+            "tick": 246782.5387,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 6.457,
+            "amplitude": 0.319,
+            "rms": 1.423,
+            "cosine": 0.534,
+            "unbanked": [],
+            "margin": 114.641
+          },
+          {
+            "tick": 247156.4421,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 7.098,
+            "amplitude": 0.286,
+            "rms": 0.968,
+            "cosine": 0.293,
+            "unbanked": [],
+            "margin": 8.852
+          },
+          {
+            "tick": 248208.4104,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": true,
+            "peak": 5.172,
+            "amplitude": 0.283,
+            "rms": 0.961,
+            "cosine": 0.516,
+            "unbanked": [],
+            "margin": 9.933
+          },
+          {
+            "tick": 248968.6815,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 9.142,
+            "amplitude": 0.986,
+            "rms": 1.067,
+            "cosine": 0.575,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 433.311
+          },
+          {
+            "tick": 261355.2298,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 11.085,
+            "amplitude": 1.039,
+            "rms": 0.842,
+            "cosine": 0.668,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 308.864
+          },
+          {
+            "tick": 261422.3403,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 10.262,
+            "amplitude": 0.951,
+            "rms": 0.562,
+            "cosine": 0.681,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 345.766
+          },
+          {
+            "tick": 261586.3839,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 10.079,
+            "amplitude": 1.01,
+            "rms": 0.585,
+            "cosine": 0.669,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 278.258
+          },
+          {
+            "tick": 262184.3382,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 10.123,
+            "amplitude": 0.992,
+            "rms": 0.656,
+            "cosine": 0.686,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 425.487
+          },
+          {
+            "tick": 271781.5932,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 7.593,
+            "amplitude": 0.393,
+            "rms": 1.697,
+            "cosine": 0.513,
+            "unbanked": [],
+            "margin": 40.438
+          },
+          {
+            "tick": 277122.6771,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": true,
+            "peak": 4.804,
+            "amplitude": 0.341,
+            "rms": 1.106,
+            "cosine": 0.299,
+            "unbanked": [],
+            "margin": 517.566
+          },
+          {
+            "tick": 283320.4683,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": true,
+            "peak": 4.211,
+            "amplitude": 0.356,
+            "rms": 0.881,
+            "cosine": 0.344,
+            "unbanked": [],
+            "margin": 156.913
+          },
+          {
+            "tick": 283731.6365,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 8.826,
+            "amplitude": 0.988,
+            "rms": 0.921,
+            "cosine": 0.74,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 334.293
+          },
+          {
+            "tick": 286056.4499,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 9.762,
+            "amplitude": 0.321,
+            "rms": 1.6,
+            "cosine": 0.107,
+            "unbanked": [],
+            "margin": 254.465
+          },
+          {
+            "tick": 287339.6419,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": true,
+            "peak": 4.245,
+            "amplitude": 0.345,
+            "rms": 0.896,
+            "cosine": 0.441,
+            "unbanked": [],
+            "margin": 42.795
+          },
+          {
+            "tick": 289038.7512,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": true,
+            "peak": 5.268,
+            "amplitude": 0.388,
+            "rms": 0.972,
+            "cosine": 0.238,
+            "unbanked": [],
+            "margin": 64.399
+          },
+          {
+            "tick": 290017.1783,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 6.43,
+            "amplitude": 0.254,
+            "rms": 1.062,
+            "cosine": 0.184,
+            "unbanked": [],
+            "margin": 34.38
+          },
+          {
+            "tick": 290325.8379,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 13.224,
+            "amplitude": 0.288,
+            "rms": 2.388,
+            "cosine": 0.201,
+            "unbanked": [],
+            "margin": 140.607
+          },
+          {
+            "tick": 290490.3268,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 6.972,
+            "amplitude": 0.25,
+            "rms": 0.801,
+            "cosine": 0.292,
+            "unbanked": [],
+            "margin": 4.313
+          },
+          {
+            "tick": 299680.4334,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 9.574,
+            "amplitude": 0.939,
+            "rms": 0.77,
+            "cosine": 0.603,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 279.166
+          },
+          {
+            "tick": 302240.2261,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 11.154,
+            "amplitude": 1.002,
+            "rms": 0.705,
+            "cosine": 0.66,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 286.573
+          },
+          {
+            "tick": 303789.6794,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 10.159,
+            "amplitude": 1.082,
+            "rms": 0.695,
+            "cosine": 0.723,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 326.311
+          },
+          {
+            "tick": 305741.44,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 9.061,
+            "amplitude": 0.373,
+            "rms": 1.18,
+            "cosine": 0.367,
+            "unbanked": [],
+            "margin": 50.439
+          },
+          {
+            "tick": 307784.4092,
+            "origin": "parent",
+            "rival": true,
+            "low": false,
+            "peak": 10.613,
+            "amplitude": 1.046,
+            "rms": 0.92,
+            "cosine": 0.569,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 259.208
+          },
+          {
+            "tick": 307876.4112,
+            "origin": "parent",
+            "rival": true,
+            "low": false,
+            "peak": 10.549,
+            "amplitude": 1.029,
+            "rms": 0.883,
+            "cosine": 0.636,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 731.408
+          },
+          {
+            "tick": 307913.3593,
+            "origin": "parent",
+            "rival": true,
+            "low": false,
+            "peak": 11.668,
+            "amplitude": 1.027,
+            "rms": 1.227,
+            "cosine": 0.741,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 1102.135
+          },
+          {
+            "tick": 307949.4073,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": false,
+            "peak": 8.879,
+            "amplitude": 0.828,
+            "rms": 0.971,
+            "cosine": 0.524,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 200.169
+          },
+          {
+            "tick": 311004.7352,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 10.523,
+            "amplitude": 1.047,
+            "rms": 0.847,
+            "cosine": 0.66,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 310.299
+          },
+          {
+            "tick": 311078.7907,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 9.367,
+            "amplitude": 0.922,
+            "rms": 0.849,
+            "cosine": 0.648,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 1290.37
+          },
+          {
+            "tick": 311112.5439,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 8.65,
+            "amplitude": 0.869,
+            "rms": 1.528,
+            "cosine": 0.587,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 1047.187
+          },
+          {
+            "tick": 311146.359,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 8.899,
+            "amplitude": 0.72,
+            "rms": 1.305,
+            "cosine": 0.6,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 1047.187
+          },
+          {
+            "tick": 311181.4303,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 9.508,
+            "amplitude": 0.896,
+            "rms": 1.039,
+            "cosine": 0.575,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 1047.187
+          },
+          {
+            "tick": 311222.5652,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 7.89,
+            "amplitude": 0.725,
+            "rms": 1.113,
+            "cosine": 0.536,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 110.656
+          },
+          {
+            "tick": 316943.3415,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": true,
+            "peak": 3.269,
+            "amplitude": 0.327,
+            "rms": 0.707,
+            "cosine": 0.429,
+            "unbanked": [],
+            "margin": 25.752
+          },
+          {
+            "tick": 330040.9168,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 6.861,
+            "amplitude": 0.286,
+            "rms": 1.296,
+            "cosine": 0.2,
+            "unbanked": [],
+            "margin": 63.76
+          },
+          {
+            "tick": 331258.8015,
+            "origin": "parent",
+            "rival": true,
+            "low": false,
+            "peak": 10.84,
+            "amplitude": 1.02,
+            "rms": 1.414,
+            "cosine": 0.385,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 656.995
+          },
+          {
+            "tick": 333777.3268,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 6.922,
+            "amplitude": 0.383,
+            "rms": 1.085,
+            "cosine": 0.286,
+            "unbanked": [],
+            "margin": 26.48
+          },
+          {
+            "tick": 341523.2863,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 8.687,
+            "amplitude": 0.3,
+            "rms": 1.104,
+            "cosine": 0.296,
+            "unbanked": [],
+            "margin": 12.135
+          },
+          {
+            "tick": 342521.4182,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": true,
+            "peak": 4.609,
+            "amplitude": 0.377,
+            "rms": 0.841,
+            "cosine": 0.435,
+            "unbanked": [],
+            "margin": 28.144
+          },
+          {
+            "tick": 343650.8778,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 10.313,
+            "amplitude": 0.993,
+            "rms": 0.704,
+            "cosine": 0.598,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 289.997
+          },
+          {
+            "tick": 351685.4583,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 8.491,
+            "amplitude": 0.297,
+            "rms": 1.279,
+            "cosine": 0.25,
+            "unbanked": [],
+            "margin": 319.075
+          },
+          {
+            "tick": 354398.5423,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 11.5,
+            "amplitude": 1.108,
+            "rms": 0.662,
+            "cosine": 0.698,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 941.673
+          },
+          {
+            "tick": 354438.5875,
+            "origin": "parent",
+            "rival": true,
+            "low": false,
+            "peak": 11.326,
+            "amplitude": 0.95,
+            "rms": 0.996,
+            "cosine": 0.741,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 248.724
+          },
+          {
+            "tick": 354474.5355,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 10.039,
+            "amplitude": 0.908,
+            "rms": 0.578,
+            "cosine": 0.753,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 233.029
+          },
+          {
+            "tick": 354528.5212,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 9.57,
+            "amplitude": 1.074,
+            "rms": 1.027,
+            "cosine": 0.651,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 383.18
+          },
+          {
+            "tick": 354612.3579,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 9.988,
+            "amplitude": 0.283,
+            "rms": 1.433,
+            "cosine": 0.18,
+            "unbanked": [],
+            "margin": 9.131
+          },
+          {
+            "tick": 357176.7132,
+            "origin": "parent",
+            "rival": true,
+            "low": false,
+            "peak": 11.686,
+            "amplitude": 0.922,
+            "rms": 1.493,
+            "cosine": 0.623,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 717.836
+          },
+          {
+            "tick": 358570.852,
+            "origin": "parent",
+            "rival": true,
+            "low": false,
+            "peak": 10.418,
+            "amplitude": 0.975,
+            "rms": 1.408,
+            "cosine": 0.501,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 602.012
+          },
+          {
+            "tick": 361682.2693,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 9.5,
+            "amplitude": 0.312,
+            "rms": 1.329,
+            "cosine": 0.307,
+            "unbanked": [],
+            "margin": 26.357
+          },
+          {
+            "tick": 376937.7187,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": true,
+            "peak": 4.771,
+            "amplitude": 0.276,
+            "rms": 1.385,
+            "cosine": 0.406,
+            "unbanked": [],
+            "margin": 9.692
+          },
+          {
+            "tick": 383664.6923,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 11.072,
+            "amplitude": 1.075,
+            "rms": 0.534,
+            "cosine": 0.687,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 323.157
+          },
+          {
+            "tick": 387944.8692,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 8.256,
+            "amplitude": 0.25,
+            "rms": 0.931,
+            "cosine": 0.325,
+            "unbanked": [],
+            "margin": 175.636
+          },
+          {
+            "tick": 390780.8099,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 10.284,
+            "amplitude": 0.969,
+            "rms": 0.891,
+            "cosine": 0.55,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 1733.483
+          },
+          {
+            "tick": 390811.459,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 10.203,
+            "amplitude": 1.003,
+            "rms": 0.512,
+            "cosine": 0.688,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 1471.722
+          },
+          {
+            "tick": 390839.2688,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 8.541,
+            "amplitude": 0.859,
+            "rms": 1.654,
+            "cosine": 0.261,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 1471.722
+          },
+          {
+            "tick": 390869.5965,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 9.248,
+            "amplitude": 0.917,
+            "rms": 0.693,
+            "cosine": 0.66,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 1471.722
+          },
+          {
+            "tick": 390902.4684,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 8.143,
+            "amplitude": 0.853,
+            "rms": 1.346,
+            "cosine": 0.565,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 1471.722
+          },
+          {
+            "tick": 393347.2984,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 10.681,
+            "amplitude": 1.118,
+            "rms": 0.73,
+            "cosine": 0.729,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 351.719
+          },
+          {
+            "tick": 393402.348,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 9.071,
+            "amplitude": 0.965,
+            "rms": 0.676,
+            "cosine": 0.621,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 255.022
+          },
+          {
+            "tick": 393697.3184,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 6.15,
+            "amplitude": 0.259,
+            "rms": 1.308,
+            "cosine": 0.52,
+            "unbanked": [],
+            "margin": 6.718
+          },
+          {
+            "tick": 395445.2656,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 10.799,
+            "amplitude": 1.04,
+            "rms": 1.217,
+            "cosine": 0.621,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 1214.322
+          },
+          {
+            "tick": 395466.6486,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": true,
+            "peak": 2.876,
+            "amplitude": 0.365,
+            "rms": 0.775,
+            "cosine": 0.364,
+            "unbanked": [],
+            "margin": 1214.322
+          },
+          {
+            "tick": 395484.6056,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 12.782,
+            "amplitude": 1.012,
+            "rms": 1.154,
+            "cosine": 0.66,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 1568.186
+          },
+          {
+            "tick": 395516.3707,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 8.959,
+            "amplitude": 0.874,
+            "rms": 0.661,
+            "cosine": 0.622,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 238.138
+          },
+          {
+            "tick": 395549.6496,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 9.22,
+            "amplitude": 0.81,
+            "rms": 1.13,
+            "cosine": 0.501,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 208.065
+          },
+          {
+            "tick": 397406.8068,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 6.81,
+            "amplitude": 0.341,
+            "rms": 1.63,
+            "cosine": 0.449,
+            "unbanked": [],
+            "margin": 21.796
+          },
+          {
+            "tick": 397587.3872,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 6.527,
+            "amplitude": 0.322,
+            "rms": 1.002,
+            "cosine": 0.308,
+            "unbanked": [],
+            "margin": 14.747
+          },
+          {
+            "tick": 400874.7635,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 7.696,
+            "amplitude": 0.309,
+            "rms": 1.78,
+            "cosine": 0.194,
+            "unbanked": [],
+            "margin": 21.902
+          },
+          {
+            "tick": 402134.3728,
+            "origin": "parent",
+            "rival": true,
+            "low": false,
+            "peak": 11.043,
+            "amplitude": 1.08,
+            "rms": 0.635,
+            "cosine": 0.708,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 410.525
+          },
+          {
+            "tick": 419281.6219,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": true,
+            "peak": 4.417,
+            "amplitude": 0.264,
+            "rms": 1.489,
+            "cosine": 0.553,
+            "unbanked": [],
+            "margin": 7.471
+          },
+          {
+            "tick": 421702.4196,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 10.282,
+            "amplitude": 0.305,
+            "rms": 1.589,
+            "cosine": 0.164,
+            "unbanked": [],
+            "margin": 392.411
+          },
+          {
+            "tick": 428295.7433,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 8.537,
+            "amplitude": 0.25,
+            "rms": 1.367,
+            "cosine": 0.301,
+            "unbanked": [],
+            "margin": 20.688
+          },
+          {
+            "tick": 430747.5456,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": false,
+            "peak": 7.489,
+            "amplitude": 0.437,
+            "rms": 1.626,
+            "cosine": 0.261,
+            "unbanked": [],
+            "margin": 80.389
+          },
+          {
+            "tick": 433861.6992,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 9.775,
+            "amplitude": 0.985,
+            "rms": 0.848,
+            "cosine": 0.668,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 269.827
+          },
+          {
+            "tick": 434151.2799,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 7.008,
+            "amplitude": 0.3,
+            "rms": 0.911,
+            "cosine": 0.348,
+            "unbanked": [],
+            "margin": 205.832
+          },
+          {
+            "tick": 436761.7828,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 10.118,
+            "amplitude": 0.98,
+            "rms": 0.724,
+            "cosine": 0.653,
+            "unbanked": [
+              "m108:1:3"
+            ],
+            "margin": 274.658
+          }
+        ]
+      },
+      "misses": {
+        "counts": {
+          "no_seed": 3,
+          "refinement": 1,
+          "timing": 1
+        },
+        "lupin_hits": 3,
+        "events": null
+      }
+    },
+    "m57": {
+      "scores": {
+        "before": {
+          "mapping": {
+            "1": "m57:3:2:spatial:0"
+          },
+          "tp": 78,
+          "fn": 26,
+          "mapped_events": 130,
+          "mapped_precision": 0.6,
+          "recall": 0.75,
+          "mapped_f1": 0.6666666666666666,
+          "median_us": 42.11187797676151
+        },
+        "lupin": {
+          "mapping": {
+            "1": "35"
+          },
+          "tp": 98,
+          "fn": 6,
+          "mapped_events": 136,
+          "mapped_precision": 0.7205882352941176,
+          "recall": 0.9423076923076923,
+          "mapped_f1": 0.8166666666666667,
+          "median_us": 4.850638409455618e-10
+        },
+        "mountainsort5": {
+          "mapping": {
+            "1": "3"
+          },
+          "tp": 91,
+          "fn": 13,
+          "mapped_events": 136,
+          "mapped_precision": 0.6691176470588235,
+          "recall": 0.875,
+          "mapped_f1": 0.7583333333333333,
+          "median_us": 33.333333333333336
+        }
+      },
+      "paired_hits_in_common": 77,
+      "triggered": {
+        "peak_sd": 6.102519726059416,
+        "channel": 15,
+        "lag_ticks": 0,
+        "split_signed_sd": [
+          -6.371966868453585,
+          -5.833072583665254
+        ],
+        "shift_peak_p95_sd": 0.5867471487987941,
+        "shift_rank_p": 0.005,
+        "peak_channel_sta_sd": [
+          1.122,
+          1.128,
+          1.102,
+          1.017,
+          1.528,
+          2.231,
+          -1.03,
+          -5.745,
+          -6.103,
+          -4.592,
+          -3.189,
+          -1.897,
+          -0.903,
+          -0.192,
+          0.226,
+          0.5,
+          0.736
+        ]
+      },
+      "template_version": "cross-support-1",
+      "parent_sub_ms": 7,
+      "spatial_split": true,
+      "shift_p95": 2.0937595820568737,
+      "lupin_cosine_median": 0.8694474009465245,
+      "lupin_near_mapped": 103,
+      "hit_quantiles": {
+        "peak": [
+          3.481,
+          4.306,
+          5.163
+        ],
+        "amplitude": [
+          0.715,
+          0.92,
+          1.165
+        ],
+        "rms": [
+          0.376,
+          0.45,
+          0.627
+        ],
+        "cosine": [
+          0.731,
+          0.825,
+          0.874
+        ]
+      },
+      "nonmatch_quantiles": {
+        "peak": [
+          3.56,
+          4.748,
+          6.211
+        ],
+        "amplitude": [
+          0.25,
+          0.861,
+          1.05
+        ],
+        "rms": [
+          0.374,
+          0.563,
+          0.912
+        ],
+        "cosine": [
+          0.451,
+          0.723,
+          0.862
+        ]
+      },
+      "excluded_by_lupin": {
+        "n": 26,
+        "origin": {
+          "other_cluster": 17,
+          "parent": 9
+        },
+        "rival": 24,
+        "low": 0,
+        "missing_bank": 0,
+        "events": null
+      },
+      "misses": {
+        "counts": {
+          "refinement": 18,
+          "sibling": 3,
+          "no_trigger": 3,
+          "no_seed": 2
+        },
+        "lupin_hits": 21,
+        "events": [
+          {
+            "tick": 7530.5,
+            "stage": "refinement",
+            "lupin_hit": true,
+            "nearest_mapped_delta": -63.935,
+            "final": [
+              "m57:1:0"
+            ],
+            "seed": [
+              "m57:0:0",
+              "m57:1:0",
+              "m57:2:0",
+              "m57:3:0",
+              "m57:3:1",
+              "m57:3:2",
+              "m57:4:0",
+              "m57:5:0",
+              "m57:6:1"
+            ],
+            "cluster": [
+              "m57:0:0",
+              "m57:1:0",
+              "m57:2:0",
+              "m57:3:2",
+              "m57:4:0",
+              "m57:5:0",
+              "m57:6:1"
+            ],
+            "trigger": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          {
+            "tick": 37011.0,
+            "stage": "refinement",
+            "lupin_hit": true,
+            "nearest_mapped_delta": 121.874,
+            "final": [
+              "m57:1:0",
+              "m57:2:0"
+            ],
+            "seed": [
+              "m57:0:0",
+              "m57:1:0",
+              "m57:2:0",
+              "m57:3:0",
+              "m57:3:1",
+              "m57:3:2",
+              "m57:4:0",
+              "m57:5:0",
+              "m57:6:1"
+            ],
+            "cluster": [
+              "m57:0:0",
+              "m57:1:0",
+              "m57:2:0",
+              "m57:3:2",
+              "m57:4:0",
+              "m57:5:0",
+              "m57:6:1"
+            ],
+            "trigger": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          {
+            "tick": 75452.0,
+            "stage": "refinement",
+            "lupin_hit": true,
+            "nearest_mapped_delta": 50.125,
+            "final": [
+              "m57:1:0",
+              "m57:2:0"
+            ],
+            "seed": [
+              "m57:0:0",
+              "m57:1:0",
+              "m57:2:0",
+              "m57:3:0",
+              "m57:3:1",
+              "m57:3:2",
+              "m57:4:0",
+              "m57:5:0",
+              "m57:6:1"
+            ],
+            "cluster": [
+              "m57:0:0",
+              "m57:1:0",
+              "m57:2:0",
+              "m57:3:0",
+              "m57:3:2",
+              "m57:4:0",
+              "m57:5:0",
+              "m57:6:1"
+            ],
+            "trigger": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6"
+            ]
+          },
+          {
+            "tick": 75565.0,
+            "stage": "refinement",
+            "lupin_hit": true,
+            "nearest_mapped_delta": 60.327,
+            "final": [
+              "m57:2:0"
+            ],
+            "seed": [
+              "m57:0:0",
+              "m57:1:0",
+              "m57:2:0",
+              "m57:3:1",
+              "m57:3:2",
+              "m57:4:0",
+              "m57:5:0",
+              "m57:6:1"
+            ],
+            "cluster": [
+              "m57:2:0",
+              "m57:3:2",
+              "m57:4:0",
+              "m57:5:0",
+              "m57:6:1"
+            ],
+            "trigger": [
+              "2",
+              "3",
+              "4",
+              "5",
+              "6"
+            ]
+          },
+          {
+            "tick": 97847.0,
+            "stage": "refinement",
+            "lupin_hit": true,
+            "nearest_mapped_delta": 57.05,
+            "final": [
+              "m57:1:0",
+              "m57:2:0"
+            ],
+            "seed": [
+              "m57:0:0",
+              "m57:1:0",
+              "m57:2:0",
+              "m57:3:0",
+              "m57:3:1",
+              "m57:3:2",
+              "m57:4:0",
+              "m57:4:2",
+              "m57:5:0",
+              "m57:6:1"
+            ],
+            "cluster": [
+              "m57:2:0",
+              "m57:3:2",
+              "m57:4:0",
+              "m57:5:0",
+              "m57:6:1"
+            ],
+            "trigger": [
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          {
+            "tick": 98039.0,
+            "stage": "sibling",
+            "lupin_hit": true,
+            "nearest_mapped_delta": -69.832,
+            "final": [
+              "m57:1:0",
+              "m57:3:2:spatial:1",
+              "m57:4:0",
+              "m57:4:1"
+            ],
+            "seed": [
+              "m57:0:0",
+              "m57:1:0",
+              "m57:2:0",
+              "m57:3:0",
+              "m57:3:1",
+              "m57:3:2",
+              "m57:4:0",
+              "m57:4:1",
+              "m57:4:2",
+              "m57:5:0",
+              "m57:5:2",
+              "m57:6:1"
+            ],
+            "cluster": [
+              "m57:0:0",
+              "m57:1:0",
+              "m57:2:0",
+              "m57:3:2",
+              "m57:4:1",
+              "m57:5:0",
+              "m57:5:1",
+              "m57:6:1"
+            ],
+            "trigger": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          {
+            "tick": 120731.0,
+            "stage": "refinement",
+            "lupin_hit": true,
+            "nearest_mapped_delta": -66.895,
+            "final": [
+              "m57:2:0"
+            ],
+            "seed": [
+              "m57:0:0",
+              "m57:1:0",
+              "m57:2:0",
+              "m57:3:1",
+              "m57:3:2",
+              "m57:4:0",
+              "m57:5:0",
+              "m57:6:1"
+            ],
+            "cluster": [
+              "m57:2:0",
+              "m57:3:0",
+              "m57:3:2",
+              "m57:4:0",
+              "m57:5:0",
+              "m57:6:1"
+            ],
+            "trigger": [
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          {
+            "tick": 120799.00000000001,
+            "stage": "sibling",
+            "lupin_hit": true,
+            "nearest_mapped_delta": -134.895,
+            "final": [
+              "m57:2:0",
+              "m57:3:0",
+              "m57:3:2:spatial:1"
+            ],
+            "seed": [
+              "m57:0:0",
+              "m57:1:0",
+              "m57:2:0",
+              "m57:3:0",
+              "m57:3:1",
+              "m57:3:2",
+              "m57:4:0",
+              "m57:5:0",
+              "m57:5:1"
+            ],
+            "cluster": [
+              "m57:0:0",
+              "m57:1:0",
+              "m57:2:0",
+              "m57:3:2",
+              "m57:4:0",
+              "m57:5:0",
+              "m57:6:1"
+            ],
+            "trigger": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ]
+          },
+          {
+            "tick": 120904.5,
+            "stage": "no_trigger",
+            "lupin_hit": false,
+            "nearest_mapped_delta": -240.395,
+            "final": [],
+            "seed": [],
+            "cluster": [],
+            "trigger": []
+          },
+          {
+            "tick": 156150.0,
+            "stage": "no_seed",
+            "lupin_hit": false,
+            "nearest_mapped_delta": 16417.707,
+            "final": [],
+            "seed": [],
+            "cluster": [
+              "m57:0:0",
+              "m57:3:0",
+              "m57:4:0",
+              "m57:6:1",
+              "m57:7:0"
+            ],
+            "trigger": [
+              "0",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          {
+            "tick": 172826.5,
+            "stage": "refinement",
+            "lupin_hit": true,
+            "nearest_mapped_delta": -76.872,
+            "final": [
+              "m57:2:0"
+            ],
+            "seed": [
+              "m57:0:0",
+              "m57:1:0",
+              "m57:2:0",
+              "m57:3:1",
+              "m57:3:2",
+              "m57:4:0",
+              "m57:5:0",
+              "m57:6:1"
+            ],
+            "cluster": [
+              "m57:2:0",
+              "m57:3:2",
+              "m57:4:0",
+              "m57:5:0"
+            ],
+            "trigger": [
+              "2",
+              "3",
+              "4"
+            ]
+          },
+          {
+            "tick": 223284.0,
+            "stage": "refinement",
+            "lupin_hit": true,
+            "nearest_mapped_delta": -62.821,
+            "final": [
+              "m57:1:0",
+              "m57:2:0"
+            ],
+            "seed": [
+              "m57:0:0",
+              "m57:1:0",
+              "m57:2:0",
+              "m57:3:1",
+              "m57:3:2",
+              "m57:4:0",
+              "m57:5:0",
+              "m57:6:1"
+            ],
+            "cluster": [
+              "m57:2:0",
+              "m57:3:0",
+              "m57:3:2",
+              "m57:4:0",
+              "m57:5:0",
+              "m57:6:1"
+            ],
+            "trigger": [
+              "2",
+              "3",
+              "4",
+              "5",
+              "6"
+            ]
+          },
+          {
+            "tick": 229178.0,
+            "stage": "refinement",
+            "lupin_hit": true,
+            "nearest_mapped_delta": 64.86,
+            "final": [
+              "m57:2:0"
+            ],
+            "seed": [
+              "m57:0:0",
+              "m57:1:0",
+              "m57:2:0",
+              "m57:3:0",
+              "m57:3:1",
+              "m57:3:2",
+              "m57:4:0",
+              "m57:5:0",
+              "m57:5:2",
+              "m57:6:1"
+            ],
+            "cluster": [
+              "m57:2:0",
+              "m57:3:0",
+              "m57:3:2",
+              "m57:4:0",
+              "m57:5:0",
+              "m57:6:1"
+            ],
+            "trigger": [
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          {
+            "tick": 232219.0,
+            "stage": "refinement",
+            "lupin_hit": true,
+            "nearest_mapped_delta": 1689.308,
+            "final": [
+              "m57:1:0",
+              "m57:2:0"
+            ],
+            "seed": [
+              "m57:0:0",
+              "m57:1:0",
+              "m57:2:0",
+              "m57:3:1",
+              "m57:3:2",
+              "m57:4:0",
+              "m57:5:0",
+              "m57:6:0",
+              "m57:6:1"
+            ],
+            "cluster": [
+              "m57:2:0",
+              "m57:3:2",
+              "m57:4:0",
+              "m57:5:0",
+              "m57:6:0",
+              "m57:6:1"
+            ],
+            "trigger": [
+              "2",
+              "3",
+              "4",
+              "5",
+              "6"
+            ]
+          },
+          {
+            "tick": 232280.0,
+            "stage": "refinement",
+            "lupin_hit": true,
+            "nearest_mapped_delta": 1628.308,
+            "final": [
+              "m57:1:0",
+              "m57:2:0"
+            ],
+            "seed": [
+              "m57:0:0",
+              "m57:1:0",
+              "m57:2:0",
+              "m57:3:1",
+              "m57:3:2",
+              "m57:4:0",
+              "m57:5:0",
+              "m57:6:1"
+            ],
+            "cluster": [
+              "m57:2:0",
+              "m57:3:2",
+              "m57:4:0",
+              "m57:5:0",
+              "m57:6:1"
+            ],
+            "trigger": [
+              "2",
+              "3",
+              "4",
+              "5",
+              "6"
+            ]
+          },
+          {
+            "tick": 232356.5,
+            "stage": "refinement",
+            "lupin_hit": true,
+            "nearest_mapped_delta": 1551.808,
+            "final": [
+              "m57:2:0"
+            ],
+            "seed": [
+              "m57:0:0",
+              "m57:1:0",
+              "m57:2:0",
+              "m57:3:1",
+              "m57:3:2",
+              "m57:4:0",
+              "m57:5:0",
+              "m57:6:1"
+            ],
+            "cluster": [
+              "m57:2:0",
+              "m57:3:2",
+              "m57:4:0",
+              "m57:5:0",
+              "m57:6:1"
+            ],
+            "trigger": [
+              "2",
+              "3",
+              "4",
+              "5"
+            ]
+          },
+          {
+            "tick": 234117.5,
+            "stage": "refinement",
+            "lupin_hit": true,
+            "nearest_mapped_delta": 86.295,
+            "final": [
+              "m57:2:0"
+            ],
+            "seed": [
+              "m57:0:0",
+              "m57:1:0",
+              "m57:2:0",
+              "m57:3:1",
+              "m57:3:2",
+              "m57:4:0",
+              "m57:5:0",
+              "m57:6:1"
+            ],
+            "cluster": [
+              "m57:4:0",
+              "m57:5:0"
+            ],
+            "trigger": [
+              "3",
+              "4",
+              "5"
+            ]
+          },
+          {
+            "tick": 234265.5,
+            "stage": "no_trigger",
+            "lupin_hit": false,
+            "nearest_mapped_delta": -61.705,
+            "final": [],
+            "seed": [],
+            "cluster": [],
+            "trigger": []
+          },
+          {
+            "tick": 236081.5,
+            "stage": "sibling",
+            "lupin_hit": true,
+            "nearest_mapped_delta": -348.865,
+            "final": [
+              "m57:3:2:spatial:1",
+              "m57:4:0"
+            ],
+            "seed": [
+              "m57:0:0",
+              "m57:1:0",
+              "m57:2:0",
+              "m57:3:0",
+              "m57:3:1",
+              "m57:3:2",
+              "m57:4:0",
+              "m57:4:1",
+              "m57:5:0",
+              "m57:6:1"
+            ],
+            "cluster": [
+              "m57:2:0",
+              "m57:3:1",
+              "m57:3:2",
+              "m57:4:0",
+              "m57:5:0",
+              "m57:6:1"
+            ],
+            "trigger": [
+              "2",
+              "3",
+              "4",
+              "5",
+              "6"
+            ]
+          },
+          {
+            "tick": 248643.0,
+            "stage": "no_seed",
+            "lupin_hit": false,
+            "nearest_mapped_delta": 4930.725,
+            "final": [],
+            "seed": [],
+            "cluster": [
+              "m57:0:0",
+              "m57:3:0",
+              "m57:4:0",
+              "m57:5:0",
+              "m57:5:1",
+              "m57:6:1"
+            ],
+            "trigger": [
+              "0",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          {
+            "tick": 283669.5,
+            "stage": "refinement",
+            "lupin_hit": true,
+            "nearest_mapped_delta": 63.385,
+            "final": [
+              "m57:1:0"
+            ],
+            "seed": [
+              "m57:0:0",
+              "m57:1:0",
+              "m57:2:0",
+              "m57:3:1",
+              "m57:3:2",
+              "m57:4:0",
+              "m57:5:0",
+              "m57:6:1"
+            ],
+            "cluster": [
+              "m57:1:0",
+              "m57:3:2",
+              "m57:4:0",
+              "m57:5:0",
+              "m57:6:1"
+            ],
+            "trigger": [
+              "1",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          },
+          {
+            "tick": 306266.0,
+            "stage": "refinement",
+            "lupin_hit": true,
+            "nearest_mapped_delta": -64.766,
+            "final": [
+              "m57:1:0",
+              "m57:2:0"
+            ],
+            "seed": [
+              "m57:0:0",
+              "m57:1:0",
+              "m57:2:0",
+              "m57:3:1",
+              "m57:3:2",
+              "m57:4:0",
+              "m57:5:0",
+              "m57:6:1"
+            ],
+            "cluster": [
+              "m57:1:0",
+              "m57:2:0",
+              "m57:3:0",
+              "m57:3:2",
+              "m57:4:0",
+              "m57:5:0",
+              "m57:6:1"
+            ],
+            "trigger": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6"
+            ]
+          },
+          {
+            "tick": 341310.0,
+            "stage": "refinement",
+            "lupin_hit": true,
+            "nearest_mapped_delta": -81.649,
+            "final": [
+              "m57:1:0",
+              "m57:3:1"
+            ],
+            "seed": [
+              "m57:0:0",
+              "m57:1:0",
+              "m57:2:0",
+              "m57:3:1",
+              "m57:3:2",
+              "m57:4:0",
+              "m57:5:0",
+              "m57:5:2",
+              "m57:6:1"
+            ],
+            "cluster": [
+              "m57:2:0",
+              "m57:3:0",
+              "m57:3:2",
+              "m57:4:0",
+              "m57:5:0",
+              "m57:6:1"
+            ],
+            "trigger": [
+              "2",
+              "3",
+              "4",
+              "5",
+              "6"
+            ]
+          },
+          {
+            "tick": 389311.0,
+            "stage": "refinement",
+            "lupin_hit": true,
+            "nearest_mapped_delta": 3630.967,
+            "final": [
+              "m57:1:0",
+              "m57:2:0"
+            ],
+            "seed": [
+              "m57:0:0",
+              "m57:1:0",
+              "m57:2:0",
+              "m57:3:0",
+              "m57:3:1",
+              "m57:3:2",
+              "m57:4:0",
+              "m57:5:0",
+              "m57:5:1",
+              "m57:6:1"
+            ],
+            "cluster": [
+              "m57:2:0",
+              "m57:3:2",
+              "m57:4:0",
+              "m57:5:0",
+              "m57:6:1"
+            ],
+            "trigger": [
+              "2",
+              "3",
+              "4",
+              "5",
+              "6"
+            ]
+          },
+          {
+            "tick": 413859.0,
+            "stage": "no_trigger",
+            "lupin_hit": false,
+            "nearest_mapped_delta": -200.961,
+            "final": [],
+            "seed": [],
+            "cluster": [],
+            "trigger": []
+          },
+          {
+            "tick": 416755.0,
+            "stage": "refinement",
+            "lupin_hit": true,
+            "nearest_mapped_delta": -3096.961,
+            "final": [
+              "m57:1:0",
+              "m57:2:0"
+            ],
+            "seed": [
+              "m57:0:0",
+              "m57:1:0",
+              "m57:2:0",
+              "m57:3:1",
+              "m57:3:2",
+              "m57:4:0",
+              "m57:5:0",
+              "m57:6:1"
+            ],
+            "cluster": [
+              "m57:2:0",
+              "m57:3:2",
+              "m57:4:0",
+              "m57:5:0",
+              "m57:6:1"
+            ],
+            "trigger": [
+              "2",
+              "3",
+              "4",
+              "5",
+              "6"
+            ]
+          }
+        ]
+      }
+    },
+    "m14": {
+      "scores": {
+        "before": {
+          "mapping": {
+            "1": "m14:2:1:spatial:1"
+          },
+          "tp": 18,
+          "fn": 8,
+          "mapped_events": 119,
+          "mapped_precision": 0.15126050420168066,
+          "recall": 0.6923076923076923,
+          "mapped_f1": 0.2482758620689655,
+          "median_us": 42.65860039546775
+        },
+        "lupin": {
+          "mapping": {
+            "1": "46"
+          },
+          "tp": 11,
+          "fn": 15,
+          "mapped_events": 168,
+          "mapped_precision": 0.06547619047619048,
+          "recall": 0.4230769230769231,
+          "mapped_f1": 0.1134020618556701,
+          "median_us": 66.66666666666667
+        },
+        "mountainsort5": {
+          "mapping": {
+            "1": "8"
+          },
+          "tp": 6,
+          "fn": 20,
+          "mapped_events": 227,
+          "mapped_precision": 0.02643171806167401,
+          "recall": 0.23076923076923078,
+          "mapped_f1": 0.04743083003952569,
+          "median_us": 66.66666666666667
+        }
+      },
+      "paired_hits_in_common": 9,
+      "triggered": {
+        "peak_sd": 6.916324844814576,
+        "channel": 10,
+        "lag_ticks": 0,
+        "split_signed_sd": [
+          -9.452737562742247,
+          -4.37991212688691
+        ],
+        "shift_peak_p95_sd": 1.5227553672986587,
+        "shift_rank_p": 0.005,
+        "peak_channel_sta_sd": [
+          0.589,
+          -0.103,
+          -0.284,
+          -0.659,
+          -0.628,
+          -0.498,
+          -2.681,
+          -6.116,
+          -6.916,
+          -5.654,
+          -4.941,
+          -4.339,
+          -3.161,
+          -1.688,
+          -0.923,
+          -0.859,
+          -0.403
+        ]
+      },
+      "template_version": "cross-support-1",
+      "parent_sub_ms": 11,
+      "spatial_split": true,
+      "shift_p95": 4.942395972560891,
+      "lupin_cosine_median": 0.6483542998920657,
+      "lupin_near_mapped": 44,
+      "hit_quantiles": {
+        "peak": [
+          5.024,
+          7.229,
+          17.604
+        ],
+        "amplitude": [
+          0.64,
+          0.807,
+          1.719
+        ],
+        "rms": [
+          0.675,
+          2.18,
+          2.962
+        ],
+        "cosine": [
+          0.232,
+          0.485,
+          0.713
+        ]
+      },
+      "nonmatch_quantiles": {
+        "peak": [
+          5.101,
+          7.337,
+          15.13
+        ],
+        "amplitude": [
+          0.576,
+          0.901,
+          1.249
+        ],
+        "rms": [
+          0.811,
+          1.49,
+          3.415
+        ],
+        "cosine": [
+          -0.015,
+          0.41,
+          0.66
+        ]
+      },
+      "excluded_by_lupin": {
+        "n": 66,
+        "origin": {
+          "other_cluster": 44,
+          "parent": 21,
+          "trigger_only": 1
+        },
+        "rival": 43,
+        "low": 10,
+        "missing_bank": 2,
+        "events": [
+          {
+            "tick": 20310.1664,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 8.854,
+            "amplitude": 0.568,
+            "rms": 1.808,
+            "cosine": 0.4,
+            "unbanked": [],
+            "margin": 33.015
+          },
+          {
+            "tick": 57355.3318,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": false,
+            "peak": 6.258,
+            "amplitude": 1.058,
+            "rms": 0.816,
+            "cosine": 0.288,
+            "unbanked": [],
+            "margin": 175.088
+          },
+          {
+            "tick": 69098.533,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 5.915,
+            "amplitude": 0.924,
+            "rms": 1.591,
+            "cosine": 0.044,
+            "unbanked": [],
+            "margin": 289.992
+          },
+          {
+            "tick": 73975.8014,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": false,
+            "peak": 5.222,
+            "amplitude": 0.997,
+            "rms": 1.49,
+            "cosine": -0.059,
+            "unbanked": [],
+            "margin": 378.671
+          },
+          {
+            "tick": 87308.2061,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": false,
+            "peak": 6.228,
+            "amplitude": 0.855,
+            "rms": 1.827,
+            "cosine": 0.264,
+            "unbanked": [],
+            "margin": 62.24
+          },
+          {
+            "tick": 101662.3417,
+            "origin": "parent",
+            "rival": false,
+            "low": true,
+            "peak": 4.799,
+            "amplitude": 0.997,
+            "rms": 0.958,
+            "cosine": 0.536,
+            "unbanked": [],
+            "margin": 68.291
+          },
+          {
+            "tick": 106972.1025,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 5.441,
+            "amplitude": 0.606,
+            "rms": 0.616,
+            "cosine": 0.388,
+            "unbanked": [],
+            "margin": 14.963
+          },
+          {
+            "tick": 114539.3229,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": false,
+            "peak": 5.461,
+            "amplitude": 0.979,
+            "rms": 2.58,
+            "cosine": 0.226,
+            "unbanked": [],
+            "margin": 65.91
+          },
+          {
+            "tick": 122590.8713,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 11.112,
+            "amplitude": 0.405,
+            "rms": 1.145,
+            "cosine": 0.375,
+            "unbanked": [],
+            "margin": 2.669
+          },
+          {
+            "tick": 135222.7084,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 11.276,
+            "amplitude": 0.442,
+            "rms": 1.19,
+            "cosine": 0.41,
+            "unbanked": [],
+            "margin": 719.412
+          },
+          {
+            "tick": 171406.6108,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": false,
+            "peak": 5.452,
+            "amplitude": 0.823,
+            "rms": 1.423,
+            "cosine": 0.681,
+            "unbanked": [],
+            "margin": 1213.411
+          },
+          {
+            "tick": 171473.4386,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 5.101,
+            "amplitude": 0.654,
+            "rms": 0.65,
+            "cosine": 0.449,
+            "unbanked": [],
+            "margin": 841.294
+          },
+          {
+            "tick": 172047.521,
+            "origin": "parent",
+            "rival": true,
+            "low": false,
+            "peak": 15.13,
+            "amplitude": 0.378,
+            "rms": 2.931,
+            "cosine": 0.446,
+            "unbanked": [],
+            "margin": 268.116
+          },
+          {
+            "tick": 172117.2897,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": true,
+            "peak": 3.765,
+            "amplitude": 0.692,
+            "rms": 1.009,
+            "cosine": 0.129,
+            "unbanked": [],
+            "margin": 145.191
+          },
+          {
+            "tick": 174941.7449,
+            "origin": "parent",
+            "rival": false,
+            "low": true,
+            "peak": 4.425,
+            "amplitude": 0.8,
+            "rms": 0.609,
+            "cosine": 0.538,
+            "unbanked": [],
+            "margin": 40.894
+          },
+          {
+            "tick": 177163.6201,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 7.45,
+            "amplitude": 0.726,
+            "rms": 0.871,
+            "cosine": 0.503,
+            "unbanked": [],
+            "margin": 331.724
+          },
+          {
+            "tick": 182010.6322,
+            "origin": "parent",
+            "rival": true,
+            "low": false,
+            "peak": 5.712,
+            "amplitude": 0.739,
+            "rms": 1.142,
+            "cosine": 0.548,
+            "unbanked": [],
+            "margin": 219.237
+          },
+          {
+            "tick": 182156.1114,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 7.268,
+            "amplitude": 0.603,
+            "rms": 0.803,
+            "cosine": 0.493,
+            "unbanked": [],
+            "margin": 19.74
+          },
+          {
+            "tick": 184382.6473,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 6.802,
+            "amplitude": 0.692,
+            "rms": 0.748,
+            "cosine": 0.491,
+            "unbanked": [],
+            "margin": 24.44
+          },
+          {
+            "tick": 186373.2445,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 6.023,
+            "amplitude": 0.487,
+            "rms": 0.811,
+            "cosine": 0.512,
+            "unbanked": [],
+            "margin": 7.019
+          },
+          {
+            "tick": 188840.0147,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 12.218,
+            "amplitude": 0.49,
+            "rms": 2.459,
+            "cosine": -0.041,
+            "unbanked": [],
+            "margin": 201.695
+          },
+          {
+            "tick": 191660.7302,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 6.796,
+            "amplitude": 0.598,
+            "rms": 0.912,
+            "cosine": 0.444,
+            "unbanked": [],
+            "margin": 15.34
+          },
+          {
+            "tick": 201770.6751,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 5.318,
+            "amplitude": 0.951,
+            "rms": 1.642,
+            "cosine": -0.001,
+            "unbanked": [],
+            "margin": 61.334
+          },
+          {
+            "tick": 213542.1453,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 15.34,
+            "amplitude": 0.824,
+            "rms": 4.356,
+            "cosine": 0.046,
+            "unbanked": [],
+            "margin": 31933.282
+          },
+          {
+            "tick": 213548.6983,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 19.85,
+            "amplitude": 1.354,
+            "rms": 5.132,
+            "cosine": -0.195,
+            "unbanked": [],
+            "margin": 31933.282
+          },
+          {
+            "tick": 213721.4525,
+            "origin": "parent",
+            "rival": true,
+            "low": false,
+            "peak": 9.884,
+            "amplitude": 0.687,
+            "rms": 2.473,
+            "cosine": 0.143,
+            "unbanked": [],
+            "margin": 31933.282
+          },
+          {
+            "tick": 213884.8104,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 7.614,
+            "amplitude": 1.222,
+            "rms": 2.629,
+            "cosine": 0.33,
+            "unbanked": [],
+            "margin": 31933.282
+          },
+          {
+            "tick": 213945.687,
+            "origin": "parent",
+            "rival": true,
+            "low": false,
+            "peak": 5.852,
+            "amplitude": 0.901,
+            "rms": 2.009,
+            "cosine": 0.144,
+            "unbanked": [],
+            "margin": 31933.282
+          },
+          {
+            "tick": 213983.3847,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 14.302,
+            "amplitude": 0.956,
+            "rms": 4.218,
+            "cosine": -0.037,
+            "unbanked": [],
+            "margin": 31933.282
+          },
+          {
+            "tick": 214108.5647,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 8.464,
+            "amplitude": 0.7,
+            "rms": 2.916,
+            "cosine": -0.015,
+            "unbanked": [],
+            "margin": 31933.282
+          },
+          {
+            "tick": 214245.5544,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 16.192,
+            "amplitude": 1.371,
+            "rms": 3.003,
+            "cosine": 0.261,
+            "unbanked": [],
+            "margin": 31933.282
+          },
+          {
+            "tick": 214316.1665,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": true,
+            "peak": 4.052,
+            "amplitude": 0.671,
+            "rms": 1.327,
+            "cosine": 0.488,
+            "unbanked": [],
+            "margin": 31933.282
+          },
+          {
+            "tick": 214377.5153,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 10.709,
+            "amplitude": 1.217,
+            "rms": 3.127,
+            "cosine": -0.013,
+            "unbanked": [],
+            "margin": 31933.282
+          },
+          {
+            "tick": 214832.7138,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 7.263,
+            "amplitude": 1.026,
+            "rms": 2.671,
+            "cosine": -0.063,
+            "unbanked": [],
+            "margin": 9853.379
+          },
+          {
+            "tick": 214978.8214,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 31.779,
+            "amplitude": 0.816,
+            "rms": 5.19,
+            "cosine": 0.564,
+            "unbanked": [
+              "m14:0:3",
+              "m14:2:2"
+            ],
+            "margin": 2443.245
+          },
+          {
+            "tick": 228688.7863,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 9.231,
+            "amplitude": 0.454,
+            "rms": 2.728,
+            "cosine": 0.54,
+            "unbanked": [],
+            "margin": 22859.669
+          },
+          {
+            "tick": 228760.7993,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 15.564,
+            "amplitude": 0.751,
+            "rms": 2.659,
+            "cosine": 0.06,
+            "unbanked": [],
+            "margin": 22859.669
+          },
+          {
+            "tick": 228921.4435,
+            "origin": "parent",
+            "rival": true,
+            "low": false,
+            "peak": 11.329,
+            "amplitude": 0.885,
+            "rms": 3.083,
+            "cosine": 0.562,
+            "unbanked": [],
+            "margin": 22859.669
+          },
+          {
+            "tick": 229074.4921,
+            "origin": "parent",
+            "rival": true,
+            "low": false,
+            "peak": 9.495,
+            "amplitude": 1.166,
+            "rms": 2.334,
+            "cosine": 0.71,
+            "unbanked": [],
+            "margin": 22859.669
+          },
+          {
+            "tick": 229604.4597,
+            "origin": "parent",
+            "rival": true,
+            "low": false,
+            "peak": 15.931,
+            "amplitude": 0.746,
+            "rms": 3.415,
+            "cosine": 0.227,
+            "unbanked": [],
+            "margin": 11723.363
+          },
+          {
+            "tick": 229977.448,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 7.065,
+            "amplitude": 0.652,
+            "rms": 1.537,
+            "cosine": 0.564,
+            "unbanked": [],
+            "margin": 11723.363
+          },
+          {
+            "tick": 249471.2083,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 7.429,
+            "amplitude": 0.636,
+            "rms": 1.278,
+            "cosine": 0.696,
+            "unbanked": [],
+            "margin": 350.5
+          },
+          {
+            "tick": 259259.4613,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 6.392,
+            "amplitude": 0.682,
+            "rms": 1.025,
+            "cosine": 0.26,
+            "unbanked": [],
+            "margin": 176.281
+          },
+          {
+            "tick": 286424.9298,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 7.42,
+            "amplitude": 0.476,
+            "rms": 0.934,
+            "cosine": 0.479,
+            "unbanked": [],
+            "margin": 8.748
+          },
+          {
+            "tick": 291469.4322,
+            "origin": "parent",
+            "rival": true,
+            "low": false,
+            "peak": 5.87,
+            "amplitude": 0.966,
+            "rms": 0.825,
+            "cosine": 0.364,
+            "unbanked": [],
+            "margin": 62.231
+          },
+          {
+            "tick": 295619.4858,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": true,
+            "peak": 3.69,
+            "amplitude": 0.714,
+            "rms": 0.993,
+            "cosine": 0.537,
+            "unbanked": [],
+            "margin": 436.71
+          },
+          {
+            "tick": 301569.6464,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 7.608,
+            "amplitude": 0.949,
+            "rms": 1.266,
+            "cosine": 0.562,
+            "unbanked": [],
+            "margin": 116.832
+          },
+          {
+            "tick": 302489.4388,
+            "origin": "trigger_only",
+            "rival": true,
+            "low": true,
+            "peak": 4.288,
+            "amplitude": 0.717,
+            "rms": 1.243,
+            "cosine": 0.135,
+            "unbanked": [],
+            "margin": 66.365
+          },
+          {
+            "tick": 309237.4168,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 6.923,
+            "amplitude": 0.87,
+            "rms": 1.324,
+            "cosine": 0.194,
+            "unbanked": [],
+            "margin": 365.008
+          },
+          {
+            "tick": 312691.594,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 7.049,
+            "amplitude": 0.641,
+            "rms": 0.897,
+            "cosine": 0.503,
+            "unbanked": [],
+            "margin": 18.432
+          },
+          {
+            "tick": 314042.0238,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 7.016,
+            "amplitude": 0.775,
+            "rms": 1.024,
+            "cosine": 0.455,
+            "unbanked": [],
+            "margin": 36.828
+          },
+          {
+            "tick": 315067.6851,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 7.18,
+            "amplitude": 0.657,
+            "rms": 0.884,
+            "cosine": 0.408,
+            "unbanked": [],
+            "margin": 47.201
+          },
+          {
+            "tick": 316581.479,
+            "origin": "parent",
+            "rival": false,
+            "low": true,
+            "peak": 4.587,
+            "amplitude": 0.735,
+            "rms": 0.869,
+            "cosine": 0.283,
+            "unbanked": [],
+            "margin": 30.96
+          },
+          {
+            "tick": 322277.6693,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 7.38,
+            "amplitude": 0.553,
+            "rms": 0.939,
+            "cosine": 0.5,
+            "unbanked": [],
+            "margin": 21.15
+          },
+          {
+            "tick": 323099.543,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 5.329,
+            "amplitude": 0.576,
+            "rms": 1.362,
+            "cosine": -0.016,
+            "unbanked": [],
+            "margin": 101.22
+          },
+          {
+            "tick": 338750.2296,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 27.762,
+            "amplitude": 1.018,
+            "rms": 4.89,
+            "cosine": 0.557,
+            "unbanked": [
+              "m14:0:3",
+              "m14:2:2"
+            ],
+            "margin": 604.459
+          },
+          {
+            "tick": 341495.6385,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": true,
+            "peak": 3.478,
+            "amplitude": 0.755,
+            "rms": 0.928,
+            "cosine": 0.505,
+            "unbanked": [],
+            "margin": 33.983
+          },
+          {
+            "tick": 345541.6291,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 5.544,
+            "amplitude": 0.949,
+            "rms": 1.468,
+            "cosine": 0.077,
+            "unbanked": [],
+            "margin": 229.811
+          },
+          {
+            "tick": 347507.3023,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": false,
+            "peak": 5.368,
+            "amplitude": 0.862,
+            "rms": 2.198,
+            "cosine": -0.067,
+            "unbanked": [],
+            "margin": 105.608
+          },
+          {
+            "tick": 377231.5047,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": false,
+            "peak": 6.797,
+            "amplitude": 0.894,
+            "rms": 2.765,
+            "cosine": -0.083,
+            "unbanked": [],
+            "margin": 131.827
+          },
+          {
+            "tick": 378638.7505,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": false,
+            "peak": 9.726,
+            "amplitude": 0.564,
+            "rms": 1.294,
+            "cosine": 0.442,
+            "unbanked": [],
+            "margin": 167.268
+          },
+          {
+            "tick": 380477.3277,
+            "origin": "parent",
+            "rival": true,
+            "low": false,
+            "peak": 9.629,
+            "amplitude": 1.089,
+            "rms": 1.035,
+            "cosine": 0.66,
+            "unbanked": [],
+            "margin": 114.995
+          },
+          {
+            "tick": 394270.8567,
+            "origin": "other_cluster",
+            "rival": true,
+            "low": true,
+            "peak": 4.798,
+            "amplitude": 0.789,
+            "rms": 0.652,
+            "cosine": 0.353,
+            "unbanked": [],
+            "margin": 47.889
+          },
+          {
+            "tick": 430154.2347,
+            "origin": "other_cluster",
+            "rival": false,
+            "low": true,
+            "peak": 4.766,
+            "amplitude": 0.955,
+            "rms": 1.503,
+            "cosine": -0.14,
+            "unbanked": [],
+            "margin": 506.118
+          },
+          {
+            "tick": 438430.7504,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 6.289,
+            "amplitude": 1.101,
+            "rms": 2.102,
+            "cosine": 0.3,
+            "unbanked": [],
+            "margin": 88.175
+          },
+          {
+            "tick": 441616.6334,
+            "origin": "parent",
+            "rival": false,
+            "low": false,
+            "peak": 5.794,
+            "amplitude": 0.799,
+            "rms": 0.971,
+            "cosine": 0.356,
+            "unbanked": [],
+            "margin": 35.476
+          }
+        ]
+      },
+      "misses": {
+        "counts": {
+          "sibling": 1,
+          "other_seed_rejected": 1,
+          "other_train": 3,
+          "refinement": 1,
+          "timing": 2
+        },
+        "lupin_hits": 2,
+        "events": null
+      }
+    },
+    "m113": {
+      "scores": {
+        "before": {
+          "mapping": {
+            "1": "m113:1:1:spatial:0"
+          },
+          "tp": 76,
+          "fn": 24,
+          "mapped_events": 163,
+          "mapped_precision": 0.4662576687116564,
+          "recall": 0.76,
+          "mapped_f1": 0.5779467680608364,
+          "median_us": 88.85968145720351
+        },
+        "lupin": {
+          "mapping": {
+            "1": "37"
+          },
+          "tp": 83,
+          "fn": 17,
+          "mapped_events": 195,
+          "mapped_precision": 0.4256410256410256,
+          "recall": 0.83,
+          "mapped_f1": 0.5627118644067797,
+          "median_us": 133.33333333333334
+        },
+        "mountainsort5": {
+          "mapping": {
+            "1": "1"
+          },
+          "tp": 45,
+          "fn": 55,
+          "mapped_events": 113,
+          "mapped_precision": 0.39823008849557523,
+          "recall": 0.45,
+          "mapped_f1": 0.4225352112676056,
+          "median_us": 66.66666666666667
+        }
+      },
+      "paired_hits_in_common": 69,
+      "triggered": {
+        "peak_sd": 4.3406003622234115,
+        "channel": 6,
+        "lag_ticks": 1,
+        "split_signed_sd": [
+          -4.653198156269313,
+          -4.028002568177508
+        ],
+        "shift_peak_p95_sd": 0.48447520404439615,
+        "shift_rank_p": 0.005,
+        "peak_channel_sta_sd": [
+          0.969,
+          1.14,
+          1.217,
+          1.234,
+          1.265,
+          1.345,
+          1.806,
+          0.912,
+          -2.415,
+          -4.341,
+          -4.002,
+          -3.314,
+          -2.599,
+          -2.003,
+          -1.433,
+          -0.775,
+          -0.036
+        ]
+      },
+      "template_version": "cross-support-1",
+      "parent_sub_ms": 2,
+      "spatial_split": true,
+      "shift_p95": 3.5126716396853968,
+      "lupin_cosine_median": 0.31176875013994504,
+      "lupin_near_mapped": 136,
+      "hit_quantiles": {
+        "peak": [
+          3.076,
+          3.758,
+          5.0
+        ],
+        "amplitude": [
+          0.832,
+          1.178,
+          1.5
+        ],
+        "rms": [
+          0.571,
+          0.647,
+          0.829
+        ],
+        "cosine": [
+          0.511,
+          0.605,
+          0.683
+        ]
+      },
+      "nonmatch_quantiles": {
+        "peak": [
+          2.879,
+          3.558,
+          5.671
+        ],
+        "amplitude": [
+          0.712,
+          0.973,
+          1.37
+        ],
+        "rms": [
+          0.551,
+          0.656,
+          1.011
+        ],
+        "cosine": [
+          0.403,
+          0.55,
+          0.664
+        ]
+      },
+      "excluded_by_lupin": {
+        "n": 21,
+        "origin": {
+          "parent": 8,
+          "other_cluster": 13
+        },
+        "rival": 13,
+        "low": 6,
+        "missing_bank": 0,
+        "events": null
+      },
+      "misses": {
+        "counts": {
+          "other_train": 1,
+          "no_seed": 4,
+          "refinement": 4,
+          "sibling": 2,
+          "no_trigger": 13
+        },
+        "lupin_hits": 14,
+        "events": null
+      }
+    },
+    "m139": {
+      "scores": {
+        "before": {
+          "mapping": {
+            "1": "m139:2:0:spatial:1"
+          },
+          "tp": 13,
+          "fn": 126,
+          "mapped_events": 320,
+          "mapped_precision": 0.040625,
+          "recall": 0.09352517985611511,
+          "mapped_f1": 0.05664488017429194,
+          "median_us": 18.26180568120132
+        },
+        "lupin": {
+          "mapping": {
+            "1": "52"
+          },
+          "tp": 7,
+          "fn": 132,
+          "mapped_events": 484,
+          "mapped_precision": 0.014462809917355372,
+          "recall": 0.050359712230215826,
+          "mapped_f1": 0.02247191011235955,
+          "median_us": 66.66666666666667
+        },
+        "mountainsort5": {
+          "mapping": {
+            "1": "12"
+          },
+          "tp": 4,
+          "fn": 135,
+          "mapped_events": 246,
+          "mapped_precision": 0.016260162601626018,
+          "recall": 0.02877697841726619,
+          "mapped_f1": 0.02077922077922078,
+          "median_us": 83.33333333333333
+        }
+      },
+      "paired_hits_in_common": 2,
+      "triggered": {
+        "peak_sd": 3.6647676849253057,
+        "channel": 8,
+        "lag_ticks": 0,
+        "split_signed_sd": [
+          -3.603862779090636,
+          -3.726555270554678
+        ],
+        "shift_peak_p95_sd": 0.41273365119730976,
+        "shift_rank_p": 0.005,
+        "peak_channel_sta_sd": [
+          0.636,
+          0.785,
+          0.673,
+          0.96,
+          1.597,
+          1.639,
+          0.085,
+          -2.662,
+          -3.665,
+          -2.986,
+          -2.336,
+          -1.715,
+          -1.189,
+          -0.792,
+          -0.481,
+          -0.249,
+          -0.038
+        ]
+      },
+      "template_version": "cross-support-1",
+      "parent_sub_ms": 34,
+      "spatial_split": true,
+      "shift_p95": 6.2417737454339655,
+      "lupin_cosine_median": 0.4237676337108202,
+      "lupin_near_mapped": 7,
+      "hit_quantiles": {
+        "peak": [
+          4.263,
+          6.994,
+          10.203
+        ],
+        "amplitude": [
+          0.716,
+          0.863,
+          1.279
+        ],
+        "rms": [
+          0.732,
+          1.17,
+          1.922
+        ],
+        "cosine": [
+          0.481,
+          0.658,
+          0.788
+        ]
+      },
+      "nonmatch_quantiles": {
+        "peak": [
+          5.405,
+          7.941,
+          11.875
+        ],
+        "amplitude": [
+          0.716,
+          1.256,
+          1.823
+        ],
+        "rms": [
+          0.788,
+          1.116,
+          1.927
+        ],
+        "cosine": [
+          0.344,
+          0.602,
+          0.755
+        ]
+      },
+      "excluded_by_lupin": {
+        "n": 302,
+        "origin": {
+          "parent": 217,
+          "other_cluster": 81,
+          "trigger_only": 4
+        },
+        "rival": 285,
+        "low": 63,
+        "missing_bank": 23,
+        "events": null
+      },
+      "misses": {
+        "counts": {
+          "no_trigger": 49,
+          "no_seed": 46,
+          "sibling": 6,
+          "other_train": 11,
+          "refinement": 7,
+          "timing": 3,
+          "other_seed_rejected": 4
+        },
+        "lupin_hits": 5,
+        "events": null
+      }
+    }
+  }
+}
