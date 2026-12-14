@@ -1,0 +1,986 @@
+{
+  "solver_commit": "4af0fcb0efdeed07cf46f78c43d858a9c4c54bdeffa20479915abe2e5e473c76",
+  "previous": "8fdcc36b6ab859a806d8102cd1da9a3cda66c26b3788b2d08d37e24eb5fbec00",
+  "scope": "Development only. No new seals, no access to m108 or m139 for fitting or scoring, no P6. The pair intervention and faster evaluation are distinct comparisons.",
+  "gates": {
+    "plan_sha256": "7b55988dcadcfdd5ab0acfb323f0e4f1c886b94dc9ebf5a7ef0437fa40c94813",
+    "production": "Increase collision hits and mapped F1 from 97/498 and 0.871309 without losing burst recall on 730217. Require the same direction of collision and F1 gains over the partitioned baseline on 730219. No F1 loss on opened cells, synthetic controls or eight hybrids. No calls on nulls.",
+    "numerics": "Direct-render loss and gradient parity, stable selected sets in controlled long chains and reduced time on components over eight seeds. Retain bounded fallback.",
+    "development": "PASS",
+    "release": "NO-GO"
+  },
+  "hardware": "AMD Ryzen 9 9950X3D, Linux x86_64; one CPU thread, float64, CPython 3.12.13, Torch 2.15.0+cpu",
+  "environment": "Single CPU thread OMP, MKL, OPENBLAS and NUMBA; PYTHONHASHSEED=0. CPython 3.12.13 .venv, PYTHONPATH=src:scripts:runs/ms5-stack:<isolated numba+llvmlite target>:runs/sorrel-051. systemd-run --user --pipe --wait --same-dir MemoryMax=5G MemorySwapMax=0.",
+  "versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "isosplit5": "0.2.3",
+    "mountainsort5": "0.5.10",
+    "spikeinterface": "0.106.0"
+  },
+  "commands": [
+    "PYTHONPATH=runs/sorrel-051 python3 scripts/task.py test",
+    "python3 scripts/task.py check",
+    ".venv/bin/python scripts/identity_audit.py",
+    ".venv/bin/python scripts/refinement_parity.py",
+    "for seed in 730217 730219; do .venv/bin/python scripts/benchmark_ring.py pairs \"$seed\"; done",
+    "for input in gin dandi dense; do .venv/bin/python scripts/profile_solver.py \"$input\"; done"
+  ],
+  "source_sha256": {
+    "scripts/benchmark_cpu.py": "4336cce1d152a70bf93658c349928a57294d3c192252a7246071799d81ed40fe",
+    "scripts/benchmark_ring.py": "2154682ff5eb89acbccb32c2b091cfd4fa38b8ba42d4da62b0dd7f8438e22d2e",
+    "scripts/profile_solver.py": "a6c167cf1b5114c3aa48c942f2b3dcadba8384ed4bda2ed99445a6b264741fbc",
+    "src/gensort/inference/proposal_bank.py": "7a9f91e8aa5d93b79fca50a0fd52e084e2176088317ab41e14a0859f0849a273",
+    "src/gensort/inference/quadratic.py": "d8fb99b77c36992413a945d924c94c228e5d9855d0d70bd240b33961c1fb7307",
+    "src/gensort/inference/refine.py": "6d973342b26c79c57d312ec992d17bf9ef96ccf5ddc4ab7eb777494d10774049",
+    "src/gensort/inference/wideband.py": "e7cedb11559111ae6296be7d686fa826b9d06a1612e13ac5709f49e062c1f8c5",
+    "tests/test_quadratic.py": "60e92918dd9a18f926d799f22feb073b53bdcf733f11f2b367e1e2cdd949517b",
+    "tests/test_refine.py": "02a53f73bee5935b1845dcd0bc25d762286de17395dce136c31b1d7a797a7c3e"
+  },
+  "baselines": {
+    "production_precision_v2.json": "bbc5407c1c4d3bc60096a50f29551db97a62352f03b8fef7f6cf7c4ba74f0834",
+    "sealed_paired_v2.json": "646ef76f2e6c5c58e68d3f1e055fd4735e1b0df88d01e28733b016d9d7c31506",
+    "ring_benchmark_v2.json": "eccd4d046ad69be7e4f3713b9871a246da6534b72b27f40d7e3044d06f84e875",
+    "solver_profile_v2.json": "a81f8e18a20d3b8f5065956b0ef78923379adeaacd1607e1e73692a53d2c261c"
+  },
+  "competition": {
+    "source": "DANDI 000115, Montague 60 s acquisition, two synchronous quartets. real_qualification.dandi checks both ADC and timestamps; nominal 30 kHz. Analysis 300\u20136000 Hz, polyphase /2, trim 10 ms at both edges. Common filtered input for all arms.",
+    "background_sha256": "c9f14d4581402c6da8ea7679624656774d2e0c75b387170b8ce7ffe5096e1493",
+    "design": "Two refractory trains, both on both tetrodes, 240 uV scale, cross-loading 0.25 to 0.80 and back. Independent sub-sample jitter. 500 isolated, 996 burst (including second pulse at 3 ms and 55% gain), 498 collision events (pair centers 130 us apart before jitter). Injected before filtering. Both runs use the same background and schedule; only sub-sample jitter varies. Not independent biological replicates.",
+    "metric": "One-to-one mapping by matched count within 0.2 ms, then score only mapped trains. Other trains can contain biological spikes, fragments or duplicates. Other-train coincidences include true collisions and are not false-positive counts. median_us is median absolute matched time error.",
+    "pilot": "Exploratory 101-sample fits on 730217 at 2\u20134 and 27\u201329 s, comparing compound 0:0:5 against 0:0:3 and 0:1:2. Of 8 collision pairs per window, 7 and 4 had all three seeds nearby. Zeroing remote coefficients beat the single atom in 5/7 and 0/4; keeping remote coefficients won 1/7 and 2/4. Both used the same full innovation cost, +/-1 sample and penalty 12. Do not select support from the injected labels.",
+    "method": "Fit one cross-group sum to a delayed extended atom. Require centered local origins, cosine >0.95, gains in [0.25,4] and at least eight independent observations per origin per half. If pursuit picks the compound, allow one extra subset using existing seeds within one sample of the two lobes. Retain outside picks and all earlier alternatives. Same full channel supports, AR covariance and event cost throughout.",
+    "arms": {
+      "overlap": "Overlap without provisional spatial strata or pair competition.",
+      "partitioned": "Previous production method, including provisional strata. Same new numerical backend and identical seed list as ring.",
+      "ring": "Production with pair competition before assigning provisional strata. Pair wins count components, not ground-truth events."
+    },
+    "runs": {
+      "730217": {
+        "voltage_sha256": "8a2442f9e1b675583aa913d07a7c077ac1e785d0a08763601d220ca10372a66e",
+        "pairs": [
+          {
+            "cosine": 0.9892439296573659,
+            "independent": [
+              [
+                238,
+                238
+              ],
+              [
+                383,
+                389
+              ]
+            ],
+            "kind": "collision_pair",
+            "offsets": [
+              -2,
+              0
+            ],
+            "parent": "0:0:5",
+            "primitives": [
+              "0:0:3",
+              "0:1:2"
+            ]
+          }
+        ],
+        "pair_trials": 147,
+        "pair_wins": 46,
+        "results": {
+          "overlap": {
+            "by_type_recall": {
+              "burst": 0.9759036144578314,
+              "collision": 0.19678714859437751,
+              "isolated": 0.994
+            },
+            "events": 7269,
+            "fn": 427,
+            "mapped_events": 2101,
+            "mapped_f1": 0.7653235653235653,
+            "mapped_precision": 0.7458353165159448,
+            "mapping": {
+              "a": "0:0:3",
+              "b": "0:1:2"
+            },
+            "median_us": 5.501450893158714,
+            "other_train_coincidences": {
+              "a": 368,
+              "b": 442
+            },
+            "recall": 0.7858575727181545,
+            "sha256": "21bd5ac8f82e91f71cbacf7f3be5ca3a361cc64929a1fec2870c545a9a18eaee",
+            "tp": 1567,
+            "trains": 9
+          },
+          "partitioned": {
+            "by_type_recall": {
+              "burst": 0.9738955823293173,
+              "collision": 0.19477911646586346,
+              "isolated": 0.994
+            },
+            "events": 7269,
+            "fn": 430,
+            "mapped_events": 1596,
+            "mapped_f1": 0.8713091922005571,
+            "mapped_precision": 0.9799498746867168,
+            "mapping": {
+              "a": "0:0:3",
+              "b": "0:1:2:spatial:1"
+            },
+            "median_us": 5.491156580198246,
+            "other_train_coincidences": {
+              "a": 368,
+              "b": 445
+            },
+            "recall": 0.7843530591775326,
+            "sha256": "54e8a71652fee49649a8f221f9d41576cdf30cc57572a3e77a933eb341af50a4",
+            "tp": 1564,
+            "trains": 13,
+            "collision_hits": 97
+          },
+          "ring": {
+            "by_type_recall": {
+              "burst": 0.9738955823293173,
+              "collision": 0.30522088353413657,
+              "isolated": 0.994
+            },
+            "events": 7271,
+            "fn": 375,
+            "mapped_events": 1651,
+            "mapped_f1": 0.8883401920438957,
+            "mapped_precision": 0.9806178073894609,
+            "mapping": {
+              "a": "0:0:3",
+              "b": "0:1:2:spatial:1"
+            },
+            "median_us": 5.5233217077329755,
+            "other_train_coincidences": {
+              "a": 345,
+              "b": 421
+            },
+            "recall": 0.8119358074222668,
+            "sha256": "ab26ce15b16ff671148e98158e4931b181d6aa90759b85aa078af2a562151f71",
+            "tp": 1619,
+            "trains": 13,
+            "collision_hits": 152
+          }
+        },
+        "seeds": 14141,
+        "report_sha256": "1b749fd8c7ecdea6194c6943acba2baf47e3ba8bc9fa7588897491b9925ce1c5"
+      },
+      "730219": {
+        "voltage_sha256": "253f5cb6d7f35554c6aafdf48505069c3585eff69aa7f89602be1ebaa5b1bdae",
+        "pairs": [
+          {
+            "cosine": 0.9749602332499137,
+            "independent": [
+              [
+                245,
+                238
+              ],
+              [
+                356,
+                348
+              ]
+            ],
+            "kind": "collision_pair",
+            "offsets": [
+              -1,
+              0
+            ],
+            "parent": "0:0:5",
+            "primitives": [
+              "0:0:3",
+              "0:1:2"
+            ]
+          }
+        ],
+        "pair_trials": 58,
+        "pair_wins": 36,
+        "results": {
+          "overlap": {
+            "by_type_recall": {
+              "burst": 0.9869477911646586,
+              "collision": 0.1927710843373494,
+              "isolated": 0.996
+            },
+            "events": 7506,
+            "fn": 417,
+            "mapped_events": 2143,
+            "mapped_f1": 0.7623882040125695,
+            "mapped_precision": 0.7358842743817079,
+            "mapping": {
+              "a": "0:0:3",
+              "b": "0:1:2"
+            },
+            "median_us": 5.273285694420338,
+            "other_train_coincidences": {
+              "a": 410,
+              "b": 521
+            },
+            "recall": 0.7908726178535607,
+            "sha256": "0437f5806b0d9104d5d6800b16a52086142f438596276057847445e7eefdba3d",
+            "tp": 1577,
+            "trains": 10
+          },
+          "partitioned": {
+            "by_type_recall": {
+              "burst": 0.9839357429718876,
+              "collision": 0.18875502008032127,
+              "isolated": 0.996
+            },
+            "events": 7506,
+            "fn": 422,
+            "mapped_events": 1630,
+            "mapped_f1": 0.8675496688741722,
+            "mapped_precision": 0.9644171779141104,
+            "mapping": {
+              "a": "0:0:3",
+              "b": "0:1:2:spatial:1"
+            },
+            "median_us": 5.268042683989431,
+            "other_train_coincidences": {
+              "a": 410,
+              "b": 526
+            },
+            "recall": 0.7883650952858575,
+            "sha256": "9ce6962db21918972e4e95956ea7b0080b41c76a589e2b78af5d14d7cc267371",
+            "tp": 1572,
+            "trains": 15,
+            "collision_hits": 94
+          },
+          "ring": {
+            "by_type_recall": {
+              "burst": 0.9839357429718876,
+              "collision": 0.25301204819277107,
+              "isolated": 0.996
+            },
+            "events": 7497,
+            "fn": 390,
+            "mapped_events": 1664,
+            "mapped_f1": 0.8769819573537452,
+            "mapped_precision": 0.9639423076923077,
+            "mapping": {
+              "a": "0:0:3",
+              "b": "0:1:2:spatial:1"
+            },
+            "median_us": 5.260063292613874,
+            "other_train_coincidences": {
+              "a": 380,
+              "b": 507
+            },
+            "recall": 0.8044132397191575,
+            "sha256": "76d35f7e2cc01c6ed1161b50274be2720423d3ab9ea883a85a15c36039694d3e",
+            "tp": 1604,
+            "trains": 15,
+            "collision_hits": 126
+          }
+        },
+        "seeds": 13783,
+        "report_sha256": "e3c9a7cadccc16e06157a50a6ab856acb1a2853563f94382992ae4f42b1ac5f0"
+      }
+    },
+    "comparison": "All scored partitioned fields on 730217 match the archived production arm despite a different train digest. Burst recall is unchanged on both runs. Precision on 730219 fell from 0.96442 to 0.96394. The historical joint_local arm got 498/498 collision hits on 730217 but only 0.74447 mapped precision. No rerun of 60 s external sorters."
+  },
+  "development": {
+    "method": "Opened data only. Check acquisition and filtered SHA-256 from sealed_paired_v2.development. Run benchmark_cpu.explicit and overlap before loading the reference. Score at 15 kHz via benchmark_cpu.scores. prediction_sha256 hashes sorted-key JSON of production trains, not a seal.",
+    "comparison": "Both arms match archived mapped IDs, TP, FN, mapped counts, precision, recall and F1. m14 production median error changed from 42.644 to 42.659 us and total events from 5038 to 5048. A single reference does not label the extra events.",
+    "cells": {
+      "m14": {
+        "key": "m14",
+        "voltage": "aa08630bd98786fb28ebf099e2aa6419d34e502a7593f0415e006873553112e8",
+        "seconds": 28.844273467002495,
+        "production_events": 5048,
+        "prediction_sha256": "ad78013ae0ee9cce2e48f775fc6093e62e753a43ac50b5578bf9471a5b5e53e6",
+        "pair_wins": 16,
+        "scores": {
+          "overlap": {
+            "mapping": {
+              "1": "m14:2:1"
+            },
+            "tp": 19,
+            "fn": 7,
+            "mapped_events": 371,
+            "mapped_precision": 0.05121293800539083,
+            "recall": 0.7307692307692307,
+            "mapped_f1": 0.09571788413098237,
+            "median_us": 41.781597530158855
+          },
+          "production": {
+            "mapping": {
+              "1": "m14:2:1:spatial:1"
+            },
+            "tp": 18,
+            "fn": 8,
+            "mapped_events": 122,
+            "mapped_precision": 0.14754098360655737,
+            "recall": 0.6923076923076923,
+            "mapped_f1": 0.24324324324324326,
+            "median_us": 42.65860039546775
+          }
+        }
+      },
+      "m113": {
+        "key": "m113",
+        "voltage": "061ac114c4bd399ce34273732dc84f7fcd211ecdabcc31fc7cea030704957cb8",
+        "seconds": 16.649581814999692,
+        "production_events": 1885,
+        "prediction_sha256": "aa1cb8f77cc8050f58bc5a3156af8d64a6b4eaca0727741b2b1c110d5c8f2c2c",
+        "pair_wins": 0,
+        "scores": {
+          "overlap": {
+            "mapping": {
+              "1": "m113:1:1"
+            },
+            "tp": 78,
+            "fn": 22,
+            "mapped_events": 202,
+            "mapped_precision": 0.38613861386138615,
+            "recall": 0.78,
+            "mapped_f1": 0.5165562913907285,
+            "median_us": 88.85968145720351
+          },
+          "production": {
+            "mapping": {
+              "1": "m113:1:1:spatial:0"
+            },
+            "tp": 76,
+            "fn": 24,
+            "mapped_events": 163,
+            "mapped_precision": 0.4662576687116564,
+            "recall": 0.76,
+            "mapped_f1": 0.5779467680608364,
+            "median_us": 88.85968145720351
+          }
+        }
+      },
+      "m57": {
+        "key": "m57",
+        "voltage": "b499f0a192b5079e301b7b6dc041fd3346b6c84de5384aadc410be3d325692f1",
+        "seconds": 19.892785437994462,
+        "production_events": 3240,
+        "prediction_sha256": "b084c0cb8497328b6d4fd0da0d46359ae9d42ab49aa71a35ae41bcb599d6c868",
+        "pair_wins": 0,
+        "scores": {
+          "overlap": {
+            "mapping": {
+              "1": "m57:3:2"
+            },
+            "tp": 81,
+            "fn": 23,
+            "mapped_events": 269,
+            "mapped_precision": 0.30111524163568776,
+            "recall": 0.7788461538461539,
+            "mapped_f1": 0.4343163538873995,
+            "median_us": 42.43518897177031
+          },
+          "production": {
+            "mapping": {
+              "1": "m57:3:2:spatial:0"
+            },
+            "tp": 78,
+            "fn": 26,
+            "mapped_events": 130,
+            "mapped_precision": 0.6,
+            "recall": 0.75,
+            "mapped_f1": 0.6666666666666666,
+            "median_us": 42.11187797676151
+          }
+        }
+      }
+    }
+  },
+  "checks": {
+    "tests": 140,
+    "skips": 0,
+    "sorrel_and_nwb": "PASS",
+    "integration_log_sha256": "3157ffecdec11e6bc27313a6ab95381c19dfc96cefb7a92f88eb13dfafb46e7f",
+    "short_comparison": "All eight benchmark_ring.ring arms ran on the first six seconds of Montague with seed 730217, including MountainSort5 and Lupin. Execution check only.",
+    "identity": {
+      "cases": 34,
+      "sha256": "d18b050b246d0edbc64740551ab23c6f7cb4976cf330848afa4cecd50cef6449",
+      "previous_sha256": "fdcaa8f2014946c069866538c5ab3e1809dbda8632aad7c5622886e53abf1fa0",
+      "comparison": "All score fields identical. Six collision and five burst controls at micro F1 1; five noise controls zero FP. Five identical-unit cases still pool identities (0.5); five attenuated cases still miss events (2/3). Eight original hybrid controls unchanged. Only gin:3 train digest changed."
+    },
+    "production": "Run production on each neighborhood_audit.fixture and identity_audit.injections block. Compare benchmark_cpu.scores after predictions against production_precision_v2.checks, by fixture family and key. All 14 neighborhood event/train counts, all available scores and eight hybrid scores match. Zero calls on six white, common and transient nulls. The two dandi:0 inputs are distinct.",
+    "hybrid_f1": {
+      "gin:0": 0.9704510108864697,
+      "gin:1": 0.937888198757764,
+      "gin:2": 0.9807073954983923,
+      "gin:3": 0.9609984399375975,
+      "dandi:0": 0.9808917197452229,
+      "dandi:1": 0.931637519872814,
+      "dandi:2": 0.957345971563981,
+      "dandi:3": 0.9508196721311475
+    },
+    "nonidentical": "Cases with different hashes. Repeat the same fit with the former quadratic cutoff (<=8 seeds and <=2^20 design elements), then compare by event ID. Both old and new digests reproduced. gin:3 uses the original sort_ring preset; dense uses production.",
+    "changed_hashes": {
+      "gin:3": {
+        "old_train_hash": "4ac53c9cdc0ad7d7a855c8e8f03acda83446ea1da5050dd3316229af27ac8a5a",
+        "new_train_hash": "b2a0a3a4c61c82c96f99962f8ef05006bded2f72808fd48ec079b44f5fdc6ed8",
+        "common_events": 369,
+        "different_ids": 0,
+        "changed_unit": 0,
+        "max_samples": 4.656612873077393e-10,
+        "max_amplitude_rel": 1.6965095994692092e-11
+      },
+      "dense:0": {
+        "old_event_hash": "97dcde516b054826cde0128316cea527888a48909e8abe4a3985992e3fb067c2",
+        "new_event_hash": "44a79fe743ab0751e58a0b09f78ec7a734f3758aae6e80aabead5ad3a73122fb",
+        "common_events": 769,
+        "different_ids": 0,
+        "changed_unit": 0,
+        "max_samples": 1.8211721908301115e-08,
+        "max_amplitude_rel": 4.248259632966267e-09
+      },
+      "dense:80917": {
+        "old_event_hash": "e7acec498a8fb6648b0cb6e12b2c896346a1c3d29679fbe5ec6f65e1b83e26ba",
+        "new_event_hash": "611fba1b33201ed9dc9a8837ae7bb832e9fb2d598e3ff438e048ae72c5495227",
+        "common_events": 722,
+        "different_ids": 0,
+        "changed_unit": 0,
+        "max_samples": 5.420588422566652e-10,
+        "max_amplitude_rel": 9.600089612149532e-10
+      }
+    }
+  },
+  "quadratic": {
+    "method": "Use 7x7 Gram blocks only where shifted whitened kernels overlap, including the causal tail. Compile only up to 2^20 doubles of block and shifted-bank storage. Otherwise use the direct autograd path. A 150-seed pileup exceeded the cap and matched direct refinement exactly (150 rejected on zero voltage).",
+    "tests": "The 15-seed loss and gradient test includes coincident and unsorted seeds, disjoint supports, lag-8 noise, noncontiguous subsets and limiting offsets. The pair test covers both outcomes, neighbor retention and absent independent support.",
+    "oracle": {
+      "gin": {
+        "voltage": "63b44f17cb04cf447da03a3c6f96e299e874f29daf53a58bb30c6ff304912d88",
+        "components": 32,
+        "proposals": 49,
+        "accepted": [
+          33,
+          33
+        ],
+        "changed_ids": [],
+        "max_time_samples": 0.0,
+        "max_relative_amplitude": 4.440892098500626e-16,
+        "max_alternative_nll_difference": 4.547473508864641e-13,
+        "wall_s": {
+          "autograd": [
+            0.3708286330002011,
+            0.3578180339973187,
+            0.35347023400390754
+          ],
+          "quadratic": [
+            0.02177523900172673,
+            0.022002909005095717,
+            0.022309398002107628
+          ]
+        },
+        "median_speedup": 16.262305766680697
+      },
+      "montague": {
+        "voltage": "8dc5e957517038a65d1d083a2a419a13df94c9ecb1f97825dceda21169b865f7",
+        "components": 32,
+        "proposals": 44,
+        "accepted": [
+          43,
+          43
+        ],
+        "changed_ids": [],
+        "max_time_samples": 0.0,
+        "max_relative_amplitude": 3.552713678800501e-15,
+        "max_alternative_nll_difference": 9.094947017729282e-13,
+        "wall_s": {
+          "autograd": [
+            0.399625706995721,
+            0.4369891890019062,
+            0.45942373699654127
+          ],
+          "quadratic": [
+            0.023167145998741034,
+            0.022420276996854227,
+            0.022951366001507267
+          ]
+        },
+        "median_speedup": 19.039790005231417
+      }
+    },
+    "clips_method": "First 210000 raw frames of m14 and profile_solver.acquire(dense). Filter, use _ring_bank(overlap), matched_seeds with its noise, refine with hypotheses=4, iterations=16, sparse=True, quadratic backend, no pair expansion. Compare previous and current code. Wall and process CPU seconds between component yield and resume. Alternative differences are after optimization, not fixed-point objective error.",
+    "clips": {
+      "m14": {
+        "voltage": "a42b4dbb1ba2888d16ac3e25228276503be377690f4dff84d8d5ee5a284a4d61",
+        "seeds": 5084,
+        "before": {
+          "9-16": {
+            "components": 221,
+            "seeds": 2461,
+            "wall": 17.126271928042115,
+            "cpu": 17.028763364000024
+          },
+          "2-8": {
+            "components": 336,
+            "seeds": 1688,
+            "wall": 1.1917649600072764,
+            "cpu": 1.1852407080000145
+          },
+          "1": {
+            "components": 40,
+            "seeds": 40,
+            "wall": 0.028307540967944078,
+            "cpu": 0.028088442000007596
+          },
+          "17-32": {
+            "components": 35,
+            "seeds": 704,
+            "wall": 3.114249377998931,
+            "cpu": 3.0973485960000025
+          },
+          "33+": {
+            "components": 4,
+            "seeds": 191,
+            "wall": 0.4877074459946016,
+            "cpu": 0.4854564979999978
+          }
+        },
+        "after": {
+          "9-16": {
+            "components": 221,
+            "seeds": 2461,
+            "wall": 1.277743183032726,
+            "cpu": 1.2726046929999981
+          },
+          "2-8": {
+            "components": 336,
+            "seeds": 1688,
+            "wall": 1.1396374530231697,
+            "cpu": 1.1349234559999948
+          },
+          "1": {
+            "components": 40,
+            "seeds": 40,
+            "wall": 0.02706156801286852,
+            "cpu": 0.02691701199999752
+          },
+          "17-32": {
+            "components": 35,
+            "seeds": 704,
+            "wall": 0.3161830669923802,
+            "cpu": 0.3150579250000032
+          },
+          "33+": {
+            "components": 4,
+            "seeds": 191,
+            "wall": 0.07310827900073491,
+            "cpu": 0.07288478300000012
+          }
+        },
+        "wall_speedup": 7.745365209982989,
+        "events": [
+          1247,
+          1247
+        ],
+        "changed": [],
+        "max_time_samples": 1.1059455573558807e-09,
+        "max_amp_delta": 4.742608750163413e-09,
+        "max_alternative_nll_delta": 4.696776159107685e-06,
+        "before_s": 21.948301253010868,
+        "before_over_8_s": 20.728228752035648,
+        "after_s": 2.833733550061879,
+        "after_over_8_s": 1.667034529025841
+      },
+      "dense": {
+        "voltage": "1baaef35f0e669fc12c76cdfe2565d4305d65cd76e6be1d4dcb75517f8418039",
+        "seeds": 3482,
+        "before": {
+          "33+": {
+            "components": 26,
+            "seeds": 1485,
+            "wall": 3.7022247050263104,
+            "cpu": 3.680940973000003
+          },
+          "17-32": {
+            "components": 34,
+            "seeds": 780,
+            "wall": 3.149380953000218,
+            "cpu": 3.1328666650000043
+          },
+          "9-16": {
+            "components": 63,
+            "seeds": 758,
+            "wall": 5.1952283599821385,
+            "cpu": 5.167405889999996
+          },
+          "2-8": {
+            "components": 97,
+            "seeds": 434,
+            "wall": 0.33241849802288925,
+            "cpu": 0.3307276800000025
+          },
+          "1": {
+            "components": 25,
+            "seeds": 25,
+            "wall": 0.01865486400492955,
+            "cpu": 0.018516902999999196
+          }
+        },
+        "after": {
+          "33+": {
+            "components": 26,
+            "seeds": 1485,
+            "wall": 0.6163546400202904,
+            "cpu": 0.613492749999998
+          },
+          "17-32": {
+            "components": 34,
+            "seeds": 780,
+            "wall": 0.3712871020034072,
+            "cpu": 0.36933789899999603
+          },
+          "9-16": {
+            "components": 63,
+            "seeds": 758,
+            "wall": 0.4083658829695196,
+            "cpu": 0.40659793400000144
+          },
+          "2-8": {
+            "components": 97,
+            "seeds": 434,
+            "wall": 0.317716985984589,
+            "cpu": 0.315755800999999
+          },
+          "1": {
+            "components": 25,
+            "seeds": 25,
+            "wall": 0.017723421995469835,
+            "cpu": 0.017589834999999887
+          }
+        },
+        "wall_speedup": 7.160427078337754,
+        "events": [
+          1080,
+          1080
+        ],
+        "changed": [],
+        "max_time_samples": 1.7680577002465725e-09,
+        "max_amp_delta": 1.8082060293522773e-09,
+        "max_alternative_nll_delta": 1.2549695384223014e-05,
+        "before_s": 12.397907380036486,
+        "before_over_8_s": 12.046834018008667,
+        "after_s": 1.731448032973276,
+        "after_over_8_s": 1.3960076249932172
+      }
+    }
+  },
+  "profile": {
+    "scope": "One fresh process per source, locally staged acquisition through buffered write, excludes Python startup and network staging. CPython 3.12 local monitoring exclusive stage timers. Includes PCA worker startup and wait; dictionary includes residual discovery bookkeeping. AR/spatial whitening combines discovery noise model and full-ring fit; within-solver likelihood evaluations count under refinement. Output includes residual/STA/CCG and bounded diagnostics. No universal throughput claim; jobs shared the host. Component bins measure yield-to-resume wall time inside refinement only; they exclude component enumeration and setup. Prior runs are historical, not simultaneous controls.",
+    "rss": "Linux process RSS in KiB sampled via /proc/self/statm every 5 ms while the named stage ran. Absolute, not incremental; excludes subprocesses. Null = no sample (absent or too short); sampling and GIL stalls can miss peaks. max_rss_kib is the separate getrusage(RUSAGE_SELF) high-water mark. Page accounting can differ between these interfaces.",
+    "initializer": "As in 04df8b7: PCA/ISO-SPLIT + dictionary and alignment + proposal. The free-initializer bound removes all three from measured wall time; no model inference overhead included.",
+    "recordings": {
+      "gin": {
+        "name": "gin",
+        "segments": [
+          {
+            "frames": 342559,
+            "channels": 4,
+            "seconds": 10.70496875,
+            "units": 0,
+            "proposals": 0,
+            "events": 0,
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "output_hash": "0ec1933b81d409e6bb0df8d36acaa5c103e3d567cd951a095557fcb1fa0cfe14",
+            "updates": "insufficient_support",
+            "profiles": 0,
+            "noise": "noise_model_inadequate"
+          },
+          {
+            "frames": 352031,
+            "channels": 4,
+            "seconds": 11.00096875,
+            "units": 1,
+            "proposals": 82,
+            "events": 28,
+            "sha256": "e317b18919459d7b8c1145082681f9922d49885d5ac46f33eda8fe1d4153ec33",
+            "output_hash": "56827856ffa6ebabba6bb79ae001c996cb0167af9fc314c00f1faf397478b766",
+            "updates": "insufficient_support",
+            "profiles": 16,
+            "noise": "noise_model_inadequate"
+          },
+          {
+            "frames": 348447,
+            "channels": 4,
+            "seconds": 10.88896875,
+            "units": 2,
+            "proposals": 257,
+            "events": 218,
+            "sha256": "cabc958cb304615c77734c660671967a84fa25bde1cb789f6c9efb2d47fae2c5",
+            "output_hash": "7c13fd27b40c21bd55a43de6d5ff0786881739dd03352fc3e1a5c68326ff9aab",
+            "updates": "shadow_only",
+            "profiles": 16,
+            "noise": "noise_model_inadequate"
+          },
+          {
+            "frames": 351999,
+            "channels": 4,
+            "seconds": 10.99996875,
+            "units": 2,
+            "proposals": 575,
+            "events": 486,
+            "sha256": "891a9a04509edc3c1b721af9a6a90fb1632e0b8b395eb51e12796455674c01e7",
+            "output_hash": "918ba12744e6528b973a46541c7fd0a0d323c63b3750b2d0ef8309231f1f19b4",
+            "updates": "shadow_only",
+            "profiles": 16,
+            "noise": "noise_model_inadequate"
+          }
+        ],
+        "timing": {
+          "wall_s": 2.2203469930027495,
+          "stage_s": {
+            "input": 0.03600931600522017,
+            "filter": 0.1233686210034648,
+            "whitening": 0.5224918570020236,
+            "pca_isosplit": 0.2900513320128084,
+            "proposal": 0.10077783300221199,
+            "refinement": 0.5246053539958666,
+            "dictionary_and_alignment": 0.06869749499310274,
+            "spatial_split": 0.0,
+            "burst_update": 0.07494471400423208,
+            "uncertainty": 0.04277614899183391,
+            "residual_sta_ccg": 0.43060938599228393,
+            "output": 0.0032723729964345694
+          },
+          "other_s": 0.002742563003266696,
+          "output_bytes": 351106,
+          "refinement_by_seeds": {
+            "1": {
+              "components": 206,
+              "seeds": 206,
+              "wall_s": 0.1261994839660474
+            },
+            "2-8": {
+              "components": 189,
+              "seeds": 540,
+              "wall_s": 0.3242799800427747
+            },
+            "9-16": {
+              "components": 12,
+              "seeds": 134,
+              "wall_s": 0.05505601200275123
+            },
+            "17-32": {
+              "components": 2,
+              "seeds": 34,
+              "wall_s": 0.011729731995728798
+            }
+          },
+          "sampled_peak_rss_kib": {
+            "input": 398076,
+            "filter": 483444,
+            "whitening": 491708,
+            "pca_isosplit": 487464,
+            "proposal": 475232,
+            "refinement": 451132,
+            "dictionary_and_alignment": 487464,
+            "spatial_split": null,
+            "burst_update": 445932,
+            "uncertainty": 445936,
+            "residual_sta_ccg": 473260,
+            "output": null
+          },
+          "max_rss_kib": 484868,
+          "acquisition_s": 43.594875,
+          "initializer_fraction": 0.20696164223713032,
+          "refinement_fraction": 0.23627178799039947,
+          "speedup_if_initializer_free": 1.2609730540915587
+        },
+        "previous": {
+          "wall_s": 2.4964148529979866,
+          "refinement_s": 0.8817148479938623,
+          "max_rss_kib": 488332
+        },
+        "wall_ratio_previous_over_current": 1.1243354578654794,
+        "report_sha256": "0d3220240453c7aad747f4d34b91da53752749b072ac1d8dd4fb77f410733410"
+      },
+      "dandi": {
+        "name": "dandi",
+        "segments": [
+          {
+            "frames": 1800000,
+            "channels": 8,
+            "seconds": 60.0,
+            "units": 15,
+            "proposals": 12739,
+            "events": 6389,
+            "sha256": "53f4fc18df8a0a872fa5d02fd8f91157f013b894ddf2a0521f493087039dcca8",
+            "output_hash": "ae1b480467d7bd5733e0479abd430c3337037e32e63a8726debdf0c11e7fc1a1",
+            "updates": "shadow_only",
+            "profiles": 16,
+            "noise": "noise_model_inadequate"
+          }
+        ],
+        "timing": {
+          "wall_s": 18.38620808700216,
+          "stage_s": {
+            "input": 0.04224731100111967,
+            "filter": 1.067303006995644,
+            "whitening": 2.4237733769914485,
+            "pca_isosplit": 0.2890586549983709,
+            "proposal": 1.7879162339959294,
+            "refinement": 9.268396667997877,
+            "dictionary_and_alignment": 2.0307368350113393,
+            "spatial_split": 0.11947135100490414,
+            "burst_update": 0.10347846899821889,
+            "uncertainty": 0.09797082099976251,
+            "residual_sta_ccg": 1.1158806340026786,
+            "output": 0.03466819900495466
+          },
+          "other_s": 0.005306525999912992,
+          "output_bytes": 3216924,
+          "refinement_by_seeds": {
+            "1": {
+              "components": 482,
+              "seeds": 482,
+              "wall_s": 0.3346837121061981
+            },
+            "2-8": {
+              "components": 2711,
+              "seeds": 9710,
+              "wall_s": 7.427413437275391
+            },
+            "9-16": {
+              "components": 190,
+              "seeds": 2065,
+              "wall_s": 1.2269726700033061
+            },
+            "17-32": {
+              "components": 14,
+              "seeds": 273,
+              "wall_s": 0.14084657200874062
+            },
+            "33+": {
+              "components": 5,
+              "seeds": 209,
+              "wall_s": 0.08366306700918358
+            }
+          },
+          "sampled_peak_rss_kib": {
+            "input": 453108,
+            "filter": 876388,
+            "whitening": 885628,
+            "pca_isosplit": 769388,
+            "proposal": 829504,
+            "refinement": 619704,
+            "dictionary_and_alignment": 770968,
+            "spatial_split": 621144,
+            "burst_update": 672456,
+            "uncertainty": 672800,
+            "residual_sta_ccg": 891596,
+            "output": 673432
+          },
+          "max_rss_kib": 887448,
+          "acquisition_s": 60.0,
+          "initializer_fraction": 0.22341266369706334,
+          "refinement_fraction": 0.5040950599569263,
+          "speedup_if_initializer_free": 1.287685174935576
+        },
+        "previous": {
+          "wall_s": 25.47697534699546,
+          "refinement_s": 18.94181118900451,
+          "max_rss_kib": 900336
+        },
+        "wall_ratio_previous_over_current": 1.385656859013034,
+        "report_sha256": "497931279d2611737483d18562527c59df262ee89e7194c9833043ac87493816"
+      },
+      "dense": {
+        "name": "dense",
+        "segments": [
+          {
+            "frames": 1800000,
+            "channels": 32,
+            "seconds": 60.0,
+            "units": 36,
+            "proposals": 36893,
+            "events": 9211,
+            "sha256": "fc9e9e887cb9ec5f1523b77bd9c6959ba7076de10c9314a8310753b7ca5807ff",
+            "output_hash": "bbb9e07762b3805e1b36e950ccb3adbc5a946ee9d10ca6493d519f82fea7a515",
+            "updates": "shadow_only",
+            "profiles": 16,
+            "noise": "noise_model_inadequate"
+          }
+        ],
+        "timing": {
+          "wall_s": 60.086583340998914,
+          "stage_s": {
+            "input": 0.11615456800063839,
+            "filter": 5.099572066996188,
+            "whitening": 6.9579878950171405,
+            "pca_isosplit": 1.1121742329996778,
+            "proposal": 9.919335799007968,
+            "refinement": 18.102509889999055,
+            "dictionary_and_alignment": 5.754902522981865,
+            "spatial_split": 0.20121551000192994,
+            "burst_update": 0.55731882800319,
+            "uncertainty": 0.39523368699883576,
+            "residual_sta_ccg": 11.805885629997647,
+            "output": 0.04373453799780691
+          },
+          "other_s": 0.020558172996970825,
+          "output_bytes": 4601028,
+          "refinement_by_seeds": {
+            "33+": {
+              "components": 316,
+              "seeds": 20858,
+              "wall_s": 9.025209122002707
+            },
+            "17-32": {
+              "components": 320,
+              "seeds": 7340,
+              "wall_s": 3.574869860865874
+            },
+            "9-16": {
+              "components": 492,
+              "seeds": 6038,
+              "wall_s": 3.3735137829717132
+            },
+            "2-8": {
+              "components": 568,
+              "seeds": 2417,
+              "wall_s": 1.7617714629450347
+            },
+            "1": {
+              "components": 240,
+              "seeds": 240,
+              "wall_s": 0.19410805890220217
+            }
+          },
+          "sampled_peak_rss_kib": {
+            "input": 549120,
+            "filter": 2352236,
+            "whitening": 2262696,
+            "pca_isosplit": 1360024,
+            "proposal": 2106472,
+            "refinement": 1266376,
+            "dictionary_and_alignment": 1496176,
+            "spatial_split": 1041508,
+            "burst_update": 1014236,
+            "uncertainty": 1014532,
+            "residual_sta_ccg": 2400624,
+            "output": 1015476
+          },
+          "max_rss_kib": 2396248,
+          "acquisition_s": 60.0,
+          "initializer_fraction": 0.27937039554611565,
+          "refinement_fraction": 0.3012737433790342,
+          "speedup_if_initializer_free": 1.3876754352297687
+        },
+        "previous": {
+          "wall_s": 133.22949904199777,
+          "refinement_s": 100.83530558500206,
+          "max_rss_kib": 2436272
+        },
+        "wall_ratio_previous_over_current": 2.217291974913994,
+        "report_sha256": "9f9495d4ff7b40b364fb98d380189c94dbd90485f143ff77788c274f9d78d93a"
+      }
+    }
+  },
+  "decision": {
+    "ship": false,
+    "P6": "NO-GO",
+    "reason": "Biological precision did not improve, and the previous sealed failures stand. Refinement still exceeds the combined initializer on both multi-group profiles. Dense residual diagnostics also cost 11.81 s. No throughput guarantee.",
+    "next": "Separate missing local candidates from compound selection losses on the development hybrid. Test independent local proposals alongside extended ones under the same voltage cost, retaining the precision and burst gates. Do not train on opened cells."
+  }
+}

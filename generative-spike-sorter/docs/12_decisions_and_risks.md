@@ -18,3 +18,16 @@ solver achieves strong precision and recall on independent paired recordings
 and a post-speedup profile shows that initialization limits end-to-end
 performance. Neither injection recovery nor faster refinement alone qualifies
 a teacher. Retain the grouped-data and calibration gates.
+
+## ADR-23 — Test a delayed pair without deleting the extended template
+
+A cross-tetrode average can absorb two spikes with a repeatable lag. Dropping
+its distant contacts would also discard evidence for a single shared source.
+Keep the extended template. If two local waveforms explain it together and
+each occurs independently in both halves, let their existing candidates
+compete against it. Score both on the same recorded channels with the same
+noise model and per-event cost. Never infer a pair from similarity alone.
+
+The bounded search can still miss a pair when either candidate is absent
+or the first pursuit misses the compound. The Montague gain is a development
+result, not proof of biological identity. See `verification/collision_refinement.json`.
