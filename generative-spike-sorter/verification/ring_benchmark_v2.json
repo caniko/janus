@@ -1,0 +1,818 @@
+{
+  "solver_commit": "91881b6054c711d91a1a3dae68c1ac532213cc8c73f8965751baa37ae4ec9bf1",
+  "source": "DANDI 000115, Montague 60 s acquisition, two synchronous quartets. real_qualification.dandi checks both ADC and timestamps; nominal 30 kHz. Analysis 300\u20136000 Hz, polyphase /2, trim 10 ms at both edges. Common filtered input for all arms.",
+  "environment": "Single CPU thread OMP, MKL, OPENBLAS and NUMBA; PYTHONHASHSEED=0. CPython 3.12.13 .venv, PYTHONPATH=src:scripts:runs/ms5-stack:<isolated numba+llvmlite target>:runs/sorrel-051. systemd-run --user --pipe --wait --same-dir MemoryMax=7G MemorySwapMax=0.",
+  "versions": {
+    "isosplit5": "0.2.3",
+    "llvmlite": "0.50.0",
+    "mountainsort5": "0.5.10",
+    "numba": "0.68.1",
+    "numpy": "2.3.5",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.0",
+    "spikeinterface": "0.106.0",
+    "torch": "2.15.0+cpu"
+  },
+  "options": {
+    "lupin": {
+      "job_kwargs": {
+        "n_jobs": 1
+      },
+      "n_peaks_per_channel": 20000,
+      "seed": 113
+    },
+    "mountainsort5": {
+      "filter": false,
+      "n_jobs": 1,
+      "progress_bar": false,
+      "scheme": "1",
+      "whiten": true,
+      "whitening_seed": 113
+    }
+  },
+  "source_sha256": {
+    "scripts/benchmark_ring.py": "8e9dc12e606cd1a34272391ba304ec2abd8fef77c86eb4541f2583d39dfe0bc7",
+    "scripts/benchmark_cpu.py": "a1dde4231ba40bfdbb0d8514b8e74b7e324eb593ba7cdd37e316d38904b6a6d6",
+    "scripts/real_qualification.py": "9d6d7142d9b4cdfe8d6c4e06830c9a017d843b31e1e97f4a52d86c23ba546fac",
+    "scripts/fetch_montague.py": "9c05de41ff9502d1f919d7939b328ba5a073aece30da486c18e5684f10d91b83",
+    "src/gensort/inference/motion.py": "8aa76a66bc2f163493f7d27bcf48f0f4c57236f5296e6898ea8e0fbc7c4f2683",
+    "src/gensort/inference/wideband.py": "63b5d65d893ffc479fc8bb2033488eaa96689d223afe67f98b02d47f31628999"
+  },
+  "command": [
+    ".venv/bin/python scripts/benchmark_ring.py ring 730217",
+    ".venv/bin/python scripts/benchmark_ring.py motion"
+  ],
+  "design": "Two refractory trains, both on both tetrodes, 240 uV scale, cross-loading 0.25 to 0.80 and back. Independent sub-sample jitter. 500 isolated, 996 burst (including second pulse at 3 ms and 55% gain), 498 collision events (pair centers 130 us apart before jitter). Injected before filtering. One seed, development challenge only.",
+  "metric": "One-to-one mapping by matched count within 0.2 ms, then score only mapped trains. Other trains can contain biological spikes, fragments or duplicates. Other-train coincidences include true collisions and are not false-positive counts. median_us is median absolute matched time error.",
+  "arms": {
+    "isolated": "One production call per quartet, independent noise and refinement, union of train IDs.",
+    "joint_local": "Local proposals, full empirical innovation covariance, joint sparse matching and refinement.",
+    "joint_contrast": "joint_local with common-median proposal voltage.",
+    "overlap": "joint_contrast with opposite-half predictive median STA support and representative selection, before ID splitting.",
+    "ring": "production: overlap plus provisional spatial strata; no nuisance competition. Reverse only the ID partition to recover overlap."
+  },
+  "benchmark": {
+    "background_sha256": "c9f14d4581402c6da8ea7679624656774d2e0c75b387170b8ce7ffe5096e1493",
+    "covariance": [
+      [
+        69.97876279584251,
+        33.696053806472726,
+        42.562169742362265,
+        39.25029807040614,
+        23.53664620920087,
+        23.06789166147239,
+        21.613344773391535,
+        19.31045067940029
+      ],
+      [
+        33.696053806472726,
+        77.03994606850553,
+        44.31679143927442,
+        48.04117729876794,
+        25.15110809407127,
+        24.620833842037584,
+        23.1565204334378,
+        20.3789910382722
+      ],
+      [
+        42.562169742362265,
+        44.31679143927442,
+        84.88898135280628,
+        43.87715246751002,
+        25.496083204289103,
+        25.15610544741323,
+        23.793409140775886,
+        21.373445143984096
+      ],
+      [
+        39.25029807040614,
+        48.04117729876794,
+        43.87715246751002,
+        85.75995380417437,
+        27.255116251407213,
+        25.677977381363185,
+        24.300858410686956,
+        21.5722231883185
+      ],
+      [
+        23.53664620920087,
+        25.15110809407127,
+        25.496083204289103,
+        27.255116251407213,
+        90.73611088130623,
+        40.7956868704025,
+        43.10324733588888,
+        27.09840462098174
+      ],
+      [
+        23.06789166147239,
+        24.620833842037584,
+        25.15610544741323,
+        25.677977381363185,
+        40.7956868704025,
+        75.73450678114328,
+        42.764513666948105,
+        33.69988060938736
+      ],
+      [
+        21.613344773391535,
+        23.1565204334378,
+        23.793409140775886,
+        24.300858410686956,
+        43.10324733588888,
+        42.764513666948105,
+        88.01221977359839,
+        34.25646130669611
+      ],
+      [
+        19.31045067940029,
+        20.3789910382722,
+        21.373445143984096,
+        21.5722231883185,
+        27.09840462098174,
+        33.69988060938736,
+        34.25646130669611,
+        65.6187692299055
+      ]
+    ],
+    "cross_support": [
+      {
+        "added": [
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "early": 1429,
+        "kind": "cross_support",
+        "late": 1667,
+        "parent": "0:0:0"
+      },
+      {
+        "added": [
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "early": 248,
+        "kind": "cross_support",
+        "late": 59,
+        "parent": "0:0:1"
+      },
+      {
+        "added": [
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "early": 513,
+        "kind": "cross_support",
+        "late": 594,
+        "parent": "0:0:2"
+      },
+      {
+        "added": [
+          "4",
+          "6",
+          "7"
+        ],
+        "early": 268,
+        "kind": "cross_support",
+        "late": 271,
+        "parent": "0:0:3"
+      },
+      {
+        "added": [
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "early": 500,
+        "kind": "cross_support",
+        "late": 506,
+        "parent": "0:0:4"
+      },
+      {
+        "added": [
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "early": 40,
+        "kind": "cross_support",
+        "late": 40,
+        "parent": "0:0:5"
+      },
+      {
+        "added": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "early": 4065,
+        "kind": "cross_support",
+        "late": 5065,
+        "parent": "0:1:0"
+      },
+      {
+        "added": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "early": 466,
+        "kind": "cross_support",
+        "late": 535,
+        "parent": "0:1:1"
+      },
+      {
+        "added": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "early": 483,
+        "kind": "cross_support",
+        "late": 478,
+        "parent": "0:1:2"
+      }
+    ],
+    "groups": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "1",
+      "1"
+    ],
+    "reference": {
+      "a": 997,
+      "b": 997
+    },
+    "results": {
+      "isolated": {
+        "by_type_recall": {
+          "burst": 0.5200803212851406,
+          "collision": 0.9959839357429718,
+          "isolated": 0.964
+        },
+        "events": 4428,
+        "fn": 498,
+        "mapped_events": 2765,
+        "mapped_f1": 0.6287035091405757,
+        "mapped_precision": 0.5410488245931284,
+        "mapping": {
+          "a": "0:0:2",
+          "b": "0:1:4"
+        },
+        "median_us": 5.557884291435282,
+        "other_train_coincidences": {
+          "a": 317,
+          "b": 376
+        },
+        "recall": 0.7502507522567703,
+        "sha256": "e7349bcc00bcc00a7c11794bc086ef1549fff6c79cd67474e4cdaaac5378510c",
+        "tp": 1496,
+        "trains": 11
+      },
+      "joint_contrast": {
+        "by_type_recall": {
+          "burst": 0.9658634538152611,
+          "collision": 0.5562248995983936,
+          "isolated": 0.992
+        },
+        "events": 9050,
+        "fn": 259,
+        "mapped_events": 3348,
+        "mapped_f1": 0.649569449644328,
+        "mapped_precision": 0.5182198327359617,
+        "mapping": {
+          "a": "0:0:3",
+          "b": "0:1:2"
+        },
+        "median_us": 4.3304162643228965,
+        "other_train_coincidences": {
+          "a": 733,
+          "b": 949
+        },
+        "recall": 0.870110330992979,
+        "sha256": "1a135f0a92805f743071ca154ad39872f8a6630ea3410ddf5570ad2f3a6d8d56",
+        "tp": 1735,
+        "trains": 9
+      },
+      "joint_local": {
+        "by_type_recall": {
+          "burst": 0.9929718875502008,
+          "collision": 1.0,
+          "isolated": 1.0
+        },
+        "events": 9067,
+        "fn": 7,
+        "mapped_events": 2669,
+        "mapped_f1": 0.8522410465365644,
+        "mapped_precision": 0.744473585612589,
+        "mapping": {
+          "a": "0:0:2",
+          "b": "0:1:4"
+        },
+        "median_us": 5.399256129749119,
+        "other_train_coincidences": {
+          "a": 492,
+          "b": 878
+        },
+        "recall": 0.9964894684052157,
+        "sha256": "b79f7635242c4c00a42e915c19deb0c5e5c0ca08ab58863f4f9b319e75778ed6",
+        "tp": 1987,
+        "trains": 11
+      },
+      "lupin": {
+        "by_type_recall": {
+          "burst": 0.570281124497992,
+          "collision": 0.0,
+          "isolated": 1.0
+        },
+        "events": 8094,
+        "fn": 926,
+        "mapped_events": 1069,
+        "mapped_f1": 0.6973555337904016,
+        "mapped_precision": 0.9990645463049579,
+        "mapping": {
+          "a": "14",
+          "b": "22"
+        },
+        "median_us": 11.14388023270294,
+        "other_train_coincidences": {
+          "a": 521,
+          "b": 296
+        },
+        "recall": 0.5356068204613842,
+        "sha256": "96a5138f4fdd304254e5c8cffd1e4ba26e976ee147d772c8dcb58bd8987adb2a",
+        "tp": 1068,
+        "trains": 17
+      },
+      "mountainsort5": {
+        "by_type_recall": {
+          "burst": 0.4839357429718876,
+          "collision": 0.004016064257028112,
+          "isolated": 0.97
+        },
+        "events": 6056,
+        "fn": 1025,
+        "mapped_events": 969,
+        "mapped_f1": 0.654066824164698,
+        "mapped_precision": 1.0,
+        "mapping": {
+          "a": "4",
+          "b": "9"
+        },
+        "median_us": 7.663112502389898,
+        "other_train_coincidences": {
+          "a": 457,
+          "b": 281
+        },
+        "recall": 0.48595787362086257,
+        "sha256": "33b28ec84932dff9adf7d035932a92b9384835f3534b54750bd4f28c73e960b8",
+        "tp": 969,
+        "trains": 13
+      },
+      "overlap": {
+        "by_type_recall": {
+          "burst": 0.9759036144578314,
+          "collision": 0.19678714859437751,
+          "isolated": 0.994
+        },
+        "events": 7269,
+        "fn": 427,
+        "mapped_events": 2101,
+        "mapped_f1": 0.7653235653235653,
+        "mapped_precision": 0.7458353165159448,
+        "mapping": {
+          "a": "0:0:3",
+          "b": "0:1:2"
+        },
+        "median_us": 5.501450893158714,
+        "other_train_coincidences": {
+          "a": 368,
+          "b": 442
+        },
+        "recall": 0.7858575727181545,
+        "sha256": "4879324d63296bbf150b94dc9dbdc28d53d40849eae114908181eca5cdf167b2",
+        "tp": 1567,
+        "trains": 9
+      },
+      "ring": {
+        "by_type_recall": {
+          "burst": 0.9738955823293173,
+          "collision": 0.19477911646586346,
+          "isolated": 0.994
+        },
+        "events": 7269,
+        "fn": 430,
+        "mapped_events": 1596,
+        "mapped_f1": 0.8713091922005571,
+        "mapped_precision": 0.9799498746867168,
+        "mapping": {
+          "a": "0:0:3",
+          "b": "0:1:2:spatial:1"
+        },
+        "median_us": 5.491156580198246,
+        "other_train_coincidences": {
+          "a": 368,
+          "b": 445
+        },
+        "recall": 0.7843530591775326,
+        "sha256": "fd092ffd437bb47962491fc4fa957c9c9163225d5c8f6d24638a9976c868d3b0",
+        "tp": 1564,
+        "trains": 13
+      }
+    },
+    "seconds": 60.0,
+    "seed": 730217,
+    "spatial_modes": [
+      {
+        "charge_nats": 32.17273259393727,
+        "children": [
+          "0:0:0:spatial:0",
+          "0:0:0:spatial:1"
+        ],
+        "cross_gain_nats": [
+          292.5200460661708,
+          52.62671073206347
+        ],
+        "identity": "unresolved",
+        "isolated_support": [
+          121,
+          405
+        ],
+        "kind": "spatial_modes",
+        "parent": "0:0:0",
+        "remaining_sub_ms": 7,
+        "separated_sub_ms": 8,
+        "support": [
+          206,
+          417
+        ]
+      },
+      {
+        "charge_nats": 37.689813298841045,
+        "children": [
+          "0:1:0:spatial:0",
+          "0:1:0:spatial:1"
+        ],
+        "cross_gain_nats": [
+          944.7369314206553,
+          876.7065172318449
+        ],
+        "identity": "unresolved",
+        "isolated_support": [
+          956,
+          91
+        ],
+        "kind": "spatial_modes",
+        "parent": "0:1:0",
+        "remaining_sub_ms": 47,
+        "separated_sub_ms": 37,
+        "support": [
+          1628,
+          250
+        ]
+      },
+      {
+        "charge_nats": 36.44805260725584,
+        "children": [
+          "0:1:1:spatial:0",
+          "0:1:1:spatial:1"
+        ],
+        "cross_gain_nats": [
+          953.909889909868,
+          897.2626207054027
+        ],
+        "identity": "unresolved",
+        "isolated_support": [
+          167,
+          832
+        ],
+        "kind": "spatial_modes",
+        "parent": "0:1:1",
+        "remaining_sub_ms": 9,
+        "separated_sub_ms": 42,
+        "support": [
+          484,
+          981
+        ]
+      },
+      {
+        "charge_nats": 35.74958418066054,
+        "children": [
+          "0:1:2:spatial:0",
+          "0:1:2:spatial:1"
+        ],
+        "cross_gain_nats": [
+          603.2925577393357,
+          659.1748442984739
+        ],
+        "identity": "unresolved",
+        "isolated_support": [
+          283,
+          660
+        ],
+        "kind": "spatial_modes",
+        "parent": "0:1:2",
+        "remaining_sub_ms": 2,
+        "separated_sub_ms": 10,
+        "support": [
+          505,
+          769
+        ]
+      }
+    ],
+    "voltage_sha256": "8a2442f9e1b675583aa913d07a7c077ac1e785d0a08763601d220ca10372a66e"
+  },
+  "interpretation": "Higher mapped F1 and burst recall than isolated, not uniform improvement. Of 498 collision events joint_local recovers 498, contrast 277, overlap 98, ring 97. Most loss predates the split. Compare local collision hypotheses against extended atoms on common raw voltage before accepting cross-support.",
+  "motion_design": "Conditional P3 test, not blind spike sorting. Two disjoint 29.9 s windows from the same filtered 60 s eight-contact background. Repeat drift with a fixed calibration pulse every 100 ms. Fit the largest negative fiducial per bin on contact 0 in window one. Use the same rule for held-out peaks in window two. Supply synthetic geometry, field gradients and baseline. Spatial covariance estimated from window one only. Profile out amplitude-confounded directions for rank. Gain = fixed held NLL minus moving held NLL; no conversion to probability or sorting F1.",
+  "motion": {
+    "bend": {
+      "fixed_held_nll": 15561.30121218647,
+      "models": {
+        "flexible_restricted": {
+          "experimental_controls_um": [
+            1.1192378799649743,
+            0.5493993500612975,
+            3.4349927379062386,
+            6.11595810545359,
+            4.184042263811434,
+            -1.220707459832129,
+            3.392017384535709,
+            -5.091168643068011,
+            0.6277881918033889,
+            -1.921908831482909,
+            0.23204133450924175,
+            -0.25891298836156956
+          ],
+          "gain_nats": 5292.644840226663,
+          "held_gain_nats": 5653.691278064438,
+          "likelihood_rank": 12,
+          "parameters": 12,
+          "prior_cost": 2.3635227931197607,
+          "prior_eigenvalues": [
+            0.0011255888804699615,
+            0.0072178329143965485,
+            0.009255197497618597,
+            0.012428668920308908,
+            0.013755620198195371,
+            0.02114120098155894,
+            0.030977826113277297,
+            0.04033039223741436,
+            0.04432886245190341,
+            0.05732248623177531,
+            0.07938203915708435,
+            0.12181101553349982
+          ],
+          "profiled_singular_values": [
+            15.690281994057958,
+            11.716189400613464,
+            9.145797110545253,
+            6.850093216204514,
+            4.849446285228402,
+            3.1787413012005334,
+            2.677897761518722,
+            1.9996299226052174,
+            1.5609349544456033,
+            1.1691217083807428,
+            0.8276665363144169,
+            0.5425233414004734
+          ],
+          "reference_s": 0.0,
+          "status": "supported_local"
+        },
+        "rigid_relative": {
+          "experimental_controls_um": [
+            1.1536905239610225,
+            3.8179353933094085,
+            4.10764327193785,
+            3.073127796316025,
+            0.5075156569491587,
+            0.2156944510109321
+          ],
+          "gain_nats": 5083.127225925865,
+          "held_gain_nats": 5391.612918765248,
+          "likelihood_rank": 6,
+          "parameters": 6,
+          "prior_cost": 0.13050569229792947,
+          "prior_eigenvalues": [
+            0.0011255888804699605,
+            0.007217832914396548,
+            0.009255197497618594,
+            0.01242866892030891,
+            0.021141200981558937,
+            0.040330392237414345
+          ],
+          "profiled_singular_values": [
+            15.64454370089232,
+            11.682035871327482,
+            9.119136458452834,
+            6.83012470500418,
+            4.835309802788583,
+            3.1694750431697902
+          ],
+          "reference_s": 0.0,
+          "status": "supported_local"
+        }
+      },
+      "pulses_per_window": 299,
+      "voltage_sha256": "7af6d3e54576d7cc6e0e377c9fb23c71dbd834b65eb8a47962b42866ff8026b7"
+    },
+    "rigid": {
+      "fixed_held_nll": 15271.27976077059,
+      "models": {
+        "flexible_restricted": {
+          "experimental_controls_um": [
+            1.1180560185225061,
+            -1.411024315018873,
+            3.4306980085147636,
+            0.3308446341672835,
+            4.184425997802152,
+            -1.3036290924323417,
+            3.395251115189122,
+            0.9579195333047573,
+            0.6308095446566524,
+            0.09455578880719347,
+            0.2292592790132271,
+            -0.13272745161063582
+          ],
+          "gain_nats": 5069.1425934750505,
+          "held_gain_nats": 5362.70202948712,
+          "likelihood_rank": 12,
+          "parameters": 12,
+          "prior_cost": 0.21874707460713552,
+          "prior_eigenvalues": [
+            0.0011255888804699615,
+            0.0072178329143965485,
+            0.009255197497618597,
+            0.012428668920308908,
+            0.013755620198195371,
+            0.02114120098155894,
+            0.030977826113277297,
+            0.04033039223741436,
+            0.04432886245190341,
+            0.05732248623177531,
+            0.07938203915708435,
+            0.12181101553349982
+          ],
+          "profiled_singular_values": [
+            15.690423025020046,
+            11.716294710732408,
+            9.145879316879473,
+            6.850154787770717,
+            4.849489874124733,
+            3.1787698730862446,
+            2.6779646140039293,
+            1.999679842445975,
+            1.5609739224683747,
+            1.1691508949661442,
+            0.8276871986285902,
+            0.5425368852460135
+          ],
+          "reference_s": 0.0,
+          "status": "supported_local"
+        },
+        "rigid_relative": {
+          "experimental_controls_um": [
+            1.0297123541471556,
+            3.451381378216472,
+            4.1027935897151,
+            3.4552347511957433,
+            0.6367292217781756,
+            0.2209627584544586
+          ],
+          "gain_nats": 5061.920168905517,
+          "held_gain_nats": 5371.699830722269,
+          "likelihood_rank": 6,
+          "parameters": 6,
+          "prior_cost": 0.1264534320633115,
+          "prior_eigenvalues": [
+            0.0011255888804699605,
+            0.007217832914396548,
+            0.009255197497618594,
+            0.01242866892030891,
+            0.021141200981558937,
+            0.040330392237414345
+          ],
+          "profiled_singular_values": [
+            15.644678247200519,
+            11.682136339249634,
+            9.119214884910512,
+            6.830183445487838,
+            4.835351387451926,
+            3.169502301310018
+          ],
+          "reference_s": 0.0,
+          "status": "supported_local"
+        }
+      },
+      "pulses_per_window": 299,
+      "voltage_sha256": "7cf47f51b5cb0aff0a9d8a9ff1f7a15871e2dd24cc57d3ae82bdac38d7a875f1"
+    },
+    "unsupported_gradient": {
+      "fixed_held_nll": 15271.27976077059,
+      "models": {
+        "flexible_restricted": {
+          "experimental_controls_um": [
+            1.5971184098973102e-16,
+            -3.6014282537180252e-16,
+            4.791355229691918e-16,
+            8.533969224777828e-16,
+            9.58271045938379e-16,
+            -5.496762454259181e-16,
+            1.4374065689075705e-15,
+            1.4692245484026758e-15,
+            1.7568302508870279e-15,
+            -1.1093914813313085e-15,
+            1.916542091876755e-15,
+            -3.839974657916978e-31
+          ],
+          "gain_nats": 0.0,
+          "held_gain_nats": 0.0,
+          "likelihood_rank": 0,
+          "parameters": 12,
+          "prior_cost": 5.238529448733278e-32,
+          "prior_eigenvalues": [
+            0.0011255888804699615,
+            0.0072178329143965485,
+            0.009255197497618597,
+            0.012428668920308908,
+            0.013755620198195371,
+            0.02114120098155894,
+            0.030977826113277297,
+            0.04033039223741436,
+            0.04432886245190341,
+            0.05732248623177531,
+            0.07938203915708435,
+            0.12181101553349982
+          ],
+          "profiled_singular_values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "reference_s": 0.0,
+          "status": "nonidentifiable"
+        },
+        "rigid_relative": {
+          "experimental_controls_um": [
+            -2.661879136267217e-16,
+            -7.296217062308276e-16,
+            -1.5993111661157358e-15,
+            -2.1451914315843106e-15,
+            -3.0403708167435305e-15,
+            -2.8748131378151386e-15
+          ],
+          "gain_nats": 0.0,
+          "held_gain_nats": 0.0,
+          "likelihood_rank": 0,
+          "parameters": 6,
+          "prior_cost": 1.5407439555097955e-32,
+          "prior_eigenvalues": [
+            0.0011255888804699605,
+            0.007217832914396548,
+            0.009255197497618594,
+            0.01242866892030891,
+            0.021141200981558937,
+            0.040330392237414345
+          ],
+          "profiled_singular_values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "reference_s": 0.0,
+          "status": "nonidentifiable"
+        }
+      },
+      "pulses_per_window": 299,
+      "voltage_sha256": "7cf47f51b5cb0aff0a9d8a9ff1f7a15871e2dd24cc57d3ae82bdac38d7a875f1"
+    }
+  },
+  "motion_decision": "Full rank and positive held gains for both modes with calibration. Rigid wins on translation, restricted flex on bend. Flat gradient: rank zero and exact fixed rollback for both. Do not infer motion from uncalibrated biological data."
+}

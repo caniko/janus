@@ -3,6 +3,8 @@ from collections import Counter
 from contextlib import contextmanager
 from dataclasses import asdict,replace
 from hashlib import sha256
+import os
+import threading
 import json
 from pathlib import Path
 import resource
@@ -21,7 +23,8 @@ from gensort.inference.explicit import background
 from gensort.inference.refine import refine,_components
 from gensort.inference.transfer import matched_seeds
 from gensort.inference.waveform import fit_waveforms
-from gensort.inference.wideband import spike_band,sort_ring
+from gensort.inference.wideband import spike_band,production,_ring_bank
+from gensort.inference.footprint import split_footprints
 from gensort.inference.proposal_bank import proposal_bank
 from gensort.objective import fit_noise,HISTORY
 
@@ -93,17 +96,31 @@ def stage_times():
     stages = {acquire:'input',spike_band:'filter',_noise:'whitening',fit_noise:'whitening',background:'whitening',
               cluster:'pca_isosplit',_detect:'proposal',matched_seeds:'proposal',refine:'refinement',
               discover:'dictionary_and_alignment',proposal_bank:'dictionary_and_alignment',
+              _ring_bank:'dictionary_and_alignment',split_footprints:'spatial_split',
               audit_updates:'burst_update',audit_profiles:'uncertainty',
               diagnostics:'residual_sta_ccg',emit:'output'}
     names = {fn.__code__:label for fn,label in stages.items()}
     durations = Counter({k:0. for k in names.values()})
     stack = []
+    peaks = Counter({k:0 for k in names.values()})
+    done = threading.Event()
+    page_kib = os.sysconf('SC_PAGE_SIZE')//1024
+    def sample():
+        # Linux process RSS, not deltas or the cumulative high-water mark.
+        with open('/proc/self/statm') as stat:
+            while not done.wait(.005):
+                current = stack[-1:]  # Snapshot the active stage before I/O releases the GIL.
+                if current:
+                    stage = current[0][2]
+                    stat.seek(0)
+                    peaks[stage] = max(peaks[stage], int(stat.readline().split()[1])*page_kib)
+    worker = threading.Thread(target=sample)
     def enter(code,offset):
-        stack.append([perf_counter(),0.])
+        stack.append([perf_counter(),0.,names[code]])
     def leave(code,offset,value):
-        t,child = stack.pop()
+        t,child,stage = stack.pop()
         elapsed = perf_counter()-t
-        durations[names[code]] += elapsed-child
+        durations[stage] += elapsed-child
         if stack:
             stack[-1][1] += elapsed
     mon.use_tool_id(mon.PROFILER_ID,'sorter-stages')
@@ -112,8 +129,12 @@ def stage_times():
         mon.register_callback(mon.PROFILER_ID,mon.events.PY_RETURN,leave)
         for code in names:
             mon.set_local_events(mon.PROFILER_ID,code,mon.events.PY_START|mon.events.PY_RETURN)
-        yield durations
+        worker.start()
+        yield durations,peaks
     finally:
+        done.set()
+        if worker.ident is not None:
+            worker.join()
         for code in names:
             mon.set_local_events(mon.PROFILER_ID,code,0)
         mon.register_callback(mon.PROFILER_ID,mon.events.PY_START,None)
@@ -130,11 +151,11 @@ def emit(handle,r,report):
 
 def measure(name):
     results = []
-    with stage_times() as stages,tempfile.TemporaryFile() as output:
+    with stage_times() as (stages,peaks),tempfile.TemporaryFile() as output:
         start = perf_counter()
         for raw in acquire(name):
             b = spike_band(raw)
-            r = sort_ring(b)
+            r = production(b)
             report = diagnostics(b,r)
             report['burst_update'] = audit_updates(b,r)
             report['profiles'] = audit_profiles(b,r,report['noise_screen'])
@@ -145,6 +166,7 @@ def measure(name):
                                 profiles=len(report['profiles']),noise=report['noise_screen']))
         wall = perf_counter()-start
         timings = dict(wall_s=wall,stage_s=dict(stages),other_s=wall-sum(stages.values()),output_bytes=output.tell(),
+                       sampled_peak_rss_kib={k:v or None for k,v in peaks.items()},
                        max_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
     return dict(name=name,segments=results,timing=timings)
 

@@ -1,0 +1,669 @@
+{
+  "solver_commit": "91881b6054c711d91a1a3dae68c1ac532213cc8c73f8965751baa37ae4ec9bf1",
+  "protocol": "sealed_paired_v2_protocol.json",
+  "protocol_commit": "f36002314a9267a2dd7d8a13b194e5b3d177017aacbd8bcdb9c78903a1e5b817",
+  "seals": "sealed_paired_v2_seals.json",
+  "seal_commit": "4f6d95223b39b1b8528ea4a7ff52faa92107d86df4432397f8c18653203151c3",
+  "seals_sha256": "0dbc2c55da92f83bb28601bc9ad90447145d4164bea318ff434fde2462c73d05",
+  "dataset": "DANDI 000618 draft. First indexed example of each of the two remaining English tokens with no cell suffix; no animal-disjoint claim.",
+  "method": "First 900000 frames, 30 kHz, all 32 depth-ordered channels, nominal 1 V/count from NWB (not independently verified), 300\u20136000 Hz, polyphase /2, trim 10 ms per edge. Logical quartets for discovery. All-contact logical neighborhoods for both comparators on identical filtered input; MS5 scheme 1 whitening seed 113, Lupin internal preprocessing and seed 113.",
+  "environment": "Single CPU thread OMP, MKL, OPENBLAS and NUMBA; PYTHONHASHSEED=0. CPython 3.12.13 .venv, PYTHONPATH=src:scripts:runs/ms5-stack:<isolated numba+llvmlite target>:runs/sorrel-051. systemd-run --user --pipe --wait --same-dir MemoryMax=7G MemorySwapMax=0.",
+  "versions": {
+    "isosplit5": "0.2.3",
+    "llvmlite": "0.50.0",
+    "mountainsort5": "0.5.10",
+    "numba": "0.68.1",
+    "numpy": "2.3.5",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.0",
+    "spikeinterface": "0.106.0",
+    "torch": "2.15.0+cpu"
+  },
+  "options": {
+    "lupin": {
+      "job_kwargs": {
+        "n_jobs": 1
+      },
+      "n_peaks_per_channel": 20000,
+      "seed": 113
+    },
+    "mountainsort5": {
+      "filter": false,
+      "n_jobs": 1,
+      "progress_bar": false,
+      "scheme": "1",
+      "whiten": true,
+      "whitening_seed": 113
+    }
+  },
+  "replay": [
+    ".venv/bin/python scripts/paired_ranges.py stage KEY",
+    ".venv/bin/python scripts/benchmark_cpu.py predict KEY RAW_SHA256 > KEY-1.json (repeat from fresh process to KEY-2.json)",
+    "cmp KEY-1.json KEY-2.json && sha256sum KEY-{1,2}.json",
+    ".venv/bin/python scripts/benchmark_cpu.py score KEY KEY-1.json KEY-2.json SEAL RAW_SHA256"
+  ],
+  "note": "Only the two sealed recordings used two complete fresh processes after the Lupin seed amendment. Both committed seals verified before scoring. The development comparison uses the already opened NWB spike_times and a single seeded run. Overlap and MS5 reproduce m14/m113 from paired_range_result.json; m57 uses the same overlap preset, not the earlier local-only method.",
+  "primary": "wideband.production, optional shared_transient off. Old overlap recovered by reversing the provisional ID partition. Also score the explicit nuisance arm separately, never select per recording.",
+  "metric": "One observed cell. Hungarian maximize matched count, one-to-one within 0.2 ms. Mapped precision, recall, F1 and median absolute error in us. No exemption for biological abstention. Report no precision if unmapped. Other trains not scored as false.",
+  "rate_definitions": "Per recording, not conditioned on the paired target. Abstention = explicitly withheld disputed events / (emitted + disputed). Ambiguity = flagged refinement components / components. A model rejection, unknown physical identity or truncated search is not an explicit abstention. Null = no corresponding output channel. The primary disables the optional nuisance; the enabled arm produced no exact alias flags. Zero flags do not show absence of artifacts.",
+  "development": {
+    "m14": {
+      "source_sha256": "2f82a07f75b683a31ca69cd638400154d2217f6e3fc988c63949b22229520775",
+      "voltage_sha256": "aa08630bd98786fb28ebf099e2aa6419d34e502a7593f0415e006873553112e8",
+      "prediction_sha256": "6294a3d84a717c376e430372504cac0b20b39bd7d681af796882238cc841308d",
+      "reference_events": 26,
+      "scores": {
+        "lupin": {
+          "mapping": {
+            "1": "46"
+          },
+          "tp": 11,
+          "fn": 15,
+          "mapped_events": 168,
+          "mapped_precision": 0.06547619047619048,
+          "recall": 0.4230769230769231,
+          "mapped_f1": 0.1134020618556701,
+          "median_us": 66.66666666666667,
+          "trains": 34,
+          "events": 4953,
+          "abstention_rate": null,
+          "ambiguity_rate": null
+        },
+        "mountainsort5": {
+          "mapping": {
+            "1": "8"
+          },
+          "tp": 6,
+          "fn": 20,
+          "mapped_events": 227,
+          "mapped_precision": 0.02643171806167401,
+          "recall": 0.23076923076923078,
+          "mapped_f1": 0.04743083003952569,
+          "median_us": 66.66666666666667,
+          "trains": 11,
+          "events": 3561,
+          "abstention_rate": null,
+          "ambiguity_rate": null
+        },
+        "overlap": {
+          "mapping": {
+            "1": "m14:2:1"
+          },
+          "tp": 19,
+          "fn": 7,
+          "mapped_events": 371,
+          "mapped_precision": 0.05121293800539083,
+          "recall": 0.7307692307692307,
+          "mapped_f1": 0.09571788413098237,
+          "median_us": 41.781597530158855,
+          "trains": 21,
+          "events": 5038,
+          "abstention_rate": null,
+          "ambiguity_rate": null
+        },
+        "production": {
+          "mapping": {
+            "1": "m14:2:1:spatial:1"
+          },
+          "tp": 18,
+          "fn": 8,
+          "mapped_events": 122,
+          "mapped_precision": 0.14754098360655737,
+          "recall": 0.6923076923076923,
+          "mapped_f1": 0.24324324324324326,
+          "median_us": 42.64379319016977,
+          "trains": 25,
+          "events": 5038,
+          "abstention_rate": 0.0,
+          "ambiguity_rate": 0.0,
+          "candidates": 18793,
+          "components": 2449,
+          "truncated": 1970,
+          "ambiguous_components": 0,
+          "ambiguous_events": 0,
+          "provisional_splits": 4,
+          "mapped_parent_split": {
+            "charge_nats": 29.581010313037176,
+            "children": [
+              "m14:2:1:spatial:0",
+              "m14:2:1:spatial:1"
+            ],
+            "cross_gain_nats": [
+              179.21930140111058,
+              124.18722619426536
+            ],
+            "identity": "unresolved",
+            "isolated_support": [
+              234,
+              57
+            ],
+            "kind": "spatial_modes",
+            "parent": "m14:2:1",
+            "remaining_sub_ms": 8,
+            "separated_sub_ms": 3,
+            "support": [
+              249,
+              122
+            ]
+          }
+        },
+        "shared_transient": {
+          "mapping": {
+            "1": "m14:3:0"
+          },
+          "tp": 11,
+          "fn": 15,
+          "mapped_events": 186,
+          "mapped_precision": 0.05913978494623656,
+          "recall": 0.4230769230769231,
+          "mapped_f1": 0.10377358490566038,
+          "median_us": 54.52472927475659,
+          "trains": 28,
+          "events": 5227,
+          "abstention_rate": 0.0,
+          "ambiguity_rate": 0.0,
+          "candidates": 18793,
+          "components": 2449,
+          "truncated": 1970,
+          "ambiguous_components": 0,
+          "ambiguous_events": 0,
+          "provisional_splits": 7
+        }
+      }
+    },
+    "m113": {
+      "source_sha256": "c9cdae315e1ac909c0abc6c05c9c5f86f9ddf97909dd680d972b92f946316687",
+      "voltage_sha256": "061ac114c4bd399ce34273732dc84f7fcd211ecdabcc31fc7cea030704957cb8",
+      "prediction_sha256": "461f7321d8df9bd994a8faa0bca981f83604fe4260b300095659d5c8a9a939ed",
+      "reference_events": 100,
+      "scores": {
+        "lupin": {
+          "mapping": {
+            "1": "37"
+          },
+          "tp": 83,
+          "fn": 17,
+          "mapped_events": 195,
+          "mapped_precision": 0.4256410256410256,
+          "recall": 0.83,
+          "mapped_f1": 0.5627118644067797,
+          "median_us": 133.33333333333334,
+          "trains": 18,
+          "events": 3931,
+          "abstention_rate": null,
+          "ambiguity_rate": null
+        },
+        "mountainsort5": {
+          "mapping": {
+            "1": "1"
+          },
+          "tp": 45,
+          "fn": 55,
+          "mapped_events": 113,
+          "mapped_precision": 0.39823008849557523,
+          "recall": 0.45,
+          "mapped_f1": 0.4225352112676056,
+          "median_us": 66.66666666666667,
+          "trains": 4,
+          "events": 840,
+          "abstention_rate": null,
+          "ambiguity_rate": null
+        },
+        "overlap": {
+          "mapping": {
+            "1": "m113:1:1"
+          },
+          "tp": 78,
+          "fn": 22,
+          "mapped_events": 202,
+          "mapped_precision": 0.38613861386138615,
+          "recall": 0.78,
+          "mapped_f1": 0.5165562913907285,
+          "median_us": 88.85968145720351,
+          "trains": 11,
+          "events": 1885,
+          "abstention_rate": null,
+          "ambiguity_rate": null
+        },
+        "production": {
+          "mapping": {
+            "1": "m113:1:1:spatial:0"
+          },
+          "tp": 76,
+          "fn": 24,
+          "mapped_events": 163,
+          "mapped_precision": 0.4662576687116564,
+          "recall": 0.76,
+          "mapped_f1": 0.5779467680608364,
+          "median_us": 88.85968145720351,
+          "trains": 12,
+          "events": 1885,
+          "abstention_rate": 0.0,
+          "ambiguity_rate": 0.0,
+          "candidates": 3693,
+          "components": 1371,
+          "truncated": 580,
+          "ambiguous_components": 0,
+          "ambiguous_events": 0,
+          "provisional_splits": 1,
+          "mapped_parent_split": {
+            "charge_nats": 26.541338487006026,
+            "children": [
+              "m113:1:1:spatial:0",
+              "m113:1:1:spatial:1"
+            ],
+            "cross_gain_nats": [
+              14.756496394525097,
+              28.282681372480763
+            ],
+            "identity": "unresolved",
+            "isolated_support": [
+              121,
+              33
+            ],
+            "kind": "spatial_modes",
+            "parent": "m113:1:1",
+            "remaining_sub_ms": 0,
+            "separated_sub_ms": 2,
+            "support": [
+              163,
+              39
+            ]
+          }
+        },
+        "shared_transient": {
+          "mapping": {
+            "1": "m113:1:1"
+          },
+          "tp": 81,
+          "fn": 19,
+          "mapped_events": 216,
+          "mapped_precision": 0.375,
+          "recall": 0.81,
+          "mapped_f1": 0.5126582278481012,
+          "median_us": 94.33734444901347,
+          "trains": 11,
+          "events": 1918,
+          "abstention_rate": 0.0,
+          "ambiguity_rate": 0.0,
+          "candidates": 3693,
+          "components": 1371,
+          "truncated": 580,
+          "ambiguous_components": 0,
+          "ambiguous_events": 0,
+          "provisional_splits": 0
+        }
+      }
+    },
+    "m57": {
+      "source_sha256": "804860783ea1aa29bceec00320a95fa56997bb6dbdf7e73627efaed9dfad4967",
+      "voltage_sha256": "b499f0a192b5079e301b7b6dc041fd3346b6c84de5384aadc410be3d325692f1",
+      "prediction_sha256": "789f43dd6737e8d5eee4c430744d2539786138f1a55d959490132901787bd102",
+      "reference_events": 104,
+      "scores": {
+        "lupin": {
+          "mapping": {
+            "1": "35"
+          },
+          "tp": 98,
+          "fn": 6,
+          "mapped_events": 136,
+          "mapped_precision": 0.7205882352941176,
+          "recall": 0.9423076923076923,
+          "mapped_f1": 0.8166666666666667,
+          "median_us": 4.850638409455618e-10,
+          "trains": 29,
+          "events": 6288,
+          "abstention_rate": null,
+          "ambiguity_rate": null
+        },
+        "mountainsort5": {
+          "mapping": {
+            "1": "3"
+          },
+          "tp": 91,
+          "fn": 13,
+          "mapped_events": 136,
+          "mapped_precision": 0.6691176470588235,
+          "recall": 0.875,
+          "mapped_f1": 0.7583333333333333,
+          "median_us": 33.333333333333336,
+          "trains": 8,
+          "events": 2283,
+          "abstention_rate": null,
+          "ambiguity_rate": null
+        },
+        "overlap": {
+          "mapping": {
+            "1": "m57:3:2"
+          },
+          "tp": 81,
+          "fn": 23,
+          "mapped_events": 269,
+          "mapped_precision": 0.30111524163568776,
+          "recall": 0.7788461538461539,
+          "mapped_f1": 0.4343163538873995,
+          "median_us": 42.43518897177031,
+          "trains": 16,
+          "events": 3240,
+          "abstention_rate": null,
+          "ambiguity_rate": null
+        },
+        "production": {
+          "mapping": {
+            "1": "m57:3:2:spatial:0"
+          },
+          "tp": 78,
+          "fn": 26,
+          "mapped_events": 130,
+          "mapped_precision": 0.6,
+          "recall": 0.75,
+          "mapped_f1": 0.6666666666666666,
+          "median_us": 42.11187797676151,
+          "trains": 18,
+          "events": 3240,
+          "abstention_rate": 0.0,
+          "ambiguity_rate": 0.0,
+          "candidates": 7948,
+          "components": 1899,
+          "truncated": 889,
+          "ambiguous_components": 0,
+          "ambiguous_events": 0,
+          "provisional_splits": 2,
+          "mapped_parent_split": {
+            "charge_nats": 27.973556898009196,
+            "children": [
+              "m57:3:2:spatial:0",
+              "m57:3:2:spatial:1"
+            ],
+            "cross_gain_nats": [
+              48.191380197622124,
+              40.57325837601522
+            ],
+            "identity": "unresolved",
+            "isolated_support": [
+              77,
+              36
+            ],
+            "kind": "spatial_modes",
+            "parent": "m57:3:2",
+            "remaining_sub_ms": 2,
+            "separated_sub_ms": 5,
+            "support": [
+              130,
+              139
+            ]
+          }
+        },
+        "shared_transient": {
+          "mapping": {
+            "1": "m57:3:2"
+          },
+          "tp": 64,
+          "fn": 40,
+          "mapped_events": 177,
+          "mapped_precision": 0.3615819209039548,
+          "recall": 0.6153846153846154,
+          "mapped_f1": 0.4555160142348754,
+          "median_us": 44.3240419922707,
+          "trains": 19,
+          "events": 3305,
+          "abstention_rate": 0.0,
+          "ambiguity_rate": 0.0,
+          "candidates": 7948,
+          "components": 1899,
+          "truncated": 889,
+          "ambiguous_components": 0,
+          "ambiguous_events": 0,
+          "provisional_splits": 3
+        }
+      }
+    }
+  },
+  "sealed": {
+    "m108": {
+      "source_sha256": "92a6334379aed38c208f6f18fbf9cae1fa5e05767e3d2043dc7e8362effee88d",
+      "voltage_sha256": "e20819df9d761d9f3016746e6f0d456710d5dc40b3d39f96a31ccad67dd747db",
+      "prediction_sha256": "98de6369b66e12c5a3b953c322cb0db02866828501f4b1a992f2f7525d2e577c",
+      "reference_events": 18,
+      "scores": {
+        "lupin": {
+          "fn": 5,
+          "mapped_events": 16,
+          "mapped_f1": 0.7647058823529411,
+          "mapped_precision": 0.8125,
+          "mapping": {
+            "1": "49"
+          },
+          "median_us": 9.701276818911235e-10,
+          "recall": 0.7222222222222222,
+          "tp": 13,
+          "trains": 28,
+          "events": 9188,
+          "abstention_rate": null,
+          "ambiguity_rate": null
+        },
+        "mountainsort5": {
+          "fn": 16,
+          "mapped_events": 92,
+          "mapped_f1": 0.03636363636363636,
+          "mapped_precision": 0.021739130434782608,
+          "mapping": {
+            "1": "11"
+          },
+          "median_us": 33.333333333333336,
+          "recall": 0.1111111111111111,
+          "tp": 2,
+          "trains": 12,
+          "events": 2503,
+          "abstention_rate": null,
+          "ambiguity_rate": null
+        },
+        "overlap": {
+          "fn": 5,
+          "mapped_events": 206,
+          "mapped_f1": 0.11607142857142858,
+          "mapped_precision": 0.06310679611650485,
+          "mapping": {
+            "1": "m108:3:2"
+          },
+          "median_us": 22.89336211591338,
+          "recall": 0.7222222222222222,
+          "tp": 13,
+          "trains": 14,
+          "events": 4033,
+          "abstention_rate": null,
+          "ambiguity_rate": null
+        },
+        "production": {
+          "fn": 5,
+          "mapped_events": 206,
+          "mapped_f1": 0.11607142857142858,
+          "mapped_precision": 0.06310679611650485,
+          "mapping": {
+            "1": "m108:3:2"
+          },
+          "median_us": 22.89336211591338,
+          "recall": 0.7222222222222222,
+          "tp": 13,
+          "trains": 15,
+          "events": 4033,
+          "abstention_rate": 0.0,
+          "ambiguity_rate": 0.0,
+          "candidates": 6371,
+          "components": 2436,
+          "truncated": 835,
+          "ambiguous_components": 0,
+          "ambiguous_events": 0,
+          "provisional_splits": 1,
+          "mapped_parent_split": null
+        },
+        "shared_transient": {
+          "fn": 5,
+          "mapped_events": 213,
+          "mapped_f1": 0.11255411255411256,
+          "mapped_precision": 0.06103286384976526,
+          "mapping": {
+            "1": "m108:3:2"
+          },
+          "median_us": 32.462867186404765,
+          "recall": 0.7222222222222222,
+          "tp": 13,
+          "trains": 15,
+          "events": 4143,
+          "abstention_rate": 0.0,
+          "ambiguity_rate": 0.0,
+          "candidates": 6371,
+          "components": 2436,
+          "truncated": 835,
+          "ambiguous_components": 0,
+          "ambiguous_events": 0,
+          "provisional_splits": 1
+        }
+      },
+      "reference_bytes": 524288,
+      "score_sha256": "e556517da4462a9af569a2ab300c136aa629bde2a040e5e5d44a225eaf41896d",
+      "gate": {
+        "precision": false,
+        "recall": false,
+        "f1_vs_ms5": true,
+        "f1_vs_lupin": false
+      }
+    },
+    "m139": {
+      "source_sha256": "8d6e9c1d9c22367b3180b230d547fe498cdce2f619a9de0a238446a140767c49",
+      "voltage_sha256": "be83d9c0ac6db768688edbf863635690dc604a87ac14cdf4eb0ab155dc3821c0",
+      "prediction_sha256": "62368f81645a25a8a75fae69857c7150a5dbe64a934bd0f5be82cbaaee035ae8",
+      "reference_events": 139,
+      "scores": {
+        "lupin": {
+          "fn": 132,
+          "mapped_events": 484,
+          "mapped_f1": 0.02247191011235955,
+          "mapped_precision": 0.014462809917355372,
+          "mapping": {
+            "1": "52"
+          },
+          "median_us": 66.66666666666667,
+          "recall": 0.050359712230215826,
+          "tp": 7,
+          "trains": 32,
+          "events": 9466,
+          "abstention_rate": null,
+          "ambiguity_rate": null
+        },
+        "mountainsort5": {
+          "fn": 135,
+          "mapped_events": 246,
+          "mapped_f1": 0.02077922077922078,
+          "mapped_precision": 0.016260162601626018,
+          "mapping": {
+            "1": "12"
+          },
+          "median_us": 83.33333333333333,
+          "recall": 0.02877697841726619,
+          "tp": 4,
+          "trains": 12,
+          "events": 3856,
+          "abstention_rate": null,
+          "ambiguity_rate": null
+        },
+        "overlap": {
+          "fn": 118,
+          "mapped_events": 740,
+          "mapped_f1": 0.04778156996587031,
+          "mapped_precision": 0.02837837837837838,
+          "mapping": {
+            "1": "m139:2:0"
+          },
+          "median_us": 18.26180568120132,
+          "recall": 0.1510791366906475,
+          "tp": 21,
+          "trains": 18,
+          "events": 8977,
+          "abstention_rate": null,
+          "ambiguity_rate": null
+        },
+        "production": {
+          "fn": 126,
+          "mapped_events": 320,
+          "mapped_f1": 0.05664488017429194,
+          "mapped_precision": 0.040625,
+          "mapping": {
+            "1": "m139:2:0:spatial:1"
+          },
+          "median_us": 18.26180568120132,
+          "recall": 0.09352517985611511,
+          "tp": 13,
+          "trains": 24,
+          "events": 8977,
+          "abstention_rate": 0.0,
+          "ambiguity_rate": 0.0,
+          "candidates": 23768,
+          "components": 2615,
+          "truncated": 1867,
+          "ambiguous_components": 0,
+          "ambiguous_events": 0,
+          "provisional_splits": 6,
+          "mapped_parent_split": {
+            "charge_nats": 33.03325093099107,
+            "children": [
+              "m139:2:0:spatial:0",
+              "m139:2:0:spatial:1"
+            ],
+            "cross_gain_nats": [
+              51.192509082194945,
+              29.656992614324587
+            ],
+            "identity": "unresolved",
+            "isolated_support": [
+              116,
+              57
+            ],
+            "kind": "spatial_modes",
+            "parent": "m139:2:0",
+            "remaining_sub_ms": 19,
+            "separated_sub_ms": 15,
+            "support": [
+              420,
+              320
+            ]
+          }
+        },
+        "shared_transient": {
+          "fn": 125,
+          "mapped_events": 413,
+          "mapped_f1": 0.050724637681159424,
+          "mapped_precision": 0.03389830508474576,
+          "mapping": {
+            "1": "m139:3:0"
+          },
+          "median_us": 47.363355217385106,
+          "recall": 0.10071942446043165,
+          "tp": 14,
+          "trains": 24,
+          "events": 9093,
+          "abstention_rate": 0.0,
+          "ambiguity_rate": 0.0,
+          "candidates": 23768,
+          "components": 2615,
+          "truncated": 1867,
+          "ambiguous_components": 0,
+          "ambiguous_events": 0,
+          "provisional_splits": 6
+        }
+      },
+      "reference_bytes": 705112,
+      "score_sha256": "200c4c42e597ac2d63bbef6c6887f9a0361490ff34451bb6f8dc79f4bf20b356",
+      "gate": {
+        "precision": false,
+        "recall": false,
+        "f1_vs_ms5": true,
+        "f1_vs_lupin": true
+      }
+    }
+  },
+  "gate": "Require precision and recall each >=0.80 and F1 >= both CPU baselines in both sealed cells to recommend shipping. P6 remains NO-GO without that and a demonstrated initialization bottleneck plus grouped splits.",
+  "decision": "DO NOT SHIP. Neither sealed cell reaches either absolute threshold. Production beats MS5 F1 twice, Lupin once. No sealed prediction selection or tuning. P6 remains NO-GO.",
+  "limits": "Single known neuron per recording, 30 s windows, only 18 reference events in m108. The mapping uses the most matches, not the best F1. Other units and true contaminant identity are unobserved. Neither unit count nor F1 establishes population recovery. Both sealed sessions are now opened; do not reuse as independent seals."
+}

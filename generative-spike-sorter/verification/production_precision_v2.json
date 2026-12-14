@@ -1,0 +1,518 @@
+{
+  "solver_commit": "91881b6054c711d91a1a3dae68c1ac532213cc8c73f8965751baa37ae4ec9bf1",
+  "paired": "sealed_paired_v2.json",
+  "development_only": [
+    "m14",
+    "m113",
+    "m57"
+  ],
+  "method": "The solver does not receive labels. For each cross-supported parent, compare one versus two Gaussian modes on gain-normalized spatial contrasts in up to three whitened PCs. Require gains on both opposite temporal halves, a complexity charge, repeated separated sub-ms conflicts and independent support outside coincidences. Split only provisional IDs. Keep the parent waveform, timing, amplitudes and pooled train unchanged.",
+  "attribution": "Score the mapped parent and mapped production train separately. For each event unmatched to the paired neuron, query candidate_trace.cascade on the original overlap fit within +/-3 samples (0.2 ms). Disjoint rows: same parent PCA/ISO-SPLIT event; otherwise any raw trigger; otherwise no nearby trigger. The last two measure inclusion downstream of this cluster, not a causal diagnosis. another_group = any simultaneous final call from another quartet, not necessarily a duplicate.",
+  "background_proxy": "Maximum absolute channel contrast over +/-2 samples around nearest analysis tick, after subtracting the instantaneous channel median, divided per channel by median(abs(filtered voltage))/0.67448975. Threshold: 95th percentile at shifted parent nonmatches (152 + ((t - 152 + 1500) mod 449696) on 15 kHz grid); hold fixed for children. both = below or at that threshold AND another group. Shifted controls include real background spikes. No classifier, fit or test-set threshold uses this statistic.",
+  "unmatched": {
+    "m14": {
+      "overlap": {
+        "shift_p95_sd": 6.142963077118739,
+        "unmatched": 352,
+        "below_or_at_shift_p95": 78,
+        "another_group": 67,
+        "flow": {
+          "same_parent_cluster": {
+            "total": 283,
+            "below_or_at_shift_p95": 49,
+            "another_group": 29,
+            "both": 2
+          },
+          "other_trigger_only": {
+            "total": 69,
+            "below_or_at_shift_p95": 29,
+            "another_group": 38,
+            "both": 3
+          },
+          "no_trigger": {
+            "total": 0,
+            "below_or_at_shift_p95": 0,
+            "another_group": 0,
+            "both": 0
+          }
+        }
+      },
+      "production": {
+        "shift_p95_sd": 6.142963077118739,
+        "unmatched": 104,
+        "below_or_at_shift_p95": 20,
+        "another_group": 55,
+        "flow": {
+          "same_parent_cluster": {
+            "total": 53,
+            "below_or_at_shift_p95": 6,
+            "another_group": 18,
+            "both": 1
+          },
+          "other_trigger_only": {
+            "total": 51,
+            "below_or_at_shift_p95": 14,
+            "another_group": 37,
+            "both": 3
+          },
+          "no_trigger": {
+            "total": 0,
+            "below_or_at_shift_p95": 0,
+            "another_group": 0,
+            "both": 0
+          }
+        }
+      }
+    },
+    "m113": {
+      "overlap": {
+        "shift_p95_sd": 3.8131691539556916,
+        "unmatched": 124,
+        "below_or_at_shift_p95": 57,
+        "another_group": 16,
+        "flow": {
+          "same_parent_cluster": {
+            "total": 90,
+            "below_or_at_shift_p95": 39,
+            "another_group": 9,
+            "both": 4
+          },
+          "other_trigger_only": {
+            "total": 24,
+            "below_or_at_shift_p95": 9,
+            "another_group": 7,
+            "both": 2
+          },
+          "no_trigger": {
+            "total": 10,
+            "below_or_at_shift_p95": 9,
+            "another_group": 0,
+            "both": 0
+          }
+        }
+      },
+      "production": {
+        "shift_p95_sd": 3.8131691539556916,
+        "unmatched": 87,
+        "below_or_at_shift_p95": 43,
+        "another_group": 12,
+        "flow": {
+          "same_parent_cluster": {
+            "total": 64,
+            "below_or_at_shift_p95": 31,
+            "another_group": 6,
+            "both": 2
+          },
+          "other_trigger_only": {
+            "total": 18,
+            "below_or_at_shift_p95": 8,
+            "another_group": 6,
+            "both": 2
+          },
+          "no_trigger": {
+            "total": 5,
+            "below_or_at_shift_p95": 4,
+            "another_group": 0,
+            "both": 0
+          }
+        }
+      }
+    },
+    "m57": {
+      "overlap": {
+        "shift_p95_sd": 2.860271671698676,
+        "unmatched": 188,
+        "below_or_at_shift_p95": 34,
+        "another_group": 101,
+        "flow": {
+          "same_parent_cluster": {
+            "total": 91,
+            "below_or_at_shift_p95": 0,
+            "another_group": 66,
+            "both": 0
+          },
+          "other_trigger_only": {
+            "total": 96,
+            "below_or_at_shift_p95": 33,
+            "another_group": 35,
+            "both": 2
+          },
+          "no_trigger": {
+            "total": 1,
+            "below_or_at_shift_p95": 1,
+            "another_group": 0,
+            "both": 0
+          }
+        }
+      },
+      "production": {
+        "shift_p95_sd": 2.860271671698676,
+        "unmatched": 52,
+        "below_or_at_shift_p95": 4,
+        "another_group": 13,
+        "flow": {
+          "same_parent_cluster": {
+            "total": 35,
+            "below_or_at_shift_p95": 0,
+            "another_group": 12,
+            "both": 0
+          },
+          "other_trigger_only": {
+            "total": 17,
+            "below_or_at_shift_p95": 4,
+            "another_group": 1,
+            "both": 0
+          },
+          "no_trigger": {
+            "total": 0,
+            "below_or_at_shift_p95": 0,
+            "another_group": 0,
+            "both": 0
+          }
+        }
+      }
+    }
+  },
+  "conclusion": "Most m14 and m113 contamination already coincides with the mapped discovery cluster (283/352 and 90/124). Splitting reduces its unmatched coincident calls to 53 and 64. Overall the mapped child drops 248, 37 and 136 nonmatches but loses 1, 2 and 3 hits on m14, m113 and m57. These calls still exist in other trains.",
+  "limit": "Only one neuron is labeled. Neighbor over-merging, coincident independent firing, colored noise, duplicate calls and template spillover are not exclusive or individually identifiable. The table counts observable intersections, not biological labels.",
+  "checks": {
+    "command": [
+      "PYTHONPATH=runs/sorrel-051 python3 scripts/task.py test",
+      "python3 scripts/task.py check",
+      ".venv/bin/python scripts/identity_audit.py"
+    ],
+    "environment": "Single CPU thread OMP, MKL, OPENBLAS and NUMBA; PYTHONHASHSEED=0. CPython 3.12.13 .venv, PYTHONPATH=src:scripts:runs/ms5-stack:<isolated numba+llvmlite target>:runs/sorrel-051. systemd-run --user --pipe --wait --same-dir MemoryMax=7G MemorySwapMax=0.",
+    "tests": 138,
+    "skips": 0,
+    "skip_explanation": "The bare task runner used around dbbb80d lacked the isolated sorrel-ephys 0.5.1 path. Only test_phy.Phy.test_sorrel skipped. With runs/sorrel-051 on PYTHONPATH that test and the NWB round-trip pass. No dependency or skip guard changed.",
+    "identical_voltage": "test_refine.RefinementTests.test_voltage_alias_requires_both_joint_alternatives_and_preserves_neighbor passes only if the alias is withheld with both alternatives, a neighboring event survives and a distinct identifiable spike is still recovered.",
+    "identity": {
+      "cases": 34,
+      "sha256": "fdcaa8f2014946c069866538c5ab3e1809dbda8632aad7c5622886e53abf1fa0",
+      "parity": "Byte-identical to runs/identity-v1-1.json. Original presets: 26 synthetic collision, burst, attenuated, identical and noise cases plus eight hybrids. Identity remains unresolved for pooled identical units; attenuation is not solved."
+    },
+    "hybrid_method": "For each identity_audit.injections() block compare production with sort_ring using innovation, sparse and overlap on multiple groups, default local on one. Collect trains before importing evaluation. The spike trains match exactly on all eight injections.",
+    "hybrid": {
+      "gin:0": {
+        "voltage": "63b44f17cb04cf447da03a3c6f96e299e874f29daf53a58bb30c6ff304912d88",
+        "equal_trains": true,
+        "scores": {
+          "tp": 312,
+          "fn": 0,
+          "mapped_precision": 0.9425981873111783,
+          "recall": 1.0,
+          "mapped_f1": 0.9704510108864697,
+          "by_type_recall": {
+            "isolated": 1.0,
+            "burst": 1.0,
+            "collision": 1.0
+          }
+        }
+      },
+      "gin:1": {
+        "voltage": "c00eb8c3f7a422eb8a6a1a2f9a1898918be092667589ee9541ad700d4a011ea3",
+        "equal_trains": true,
+        "scores": {
+          "tp": 302,
+          "fn": 10,
+          "mapped_precision": 0.9096385542168675,
+          "recall": 0.967948717948718,
+          "mapped_f1": 0.937888198757764,
+          "by_type_recall": {
+            "isolated": 1.0,
+            "burst": 0.9358974358974359,
+            "collision": 1.0
+          }
+        }
+      },
+      "gin:2": {
+        "voltage": "d00c697a00187fe5b6092e45d983b0038887a7b74abec19fd4c832cbaa11e253",
+        "equal_trains": true,
+        "scores": {
+          "tp": 305,
+          "fn": 7,
+          "mapped_precision": 0.9838709677419355,
+          "recall": 0.9775641025641025,
+          "mapped_f1": 0.9807073954983923,
+          "by_type_recall": {
+            "isolated": 1.0,
+            "burst": 0.9551282051282052,
+            "collision": 1.0
+          }
+        }
+      },
+      "gin:3": {
+        "voltage": "882fab9b4db68df630a506a36963fff3526c07e8c9916ef68833a44d4cb78655",
+        "equal_trains": true,
+        "scores": {
+          "tp": 308,
+          "fn": 4,
+          "mapped_precision": 0.9361702127659575,
+          "recall": 0.9871794871794872,
+          "mapped_f1": 0.9609984399375975,
+          "by_type_recall": {
+            "isolated": 1.0,
+            "burst": 0.9743589743589743,
+            "collision": 1.0
+          }
+        }
+      },
+      "dandi:0": {
+        "voltage": "8dc5e957517038a65d1d083a2a419a13df94c9ecb1f97825dceda21169b865f7",
+        "equal_trains": true,
+        "scores": {
+          "tp": 308,
+          "fn": 4,
+          "mapped_precision": 0.9746835443037974,
+          "recall": 0.9871794871794872,
+          "mapped_f1": 0.9808917197452229,
+          "by_type_recall": {
+            "isolated": 1.0,
+            "burst": 0.9743589743589743,
+            "collision": 1.0
+          }
+        }
+      },
+      "dandi:1": {
+        "voltage": "deca3d909430ff0a817a1df33ae1ca1ed3939b73b3fd94d55fa4ca7849190f01",
+        "equal_trains": true,
+        "scores": {
+          "tp": 293,
+          "fn": 19,
+          "mapped_precision": 0.9242902208201893,
+          "recall": 0.9391025641025641,
+          "mapped_f1": 0.931637519872814,
+          "by_type_recall": {
+            "isolated": 1.0,
+            "burst": 0.9743589743589743,
+            "collision": 0.8076923076923077
+          }
+        }
+      },
+      "dandi:2": {
+        "voltage": "2aaeddede2a674e9409d29810e0b844c5376c9162ff2bbfa9dfd909f2c1e9185",
+        "equal_trains": true,
+        "scores": {
+          "tp": 303,
+          "fn": 9,
+          "mapped_precision": 0.9439252336448598,
+          "recall": 0.9711538461538461,
+          "mapped_f1": 0.957345971563981,
+          "by_type_recall": {
+            "isolated": 1.0,
+            "burst": 0.9615384615384616,
+            "collision": 0.9615384615384616
+          }
+        }
+      },
+      "dandi:3": {
+        "voltage": "de8ead46acf23c2c9da9a006709a14b9efc5b6a51a0df086efd43bc5134024ba",
+        "equal_trains": true,
+        "scores": {
+          "tp": 290,
+          "fn": 22,
+          "mapped_precision": 0.9731543624161074,
+          "recall": 0.9294871794871795,
+          "mapped_f1": 0.9508196721311475,
+          "by_type_recall": {
+            "isolated": 1.0,
+            "burst": 0.8589743589743589,
+            "collision": 1.0
+          }
+        }
+      }
+    },
+    "neighborhood_method": "For each neighborhood_audit.fixture(name,seed), run describe(production(block)) and score trains via real_qualification.metrics. All 11 available archived overlap hashes match. Three fresh nulls (baseline null) emit zero. The separate 60 s converging challenge in ring_benchmark_v2.json exposes a collision loss not covered by these controls.",
+    "neighborhood": {
+      "white:0": {
+        "events": 0,
+        "trains": 0,
+        "event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "baseline": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "scores": null
+      },
+      "white:80917": {
+        "events": 0,
+        "trains": 0,
+        "event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "baseline": null,
+        "scores": null
+      },
+      "common:0": {
+        "events": 0,
+        "trains": 0,
+        "event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "baseline": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "scores": null
+      },
+      "common:80917": {
+        "events": 0,
+        "trains": 0,
+        "event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "baseline": null,
+        "scores": null
+      },
+      "transient:0": {
+        "events": 0,
+        "trains": 0,
+        "event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "baseline": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "scores": null
+      },
+      "transient:80917": {
+        "events": 0,
+        "trains": 0,
+        "event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "baseline": null,
+        "scores": null
+      },
+      "boundary:0": {
+        "events": 238,
+        "trains": 2,
+        "event_sha256": "e4b3d5de6b4272e4c9742dc5918ae7e5fe5e11399ade550fe1f81d9cc5e0548c",
+        "baseline": "e4b3d5de6b4272e4c9742dc5918ae7e5fe5e11399ade550fe1f81d9cc5e0548c",
+        "scores": {
+          "mapped_precision": 1.0,
+          "recall": 1.0,
+          "mapped_f1": 1.0,
+          "by_type_recall": {
+            "isolated": 1.0,
+            "burst": 1.0,
+            "collision": 1.0
+          },
+          "tp": 238,
+          "fn": 0
+        }
+      },
+      "boundary:80917": {
+        "events": 238,
+        "trains": 2,
+        "event_sha256": "cec3cbb6dea55f05ed5ccf0b122eeda72e85ca585dc79117882a50b20716c432",
+        "baseline": "cec3cbb6dea55f05ed5ccf0b122eeda72e85ca585dc79117882a50b20716c432",
+        "scores": {
+          "mapped_precision": 1.0,
+          "recall": 1.0,
+          "mapped_f1": 1.0,
+          "by_type_recall": {
+            "isolated": 1.0,
+            "burst": 1.0,
+            "collision": 1.0
+          },
+          "tp": 238,
+          "fn": 0
+        }
+      },
+      "identical:0": {
+        "events": 178,
+        "trains": 1,
+        "event_sha256": "0bee5fbb9b02c32dd90b0f06d942e252e50cea676cd803256125fda6d54528c1",
+        "baseline": "0bee5fbb9b02c32dd90b0f06d942e252e50cea676cd803256125fda6d54528c1",
+        "scores": {
+          "mapped_precision": 0.5,
+          "recall": 0.5,
+          "mapped_f1": 0.5,
+          "by_type_recall": {
+            "isolated": 0.5
+          },
+          "tp": 89,
+          "fn": 89
+        }
+      },
+      "identical:80917": {
+        "events": 178,
+        "trains": 1,
+        "event_sha256": "785f49604fc1b1d38106c5b35fd1ca4892613f9071f4629082fa38afe27568f2",
+        "baseline": "785f49604fc1b1d38106c5b35fd1ca4892613f9071f4629082fa38afe27568f2",
+        "scores": {
+          "mapped_precision": 0.5,
+          "recall": 0.5,
+          "mapped_f1": 0.5,
+          "by_type_recall": {
+            "isolated": 0.5
+          },
+          "tp": 89,
+          "fn": 89
+        }
+      },
+      "dandi:0": {
+        "events": 251,
+        "trains": 3,
+        "event_sha256": "8719d7a16a65cf9858176e0b73aaf4b847050e218ab3e6455f84cad239497019",
+        "baseline": "8719d7a16a65cf9858176e0b73aaf4b847050e218ab3e6455f84cad239497019",
+        "scores": {
+          "mapped_precision": 0.5540540540540541,
+          "recall": 0.5168067226890757,
+          "mapped_f1": 0.5347826086956522,
+          "by_type_recall": {
+            "isolated": 0.5,
+            "burst": 0.49166666666666664,
+            "collision": 0.5862068965517241
+          },
+          "tp": 123,
+          "fn": 115
+        }
+      },
+      "dandi:80917": {
+        "events": 415,
+        "trains": 4,
+        "event_sha256": "1147b4c55dd80b2d854b65a0c78045239d78dc2fd8f52cfa014ea958a46da030",
+        "baseline": "1147b4c55dd80b2d854b65a0c78045239d78dc2fd8f52cfa014ea958a46da030",
+        "scores": {
+          "mapped_precision": 0.9957081545064378,
+          "recall": 0.9747899159663865,
+          "mapped_f1": 0.9851380042462845,
+          "by_type_recall": {
+            "isolated": 1.0,
+            "burst": 0.95,
+            "collision": 1.0
+          },
+          "tp": 232,
+          "fn": 6
+        }
+      },
+      "dense:0": {
+        "events": 769,
+        "trains": 12,
+        "event_sha256": "97dcde516b054826cde0128316cea527888a48909e8abe4a3985992e3fb067c2",
+        "baseline": "97dcde516b054826cde0128316cea527888a48909e8abe4a3985992e3fb067c2",
+        "scores": {
+          "mapped_precision": 0.9596774193548387,
+          "recall": 1.0,
+          "mapped_f1": 0.9794238683127572,
+          "by_type_recall": {
+            "isolated": 1.0,
+            "burst": 1.0,
+            "collision": 1.0
+          },
+          "tp": 238,
+          "fn": 0
+        }
+      },
+      "dense:80917": {
+        "events": 722,
+        "trains": 10,
+        "event_sha256": "e7acec498a8fb6648b0cb6e12b2c896346a1c3d29679fbe5ec6f65e1b83e26ba",
+        "baseline": "e7acec498a8fb6648b0cb6e12b2c896346a1c3d29679fbe5ec6f65e1b83e26ba",
+        "scores": {
+          "mapped_precision": 0.9714285714285714,
+          "recall": 1.0,
+          "mapped_f1": 0.9855072463768116,
+          "by_type_recall": {
+            "isolated": 1.0,
+            "burst": 1.0,
+            "collision": 1.0
+          },
+          "tp": 238,
+          "fn": 0
+        }
+      }
+    }
+  },
+  "sources": {
+    "scripts/identity_audit.py": "2a60815719fe3132fa038a574311619d48c8ceb220c4da014c39aff81af18bf5",
+    "scripts/neighborhood_audit.py": "7fdcd376cfbb3d44146bb3f061c5889ea803858a844f8c97d7412b944bc8c6ad",
+    "scripts/candidate_trace.py": "00e28ef8cb8a7390f7aef2ea5a94f215f0acb20f95cdeda68891f1b03117abd1",
+    "src/gensort/inference/footprint.py": "1ca64107259ece490eb62e5e8be157b0347bf1d65c2a4fe55a7ba397e1379802",
+    "src/gensort/inference/transient.py": "04e690ade0be66c8360fe8c24f7e8ac188005ff1cb04088d28b4dcd48958b5d5"
+  }
+}

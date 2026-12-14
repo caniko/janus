@@ -1,0 +1,243 @@
+{
+  "solver_commit": "91881b6054c711d91a1a3dae68c1ac532213cc8c73f8965751baa37ae4ec9bf1",
+  "speedup_commit": "3a50514",
+  "entry": "gensort.inference.wideband.production; shared_transient=False",
+  "hardware": "AMD Ryzen 9 9950X3D, Linux x86_64; one CPU thread, float64, CPython 3.12.13, Torch 2.15.0+cpu",
+  "environment": "Single CPU thread OMP, MKL, OPENBLAS and NUMBA; PYTHONHASHSEED=0. CPython 3.12.13 .venv, PYTHONPATH=src:scripts:runs/ms5-stack:<isolated numba+llvmlite target>:runs/sorrel-051. systemd-run --user --pipe --wait --same-dir MemoryMax=7G MemorySwapMax=0.",
+  "command": "for name in gin dandi dense; do systemd-run --user -q --pipe --wait --collect --same-dir -p MemoryMax=7G -p MemorySwapMax=0 --setenv=PYTHONPATH --setenv=NUMBA_NUM_THREADS=1 --setenv=OMP_NUM_THREADS=1 --setenv=MKL_NUM_THREADS=1 --setenv=OPENBLAS_NUM_THREADS=1 --setenv=PYTHONHASHSEED=0 \"$PWD/.venv/bin/python\" scripts/profile_solver.py \"$name\" </dev/null > \"runs/stages-v2-$name.json\"; done",
+  "scope": "One fresh process per source, locally staged acquisition through buffered write, excludes Python startup and network staging. CPython 3.12 local monitoring exclusive stage timers. Includes PCA worker startup and wait; dictionary includes residual discovery bookkeeping. AR/spatial whitening combines discovery noise model and full-ring fit; within-solver likelihood evaluations count under refinement. Output includes residual/STA/CCG and bounded diagnostics. No universal throughput claim; jobs shared the host.",
+  "bounded_diagnostics": "Shadow waveform/burst update up to four iterations on supported units of the first 2 s per segment; not applied to sorter. Fixed-time uncertainty profiles on first 16 eligible components/segment, <=4 events, <=16 hypotheses. Not exhaustive. Missing support reported. Output hash covers rendered report and events.",
+  "motion": "Not run. Fixed geometry: no independent calibration of displacement or field gradients.",
+  "rss": "Linux process RSS in KiB sampled via /proc/self/statm every 5 ms while the named stage ran. Absolute, not incremental; excludes subprocesses. Null = no sample (absent or too short); sampling and GIL stalls can miss peaks. max_rss_kib is the separate getrusage(RUSAGE_SELF) high-water mark. Page accounting can differ between these interfaces.",
+  "initializer": "As in 04df8b7: PCA/ISO-SPLIT + dictionary and alignment + proposal. The free-initializer bound removes all three from measured wall time; no model inference overhead included.",
+  "source_digests": {
+    "scripts/profile_solver.py": "6ce40f56ff5d60c849e74b738b75ed5701fbb6ebe99e96cc84cfc9ff0d323478",
+    "scripts/fetch_dense.py": "39adea7168236ecb1e0826f28f5cd1a86d732209e8b327ac1407488cd1c99b64",
+    "src/gensort/inference/wideband.py": "63b5d65d893ffc479fc8bb2033488eaa96689d223afe67f98b02d47f31628999",
+    "scripts/real_qualification.py": "9d6d7142d9b4cdfe8d6c4e06830c9a017d843b31e1e97f4a52d86c23ba546fac",
+    "src/gensort/inference/footprint.py": "1ca64107259ece490eb62e5e8be157b0347bf1d65c2a4fe55a7ba397e1379802",
+    "src/gensort/inference/quadratic.py": "7d957d5ce60d7e2a28c5af163a66669417556a8da9b5437a0f6ceaba4c07bea6",
+    "src/gensort/inference/refine.py": "fc7a5afd5b652f81119fc24f52b514f818b028105854c2f43753768f5b0d3694"
+  },
+  "recordings": {
+    "gin": {
+      "name": "gin",
+      "segments": [
+        {
+          "frames": 342559,
+          "channels": 4,
+          "seconds": 10.70496875,
+          "units": 0,
+          "proposals": 0,
+          "events": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "output_hash": "0ec1933b81d409e6bb0df8d36acaa5c103e3d567cd951a095557fcb1fa0cfe14",
+          "updates": "insufficient_support",
+          "profiles": 0,
+          "noise": "noise_model_inadequate"
+        },
+        {
+          "frames": 352031,
+          "channels": 4,
+          "seconds": 11.00096875,
+          "units": 1,
+          "proposals": 82,
+          "events": 28,
+          "sha256": "e317b18919459d7b8c1145082681f9922d49885d5ac46f33eda8fe1d4153ec33",
+          "output_hash": "56827856ffa6ebabba6bb79ae001c996cb0167af9fc314c00f1faf397478b766",
+          "updates": "insufficient_support",
+          "profiles": 16,
+          "noise": "noise_model_inadequate"
+        },
+        {
+          "frames": 348447,
+          "channels": 4,
+          "seconds": 10.88896875,
+          "units": 2,
+          "proposals": 257,
+          "events": 218,
+          "sha256": "248940a7673452a97a7a1de0fb3df1aea010296a33850aeeaf196feb8b4b5102",
+          "output_hash": "584e34370a7e27d72ada90b13b8de42ba1c9a3e5dba72c4526d0b01f2be9a7f3",
+          "updates": "shadow_only",
+          "profiles": 16,
+          "noise": "noise_model_inadequate"
+        },
+        {
+          "frames": 351999,
+          "channels": 4,
+          "seconds": 10.99996875,
+          "units": 2,
+          "proposals": 575,
+          "events": 486,
+          "sha256": "12b2ca8660186ce1844d0c740268dc3deb928f6f7703b7e865762252060fdd33",
+          "output_hash": "3accaf5d53dc8309b5c7881142280bc7e58e70991a62042b5f2ed0c820106b78",
+          "updates": "shadow_only",
+          "profiles": 16,
+          "noise": "noise_model_inadequate"
+        }
+      ],
+      "timing": {
+        "wall_s": 2.4964148529979866,
+        "stage_s": {
+          "input": 0.026417376000608783,
+          "filter": 0.12460692600143375,
+          "whitening": 0.5288860360014951,
+          "pca_isosplit": 0.26027730699570384,
+          "proposal": 0.09237519699672703,
+          "refinement": 0.8817148479938623,
+          "dictionary_and_alignment": 0.06361128300341079,
+          "spatial_split": 0.0,
+          "burst_update": 0.057941929990192875,
+          "uncertainty": 0.03398551599821076,
+          "residual_sta_ccg": 0.4209516680057277,
+          "output": 0.0029671540032722987
+        },
+        "other_s": 0.0026796120073413476,
+        "output_bytes": 351102,
+        "sampled_peak_rss_kib": {
+          "input": 402312,
+          "filter": 483952,
+          "whitening": 492860,
+          "pca_isosplit": 487292,
+          "proposal": 450396,
+          "refinement": 451072,
+          "dictionary_and_alignment": 487284,
+          "spatial_split": null,
+          "burst_update": 444948,
+          "uncertainty": 444948,
+          "residual_sta_ccg": 473148,
+          "output": null
+        },
+        "max_rss_kib": 488332,
+        "acquisition_s": 43.594875,
+        "initializer_fraction": 0.1667446364116699,
+        "refinement_fraction": 0.3531924379215242,
+        "speedup_if_initializer_free": 1.2001122869387855
+      }
+    },
+    "dandi": {
+      "name": "dandi",
+      "segments": [
+        {
+          "frames": 1800000,
+          "channels": 8,
+          "seconds": 60.0,
+          "units": 15,
+          "proposals": 12739,
+          "events": 6389,
+          "sha256": "157147f4d6f96407e63e557a5c5cfd0c730dc7ba91d4b6753a6cf3af29559bc2",
+          "output_hash": "ad1f5fe0a514b20bb5a536b235596c09f3a1c185d12bc7ae77dd32acfa94f41b",
+          "updates": "shadow_only",
+          "profiles": 16,
+          "noise": "noise_model_inadequate"
+        }
+      ],
+      "timing": {
+        "wall_s": 25.47697534699546,
+        "stage_s": {
+          "input": 0.035100075001537334,
+          "filter": 0.3013235079997685,
+          "whitening": 0.9347896270046476,
+          "pca_isosplit": 0.18759147400123766,
+          "proposal": 1.1087127159989905,
+          "refinement": 18.94181118900451,
+          "dictionary_and_alignment": 0.649098233996483,
+          "spatial_split": 0.14563097600330366,
+          "burst_update": 0.07480148800095776,
+          "uncertainty": 0.09062607899977593,
+          "residual_sta_ccg": 2.973597042997426,
+          "output": 0.02962539799773367
+        },
+        "other_s": 0.004267539989086799,
+        "output_bytes": 3216882,
+        "sampled_peak_rss_kib": {
+          "input": 442616,
+          "filter": 877344,
+          "whitening": 899124,
+          "pca_isosplit": 772796,
+          "proposal": 839532,
+          "refinement": 635956,
+          "dictionary_and_alignment": 774220,
+          "spatial_split": 636844,
+          "burst_update": 680660,
+          "uncertainty": 680920,
+          "residual_sta_ccg": 905216,
+          "output": 680920
+        },
+        "max_rss_kib": 900336,
+        "acquisition_s": 60.0,
+        "initializer_fraction": 0.07635923799824752,
+        "refinement_fraction": 0.7434874403659675,
+        "speedup_if_initializer_free": 1.0826720096596416
+      }
+    },
+    "dense": {
+      "name": "dense",
+      "segments": [
+        {
+          "frames": 1800000,
+          "channels": 32,
+          "seconds": 60.0,
+          "units": 36,
+          "proposals": 36893,
+          "events": 9211,
+          "sha256": "ff42a9d9c44cbc0fbd955cdfbb3a34edfb69e5b23a0fd1081df5841799fb6124",
+          "output_hash": "dbc4aa284b74c42b31aaa29a0ebb36cfd11cfea8a22cad639392b230de529747",
+          "updates": "shadow_only",
+          "profiles": 16,
+          "noise": "noise_model_inadequate"
+        }
+      ],
+      "timing": {
+        "wall_s": 133.22949904199777,
+        "stage_s": {
+          "input": 0.17756343899964122,
+          "filter": 2.779988364003657,
+          "whitening": 8.586676981991332,
+          "pca_isosplit": 0.8319923680101056,
+          "proposal": 11.041132727004879,
+          "refinement": 100.83530558500206,
+          "dictionary_and_alignment": 4.673916812993411,
+          "spatial_split": 0.15495683300105156,
+          "burst_update": 0.4812227209986304,
+          "uncertainty": 0.33261022200167645,
+          "residual_sta_ccg": 3.291184761998011,
+          "output": 0.03617991200007964
+        },
+        "other_s": 0.006768313993234187,
+        "output_bytes": 4601012,
+        "sampled_peak_rss_kib": {
+          "input": 541588,
+          "filter": 2353492,
+          "whitening": 2296212,
+          "pca_isosplit": 1352800,
+          "proposal": 2165044,
+          "refinement": 1309532,
+          "dictionary_and_alignment": 1497512,
+          "spatial_split": 1084668,
+          "burst_update": 1086668,
+          "uncertainty": 1086784,
+          "residual_sta_ccg": 2441500,
+          "output": 1086784
+        },
+        "max_rss_kib": 2436272,
+        "acquisition_s": 60.0,
+        "initializer_fraction": 0.12419953559078002,
+        "refinement_fraction": 0.7568541975318535,
+        "speedup_if_initializer_free": 1.1418125938932449
+      }
+    }
+  },
+  "historical": {
+    "receipt": "solver_profile.json",
+    "sha256": "3ba9ab773de9dd2879b5f92cc2de116af66ccc764de8c91241e555610761397c",
+    "commit": "04df8b7",
+    "warning": "Same recordings, not a pure speed comparison: the old local preset did different work than production on 8 and 32 channels. Independent jobs shared this host. The 18x result was for refinement on a different workload, not end-to-end.",
+    "wall_s": {
+      "gin": 10.374870697007282,
+      "dandi": 30.06512934700004,
+      "dense": 85.00925303401891
+    }
+  },
+  "decision": "P6 NO-GO. Initialization took 7.6\u201316.7% (ideal speedup 1.08\u20131.20x). Refinement took 74\u201376% of multi-group runs. Next measure time by component size and backend, then benchmark a sparse exact quadratic for long overlapping chains against the autograd oracle. Do not spend the accuracy budget by truncating more hypotheses."
+}
