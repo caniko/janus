@@ -1,0 +1,65 @@
+{
+  "version": "reference-hybrid-1",
+  "base": "6afed217fa25745120e3467c88d10dadea0c99d5eb7aa1ddd155c3f071c2ce3b",
+  "source_sha256": {
+    "scripts/reference_hybrid.py": "62feaeb13d6efc7701c284ecac71e531ece8a189df78932d8dd54fd0e884a4c1",
+    "scripts/reference_injections.py": "9089358f46661cf420954c6f61444d98d2fb43451359489c068913a98bcef55d",
+    "scripts/reference_audit.py": "ef35821a57246e5f9bf10ae4d901b467950e302918f343e1134a48cb4cf92c34",
+    "src/gensort/inference/transfer.py": "88511e053c5958f5b455ea0889e3ff7940fad392b8590e4ff2bed5c45d3782e3",
+    "src/gensort/inference/wideband.py": "a11949fcf8bde4235957f83da2e012894fae6bf6f82ef21146565168dfcda9e3",
+    "src/gensort/model.py": "eee2e14e837359b1d948ae4613c2d079f058ff076bc58d75e9182a9999df7e66",
+    "src/gensort/contracts.py": "25d6276e73642bfc2d565347d0c94464665b821cce6523582e7730bdeeaf375d"
+  },
+  "precedent": {
+    "verification/reference_audit.json": "ee9670b2ade7391eed2e92680b6e119e4ef6c38e295d2c5b936f45ed627cc898",
+    "verification/reference_audit_protocol.json": "9fad8ae43adbbb3b74a62bf00e2ffb31378207c75911da477a6d099e71506c22",
+    "verification/paired_monitor.json": "4f61dd3d6c86d209b08c1ea7cd10f7c728958fe95b1be81c442a72f72ba14d72",
+    "verification/optional_admission.json": "29b2df4d567c3f8af71f3bddbac1bf794e3759af62071e33ed607c2b4de0335a"
+  },
+  "citation": "Tuna, Tugce; Mourão, Flávio; Maren, Stephen (2026) 'Theta-paced stimulation of the thalamic nucleus reuniens entrains mPFC-HPC oscillations and facilitates the acquisition of extinction memories' data (Version 0.261119.2120) [Data set]. DANDI Archive. https://doi.org/10.48324/dandi.002092/0.261119.2120",
+  "license": [
+    "spdx:CC-BY-4.0"
+  ],
+  "scope": "Development stress test of proposal survival, not a sensor qualification, classifier of native spikes, or validation of a trained model. Frozen after analytic operator and schedule checks, before mixing any DANDI voltage. Prior reference energy outcomes known. No production, acceptance rule or P6 change.",
+  "question": "Does lower held energy imply preserved injection proposals under shared referencing? Can an injected event restricted to the reference induce time-locked proposals on the contacts?",
+  "exposure": "All 16 DANDI 002092 recordings, index order and pinned counts from reference_audit.json. WB01 analytical reference, WB02 IL, WB09 PL, WB17 dCA1. These channels are from different regions, not a tetrode. Baseline, extinction and repeated windows are not independent samples. No new labeled or sealed data.",
+  "acquisition": "Use cached int16 arrays only. Convert once to physical microvolts. Add analog pulses before the established per-window bandpass, 2:1 decimation and 10 ms edge trim. No re-quantization, ADC saturation model or hardware claim. The first 131072 frames only calibrate. Use both disjoint near and late windows, each 3.2768 s. Keep all 32 backgrounds.",
+  "schedule": "SeedSequence [2147311, zero-based asset index, stream], PCG64. Stream 0 permutes the 14 held blocks per file, 1 near, 2 late. Per background, three shuffled repeats of the full 3 origin x 4 level x 3 pattern design. First at frame 2600 + 540*i with integer jitter uniform -150..150 and uniform +/-0.45 sample phase on the 20 kHz grid. Use the same times and amplitudes in every arm. One-site truth windows are disjoint.",
+  "pulses": "Analytic negative Lorentzian (width 85/103/121 us by target) plus positive Gaussian rebound (0.35, center 270 us, SD 125 us), evaluated on 91 ADC samples at 40 kHz. Scales 4,6,8,12 times the initial target spike-band MAD/0.67448975, not measured SNR. Single; burst with 55% follower after 3 ms; pair with 55% pulse on the next contact cyclically after 0.15 ms. Simultaneous load on the reference is the sum in physical units. 108 epochs, 180 pulses per background. Cross-region pairs test timing, not same-site separability.",
+  "cases": {
+    "sham": [
+      0,
+      0
+    ],
+    "local": [
+      1,
+      0
+    ],
+    "half": [
+      1,
+      0.5
+    ],
+    "equal": [
+      1,
+      1
+    ],
+    "opposite": [
+      1,
+      -0.5
+    ],
+    "reference": [
+      0,
+      1
+    ],
+    "inverted_reference": [
+      0,
+      -1
+    ]
+  },
+  "intervention": "[target multiplier, reference multiplier]. Change only the added component. These transfer ratios are hypothetical, not estimates of real neural leakage. In sham and both reference-only cases all target traces are unchanged. Score the same time and site windows in controls. Keep the unaltered recording as its own paired baseline.",
+  "arms": "raw (no subtraction), unit (unit gain zero delay), fit (per-site single tap +/-4 frames), shifted (control: per-site single tap 2000 +/-4 frames earlier). Freeze transfer on the initial window by reference-audit-1. Require exact agreement with its parameters before scoring. Common target samples [2004,65132) after filtering. Never fit a transfer to the held pulses.",
+  "proposal": "Production matched_seeds with its 7 MAD-sigma threshold and 0.25 norm floor; train center and projected noise on the corresponding initial contrast. Fixed contact-local 41-node Gaussian trough with rebound, cubic spline coefficients, normalized on 20 kHz grid. Declared L2 baseline 20 times the original contact calibration MAD scale, fixed across arms. No waveform fitting to labels, inferred unit counts, clustering, refinement or biological identity. Output is an uncalibrated integer proposal only.",
+  "seal": "Stage shuffled CPU float64 arrays with only calibration and voltage. Run detector twice in fresh single-threaded processes. Require byte equality before evaluator regenerates intervention membership. Check all calibration/voltage hashes and confirm reference injection never changes the raw forecasts for identical targets.",
+  "score": "Closest same-contact proposal within 4 frames (200 us) including true fractional position. Retain all events. Report hits, median absolute hit timing error, new and lost time windows vs sham, total proposals, and slices by target, role, scale, and whether the earlier fitted transfer lowered energy on that unaltered held contact. Compare changes against raw and against local with the same method. Count reference-only induced coincidences separately. No interpretation of unmatched calls as biological false positives, no real-data precision or F1.",
+  "criterion": "No promotion even on positive aggregate results. To support a blanket preservation claim, subtraction must not lose local-injection matches versus raw on any held site or generate extra coincidences relative to sham under reference-only changes. Test dependence on leakage separately, especially when residual energy decreased. No veto waivers. No inference of actual pickup from a perturbation."
+}

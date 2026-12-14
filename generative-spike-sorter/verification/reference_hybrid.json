@@ -1,0 +1,2590 @@
+{
+  "version": "reference-hybrid-1",
+  "base": "6afed217fa25745120e3467c88d10dadea0c99d5eb7aa1ddd155c3f071c2ce3b",
+  "protocol": {
+    "path": "verification/reference_hybrid_protocol.json",
+    "sha256": "653dcda35018629783528152464dda5ecdf88df9c20ba0d0e5b278182adffeea"
+  },
+  "previous": {
+    "path": "verification/optional_admission_pre_reference_hybrid.json",
+    "sha256": "29b2df4d567c3f8af71f3bddbac1bf794e3759af62071e33ed607c2b4de0335a"
+  },
+  "citation": "Tuna, Tugce; Mourão, Flávio; Maren, Stephen (2026) 'Theta-paced stimulation of the thalamic nucleus reuniens entrains mPFC-HPC oscillations and facilitates the acquisition of extinction memories' data (Version 0.261119.2120) [Data set]. DANDI Archive. https://doi.org/10.48324/dandi.002092/0.261119.2120",
+  "license": [
+    "spdx:CC-BY-4.0"
+  ],
+  "decision": "Reject blanket shared-reference subtraction for the proposal bank. P6 remains NO-GO. No training, threshold change, new partition or production sorter change.",
+  "observations": [
+    "All 16 DANDI 002092 recordings, two held windows each. The 5760 scheduled pulses per intervention share the same 32 backgrounds and times. Contact-local proposal matches, not identified spikes. Unmodified backgrounds already had 36 raw coincidences and 34 under the fitted contrast.",
+    "With injections confined to targets, fitted subtraction matched 1800 pulses versus 1366 raw. It gained 457 matches but lost 23. Five of 96 contact-windows had fewer matches. Even in the previously lower-energy subset, it lost 18 raw matches.",
+    "Changing only the summed injection on the reference to half scale left 1415 fitted matches. At equal scale 1127 remained. Relative to no injected reference signal this lost 721 and gained 48. Of those losses, 713 occurred on contact-windows with lower energy before injection. WB17 accounted for 537 losses. No matched times changed on the raw arm.",
+    "Inverting the injected waveform on the reference alone created 532 additional coincident windows for the fitted arm and 814 for direct subtraction, versus none raw. The target voltage did not change. All 532 fitted increases occurred in the lower-energy subset. These are responses to an artificial intervention, not natural false-positive rates.",
+    "The shifted control gained two coincidences at the original times of inverted reference-only pulses. Post hoc recentering on each estimated delay found 211 new coincidences relative to sham. A shift can move induced proposals away from their cause. This secondary count does not replace the frozen score."
+  ],
+  "limits": "The background is recorded; pulses, synchrony and leakage are simulated. No claim about the magnitude or presence of real neural leakage. Template support is fixed, not discovered. No inference of precision, biological truth or teacher suitability from coincident proposals or lower residuals. Same-source reruns are not independent replications.",
+  "next": "Real qualification still needs independent evidence of pickup tracking at each contact and neural rejection during transients. Do not select a method or a transfer fraction from these data. Runtime, teacher and disjoint-corpus admission requirements remain unmet.",
+  "environment": "Linux x86_64 CPython 3.12.13, numpy 2.3.5, scipy 1.17.0, torch 2.15.0+cpu. CPU float64; one numerical thread. Stage, forecasts and scoring limited to 3 GiB each with no swap.",
+  "execution": "Bash from generative-spike-sorter. Use the same cached counts as reference_audit.json, or reproduce that stage from its protocol first. Run commands in order with fresh output paths, including both forecast processes and byte comparison before scoring. The previous optional_admission.json hash in the protocol maps to previous.path. Only evidence and scripts, not voltage, go into Git.",
+  "commands": {
+    "cache": "set -eC; export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONHASHSEED=0 PYTHONPATH=scripts; .venv/bin/python - <<'PY'\nfrom pathlib import Path\nimport hashlib, json, numpy as np\nold=json.loads(Path('verification/reference_audit.json').read_bytes())\nroot=Path('runs/reference-audit-v1')\nassert len(old['index'])==16\nassert hashlib.sha256((root/'index.jsonl').read_bytes()).hexdigest()==old['sha256'][str(root/'index.jsonl')]\nfor row in old['index']:\n x=np.load(root/(row['asset']+'.npy'),allow_pickle=False,mmap_mode='r')\n assert x.shape==(3,131072,4) and x.dtype==np.int16 and hashlib.sha256(x).hexdigest()==row['counts_sha256']\nassert len({r['asset'] for r in old['index']})==16\nprint('all 16 original count digests verified; 48 windows x 4 channels')\nPY",
+    "control": "set -eC; export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONHASHSEED=0 PYTHONPATH=scripts; .venv/bin/python - <<'PY'\nfrom io import BytesIO\nfrom collections import Counter\nimport numpy as np\nimport reference_hybrid as h\nfrom reference_injections import match, pulses\nrng=np.random.default_rng(767551)\ny=rng.normal(size=(8192,4)); blanks=np.zeros_like(y); sig=blanks.copy(); sig[3980:4021,1]=-40*np.exp(-.5*(np.arange(-20,21)/1.7)**2)\nleak=sig.copy();leak[:,0]=leak[:,1]\nopp=blanks.copy();opp[:,0]=-sig[:,1]\nz=np.stack([blanks,sig,leak,opp]); before=z.copy()\nfirst=h.forecast(y,z);rev=h.forecast(y,z[::-1]);assert first['windows']==rev['windows'][::-1]\na,b,c,d=first['windows'];k=h.SITES[0]\nassert not a['raw'][k] and 4000 in b['unit'][k] and c['unit'][k]==[] and b['raw']==c['raw'] and d['raw']==a['raw'] and 4000 in d['unit'][k]\nnp.testing.assert_array_equal(before,z)\nfor invalid in [dict(calibration=y,voltage=z,truth=np.ones(1)),dict(calibration=y,voltage=z.astype(np.float32))]:\n buf=BytesIO();np.savez(buf,**invalid);buf.seek(0)\n try:h.replay(buf)\n except ValueError:pass\n else:raise AssertionError('unsafe payload accepted')\nfor origin in (0,1,2):\n _,e=pulses(np.ones(3),rng)\n assert Counter(p[2] for p in e)==dict.fromkeys(('single','burst','pair','follower','weak_pair'),36)\n t=[p[1] for p in e if p[0]==origin];assert len(t)==60 and min(np.diff(t))>8 and min(t)>2200 and max(t)<62000\ntrain={k:[] for k in h.SITES};train[h.SITES[0]]=[20,25,48]\nassert match([(0,24.,'single',4),(0,44.,'single',4),(0,60.,'single',4)],train)==[50.,200.,None]\nprint('exact cancellation, inverted reference, order invariance, withheld truth, float64, scheduling and matching checks passed')\nPY",
+    "stage": "set -eC; systemd-run --user -q --pipe --wait --collect --same-dir -p MemoryMax=3G -p MemorySwapMax=0 --setenv=OMP_NUM_THREADS=1 --setenv=MKL_NUM_THREADS=1 --setenv=OPENBLAS_NUM_THREADS=1 --setenv=PYTHONHASHSEED=0 \"$(type -P time)\" -f \"wall_s=%e rss_kib=%M exit=%x\" \"$PWD/.venv/bin/python\" scripts/reference_injections.py stage runs/reference-hybrid-v1 </dev/null",
+    "inspect": "set -eC; export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONHASHSEED=0 PYTHONPATH=scripts; .venv/bin/python - <<'PY'\nimport numpy as np\nfrom pathlib import Path\nfrom hashlib import sha256\npaths=sorted(Path('runs/reference-hybrid-v1').glob('*.npz'))\nassert len(paths)==16\nfor path in paths:\n with np.load(path,allow_pickle=False) as z:\n  assert sorted(z.files)==['calibration','voltage']\n  x,y=z['calibration'],z['voltage']\n  assert x.shape==(65136,4) and y.shape==(14,65136,4)\n  assert x.dtype==y.dtype==np.float64 and np.isfinite(x).all() and np.isfinite(y).all()\n  from collections import Counter\n  groups=Counter(sha256(a[:,1:].tobytes()).hexdigest() for a in y)\n  assert sorted(groups.values())==[3,3,4,4]\n  assert len({sha256(a).hexdigest() for a in y})==14\nprint('16 calibration arrays and 224 anonymous 4-channel voltage arrays; targets repeat in 4 expected groups per file')\nPY",
+    "forecast": [
+      "set -eC; systemd-run --user -q --pipe --wait --collect --same-dir -p MemoryMax=3G -p MemorySwapMax=0 --setenv=OMP_NUM_THREADS=1 --setenv=MKL_NUM_THREADS=1 --setenv=OPENBLAS_NUM_THREADS=1 --setenv=PYTHONHASHSEED=0 \"$(type -P time)\" -f \"wall_s=%e rss_kib=%M exit=%x\" \"$PWD/.venv/bin/python\" scripts/reference_hybrid.py runs/reference-hybrid-v1 </dev/null >runs/reference-hybrid-v1-a.jsonl",
+      "set -eC; systemd-run --user -q --pipe --wait --collect --same-dir -p MemoryMax=3G -p MemorySwapMax=0 --setenv=OMP_NUM_THREADS=1 --setenv=MKL_NUM_THREADS=1 --setenv=OPENBLAS_NUM_THREADS=1 --setenv=PYTHONHASHSEED=0 \"$(type -P time)\" -f \"wall_s=%e rss_kib=%M exit=%x\" \"$PWD/.venv/bin/python\" scripts/reference_hybrid.py runs/reference-hybrid-v1 </dev/null >runs/reference-hybrid-v1-b.jsonl"
+    ],
+    "compare": "cmp runs/reference-hybrid-v1-a.jsonl runs/reference-hybrid-v1-b.jsonl && sha256sum runs/reference-hybrid-v1-a.jsonl runs/reference-hybrid-v1-b.jsonl",
+    "score": "set -eC; systemd-run --user -q --pipe --wait --collect --same-dir -p MemoryMax=3G -p MemorySwapMax=0 --setenv=OMP_NUM_THREADS=1 --setenv=MKL_NUM_THREADS=1 --setenv=OPENBLAS_NUM_THREADS=1 --setenv=PYTHONHASHSEED=0 \"$(type -P time)\" -f \"wall_s=%e rss_kib=%M exit=%x\" \"$PWD/.venv/bin/python\" scripts/reference_injections.py score runs/reference-hybrid-v1-a.jsonl runs/reference-hybrid-v1-b.jsonl </dev/null >runs/reference-hybrid-v1-scores.jsonl",
+    "aggregate": "set -eC; export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONHASHSEED=0 PYTHONPATH=scripts; .venv/bin/python scripts/reference_injections.py aggregate runs/reference-hybrid-v1-scores.jsonl >runs/reference-hybrid-v1-summary.json",
+    "operator": "set -eC; export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONHASHSEED=0 PYTHONPATH=scripts; .venv/bin/python - <<'PY'\nimport json, hashlib\nfrom pathlib import Path\nimport numpy as np\nfrom scipy.signal import find_peaks\nfrom scipy.interpolate import BSpline\n# Solve the interpolation problem densely; rebuild centered kernels from the basis.\ngrid=np.arange(-20,21); ms=grid/20\nv=-np.exp(-.5*(ms/.087)**2)+.32*np.exp(-.5*((ms-.267)/.153)**2)\nbasis=BSpline.basis_element([-2,-1,0,1,2],extrapolate=False)\nM=np.nan_to_num(basis(np.arange(-21,22)[:,None]-grid))\nkernel=M@np.linalg.solve(M[1:-1],v/np.linalg.norm(v));norm=np.linalg.norm(kernel);kernel/=norm\ntrials=peaks=0\npred=list(map(json.loads,Path('runs/reference-hybrid-v1-a.jsonl').read_text().splitlines()))\nfor j,r in enumerate(pred):\n with np.load(f'runs/reference-hybrid-v1/{j:02}.npz',allow_pickle=False) as z:\n  cal,blocks=z['calibration'],z['voltage']\n assert hashlib.sha256(cal).hexdigest()==r['calibration']\n t=np.arange(2004,len(cal)-4)\n def mad(x):return np.median(abs(x-np.median(x)))/.67448975\n for i,key in enumerate(('WB02','WB09','WB17')):\n  floor=5*norm*mad(cal[t,i+1])\n  for arm in ('raw','fit','unit','shifted'):\n   m=r['models'].get(arm);gain=m['gain'][i] if m else 0;lag=m['delay'][i] if m else 0\n   def contrast(x):return x[t,i+1]-gain*x[t-lag,0]\n   train=contrast(cal);mu=np.median(train)\n   threshold=max(floor,7*mad(np.correlate(train-mu,kernel,'same')))\n   for b,w in zip(blocks,r['windows'],strict=True):\n    p=find_peaks(np.correlate(contrast(b)-mu,kernel,'same'),height=threshold,distance=3)[0]\n    p=p[(p>=31)&(p<len(t)-31)]\n    # Unit-support kernels are orthogonal; nearby same-site maxima must not trigger the 0.8 overlap veto.\n    assert all(abs(kernel[d:]@kernel[:-d])<=.8 for d in np.unique(np.diff(p)) if d<len(kernel))\n    assert list(t[p])==w[arm][key]\n    trials+=1;peaks+=len(p)\nassert trials==2688\nprint(json.dumps(dict(contact_forecasts=trials,proposals=peaks)))\nPY",
+    "waveforms": "set -eC; export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONHASHSEED=0 PYTHONPATH=scripts; .venv/bin/python - <<'PY'\nfrom pathlib import Path\nimport hashlib, json\nimport numpy as np\nfrom scipy.signal import butter,sosfiltfilt,resample_poly\nfrom scipy.stats import median_abs_deviation\nv=Path('verification');r=Path('runs');audit=json.loads((v/'reference_audit.json').read_bytes())\nscores=list(map(json.loads,(r/'reference-hybrid-v1-scores.jsonl').read_text().splitlines()))\npred=list(map(json.loads,(r/'reference-hybrid-v1-a.jsonl').read_text().splitlines()))\nsos=butter(3,[300,6000],fs=40000,btype='bandpass',output='sos')\ndef filt(a):return resample_poly(sosfiltfilt(sos,a,axis=0),1,2,axis=0)[200:-200]\nworst=0.;tested=0;events=0\nfor i,m in enumerate(audit['index']):\n raw=np.load(r/'reference-audit-v1'/(m['asset']+'.npy'),allow_pickle=False)*np.array(m['gain_uv'])+np.array(m['offset_uv'])\n cal=filt(raw[0]); sd=median_abs_deviation(cal[2004:-4,1:],axis=0)/.67448975\n with np.load(r/f'reference-hybrid-v1/{i:02}.npz',allow_pickle=False) as z:\n  np.testing.assert_array_equal(cal,z['calibration']);windows=z['voltage']\n slots=iter(np.random.default_rng([2147311,i,0]).permutation(14))\n for b in (0,1):\n  row=scores[2*i+b];assert row['asset']==m['asset'] and row['section']==('near','late')[b]\n  increments=np.zeros_like(raw[0]);background=filt(raw[b+1]);assert len(row['events'])==180\n  for site,center,role,level in row['events']:\n   idx=round(2*center+400)+np.arange(-45,46);x=idx/40-10-center/20\n   pulse=-1/(1+(x/[.085,.103,.121][site])**2)+.35*np.exp(-.5*((x-.27)/.125)**2)\n   increments[idx,site+1]+=pulse*sd[site]*level*(.55 if role in ('weak_pair','follower') else 1);events+=1\n  increments[:,0]=increments[:,1:].sum(axis=1);delta=filt(increments)\n  for active,leak in [(0,0),(1,0),(1,.5),(1,1),(1,-.5),(0,1),(0,-1)]:\n   j=next(slots);w=windows[j];assert hashlib.sha256(w).hexdigest()==pred[i]['windows'][j]['sha256']\n   err=abs(w-background-delta*[leak,active,active,active]);worst=max(worst,float(err.max()));tested+=1\n   if not active:np.testing.assert_array_equal(w[:,1:],background[:,1:])\n   if not leak:np.testing.assert_array_equal(w[:,0],background[:,0])\nassert tested==224 and events==5760 and worst<1e-7\nprint(json.dumps(dict(max_abs_error_uv=worst,windows=tested,scheduled=events)))\nPY",
+    "pairs": "set -eC; export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONHASHSEED=0 PYTHONPATH=scripts; .venv/bin/python - <<'PY'\nfrom pathlib import Path\nimport json,collections\nimport numpy as np\nr=Path('runs');v=Path('verification')\nprior=json.loads((v/'reference_audit.json').read_bytes())['results']\nsummary=json.loads((r/'reference-hybrid-v1-summary.json').read_bytes())\npred=list(map(json.loads,(r/'reference-hybrid-v1-a.jsonl').read_text().splitlines()))\nrows=list(map(json.loads,(r/'reference-hybrid-v1-scores.jsonl').read_text().splitlines()))\nassert len(rows)==32 and len(pred)==16\nsites=['WB02','WB09','WB17'];arms=['raw','unit','fit','shifted'];cases=['sham','local','half','equal','opposite','reference','inverted_reference']\nnew=collections.Counter();lost=collections.Counter();primary=collections.Counter();trains=collections.Counter();lags={};comparisons={};checks=0\ndef change(out,key,a,b):\n c=out.setdefault(key,collections.Counter())\n c.update(dict(matches_before=int(a.sum()),matches_after=int(b.sum()),gained=int((~a & b).sum()),lost=int((a & ~b).sum()),worse_sites=int(a.sum()>b.sum()),better_sites=int(a.sum()<b.sum()),sites=1))\nfor i,r in enumerate(pred):\n assert r['models']==prior[i]['models']\n slots=iter(np.random.default_rng([2147311,i,0]).permutation(14))\n for b in (0,1):\n  row=rows[2*i+b];block={k:r['windows'][next(slots)] for k in cases}\n  for site,key in enumerate(sites):\n   idx=[j for j,e in enumerate(row['events']) if e[0]==site];t=np.array([row['events'][j][1] for j in idx]);assert len(t)==60 and min(np.diff(t))>8\n   hit={};lower=prior[i][row['section']]['fit'][site]<1\n   for arm in arms:\n    lag=prior[i]['models'][arm]['delay'][site] if arm!='raw' else 0\n    assert min(t+lag)>2004+31 and max(t+lag)<65132-31\n    around_lag={}\n    for case in cases:\n     p=np.array(block[case][arm][key]);trains[arm,case]+=len(p)\n     dist=np.min(abs(t[:,None]-p),axis=1,initial=np.inf)\n     mask=dist<=4;hit[arm,case]=mask;checks+=len(t)\n     compare=np.asarray(row['errors_us'][case][arm],dtype=float)[idx]\n     np.testing.assert_array_equal(mask,np.isfinite(compare));np.testing.assert_allclose(dist[mask]*50,compare[mask])\n     primary[arm,case]+=int(mask.sum());new[arm,case]+=int((mask & ~hit[arm,'sham']).sum());lost[arm,case]+=int((~mask & hit[arm,'sham']).sum())\n     if case in ('sham','reference','inverted_reference'):\n      around_lag[case]=(abs((t+lag)[:,None]-p)<=4).any(axis=1)\n      if case!='sham':change(lags,arm+'_'+case,around_lag['sham'],around_lag[case])\n   for case in ('local','half','equal','opposite'):\n    for suffix in ('all','lower_energy' if lower else 'other',key,row['section']):\n     change(comparisons,'fit_vs_raw_'+case+'_'+suffix,hit['raw',case],hit['fit',case])\n     if case!='local':change(comparisons,'fit_vs_local_'+case+'_'+suffix,hit['fit','local'],hit['fit',case])\n   change(comparisons,'fit_inverted_reference_'+('lower_energy' if lower else 'other'),hit['fit','sham'],hit['fit','inverted_reference'])\nfor (arm,case),n in primary.items():\n a=summary['arms'][arm][case]\n assert [a['hits']['all'],a['appeared'],a['disappeared'],a['proposals']]==[n,new[arm,case],lost[arm,case],trains[arm,case]]\nprint(json.dumps(dict(checked=checks,paired=comparisons,lag_aligned_control=lags),sort_keys=True))\nPY",
+    "project": "python3 scripts/task.py doctor && python3 scripts/task.py test && python3 scripts/task.py check && python3 scripts/task_readiness.py && git diff --check && git diff --cached --check"
+  },
+  "invocations": {
+    "stage": "wall_s=4.81 rss_kib=419884 exit=0",
+    "forecast": [
+      "wall_s=18.44 rss_kib=422832 exit=0",
+      "wall_s=17.73 rss_kib=423840 exit=0"
+    ],
+    "score": "wall_s=4.92 rss_kib=425412 exit=0"
+  },
+  "sha256": {
+    "runs/reference-hybrid-v1-a.jsonl": "f80d5b03e84bd18e3f36df973bdafe1cc8cd412d84beebc860b148926380ba2b",
+    "runs/reference-hybrid-v1-b.jsonl": "f80d5b03e84bd18e3f36df973bdafe1cc8cd412d84beebc860b148926380ba2b",
+    "runs/reference-hybrid-v1-scores.jsonl": "679162c2195f7f9420077041d302eab1e2c10f9b227c48c3d051868c7faad603",
+    "runs/reference-hybrid-v1-summary.json": "46d066dab9f77285d9548f615cd40fb6ff38becc88162d5b93c135247adebdad"
+  },
+  "staged_sha256": {
+    "runs/reference-hybrid-v1/00.npz": "f7ae6e3df99a2122bd68fb5c547416fb9f08a2ea2c2d4b2ae2a417f475e5b637",
+    "runs/reference-hybrid-v1/01.npz": "91983a0b68b30195b6036b06bfb0c40b13aeca9b36498c407c5acc9fe4d898a1",
+    "runs/reference-hybrid-v1/02.npz": "5ca36e33e5ec5a27ba5d020e88d589ca160e56f45fe68b6f4e6fa7139716c136",
+    "runs/reference-hybrid-v1/03.npz": "f1cff4372a4482cbc11a94f9ccabd5026f95e05a1c7268e62f2fd7dabfad5842",
+    "runs/reference-hybrid-v1/04.npz": "5fa3df4bc703f82fa21d18cc62a6380158a43262f486e1fb497d72c07ea45bc1",
+    "runs/reference-hybrid-v1/05.npz": "5b6a9e93b0c693cabb1c5dcb77e7fdf9bb333a650378c395984042608015fe93",
+    "runs/reference-hybrid-v1/06.npz": "736edaf2e5b3ee8aa68d5920e5948b819e7c47c58a06a9a48b69c0934a2335e3",
+    "runs/reference-hybrid-v1/07.npz": "8db8779cb1a932e232a0dbdfd180fe8e576148ef4415dd81555b9c43fb2701bf",
+    "runs/reference-hybrid-v1/08.npz": "c5cb0d72147cb8df5c1876bf852421a83a81271d7b5d2f9616e236f5a4f1fe83",
+    "runs/reference-hybrid-v1/09.npz": "8afdf69fbd1fdbf04234fac77400e33a502ba4d1317ae14b70e7f37a29b79317",
+    "runs/reference-hybrid-v1/10.npz": "46d9a3a48bd309fcab81197cbf789c0d9a9bf03a920416ac010e9872f9064f0c",
+    "runs/reference-hybrid-v1/11.npz": "00857d9b3ca9cf62b231c76b83e139312b1cf3e65f5c3c4dbcabc6444aac6ab2",
+    "runs/reference-hybrid-v1/12.npz": "ac95ddaae0972bb21fa41dd7001802cced37a139e409b2109d9a5fcfb8e18c42",
+    "runs/reference-hybrid-v1/13.npz": "d0005ef7096aaf3d12eb9a0eb60e820513d2804788b1deee2af481d8468df8d3",
+    "runs/reference-hybrid-v1/14.npz": "bd2dc0a9b5adf8b43cb58f1f8af31367d79558888fd251dce34ac08cec8c1f83",
+    "runs/reference-hybrid-v1/15.npz": "1ff1a3b07b7cc2c97c6ae8d3dad64a887993ebada935b658915d04561dea5e5e"
+  },
+  "independent": {
+    "operator": {
+      "contact_forecasts": 2688,
+      "proposals": 170607
+    },
+    "waveforms": {
+      "max_abs_error_uv": 3.1407694223162252e-09,
+      "windows": 224,
+      "scheduled": 5760
+    },
+    "opportunities_checked": 161280
+  },
+  "readout": "All primary comparisons use +/-200 us relative to scheduled pulse time. Hits include sham coincidences; appeared/disappeared compare the same contact and time window against the unaltered recording for that arm. median_us is absolute timing error among hits. Proposals includes unmatched outputs. Levels are multipliers of the initial MAD scale, not physical SNR. lower_energy means fit on unaltered voltage yielded a ratio below one in reference_audit.json.",
+  "summary": {
+    "arms": {
+      "fit": {
+        "equal": {
+          "appeared": 1093,
+          "disappeared": 0,
+          "hits": {
+            "12": 752,
+            "4": 15,
+            "6": 52,
+            "8": 308,
+            "WB02": 426,
+            "WB09": 397,
+            "WB17": 304,
+            "all": 1127,
+            "burst": 344,
+            "follower": 44,
+            "lower_energy": 872,
+            "other": 255,
+            "pair": 323,
+            "single": 357,
+            "weak_pair": 59
+          },
+          "median_us": 13.579499883780954,
+          "proposals": 5162
+        },
+        "half": {
+          "appeared": 1381,
+          "disappeared": 0,
+          "hits": {
+            "12": 937,
+            "4": 16,
+            "6": 75,
+            "8": 387,
+            "WB02": 448,
+            "WB09": 433,
+            "WB17": 534,
+            "all": 1415,
+            "burst": 426,
+            "follower": 66,
+            "lower_energy": 1158,
+            "other": 257,
+            "pair": 414,
+            "single": 443,
+            "weak_pair": 66
+          },
+          "median_us": 13.185103505747975,
+          "proposals": 5441
+        },
+        "inverted_reference": {
+          "appeared": 532,
+          "disappeared": 0,
+          "hits": {
+            "12": 242,
+            "4": 40,
+            "6": 107,
+            "8": 177,
+            "WB02": 38,
+            "WB09": 60,
+            "WB17": 468,
+            "all": 566,
+            "burst": 128,
+            "follower": 55,
+            "lower_energy": 566,
+            "other": 0,
+            "pair": 145,
+            "single": 125,
+            "weak_pair": 113
+          },
+          "median_us": 15.791293139000118,
+          "proposals": 4769
+        },
+        "local": {
+          "appeared": 1766,
+          "disappeared": 0,
+          "hits": {
+            "12": 1027,
+            "4": 56,
+            "6": 197,
+            "8": 520,
+            "WB02": 490,
+            "WB09": 481,
+            "WB17": 829,
+            "all": 1800,
+            "burst": 507,
+            "follower": 123,
+            "lower_energy": 1539,
+            "other": 261,
+            "pair": 507,
+            "single": 523,
+            "weak_pair": 140
+          },
+          "median_us": 12.714211750062532,
+          "proposals": 5823
+        },
+        "opposite": {
+          "appeared": 2034,
+          "disappeared": 0,
+          "hits": {
+            "12": 1060,
+            "4": 134,
+            "6": 299,
+            "8": 575,
+            "WB02": 531,
+            "WB09": 538,
+            "WB17": 999,
+            "all": 2068,
+            "burst": 556,
+            "follower": 182,
+            "lower_energy": 1801,
+            "other": 267,
+            "pair": 555,
+            "single": 569,
+            "weak_pair": 206
+          },
+          "median_us": 12.83420083236706,
+          "proposals": 6095
+        },
+        "reference": {
+          "appeared": 1,
+          "disappeared": 14,
+          "hits": {
+            "12": 3,
+            "4": 4,
+            "6": 8,
+            "8": 6,
+            "WB02": 6,
+            "WB09": 8,
+            "WB17": 7,
+            "all": 21,
+            "burst": 5,
+            "follower": 2,
+            "lower_energy": 20,
+            "other": 1,
+            "pair": 1,
+            "single": 5,
+            "weak_pair": 8
+          },
+          "median_us": 140.11087502367445,
+          "proposals": 4198
+        },
+        "sham": {
+          "appeared": 0,
+          "disappeared": 0,
+          "hits": {
+            "12": 10,
+            "4": 5,
+            "6": 11,
+            "8": 8,
+            "WB02": 10,
+            "WB09": 11,
+            "WB17": 13,
+            "all": 34,
+            "burst": 7,
+            "follower": 3,
+            "lower_energy": 34,
+            "other": 0,
+            "pair": 4,
+            "single": 8,
+            "weak_pair": 12
+          },
+          "median_us": 111.80532734824737,
+          "proposals": 4088
+        }
+      },
+      "raw": {
+        "equal": {
+          "appeared": 1330,
+          "disappeared": 0,
+          "hits": {
+            "12": 924,
+            "4": 19,
+            "6": 79,
+            "8": 344,
+            "WB02": 436,
+            "WB09": 427,
+            "WB17": 503,
+            "all": 1366,
+            "burst": 418,
+            "follower": 56,
+            "lower_energy": 1114,
+            "other": 252,
+            "pair": 406,
+            "single": 426,
+            "weak_pair": 60
+          },
+          "median_us": 13.147165855298226,
+          "proposals": 5909
+        },
+        "half": {
+          "appeared": 1330,
+          "disappeared": 0,
+          "hits": {
+            "12": 924,
+            "4": 19,
+            "6": 79,
+            "8": 344,
+            "WB02": 436,
+            "WB09": 427,
+            "WB17": 503,
+            "all": 1366,
+            "burst": 418,
+            "follower": 56,
+            "lower_energy": 1114,
+            "other": 252,
+            "pair": 406,
+            "single": 426,
+            "weak_pair": 60
+          },
+          "median_us": 13.147165855298226,
+          "proposals": 5909
+        },
+        "inverted_reference": {
+          "appeared": 0,
+          "disappeared": 0,
+          "hits": {
+            "12": 10,
+            "4": 8,
+            "6": 10,
+            "8": 8,
+            "WB02": 11,
+            "WB09": 8,
+            "WB17": 17,
+            "all": 36,
+            "burst": 9,
+            "follower": 2,
+            "lower_energy": 36,
+            "other": 0,
+            "pair": 4,
+            "single": 9,
+            "weak_pair": 12
+          },
+          "median_us": 109.96066522761794,
+          "proposals": 4610
+        },
+        "local": {
+          "appeared": 1330,
+          "disappeared": 0,
+          "hits": {
+            "12": 924,
+            "4": 19,
+            "6": 79,
+            "8": 344,
+            "WB02": 436,
+            "WB09": 427,
+            "WB17": 503,
+            "all": 1366,
+            "burst": 418,
+            "follower": 56,
+            "lower_energy": 1114,
+            "other": 252,
+            "pair": 406,
+            "single": 426,
+            "weak_pair": 60
+          },
+          "median_us": 13.147165855298226,
+          "proposals": 5909
+        },
+        "opposite": {
+          "appeared": 1330,
+          "disappeared": 0,
+          "hits": {
+            "12": 924,
+            "4": 19,
+            "6": 79,
+            "8": 344,
+            "WB02": 436,
+            "WB09": 427,
+            "WB17": 503,
+            "all": 1366,
+            "burst": 418,
+            "follower": 56,
+            "lower_energy": 1114,
+            "other": 252,
+            "pair": 406,
+            "single": 426,
+            "weak_pair": 60
+          },
+          "median_us": 13.147165855298226,
+          "proposals": 5909
+        },
+        "reference": {
+          "appeared": 0,
+          "disappeared": 0,
+          "hits": {
+            "12": 10,
+            "4": 8,
+            "6": 10,
+            "8": 8,
+            "WB02": 11,
+            "WB09": 8,
+            "WB17": 17,
+            "all": 36,
+            "burst": 9,
+            "follower": 2,
+            "lower_energy": 36,
+            "other": 0,
+            "pair": 4,
+            "single": 9,
+            "weak_pair": 12
+          },
+          "median_us": 109.96066522761794,
+          "proposals": 4610
+        },
+        "sham": {
+          "appeared": 0,
+          "disappeared": 0,
+          "hits": {
+            "12": 10,
+            "4": 8,
+            "6": 10,
+            "8": 8,
+            "WB02": 11,
+            "WB09": 8,
+            "WB17": 17,
+            "all": 36,
+            "burst": 9,
+            "follower": 2,
+            "lower_energy": 36,
+            "other": 0,
+            "pair": 4,
+            "single": 9,
+            "weak_pair": 12
+          },
+          "median_us": 109.96066522761794,
+          "proposals": 4610
+        }
+      },
+      "shifted": {
+        "equal": {
+          "appeared": 1486,
+          "disappeared": 0,
+          "hits": {
+            "12": 948,
+            "4": 49,
+            "6": 124,
+            "8": 401,
+            "WB02": 444,
+            "WB09": 433,
+            "WB17": 645,
+            "all": 1522,
+            "burst": 453,
+            "follower": 79,
+            "lower_energy": 1262,
+            "other": 260,
+            "pair": 446,
+            "single": 454,
+            "weak_pair": 90
+          },
+          "median_us": 13.23888550123229,
+          "proposals": 6226
+        },
+        "half": {
+          "appeared": 1488,
+          "disappeared": 0,
+          "hits": {
+            "12": 949,
+            "4": 49,
+            "6": 123,
+            "8": 403,
+            "WB02": 446,
+            "WB09": 433,
+            "WB17": 645,
+            "all": 1524,
+            "burst": 454,
+            "follower": 79,
+            "lower_energy": 1262,
+            "other": 262,
+            "pair": 447,
+            "single": 455,
+            "weak_pair": 89
+          },
+          "median_us": 13.193362290985533,
+          "proposals": 6156
+        },
+        "inverted_reference": {
+          "appeared": 2,
+          "disappeared": 0,
+          "hits": {
+            "12": 10,
+            "4": 6,
+            "6": 12,
+            "8": 10,
+            "WB02": 11,
+            "WB09": 8,
+            "WB17": 19,
+            "all": 38,
+            "burst": 9,
+            "follower": 3,
+            "lower_energy": 38,
+            "other": 0,
+            "pair": 4,
+            "single": 9,
+            "weak_pair": 13
+          },
+          "median_us": 104.40343137520358,
+          "proposals": 4908
+        },
+        "local": {
+          "appeared": 1489,
+          "disappeared": 0,
+          "hits": {
+            "12": 949,
+            "4": 49,
+            "6": 124,
+            "8": 403,
+            "WB02": 446,
+            "WB09": 433,
+            "WB17": 646,
+            "all": 1525,
+            "burst": 455,
+            "follower": 79,
+            "lower_energy": 1263,
+            "other": 262,
+            "pair": 447,
+            "single": 455,
+            "weak_pair": 89
+          },
+          "median_us": 13.201621076223091,
+          "proposals": 6145
+        },
+        "opposite": {
+          "appeared": 1492,
+          "disappeared": 0,
+          "hits": {
+            "12": 950,
+            "4": 49,
+            "6": 125,
+            "8": 404,
+            "WB02": 447,
+            "WB09": 433,
+            "WB17": 648,
+            "all": 1528,
+            "burst": 455,
+            "follower": 80,
+            "lower_energy": 1266,
+            "other": 262,
+            "pair": 447,
+            "single": 456,
+            "weak_pair": 90
+          },
+          "median_us": 13.23888550123229,
+          "proposals": 6215
+        },
+        "reference": {
+          "appeared": 0,
+          "disappeared": 0,
+          "hits": {
+            "12": 10,
+            "4": 6,
+            "6": 10,
+            "8": 10,
+            "WB02": 11,
+            "WB09": 8,
+            "WB17": 17,
+            "all": 36,
+            "burst": 8,
+            "follower": 3,
+            "lower_energy": 36,
+            "other": 0,
+            "pair": 4,
+            "single": 9,
+            "weak_pair": 12
+          },
+          "median_us": 116.46120828781932,
+          "proposals": 4786
+        },
+        "sham": {
+          "appeared": 0,
+          "disappeared": 0,
+          "hits": {
+            "12": 10,
+            "4": 6,
+            "6": 10,
+            "8": 10,
+            "WB02": 11,
+            "WB09": 8,
+            "WB17": 17,
+            "all": 36,
+            "burst": 8,
+            "follower": 3,
+            "lower_energy": 36,
+            "other": 0,
+            "pair": 4,
+            "single": 9,
+            "weak_pair": 12
+          },
+          "median_us": 108.39192876965171,
+          "proposals": 4700
+        }
+      },
+      "unit": {
+        "equal": {
+          "appeared": 2,
+          "disappeared": 5,
+          "hits": {
+            "12": 11,
+            "4": 13,
+            "6": 20,
+            "8": 12,
+            "WB02": 18,
+            "WB09": 21,
+            "WB17": 17,
+            "all": 56,
+            "burst": 11,
+            "follower": 9,
+            "lower_energy": 45,
+            "other": 11,
+            "pair": 7,
+            "single": 16,
+            "weak_pair": 13
+          },
+          "median_us": 114.68457707485413,
+          "proposals": 7893
+        },
+        "half": {
+          "appeared": 192,
+          "disappeared": 3,
+          "hits": {
+            "12": 131,
+            "4": 13,
+            "6": 31,
+            "8": 73,
+            "WB02": 22,
+            "WB09": 38,
+            "WB17": 188,
+            "all": 248,
+            "burst": 72,
+            "follower": 25,
+            "lower_energy": 236,
+            "other": 12,
+            "pair": 58,
+            "single": 74,
+            "weak_pair": 19
+          },
+          "median_us": 15.727137120484258,
+          "proposals": 8032
+        },
+        "inverted_reference": {
+          "appeared": 814,
+          "disappeared": 1,
+          "hits": {
+            "12": 376,
+            "4": 74,
+            "6": 167,
+            "8": 255,
+            "WB02": 135,
+            "WB09": 142,
+            "WB17": 595,
+            "all": 872,
+            "burst": 178,
+            "follower": 83,
+            "lower_energy": 836,
+            "other": 36,
+            "pair": 209,
+            "single": 177,
+            "weak_pair": 225
+          },
+          "median_us": 19.553459488543012,
+          "proposals": 9244
+        },
+        "local": {
+          "appeared": 635,
+          "disappeared": 0,
+          "hits": {
+            "12": 282,
+            "4": 66,
+            "6": 137,
+            "8": 209,
+            "WB02": 63,
+            "WB09": 112,
+            "WB17": 519,
+            "all": 694,
+            "burst": 178,
+            "follower": 83,
+            "lower_energy": 676,
+            "other": 18,
+            "pair": 171,
+            "single": 177,
+            "weak_pair": 85
+          },
+          "median_us": 13.548407829603093,
+          "proposals": 8459
+        },
+        "opposite": {
+          "appeared": 1043,
+          "disappeared": 1,
+          "hits": {
+            "12": 415,
+            "4": 143,
+            "6": 243,
+            "8": 300,
+            "WB02": 155,
+            "WB09": 230,
+            "WB17": 716,
+            "all": 1101,
+            "burst": 254,
+            "follower": 147,
+            "lower_energy": 1068,
+            "other": 33,
+            "pair": 269,
+            "single": 264,
+            "weak_pair": 167
+          },
+          "median_us": 13.68147394823609,
+          "proposals": 8914
+        },
+        "reference": {
+          "appeared": 1,
+          "disappeared": 17,
+          "hits": {
+            "12": 9,
+            "4": 10,
+            "6": 16,
+            "8": 8,
+            "WB02": 14,
+            "WB09": 20,
+            "WB17": 9,
+            "all": 43,
+            "burst": 8,
+            "follower": 8,
+            "lower_energy": 33,
+            "other": 10,
+            "pair": 4,
+            "single": 13,
+            "weak_pair": 10
+          },
+          "median_us": 130.88229277063874,
+          "proposals": 8045
+        },
+        "sham": {
+          "appeared": 0,
+          "disappeared": 0,
+          "hits": {
+            "12": 13,
+            "4": 13,
+            "6": 20,
+            "8": 13,
+            "WB02": 19,
+            "WB09": 22,
+            "WB17": 18,
+            "all": 59,
+            "burst": 11,
+            "follower": 9,
+            "lower_energy": 45,
+            "other": 14,
+            "pair": 9,
+            "single": 16,
+            "weak_pair": 14
+          },
+          "median_us": 105.9834518306161,
+          "proposals": 7842
+        }
+      }
+    },
+    "opportunities": {
+      "12": 1440,
+      "4": 1440,
+      "6": 1440,
+      "8": 1440,
+      "WB02": 1920,
+      "WB09": 1920,
+      "WB17": 1920,
+      "all": 5760,
+      "burst": 1152,
+      "follower": 1152,
+      "lower_energy": 4620,
+      "other": 1140,
+      "pair": 1152,
+      "single": 1152,
+      "weak_pair": 1152
+    }
+  },
+  "paired_keys": "fit_vs_raw_CASE compares raw with fit. fit_vs_local_CASE compares local with CASE using fitted subtraction. fit_inverted_reference compares fitted sham with inverted reference-only. Each site is one target in one file and window. better_sites/worse_sites denote higher/lower counts only, not quality; increases on controls are undesirable. Event gains and losses count differing matches, not just net differences.",
+  "paired": {
+    "fit_inverted_reference_lower_energy": {
+      "better_sites": 24,
+      "gained": 532,
+      "lost": 0,
+      "matches_after": 566,
+      "matches_before": 34,
+      "sites": 77,
+      "worse_sites": 0
+    },
+    "fit_inverted_reference_other": {
+      "better_sites": 0,
+      "gained": 0,
+      "lost": 0,
+      "matches_after": 0,
+      "matches_before": 0,
+      "sites": 19,
+      "worse_sites": 0
+    },
+    "fit_vs_local_equal_WB02": {
+      "better_sites": 10,
+      "gained": 18,
+      "lost": 82,
+      "matches_after": 426,
+      "matches_before": 490,
+      "sites": 32,
+      "worse_sites": 10
+    },
+    "fit_vs_local_equal_WB09": {
+      "better_sites": 5,
+      "gained": 18,
+      "lost": 102,
+      "matches_after": 397,
+      "matches_before": 481,
+      "sites": 32,
+      "worse_sites": 12
+    },
+    "fit_vs_local_equal_WB17": {
+      "better_sites": 8,
+      "gained": 12,
+      "lost": 537,
+      "matches_after": 304,
+      "matches_before": 829,
+      "sites": 32,
+      "worse_sites": 20
+    },
+    "fit_vs_local_equal_all": {
+      "better_sites": 23,
+      "gained": 48,
+      "lost": 721,
+      "matches_after": 1127,
+      "matches_before": 1800,
+      "sites": 96,
+      "worse_sites": 42
+    },
+    "fit_vs_local_equal_late": {
+      "better_sites": 10,
+      "gained": 24,
+      "lost": 351,
+      "matches_after": 578,
+      "matches_before": 905,
+      "sites": 48,
+      "worse_sites": 22
+    },
+    "fit_vs_local_equal_lower_energy": {
+      "better_sites": 21,
+      "gained": 46,
+      "lost": 713,
+      "matches_after": 872,
+      "matches_before": 1539,
+      "sites": 77,
+      "worse_sites": 37
+    },
+    "fit_vs_local_equal_near": {
+      "better_sites": 13,
+      "gained": 24,
+      "lost": 370,
+      "matches_after": 549,
+      "matches_before": 895,
+      "sites": 48,
+      "worse_sites": 20
+    },
+    "fit_vs_local_equal_other": {
+      "better_sites": 2,
+      "gained": 2,
+      "lost": 8,
+      "matches_after": 255,
+      "matches_before": 261,
+      "sites": 19,
+      "worse_sites": 5
+    },
+    "fit_vs_local_half_WB02": {
+      "better_sites": 6,
+      "gained": 7,
+      "lost": 49,
+      "matches_after": 448,
+      "matches_before": 490,
+      "sites": 32,
+      "worse_sites": 10
+    },
+    "fit_vs_local_half_WB09": {
+      "better_sites": 5,
+      "gained": 13,
+      "lost": 61,
+      "matches_after": 433,
+      "matches_before": 481,
+      "sites": 32,
+      "worse_sites": 10
+    },
+    "fit_vs_local_half_WB17": {
+      "better_sites": 5,
+      "gained": 6,
+      "lost": 301,
+      "matches_after": 534,
+      "matches_before": 829,
+      "sites": 32,
+      "worse_sites": 20
+    },
+    "fit_vs_local_half_all": {
+      "better_sites": 16,
+      "gained": 26,
+      "lost": 411,
+      "matches_after": 1415,
+      "matches_before": 1800,
+      "sites": 96,
+      "worse_sites": 40
+    },
+    "fit_vs_local_half_late": {
+      "better_sites": 10,
+      "gained": 15,
+      "lost": 196,
+      "matches_after": 724,
+      "matches_before": 905,
+      "sites": 48,
+      "worse_sites": 21
+    },
+    "fit_vs_local_half_lower_energy": {
+      "better_sites": 14,
+      "gained": 24,
+      "lost": 405,
+      "matches_after": 1158,
+      "matches_before": 1539,
+      "sites": 77,
+      "worse_sites": 36
+    },
+    "fit_vs_local_half_near": {
+      "better_sites": 6,
+      "gained": 11,
+      "lost": 215,
+      "matches_after": 691,
+      "matches_before": 895,
+      "sites": 48,
+      "worse_sites": 19
+    },
+    "fit_vs_local_half_other": {
+      "better_sites": 2,
+      "gained": 2,
+      "lost": 6,
+      "matches_after": 257,
+      "matches_before": 261,
+      "sites": 19,
+      "worse_sites": 4
+    },
+    "fit_vs_local_opposite_WB02": {
+      "better_sites": 10,
+      "gained": 48,
+      "lost": 7,
+      "matches_after": 531,
+      "matches_before": 490,
+      "sites": 32,
+      "worse_sites": 2
+    },
+    "fit_vs_local_opposite_WB09": {
+      "better_sites": 10,
+      "gained": 63,
+      "lost": 6,
+      "matches_after": 538,
+      "matches_before": 481,
+      "sites": 32,
+      "worse_sites": 4
+    },
+    "fit_vs_local_opposite_WB17": {
+      "better_sites": 18,
+      "gained": 175,
+      "lost": 5,
+      "matches_after": 999,
+      "matches_before": 829,
+      "sites": 32,
+      "worse_sites": 4
+    },
+    "fit_vs_local_opposite_all": {
+      "better_sites": 38,
+      "gained": 286,
+      "lost": 18,
+      "matches_after": 2068,
+      "matches_before": 1800,
+      "sites": 96,
+      "worse_sites": 10
+    },
+    "fit_vs_local_opposite_late": {
+      "better_sites": 20,
+      "gained": 150,
+      "lost": 9,
+      "matches_after": 1046,
+      "matches_before": 905,
+      "sites": 48,
+      "worse_sites": 5
+    },
+    "fit_vs_local_opposite_lower_energy": {
+      "better_sites": 33,
+      "gained": 280,
+      "lost": 18,
+      "matches_after": 1801,
+      "matches_before": 1539,
+      "sites": 77,
+      "worse_sites": 10
+    },
+    "fit_vs_local_opposite_near": {
+      "better_sites": 18,
+      "gained": 136,
+      "lost": 9,
+      "matches_after": 1022,
+      "matches_before": 895,
+      "sites": 48,
+      "worse_sites": 5
+    },
+    "fit_vs_local_opposite_other": {
+      "better_sites": 5,
+      "gained": 6,
+      "lost": 0,
+      "matches_after": 267,
+      "matches_before": 261,
+      "sites": 19,
+      "worse_sites": 0
+    },
+    "fit_vs_raw_equal_WB02": {
+      "better_sites": 12,
+      "gained": 30,
+      "lost": 40,
+      "matches_after": 426,
+      "matches_before": 436,
+      "sites": 32,
+      "worse_sites": 7
+    },
+    "fit_vs_raw_equal_WB09": {
+      "better_sites": 8,
+      "gained": 28,
+      "lost": 58,
+      "matches_after": 397,
+      "matches_before": 427,
+      "sites": 32,
+      "worse_sites": 9
+    },
+    "fit_vs_raw_equal_WB17": {
+      "better_sites": 9,
+      "gained": 25,
+      "lost": 224,
+      "matches_after": 304,
+      "matches_before": 503,
+      "sites": 32,
+      "worse_sites": 18
+    },
+    "fit_vs_raw_equal_all": {
+      "better_sites": 29,
+      "gained": 83,
+      "lost": 322,
+      "matches_after": 1127,
+      "matches_before": 1366,
+      "sites": 96,
+      "worse_sites": 34
+    },
+    "fit_vs_raw_equal_late": {
+      "better_sites": 13,
+      "gained": 40,
+      "lost": 166,
+      "matches_after": 578,
+      "matches_before": 704,
+      "sites": 48,
+      "worse_sites": 16
+    },
+    "fit_vs_raw_equal_lower_energy": {
+      "better_sites": 23,
+      "gained": 73,
+      "lost": 315,
+      "matches_after": 872,
+      "matches_before": 1114,
+      "sites": 77,
+      "worse_sites": 32
+    },
+    "fit_vs_raw_equal_near": {
+      "better_sites": 16,
+      "gained": 43,
+      "lost": 156,
+      "matches_after": 549,
+      "matches_before": 662,
+      "sites": 48,
+      "worse_sites": 18
+    },
+    "fit_vs_raw_equal_other": {
+      "better_sites": 6,
+      "gained": 10,
+      "lost": 7,
+      "matches_after": 255,
+      "matches_before": 252,
+      "sites": 19,
+      "worse_sites": 2
+    },
+    "fit_vs_raw_half_WB02": {
+      "better_sites": 14,
+      "gained": 27,
+      "lost": 15,
+      "matches_after": 448,
+      "matches_before": 436,
+      "sites": 32,
+      "worse_sites": 5
+    },
+    "fit_vs_raw_half_WB09": {
+      "better_sites": 10,
+      "gained": 24,
+      "lost": 18,
+      "matches_after": 433,
+      "matches_before": 427,
+      "sites": 32,
+      "worse_sites": 7
+    },
+    "fit_vs_raw_half_WB17": {
+      "better_sites": 19,
+      "gained": 86,
+      "lost": 55,
+      "matches_after": 534,
+      "matches_before": 503,
+      "sites": 32,
+      "worse_sites": 10
+    },
+    "fit_vs_raw_half_all": {
+      "better_sites": 43,
+      "gained": 137,
+      "lost": 88,
+      "matches_after": 1415,
+      "matches_before": 1366,
+      "sites": 96,
+      "worse_sites": 22
+    },
+    "fit_vs_raw_half_late": {
+      "better_sites": 22,
+      "gained": 69,
+      "lost": 49,
+      "matches_after": 724,
+      "matches_before": 704,
+      "sites": 48,
+      "worse_sites": 9
+    },
+    "fit_vs_raw_half_lower_energy": {
+      "better_sites": 36,
+      "gained": 125,
+      "lost": 81,
+      "matches_after": 1158,
+      "matches_before": 1114,
+      "sites": 77,
+      "worse_sites": 20
+    },
+    "fit_vs_raw_half_near": {
+      "better_sites": 21,
+      "gained": 68,
+      "lost": 39,
+      "matches_after": 691,
+      "matches_before": 662,
+      "sites": 48,
+      "worse_sites": 13
+    },
+    "fit_vs_raw_half_other": {
+      "better_sites": 7,
+      "gained": 12,
+      "lost": 7,
+      "matches_after": 257,
+      "matches_before": 252,
+      "sites": 19,
+      "worse_sites": 2
+    },
+    "fit_vs_raw_local_WB02": {
+      "better_sites": 13,
+      "gained": 61,
+      "lost": 7,
+      "matches_after": 490,
+      "matches_before": 436,
+      "sites": 32,
+      "worse_sites": 2
+    },
+    "fit_vs_raw_local_WB09": {
+      "better_sites": 16,
+      "gained": 59,
+      "lost": 5,
+      "matches_after": 481,
+      "matches_before": 427,
+      "sites": 32,
+      "worse_sites": 1
+    },
+    "fit_vs_raw_local_WB17": {
+      "better_sites": 25,
+      "gained": 337,
+      "lost": 11,
+      "matches_after": 829,
+      "matches_before": 503,
+      "sites": 32,
+      "worse_sites": 2
+    },
+    "fit_vs_raw_local_all": {
+      "better_sites": 54,
+      "gained": 457,
+      "lost": 23,
+      "matches_after": 1800,
+      "matches_before": 1366,
+      "sites": 96,
+      "worse_sites": 5
+    },
+    "fit_vs_raw_local_late": {
+      "better_sites": 26,
+      "gained": 216,
+      "lost": 15,
+      "matches_after": 905,
+      "matches_before": 704,
+      "sites": 48,
+      "worse_sites": 2
+    },
+    "fit_vs_raw_local_lower_energy": {
+      "better_sites": 45,
+      "gained": 443,
+      "lost": 18,
+      "matches_after": 1539,
+      "matches_before": 1114,
+      "sites": 77,
+      "worse_sites": 4
+    },
+    "fit_vs_raw_local_near": {
+      "better_sites": 28,
+      "gained": 241,
+      "lost": 8,
+      "matches_after": 895,
+      "matches_before": 662,
+      "sites": 48,
+      "worse_sites": 3
+    },
+    "fit_vs_raw_local_other": {
+      "better_sites": 9,
+      "gained": 14,
+      "lost": 5,
+      "matches_after": 261,
+      "matches_before": 252,
+      "sites": 19,
+      "worse_sites": 1
+    },
+    "fit_vs_raw_opposite_WB02": {
+      "better_sites": 15,
+      "gained": 104,
+      "lost": 9,
+      "matches_after": 531,
+      "matches_before": 436,
+      "sites": 32,
+      "worse_sites": 3
+    },
+    "fit_vs_raw_opposite_WB09": {
+      "better_sites": 16,
+      "gained": 117,
+      "lost": 6,
+      "matches_after": 538,
+      "matches_before": 427,
+      "sites": 32,
+      "worse_sites": 2
+    },
+    "fit_vs_raw_opposite_WB17": {
+      "better_sites": 22,
+      "gained": 504,
+      "lost": 8,
+      "matches_after": 999,
+      "matches_before": 503,
+      "sites": 32,
+      "worse_sites": 2
+    },
+    "fit_vs_raw_opposite_all": {
+      "better_sites": 53,
+      "gained": 725,
+      "lost": 23,
+      "matches_after": 2068,
+      "matches_before": 1366,
+      "sites": 96,
+      "worse_sites": 7
+    },
+    "fit_vs_raw_opposite_late": {
+      "better_sites": 27,
+      "gained": 355,
+      "lost": 13,
+      "matches_after": 1046,
+      "matches_before": 704,
+      "sites": 48,
+      "worse_sites": 2
+    },
+    "fit_vs_raw_opposite_lower_energy": {
+      "better_sites": 42,
+      "gained": 708,
+      "lost": 21,
+      "matches_after": 1801,
+      "matches_before": 1114,
+      "sites": 77,
+      "worse_sites": 7
+    },
+    "fit_vs_raw_opposite_near": {
+      "better_sites": 26,
+      "gained": 370,
+      "lost": 10,
+      "matches_after": 1022,
+      "matches_before": 662,
+      "sites": 48,
+      "worse_sites": 5
+    },
+    "fit_vs_raw_opposite_other": {
+      "better_sites": 11,
+      "gained": 17,
+      "lost": 2,
+      "matches_after": 267,
+      "matches_before": 252,
+      "sites": 19,
+      "worse_sites": 0
+    }
+  },
+  "posthoc": "For reference-only interventions, also compare against sham at time t+delay for the same target and transfer model. Check for delayed copies. Not the primary readout.",
+  "lag_aligned_control": {
+    "fit_inverted_reference": {
+      "better_sites": 24,
+      "gained": 532,
+      "lost": 0,
+      "matches_after": 567,
+      "matches_before": 35,
+      "sites": 96,
+      "worse_sites": 0
+    },
+    "fit_reference": {
+      "better_sites": 0,
+      "gained": 0,
+      "lost": 13,
+      "matches_after": 22,
+      "matches_before": 35,
+      "sites": 96,
+      "worse_sites": 6
+    },
+    "raw_inverted_reference": {
+      "better_sites": 0,
+      "gained": 0,
+      "lost": 0,
+      "matches_after": 36,
+      "matches_before": 36,
+      "sites": 96,
+      "worse_sites": 0
+    },
+    "raw_reference": {
+      "better_sites": 0,
+      "gained": 0,
+      "lost": 0,
+      "matches_after": 36,
+      "matches_before": 36,
+      "sites": 96,
+      "worse_sites": 0
+    },
+    "shifted_inverted_reference": {
+      "better_sites": 8,
+      "gained": 211,
+      "lost": 0,
+      "matches_after": 240,
+      "matches_before": 29,
+      "sites": 96,
+      "worse_sites": 0
+    },
+    "shifted_reference": {
+      "better_sites": 0,
+      "gained": 0,
+      "lost": 4,
+      "matches_after": 25,
+      "matches_before": 29,
+      "sites": 96,
+      "worse_sites": 2
+    },
+    "unit_inverted_reference": {
+      "better_sites": 58,
+      "gained": 814,
+      "lost": 1,
+      "matches_after": 872,
+      "matches_before": 59,
+      "sites": 96,
+      "worse_sites": 0
+    },
+    "unit_reference": {
+      "better_sites": 1,
+      "gained": 1,
+      "lost": 17,
+      "matches_after": 43,
+      "matches_before": 59,
+      "sites": 96,
+      "worse_sites": 11
+    }
+  },
+  "case_order": [
+    "sham",
+    "local",
+    "half",
+    "equal",
+    "opposite",
+    "reference",
+    "inverted_reference"
+  ],
+  "hits_per_180": {
+    "1b3c2ba2-41ad-494e-83cb-d0e72f49f960/near": {
+      "raw": [
+        0,
+        46,
+        46,
+        46,
+        46,
+        0,
+        0
+      ],
+      "unit": [
+        2,
+        3,
+        3,
+        2,
+        5,
+        2,
+        3
+      ],
+      "fit": [
+        0,
+        45,
+        45,
+        46,
+        45,
+        0,
+        0
+      ],
+      "shifted": [
+        0,
+        45,
+        45,
+        45,
+        45,
+        0,
+        0
+      ]
+    },
+    "1b3c2ba2-41ad-494e-83cb-d0e72f49f960/late": {
+      "raw": [
+        0,
+        39,
+        39,
+        39,
+        39,
+        0,
+        0
+      ],
+      "unit": [
+        3,
+        3,
+        3,
+        4,
+        4,
+        3,
+        3
+      ],
+      "fit": [
+        0,
+        40,
+        41,
+        41,
+        39,
+        0,
+        0
+      ],
+      "shifted": [
+        0,
+        40,
+        40,
+        40,
+        40,
+        0,
+        0
+      ]
+    },
+    "6f9c60ae-cf90-4893-99e8-8e0ac90486c1/near": {
+      "raw": [
+        0,
+        49,
+        49,
+        49,
+        49,
+        0,
+        0
+      ],
+      "unit": [
+        5,
+        54,
+        27,
+        5,
+        64,
+        5,
+        62
+      ],
+      "fit": [
+        0,
+        82,
+        57,
+        33,
+        91,
+        0,
+        50
+      ],
+      "shifted": [
+        1,
+        82,
+        82,
+        82,
+        82,
+        1,
+        1
+      ]
+    },
+    "6f9c60ae-cf90-4893-99e8-8e0ac90486c1/late": {
+      "raw": [
+        2,
+        54,
+        54,
+        54,
+        54,
+        2,
+        2
+      ],
+      "unit": [
+        3,
+        53,
+        24,
+        3,
+        58,
+        1,
+        61
+      ],
+      "fit": [
+        2,
+        84,
+        56,
+        35,
+        90,
+        0,
+        50
+      ],
+      "shifted": [
+        4,
+        85,
+        85,
+        85,
+        85,
+        4,
+        4
+      ]
+    },
+    "657b3087-3619-4a53-aa26-aa5b5059f3df/near": {
+      "raw": [
+        1,
+        45,
+        45,
+        45,
+        45,
+        1,
+        1
+      ],
+      "unit": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "fit": [
+        0,
+        46,
+        46,
+        47,
+        46,
+        0,
+        0
+      ],
+      "shifted": [
+        0,
+        46,
+        46,
+        46,
+        46,
+        0,
+        0
+      ]
+    },
+    "657b3087-3619-4a53-aa26-aa5b5059f3df/late": {
+      "raw": [
+        6,
+        48,
+        48,
+        48,
+        48,
+        6,
+        6
+      ],
+      "unit": [
+        9,
+        9,
+        9,
+        9,
+        10,
+        8,
+        9
+      ],
+      "fit": [
+        5,
+        49,
+        50,
+        51,
+        49,
+        5,
+        5
+      ],
+      "shifted": [
+        5,
+        48,
+        48,
+        48,
+        48,
+        5,
+        5
+      ]
+    },
+    "0ead85d5-1e66-427f-a75e-9521c8d3c6f8/near": {
+      "raw": [
+        1,
+        43,
+        43,
+        43,
+        43,
+        1,
+        1
+      ],
+      "unit": [
+        9,
+        61,
+        36,
+        9,
+        69,
+        6,
+        68
+      ],
+      "fit": [
+        2,
+        77,
+        54,
+        27,
+        83,
+        0,
+        53
+      ],
+      "shifted": [
+        2,
+        77,
+        76,
+        76,
+        77,
+        2,
+        3
+      ]
+    },
+    "0ead85d5-1e66-427f-a75e-9521c8d3c6f8/late": {
+      "raw": [
+        0,
+        43,
+        43,
+        43,
+        43,
+        0,
+        0
+      ],
+      "unit": [
+        0,
+        53,
+        23,
+        0,
+        58,
+        0,
+        57
+      ],
+      "fit": [
+        0,
+        72,
+        45,
+        21,
+        79,
+        0,
+        51
+      ],
+      "shifted": [
+        2,
+        71,
+        71,
+        71,
+        71,
+        2,
+        2
+      ]
+    },
+    "4683a273-7156-4b89-8bee-b2d06eeb932d/near": {
+      "raw": [
+        0,
+        33,
+        33,
+        33,
+        33,
+        0,
+        0
+      ],
+      "unit": [
+        6,
+        7,
+        5,
+        5,
+        8,
+        4,
+        7
+      ],
+      "fit": [
+        0,
+        36,
+        36,
+        36,
+        35,
+        0,
+        0
+      ],
+      "shifted": [
+        0,
+        36,
+        36,
+        36,
+        36,
+        0,
+        0
+      ]
+    },
+    "4683a273-7156-4b89-8bee-b2d06eeb932d/late": {
+      "raw": [
+        0,
+        28,
+        28,
+        28,
+        28,
+        0,
+        0
+      ],
+      "unit": [
+        1,
+        3,
+        1,
+        2,
+        8,
+        2,
+        5
+      ],
+      "fit": [
+        0,
+        29,
+        29,
+        29,
+        29,
+        0,
+        0
+      ],
+      "shifted": [
+        0,
+        29,
+        29,
+        29,
+        29,
+        0,
+        0
+      ]
+    },
+    "9e726500-9f86-42b3-a5ee-c8387a5ba314/near": {
+      "raw": [
+        0,
+        37,
+        37,
+        37,
+        37,
+        0,
+        0
+      ],
+      "unit": [
+        0,
+        25,
+        3,
+        0,
+        51,
+        0,
+        31
+      ],
+      "fit": [
+        0,
+        57,
+        34,
+        25,
+        69,
+        0,
+        20
+      ],
+      "shifted": [
+        0,
+        40,
+        40,
+        40,
+        43,
+        0,
+        1
+      ]
+    },
+    "9e726500-9f86-42b3-a5ee-c8387a5ba314/late": {
+      "raw": [
+        0,
+        36,
+        36,
+        36,
+        36,
+        0,
+        0
+      ],
+      "unit": [
+        0,
+        26,
+        1,
+        0,
+        52,
+        0,
+        38
+      ],
+      "fit": [
+        0,
+        52,
+        33,
+        23,
+        69,
+        0,
+        22
+      ],
+      "shifted": [
+        0,
+        40,
+        40,
+        39,
+        40,
+        0,
+        0
+      ]
+    },
+    "31a7eeda-09d1-4c02-b08c-0ca19ce3affc/near": {
+      "raw": [
+        0,
+        40,
+        40,
+        40,
+        40,
+        0,
+        0
+      ],
+      "unit": [
+        0,
+        36,
+        4,
+        0,
+        79,
+        0,
+        54
+      ],
+      "fit": [
+        0,
+        64,
+        35,
+        21,
+        88,
+        0,
+        17
+      ],
+      "shifted": [
+        0,
+        40,
+        40,
+        40,
+        40,
+        0,
+        0
+      ]
+    },
+    "31a7eeda-09d1-4c02-b08c-0ca19ce3affc/late": {
+      "raw": [
+        0,
+        37,
+        37,
+        37,
+        37,
+        0,
+        0
+      ],
+      "unit": [
+        1,
+        33,
+        3,
+        1,
+        81,
+        1,
+        48
+      ],
+      "fit": [
+        0,
+        56,
+        36,
+        17,
+        91,
+        0,
+        13
+      ],
+      "shifted": [
+        0,
+        37,
+        37,
+        37,
+        37,
+        0,
+        0
+      ]
+    },
+    "61c106f6-36b1-43d4-b5c9-36b67c72eddb/near": {
+      "raw": [
+        0,
+        48,
+        48,
+        48,
+        48,
+        0,
+        0
+      ],
+      "unit": [
+        0,
+        25,
+        8,
+        0,
+        49,
+        0,
+        40
+      ],
+      "fit": [
+        0,
+        77,
+        51,
+        29,
+        98,
+        0,
+        22
+      ],
+      "shifted": [
+        0,
+        48,
+        48,
+        48,
+        48,
+        0,
+        0
+      ]
+    },
+    "61c106f6-36b1-43d4-b5c9-36b67c72eddb/late": {
+      "raw": [
+        7,
+        60,
+        60,
+        60,
+        60,
+        7,
+        7
+      ],
+      "unit": [
+        0,
+        28,
+        6,
+        0,
+        56,
+        0,
+        42
+      ],
+      "fit": [
+        4,
+        79,
+        53,
+        40,
+        94,
+        2,
+        29
+      ],
+      "shifted": [
+        7,
+        60,
+        60,
+        60,
+        60,
+        7,
+        7
+      ]
+    },
+    "57226278-bca7-4402-b757-3c55da2ac61c/near": {
+      "raw": [
+        0,
+        43,
+        43,
+        43,
+        43,
+        0,
+        0
+      ],
+      "unit": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fit": [
+        0,
+        44,
+        44,
+        44,
+        44,
+        0,
+        0
+      ],
+      "shifted": [
+        0,
+        43,
+        43,
+        43,
+        43,
+        0,
+        0
+      ]
+    },
+    "57226278-bca7-4402-b757-3c55da2ac61c/late": {
+      "raw": [
+        0,
+        49,
+        49,
+        49,
+        49,
+        0,
+        0
+      ],
+      "unit": [
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "fit": [
+        0,
+        50,
+        49,
+        49,
+        52,
+        0,
+        0
+      ],
+      "shifted": [
+        0,
+        52,
+        52,
+        52,
+        52,
+        0,
+        0
+      ]
+    },
+    "1a0e8034-4096-423c-89f5-0a6e2a3112a0/near": {
+      "raw": [
+        0,
+        36,
+        36,
+        36,
+        36,
+        0,
+        0
+      ],
+      "unit": [
+        0,
+        48,
+        19,
+        0,
+        56,
+        0,
+        54
+      ],
+      "fit": [
+        0,
+        68,
+        48,
+        30,
+        81,
+        0,
+        37
+      ],
+      "shifted": [
+        0,
+        42,
+        42,
+        42,
+        42,
+        0,
+        0
+      ]
+    },
+    "1a0e8034-4096-423c-89f5-0a6e2a3112a0/late": {
+      "raw": [
+        6,
+        41,
+        41,
+        41,
+        41,
+        6,
+        6
+      ],
+      "unit": [
+        11,
+        57,
+        31,
+        7,
+        63,
+        4,
+        60
+      ],
+      "fit": [
+        3,
+        71,
+        53,
+        34,
+        83,
+        2,
+        39
+      ],
+      "shifted": [
+        2,
+        46,
+        46,
+        45,
+        46,
+        2,
+        2
+      ]
+    },
+    "bd53816f-947d-4b01-8f7a-9703a39a8703/near": {
+      "raw": [
+        0,
+        45,
+        45,
+        45,
+        45,
+        0,
+        0
+      ],
+      "unit": [
+        0,
+        11,
+        0,
+        0,
+        25,
+        0,
+        15
+      ],
+      "fit": [
+        0,
+        49,
+        34,
+        22,
+        60,
+        0,
+        1
+      ],
+      "shifted": [
+        0,
+        45,
+        45,
+        45,
+        45,
+        0,
+        0
+      ]
+    },
+    "bd53816f-947d-4b01-8f7a-9703a39a8703/late": {
+      "raw": [
+        0,
+        47,
+        47,
+        47,
+        47,
+        0,
+        0
+      ],
+      "unit": [
+        0,
+        10,
+        0,
+        0,
+        25,
+        0,
+        17
+      ],
+      "fit": [
+        0,
+        48,
+        41,
+        25,
+        67,
+        0,
+        2
+      ],
+      "shifted": [
+        0,
+        47,
+        47,
+        47,
+        47,
+        0,
+        0
+      ]
+    },
+    "305c8fc5-5dcc-49bf-afd3-69d7fb85601b/near": {
+      "raw": [
+        0,
+        49,
+        49,
+        49,
+        49,
+        0,
+        0
+      ],
+      "unit": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "fit": [
+        0,
+        59,
+        50,
+        47,
+        65,
+        0,
+        0
+      ],
+      "shifted": [
+        0,
+        49,
+        49,
+        49,
+        49,
+        0,
+        0
+      ]
+    },
+    "305c8fc5-5dcc-49bf-afd3-69d7fb85601b/late": {
+      "raw": [
+        12,
+        77,
+        77,
+        77,
+        77,
+        12,
+        12
+      ],
+      "unit": [
+        0,
+        1,
+        0,
+        0,
+        2,
+        0,
+        1
+      ],
+      "fit": [
+        17,
+        84,
+        77,
+        73,
+        86,
+        11,
+        20
+      ],
+      "shifted": [
+        12,
+        77,
+        77,
+        77,
+        77,
+        12,
+        12
+      ]
+    },
+    "585b9b38-5197-4a49-8c57-5bd2319b7c53/near": {
+      "raw": [
+        1,
+        37,
+        37,
+        37,
+        37,
+        1,
+        1
+      ],
+      "unit": [
+        2,
+        3,
+        2,
+        2,
+        8,
+        2,
+        3
+      ],
+      "fit": [
+        1,
+        38,
+        39,
+        40,
+        36,
+        1,
+        1
+      ],
+      "shifted": [
+        1,
+        37,
+        37,
+        37,
+        37,
+        1,
+        1
+      ]
+    },
+    "585b9b38-5197-4a49-8c57-5bd2319b7c53/late": {
+      "raw": [
+        0,
+        35,
+        35,
+        35,
+        35,
+        0,
+        0
+      ],
+      "unit": [
+        1,
+        4,
+        1,
+        1,
+        15,
+        0,
+        7
+      ],
+      "fit": [
+        0,
+        36,
+        38,
+        39,
+        35,
+        0,
+        0
+      ],
+      "shifted": [
+        0,
+        36,
+        36,
+        36,
+        36,
+        0,
+        0
+      ]
+    },
+    "ab99ec19-b5fb-47c4-9ea5-815dcd546834/near": {
+      "raw": [
+        0,
+        36,
+        36,
+        36,
+        36,
+        0,
+        0
+      ],
+      "unit": [
+        0,
+        34,
+        8,
+        0,
+        63,
+        0,
+        44
+      ],
+      "fit": [
+        0,
+        58,
+        42,
+        34,
+        72,
+        0,
+        34
+      ],
+      "shifted": [
+        0,
+        37,
+        37,
+        37,
+        37,
+        0,
+        0
+      ]
+    },
+    "ab99ec19-b5fb-47c4-9ea5-815dcd546834/late": {
+      "raw": [
+        0,
+        34,
+        34,
+        34,
+        34,
+        0,
+        0
+      ],
+      "unit": [
+        0,
+        33,
+        7,
+        0,
+        63,
+        0,
+        46
+      ],
+      "fit": [
+        0,
+        57,
+        42,
+        31,
+        73,
+        0,
+        33
+      ],
+      "shifted": [
+        0,
+        34,
+        34,
+        34,
+        34,
+        0,
+        0
+      ]
+    },
+    "9112ff41-6ed1-4732-9078-9614b0a578b4/near": {
+      "raw": [
+        0,
+        35,
+        35,
+        35,
+        35,
+        0,
+        0
+      ],
+      "unit": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "fit": [
+        0,
+        34,
+        35,
+        36,
+        34,
+        0,
+        0
+      ],
+      "shifted": [
+        0,
+        34,
+        34,
+        34,
+        34,
+        0,
+        0
+      ]
+    },
+    "9112ff41-6ed1-4732-9078-9614b0a578b4/late": {
+      "raw": [
+        0,
+        33,
+        33,
+        33,
+        33,
+        0,
+        0
+      ],
+      "unit": [
+        2,
+        2,
+        2,
+        2,
+        3,
+        1,
+        2
+      ],
+      "fit": [
+        0,
+        33,
+        34,
+        35,
+        33,
+        0,
+        0
+      ],
+      "shifted": [
+        0,
+        34,
+        34,
+        34,
+        34,
+        0,
+        0
+      ]
+    },
+    "33b027b2-be6f-40c5-abdc-c9a47e80b624/near": {
+      "raw": [
+        0,
+        40,
+        40,
+        40,
+        40,
+        0,
+        0
+      ],
+      "unit": [
+        1,
+        34,
+        10,
+        1,
+        60,
+        1,
+        45
+      ],
+      "fit": [
+        0,
+        61,
+        41,
+        32,
+        75,
+        0,
+        34
+      ],
+      "shifted": [
+        0,
+        43,
+        43,
+        43,
+        43,
+        0,
+        0
+      ]
+    },
+    "33b027b2-be6f-40c5-abdc-c9a47e80b624/late": {
+      "raw": [
+        0,
+        43,
+        43,
+        43,
+        43,
+        0,
+        0
+      ],
+      "unit": [
+        0,
+        34,
+        9,
+        0,
+        60,
+        0,
+        46
+      ],
+      "fit": [
+        0,
+        65,
+        47,
+        35,
+        77,
+        0,
+        33
+      ],
+      "shifted": [
+        0,
+        45,
+        45,
+        45,
+        45,
+        0,
+        0
+      ]
+    }
+  }
+}
