@@ -10,6 +10,7 @@ from ..contracts import Clock, canonical
 from ..model import render
 from ..objective import HISTORY
 from .quadratic import compile_component, _whitened_knots
+from .transient import resolve_aliases
 
 
 @dataclass(frozen=True)
@@ -86,7 +87,7 @@ def _hypotheses(n, budget):
 
 
 def refine(block, noise, units, coefficients, candidates, *, penalty=12., hypotheses=16, iterations=32,
-           backend='autograd', sparse=False):
+           backend='autograd', sparse=False, shared_transient=False):
     """One fixed, centered measured-voltage block; at most +/-1 sample from each seed.
 
     Compare current, null, joint and bounded leave-out sets. A complete prefix
@@ -95,12 +96,17 @@ def refine(block, noise, units, coefficients, candidates, *, penalty=12., hypoth
     complete components. The autograd oracle handles larger neighborhoods.
     With sparse=True a truncated search may try two extra subsets. Never
     displace an existing alternative or change the event penalty.
+    Shared-transient competition requires noise fitted on full contrasts.
+    Its null fits the same free common voltage as every spike hypothesis.
     """
     if (block.clock.rate_hz is None or block.operator_id!='measured_uv' or not np.isfinite(penalty)
             or backend not in ('autograd','quadratic') or penalty < 0 or hypotheses < 2 or iterations < 1
             or len(units)!=len(coefficients)
             or len({e.event_id for e in candidates}) != len(candidates)):
         raise ValueError('invalid refinement configuration')
+    if shared_transient and (len(noise.coordinates) != len(block.channel_ids)-1
+                             or not np.allclose(noise.coordinates.sum(axis=1), 0., atol=1e-12)):
+        raise ValueError('fit shared-transient noise in contrast coordinates')
     if not candidates:
         return Refinement((),(),())
     bank = {u.key:(u,c) for u,c in zip(units,coefficients)}
@@ -191,9 +197,12 @@ def refine(block, noise, units, coefficients, candidates, *, penalty=12., hypoth
                     index += start
                     best.append(replace(group[i],sample_index=index,fractional_offset=offset,
                                         time_seconds=block.clock.seconds(index,offset), amplitude_rel=float(amp)))
-        selected = {e.event_id for e in best}
+        row = dict(ids=ids, before=before, after=best_loss, selected=sorted(e.event_id for e in best),
+                   truncated=len(alternatives)<2**len(group), alternatives=alternatives)
+        if shared_transient:
+            best = resolve_aliases(group, bank, best, row)
+        trace.append(row)
+        selected = set(row['selected'])
         kept.extend(best)
         rejected.extend(e for e in group if e.event_id not in selected)
-        trace.append(dict(ids=ids, before=before, after=best_loss, selected=sorted(selected),
-                          truncated=len(alternatives)<2**len(group), alternatives=alternatives))
     return Refinement(tuple(sorted(kept,key=lambda e: (_position(e),e.event_id))),tuple(rejected),tuple(trace))

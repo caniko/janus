@@ -6,6 +6,26 @@ from gensort.contracts import Block,Clock
 
 @unittest.skipUnless(find_spec('torch') and find_spec('isosplit5'),'native CPU profile required')
 class Wideband(unittest.TestCase):
+    def test_spatial_modes_must_resolve_refractory_conflicts(self):
+        from types import SimpleNamespace
+        from gensort.inference.footprint import _partition
+        rng = np.random.default_rng(4137)
+        for lag in (8, 60):  # overlapping distinct sources vs a 3 ms burst
+            y = rng.normal(size=(40000,8))
+            t = np.arange(100,39000,200)
+            for i,peak in enumerate((0,4)):
+                y[(t+i*lag)[:,None]+np.arange(-1,2),peak] -= rng.uniform(5.,9.,(len(t),1))
+            b = Block(Clock('s','adc',len(y),0.,20000.),0,tuple('abcdefgh'),('a',)*4+('b',)*4,
+                      y,np.ones_like(y,bool),(1.,)*8,(0.,)*8)
+            events = [SimpleNamespace(sample_index=int(j),fractional_offset=0.) for j in np.sort(np.r_[t,t+lag])]
+            split = _partition(b,events)
+            if lag==60:
+                self.assertIsNone(split)
+            else:
+                labels, audit = split
+                self.assertGreater(audit['separated_sub_ms'],.95*len(t))
+                self.assertGreater(np.mean(labels[::2]!=labels[1::2]),.95)
+
     def test_equal_contacts_share_only_acquisition_windows(self):
         from gensort.inference import discover,cluster
         rng = np.random.default_rng(21637)

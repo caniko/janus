@@ -77,7 +77,7 @@ def _spans(block):
 
 
 def session(source,clock,units,coefficients,noise,directory,*,source_sha256,core,origin=0,
-            halo=192,resume=False,limit=None,max_candidates=512,max_component=8):
+            halo=192,resume=False,limit=None,max_candidates=512,max_component=8,shared_transient=False):
     """One segment, one frozen dictionary. Yield only accepted core checkpoints.
 
     Supply the current ingest digest, not a path. Resume rechecks previously
@@ -99,6 +99,8 @@ def session(source,clock,units,coefficients,noise,directory,*,source_sha256,core
                  phi=noise.phi.tolist(),covariance=noise.covariance.tolist(),coordinates=noise.coordinates.tolist())
     manifest = dict(version='fixed-ar-v1',clock=asdict(clock),source=source_sha256,model=model,core=core,
                     origin=origin,halo=halo,max_candidates=max_candidates,max_component=max_component)
+    if shared_transient:
+        manifest['nuisance'] = 'shared_transient'
     config = _digest(manifest)
     if resume:
         if _digest(_load(root/'manifest.json'))!=config:
@@ -144,7 +146,7 @@ def session(source,clock,units,coefficients,noise,directory,*,source_sha256,core
                 if (len(group)>max_component or (left and lo-left<=2*guard) or
                         (right<clock.length and right-hi<=2*guard)):
                     raise ValueError('overlap exceeds budget or halo; increase before retry')
-                result = refine(block,noise,units,coefficients,group)
+                result = refine(block,noise,units,coefficients,group,shared_transient=shared_transient)
                 emitted.extend(asdict(e) for e in result.events if start<=e.sample_index+e.fractional_offset<stop)
                 if start<=lo<stop:
                     trace.extend(result.trace)

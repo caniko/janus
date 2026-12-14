@@ -26,6 +26,20 @@ solver freezes that provisional bank and a conditional AR4 noise model,
 then fits bounded times and amplitudes in overlapping windows. It uses no
 training weights or truth. It does not infer motion or stitch across gaps.
 
+`--shared-transient` lets every hypothesis, including the null, fit the
+same voltage on all contacts. Check core `trace` flags for
+`ambiguous_shared_transient`. They retain joint spike and pickup alternatives
+instead of counting the disputed spikes. This option cannot recover a pulse
+that never reached the candidate bank. It does not estimate contact delays.
+
+For synchronized wideband blocks, use `inference.wideband.spike_band` then
+`inference.wideband.production`. Multiple groups enable full-ring innovation
+matching, cross-group support and provisional spatial splits. A split needs
+predictive gain in both time directions and repeated sub-millisecond conflicts
+between modes. It partitions a train without changing the voltage fit. The
+parent and both child IDs remain in the discovery diagnostics. A mode need
+not correspond to a distinct cell. Set `shared_transient=True` to opt in.
+
 `config.json` records input digests, code and environment. Each segment's
 manifest has the bank and noise fit. Core records contain selected events,
 rejected alternatives and objective traces. JSON records use a checksum

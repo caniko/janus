@@ -13,6 +13,7 @@ import torch
 from gensort.contracts import CONVENTION
 from gensort.inference import discover
 from gensort.inference.session import session,_digest,_publish,_load
+from gensort.inference.transient import contrasts
 from gensort.objective import fit_noise
 from gensort.readers import NCS
 
@@ -48,7 +49,8 @@ def process(source,clock,root,config):
         clean[max(0,t-radius):t+radius+1] = False
     center = result.noise['center']
     try:
-        noise,n = fit_noise(x.voltage()-center,x.valid,clean)
+        coords = contrasts(len(x.channel_ids)) if config['shared_transient'] else None
+        noise,n = fit_noise(x.voltage()-center,x.valid,clean,coordinates=coords)
     except (ValueError,np.linalg.LinAlgError) as exc:
         return record | dict(status='abstain_noise_fit',reason=str(exc))
     directory = root/f'segment-{sid}'
@@ -56,7 +58,7 @@ def process(source,clock,root,config):
     count = excluded = truncated = 0
     for core in session(Centered(source,center),clock,result.units,result.coefficients,noise,directory,
                         source_sha256=_digest(config['inputs']),core=config['core'],halo=config['halo'],
-                        resume=(directory/'manifest.json').exists()):
+                        shared_transient=config['shared_transient'],resume=(directory/'manifest.json').exists()):
         h.update(bytes.fromhex(_digest(core)))
         count += len(core['events'])
         excluded += core['invalid_frames']
@@ -74,6 +76,8 @@ def main():
     p.add_argument('--adapt',type=int,default=320000)
     p.add_argument('--core',type=int,default=16384)
     p.add_argument('--halo',type=int,default=256)
+    p.add_argument('--shared-transient',action='store_true',
+                   help='profile a common voltage and withhold spike/pickup aliases in core traces')
     p.add_argument('--resume',action='store_true')
     a = p.parse_args()
     if not (256<=a.adapt<=320000 and 128<=a.core<=65536 and 64<=a.halo<=4096):
@@ -83,6 +87,7 @@ def main():
     pkg = Path(__file__).resolve().parents[1]/'src/gensort'
     config = dict(inputs=[dict(name=x.name,sha256=digest(x)) for x in a.ncs],clock=a.clock,group=a.group,
                   core=a.core,halo=a.halo,adapt=a.adapt,precision='float64',backend='cpu',
+                  shared_transient=a.shared_transient,
                   python=platform.python_version(),machine=platform.machine(),
                   versions={k:version(k) for k in ('torch','numpy','scipy','isosplit5')},
                   source=_digest({str(x.relative_to(pkg)):digest(x) for x in sorted(pkg.rglob('*.py'))}),

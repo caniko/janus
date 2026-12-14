@@ -29,6 +29,31 @@ def example(y):
 
 @unittest.skipUnless(find_spec('torch'), 'requires torch')
 class RefinementTests(unittest.TestCase):
+    def test_voltage_alias_requires_both_joint_alternatives_and_preserves_neighbor(self):
+        from dataclasses import replace
+        from gensort.inference.transient import contrasts
+        b,_,units,c,events = example(np.zeros((100,2)))
+        events[1] = replace(events[1],sample_index=50,time_seconds=b.clock.seconds(50))
+        events.append(replace(events[0],event_id='neighbor',sample_index=63,time_seconds=b.clock.seconds(63)))
+        noise = Noise(contrasts(2),np.zeros((1,4)),np.eye(1))
+        b.raw[63,0] = 20.
+        # Equal pulses on both contacts: identical voltage for pickup vs synchrony.
+        b.raw[50] = 20.
+        for backend in ('quadratic','autograd'):
+            fit = refine(b,noise,units,c,events,backend=backend,shared_transient=True)
+            self.assertEqual([e.event_id for e in fit.events],['neighbor'])
+            flag, = fit.trace[0]['flags']
+            self.assertEqual(flag['kind'],'ambiguous_shared_transient')
+            null,pair = flag['alternatives']
+            self.assertEqual((null['kind'],null['ids']),('shared_transient',['neighbor']))
+            self.assertEqual((pair['kind'],pair['ids']),('synchrony',['0','1','neighbor']))
+            self.assertEqual([e['sample_index'] for e in pair['contested']],[50,50])
+        # An identifiable isolated spike remains a required hit under common noise.
+        b.raw[50,0] += 20.
+        fit = refine(b,noise,units,c,events,shared_transient=True)
+        self.assertEqual([e.event_id for e in fit.events],['0','neighbor'])
+        self.assertNotIn('flags',fit.trace[0])
+
     def test_simultaneous_and_null(self):
         y = np.zeros((100,2))
         args = example(y)
