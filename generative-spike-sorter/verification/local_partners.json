@@ -1,0 +1,355 @@
+{
+  "solver_commit": "ad8ede5fd08a6007a8b9f9ec7f1368ca54a2b64261e89f24cb2c09930b99954c",
+  "previous": "f0e75bd50bc4e3328cd9809490e404794703a17109e63e0fbdc1ba216004377d",
+  "baseline": {
+    "file": "verification/collision_refinement.json",
+    "sha256": "a04f763608fb7293844ee328af2e66f53fe7f02cb66e8a89e923604d81dcaf06"
+  },
+  "scope": "Decision on local partner recovery in the explicit CPU development preset. No new seal, no scoring or fitting on m108 or m139. No P6 training.",
+  "gates": {
+    "plan_sha256": "57d6a40580ab6244336bca70f5b53b08a24a4a0a824949611a6ccaa2266a4f5a",
+    "criteria": "Increase collision hits and mapped F1 on each jitter with no decline in mapped precision or burst recall. Require no mapped precision or F1 loss on m14, m113 and m57, unchanged synthetic and hybrid scores and no null calls. Compare unrounded values to the previous solver.",
+    "development": "PASS",
+    "release": "NO-GO"
+  },
+  "hardware": "AMD Ryzen 9 9950X3D, Linux x86_64; one CPU thread, float64, CPython 3.12.13, Torch 2.15.0+cpu",
+  "environment": "Single CPU thread OMP, MKL, OPENBLAS and NUMBA; PYTHONHASHSEED=0. CPython 3.12.13 .venv, PYTHONPATH=src:scripts:runs/ms5-stack:<isolated numba+llvmlite target>:runs/sorrel-051. systemd-run --user --pipe --wait --same-dir MemoryMax=5G MemorySwapMax=0.",
+  "source_sha256": {
+    "scripts/benchmark_ring.py": "31c1622e3811a97d5652fcd909cdef0b3ce4aaefc22e7773ee56474ccec4b17a",
+    "scripts/profile_solver.py": "cb353e53d48282b8ae920b27ff5b867b5ff06f424581aed758fe5e56b85ab060",
+    "src/gensort/inference/refine.py": "f40bedfdc394057f61e26de2e6b6f0ca8115fff8dec4f200a0b27247b798b95a",
+    "src/gensort/inference/wideband.py": "4a561cb50297bd790593c491fef9e481db608ae7dc26e9ece7c428d641284ca6",
+    "tests/test_refine.py": "fa70d82ee601e5d5252a7cdd048cab5c21df869fd35968bcad859d2d941d3f02"
+  },
+  "commands": [
+    "for seed in 730217 730219; do .venv/bin/python scripts/benchmark_ring.py sources \"$seed\"; done",
+    ".venv/bin/python scripts/identity_audit.py",
+    "PYTHONPATH=tests:src:scripts:runs/sorrel-051 .venv/bin/python -m unittest -v test_refine test_quadratic test_wideband test_proposal_bank",
+    "PYTHONPATH=runs/sorrel-051 python3 scripts/task.py test",
+    "python3 scripts/task.py check"
+  ],
+  "challenge": {
+    "source": "DANDI 000115, Montague 60 s acquisition, two synchronous quartets. real_qualification.dandi checks both ADC and timestamps; nominal 30 kHz. Analysis 300\u20136000 Hz, polyphase /2, trim 10 ms at both edges. Common filtered input for all arms.",
+    "background_sha256": "c9f14d4581402c6da8ea7679624656774d2e0c75b387170b8ce7ffe5096e1493",
+    "design": "Two refractory trains, both on both tetrodes, 240 uV scale, cross-loading 0.25 to 0.80 and back. Independent sub-sample jitter. 500 isolated, 996 burst (including second pulse at 3 ms and 55% gain), 498 collision events (pair centers 130 us apart before jitter). Injected before filtering. Both runs use the same background and schedule; only sub-sample jitter varies. Not independent biological replicates.",
+    "metric": "One-to-one mapping by matched count within 0.2 ms, then score only mapped trains. Other trains can contain biological spikes, fragments or duplicates. Other-train coincidences include true collisions and are not false-positive counts. median_us is median absolute matched time error.",
+    "comparison": "Previous: production at f0e75bd, reproduced with compete=True and local_pairs=False. Local: current production. Both previous train digests and metrics match the archive. The primary seeds are identical in both arms. Mappings are chosen after prediction and agree in both runs.",
+    "method": "When the delayed seed survives but its centered partner is absent within two samples, look for peaks using each local group and its marginal innovation covariance. Both must match the predicted lag direction and timing within one sample. Reserve the missing source at the compound center. Only try it jointly with the delayed source if the compound wins ordinary refinement. Retain the same measured voltage, neighboring picks outside the interval, per-event cost 12 and +/-1 sample motion. At most one extra local trial per component.",
+    "classification": "Per reference event, not per component or pair. First use the mapped hit at 0.2 ms, then the same parent on a different child. Look for each parent seed within tolerance plus one sample of allowed refinement travel. Suppressed means a full-ring peak existed before kernel competition but no corresponding seed survived. Missing partner counts a missed event whose own seed survived while the other did not. A clean pair trial includes both origins and no additional seed in that joint window. Pair outscored counts a missed origin not selected despite a clean trial. This separates observed search stages, not biological causes. Zero counts omitted.",
+    "runs": {
+      "730217": {
+        "primary": 14141,
+        "reserved": 63,
+        "results": {
+          "local": {
+            "by_type_recall": {
+              "burst": 0.9738955823293173,
+              "collision": 0.3614457831325301,
+              "isolated": 0.994
+            },
+            "cascade": {
+              "a": {
+                "hit": 93,
+                "missing_partner": 3,
+                "pair_not_tested": 3,
+                "pair_outscored": 150
+              },
+              "b": {
+                "hit": 87,
+                "other_spatial_child": 1,
+                "pair_not_tested": 4,
+                "pair_outscored": 153,
+                "suppressed": 4
+              }
+            },
+            "collision_hits": 180,
+            "fn": 347,
+            "mapped_events": 1679,
+            "mapped_f1": 0.8968145929757692,
+            "mapped_precision": 0.9809410363311495,
+            "mapping": {
+              "a": "0:0:3",
+              "b": "0:1:2:spatial:1"
+            },
+            "median_us": 5.495799416288112,
+            "recall": 0.8259779338014042,
+            "sha256": "e2994d3ad8dc6dacb273f2e0e74e7cfa3ddf5eda3196b5b2e816316ac0d3a908",
+            "tp": 1647
+          },
+          "previous": {
+            "by_type_recall": {
+              "burst": 0.9738955823293173,
+              "collision": 0.30522088353413657,
+              "isolated": 0.994
+            },
+            "cascade": {
+              "a": {
+                "hit": 84,
+                "missing_partner": 49,
+                "pair_not_tested": 3,
+                "pair_outscored": 113
+              },
+              "b": {
+                "hit": 68,
+                "other_spatial_child": 1,
+                "pair_not_tested": 3,
+                "pair_outscored": 110,
+                "suppressed": 67
+              }
+            },
+            "collision_hits": 152,
+            "fn": 375,
+            "mapped_events": 1651,
+            "mapped_f1": 0.8883401920438957,
+            "mapped_precision": 0.9806178073894609,
+            "mapping": {
+              "a": "0:0:3",
+              "b": "0:1:2:spatial:1"
+            },
+            "median_us": 5.5233217077329755,
+            "recall": 0.8119358074222668,
+            "sha256": "ab26ce15b16ff671148e98158e4931b181d6aa90759b85aa078af2a562151f71",
+            "tp": 1619
+          }
+        },
+        "seed": 730217,
+        "trials": 62,
+        "voltage_sha256": "8a2442f9e1b675583aa913d07a7c077ac1e785d0a08763601d220ca10372a66e",
+        "wins": 19
+      },
+      "730219": {
+        "primary": 13783,
+        "reserved": 176,
+        "results": {
+          "local": {
+            "by_type_recall": {
+              "burst": 0.9839357429718876,
+              "collision": 0.5060240963855421,
+              "isolated": 0.996
+            },
+            "cascade": {
+              "a": {
+                "hit": 136,
+                "missing_partner": 12,
+                "pair_not_tested": 3,
+                "pair_outscored": 98
+              },
+              "b": {
+                "hit": 116,
+                "other_spatial_child": 2,
+                "pair_not_tested": 3,
+                "pair_outscored": 106,
+                "suppressed": 22
+              }
+            },
+            "collision_hits": 252,
+            "fn": 264,
+            "mapped_events": 1790,
+            "mapped_f1": 0.9143763213530656,
+            "mapped_precision": 0.9664804469273743,
+            "mapping": {
+              "a": "0:0:3",
+              "b": "0:1:2:spatial:1"
+            },
+            "median_us": 5.155086788969736,
+            "recall": 0.8676028084252758,
+            "sha256": "38692c01a7cf2626ea9f74f980f1f05481357e7e9af6761af8bc16b60bfaaae3",
+            "tp": 1730
+          },
+          "previous": {
+            "by_type_recall": {
+              "burst": 0.9839357429718876,
+              "collision": 0.25301204819277107,
+              "isolated": 0.996
+            },
+            "cascade": {
+              "a": {
+                "hit": 85,
+                "missing_partner": 145,
+                "pair_not_tested": 2,
+                "pair_outscored": 17
+              },
+              "b": {
+                "hit": 41,
+                "other_spatial_child": 2,
+                "pair_outscored": 11,
+                "suppressed": 195
+              }
+            },
+            "collision_hits": 126,
+            "fn": 390,
+            "mapped_events": 1664,
+            "mapped_f1": 0.8769819573537452,
+            "mapped_precision": 0.9639423076923077,
+            "mapping": {
+              "a": "0:0:3",
+              "b": "0:1:2:spatial:1"
+            },
+            "median_us": 5.260063292613874,
+            "recall": 0.8044132397191575,
+            "sha256": "76d35f7e2cc01c6ed1161b50274be2720423d3ab9ea883a85a15c36039694d3e",
+            "tp": 1604
+          }
+        },
+        "seed": 730219,
+        "trials": 172,
+        "voltage_sha256": "253f5cb6d7f35554c6aafdf48505069c3585eff69aa7f89602be1ebaa5b1bdae",
+        "wins": 75
+      }
+    },
+    "interpretation": "Of 318 and 246 remaining collision misses, 303 and 204 had a scored clean pair that lost. Only 4 and 22 lacked their own seed after suppression. Both runs retained the same number of unmatched mapped calls (32 and 60), and identical isolated and burst recall. Same background, not independent animals."
+  },
+  "paired": {
+    "method": "Opened data only. Check acquisition and filtered SHA-256 against sealed_paired_v2.development, call benchmark_cpu.explicit and overlap before loading the reference, then score at 15 kHz. prediction_sha256 hashes sorted-key JSON of production trains. See collision_refinement.development for previous values.",
+    "cells": {
+      "m14": {
+        "key": "m14",
+        "voltage": "aa08630bd98786fb28ebf099e2aa6419d34e502a7593f0415e006873553112e8",
+        "production_events": 5052,
+        "prediction_sha256": "6d8408b02bcfc943482402f02297769515291cb704e228084f266d218c21aab4",
+        "pair_wins": 27,
+        "scores": {
+          "overlap": {
+            "mapping": {
+              "1": "m14:2:1"
+            },
+            "tp": 19,
+            "fn": 7,
+            "mapped_events": 371,
+            "mapped_precision": 0.05121293800539083,
+            "recall": 0.7307692307692307,
+            "mapped_f1": 0.09571788413098237,
+            "median_us": 41.781597530158855
+          },
+          "production": {
+            "mapping": {
+              "1": "m14:2:1:spatial:1"
+            },
+            "tp": 18,
+            "fn": 8,
+            "mapped_events": 119,
+            "mapped_precision": 0.15126050420168066,
+            "recall": 0.6923076923076923,
+            "mapped_f1": 0.2482758620689655,
+            "median_us": 42.65860039546775
+          }
+        }
+      },
+      "m113": {
+        "key": "m113",
+        "voltage": "061ac114c4bd399ce34273732dc84f7fcd211ecdabcc31fc7cea030704957cb8",
+        "production_events": 1885,
+        "prediction_sha256": "aa1cb8f77cc8050f58bc5a3156af8d64a6b4eaca0727741b2b1c110d5c8f2c2c",
+        "pair_wins": 0,
+        "scores": {
+          "overlap": {
+            "mapping": {
+              "1": "m113:1:1"
+            },
+            "tp": 78,
+            "fn": 22,
+            "mapped_events": 202,
+            "mapped_precision": 0.38613861386138615,
+            "recall": 0.78,
+            "mapped_f1": 0.5165562913907285,
+            "median_us": 88.85968145720351
+          },
+          "production": {
+            "mapping": {
+              "1": "m113:1:1:spatial:0"
+            },
+            "tp": 76,
+            "fn": 24,
+            "mapped_events": 163,
+            "mapped_precision": 0.4662576687116564,
+            "recall": 0.76,
+            "mapped_f1": 0.5779467680608364,
+            "median_us": 88.85968145720351
+          }
+        }
+      },
+      "m57": {
+        "key": "m57",
+        "voltage": "b499f0a192b5079e301b7b6dc041fd3346b6c84de5384aadc410be3d325692f1",
+        "production_events": 3240,
+        "prediction_sha256": "b084c0cb8497328b6d4fd0da0d46359ae9d42ab49aa71a35ae41bcb599d6c868",
+        "pair_wins": 0,
+        "scores": {
+          "overlap": {
+            "mapping": {
+              "1": "m57:3:2"
+            },
+            "tp": 81,
+            "fn": 23,
+            "mapped_events": 269,
+            "mapped_precision": 0.30111524163568776,
+            "recall": 0.7788461538461539,
+            "mapped_f1": 0.4343163538873995,
+            "median_us": 42.43518897177031
+          },
+          "production": {
+            "mapping": {
+              "1": "m57:3:2:spatial:0"
+            },
+            "tp": 78,
+            "fn": 26,
+            "mapped_events": 130,
+            "mapped_precision": 0.6,
+            "recall": 0.75,
+            "mapped_f1": 0.6666666666666666,
+            "median_us": 42.11187797676151
+          }
+        }
+      }
+    },
+    "comparison": "m14 kept 18 of 26 hits with 119 rather than 122 mapped calls. Across all trains it emitted 5052 rather than 5048 events. Single-cell ground truth does not establish whether other calls were valid. Production prediction digests for m113 and m57 were unchanged."
+  },
+  "checks": {
+    "focused_tests": 19,
+    "skipped": 0,
+    "sorrel_and_nwb": "PASS",
+    "identity": {
+      "cases": 34,
+      "sha256": "d18b050b246d0edbc64740551ab23c6f7cb4976cf330848afa4cecd50cef6449",
+      "comparison": "Byte-identical to the previous identity audit, including 26 synthetic controls and eight original hybrid runs."
+    },
+    "production": "Run production on each neighborhood_audit.fixture and identity_audit.injections block; collect outputs before benchmark_cpu.scores. Keep the two dandi:0 fixtures separate. All 14 neighborhood event hashes match the prior run, including six empty nulls. All scores from production_precision_v2.checks agree on both families.",
+    "hybrid_mapped_f1": {
+      "gin:0": 0.9704510108864697,
+      "gin:1": 0.937888198757764,
+      "gin:2": 0.9807073954983923,
+      "gin:3": 0.9609984399375975,
+      "dandi:0": 0.9808917197452229,
+      "dandi:1": 0.931637519872814,
+      "dandi:2": 0.957345971563981,
+      "dandi:3": 0.9508196721311475
+    },
+    "smoke": "All eight benchmark_ring.ring arms including MountainSort5 and Lupin ran on six seconds under profile_solver.stage_times; this checks execution, not comparative performance.",
+    "reports_sha256": {
+      "control": "6804f2c038f847d71e37e425773c6c3767a445def2f03883ff8432a63bd9c551",
+      "identity": "d18b050b246d0edbc64740551ab23c6f7cb4976cf330848afa4cecd50cef6449",
+      "m113-verified": "9f11565022eb617bf49f2a79fa590cbc34165977dc6a8872701c68bf2336538d",
+      "m14-verified": "d00d76bcefee9ab75f1b6ebf758d9280c09997b9c73c78cc35e87e7e37be3ed4",
+      "m57-verified": "f812d56d177e14cb88a489ed064491e64c18af486159fa54985896dd49fcf05a",
+      "short-comparison": "e2399107986c590802ccd1573b39254d92c1c3caa81eb9858e4880a727e3c506",
+      "sources-730217": "c8d39ad32877acf4e779157da00cc2422ad370f1c4caccd9cef741dcbad02be0",
+      "sources-730219": "c756e0d7022404c8a29e822773ab4d50641f984257438dbef669b80daced0c1f"
+    },
+    "benchmark_build_tests": 142,
+    "benchmark_build_log_sha256": "9c6c7b4ebc96d2784405b61e05c258764b98f0da9daf991b8ea3f4f2a2e97922",
+    "integration_tests": 143,
+    "integration_log_sha256": "cac25b367dbff2982139379d7363c8178e559f68a8fb456f7716ebd1ef07bf44",
+    "validation_commit": "ee068603f7a86e7fd0cbdb135bd2c8678d6f143195b68877a0f9212e62c6d189",
+    "validation_source_sha256": {
+      "src/gensort/inference/refine.py": "eadd3b97d641c54d086bb2b3f056451da51ea85474fa0ac45f4056d83383d70d",
+      "tests/test_refine.py": "2ca099a5bbdf372a874140a1820363b99dcff56e6283ca966ecda49aa70f4899"
+    },
+    "review": "A direct refine call with a zero-lag reservation duplicated a single event ID in both optimizers. The validation commit rejects this input. Benchmark reports are from the solver_commit, not a second run after the guard. Production already requires a nonzero lag; the two runs used offsets [-2,0] and [-1,0]."
+  },
+  "decision": {
+    "ship": false,
+    "P6": "NO-GO",
+    "reason": "The small m14 gain leaves mapped precision at 15.1%. No new independent biological evidence. Previous sealed failures stand.",
+    "next": "On the same development hybrid, separate a poor continuous fit from an event-cost defeat. Compare the clean pair and winning alternatives at fixed costs with additional optimization starts before changing any prior or widening the search."
+  }
+}

@@ -31,3 +31,18 @@ noise model and per-event cost. Never infer a pair from similarity alone.
 The bounded search can still miss a pair when either candidate is absent
 or the first pursuit misses the compound. The Montague gain is a development
 result, not proof of biological identity. See `verification/collision_refinement.json`.
+
+## ADR-24 — Reserve a local partner for a delayed pair
+
+On the Montague hybrid, full-ring peak suppression sometimes removed
+one member of a pair before joint scoring. Keeping all suppressed peaks
+would also reintroduce duplicate calls. Instead, require the delayed
+source to survive and each group to show a separate peak at the expected
+lag. Do not treat coincident peaks as evidence of delay.
+
+Only a winning compound can trigger the extra trial. Keep its time window,
+the original alternatives, the full-channel noise model and the event
+penalty. Reject the reserved partner if the pair loses or support is
+incomplete. Both jitter runs improved without losing mapped precision or
+burst recall, but most remaining misses had a scored pair that lost.
+The same background underlies both runs. See `verification/local_partners.json`.
