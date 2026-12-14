@@ -40,6 +40,14 @@ between modes. It partitions a train without changing the voltage fit. The
 parent and both child IDs remain in the discovery diagnostics. A mode need
 not correspond to a distinct cell. Set `shared_transient=True` to opt in.
 
+If a delayed cross-group waveform resembles a sum of two independently
+observed local templates, the solver can test that pair alongside the
+single waveform. Search `collision_pair` in discovery diagnostics for
+the proposed origins and offsets, and in refinement alternatives for
+the scored replacement. Both candidates must already exist. A waveform
+match alone never assigns two spikes. Large components still have a
+bounded search, even when their voltage scores use exact quadratics.
+
 `config.json` records input digests, code and environment. Each segment's
 manifest has the bank and noise fit. Core records contain selected events,
 rejected alternatives and objective traces. JSON records use a checksum

@@ -25,7 +25,7 @@ from gensort.inference.transfer import matched_seeds
 from gensort.inference.waveform import fit_waveforms
 from gensort.inference.wideband import spike_band,production,_ring_bank
 from gensort.inference.footprint import split_footprints
-from gensort.inference.proposal_bank import proposal_bank
+from gensort.inference.proposal_bank import proposal_bank, collision_pairs
 from gensort.objective import fit_noise,HISTORY
 
 
@@ -97,6 +97,7 @@ def stage_times():
               cluster:'pca_isosplit',_detect:'proposal',matched_seeds:'proposal',refine:'refinement',
               discover:'dictionary_and_alignment',proposal_bank:'dictionary_and_alignment',
               _ring_bank:'dictionary_and_alignment',split_footprints:'spatial_split',
+              collision_pairs:'dictionary_and_alignment',
               audit_updates:'burst_update',audit_profiles:'uncertainty',
               diagnostics:'residual_sta_ccg',emit:'output'}
     names = {fn.__code__:label for fn,label in stages.items()}
@@ -123,20 +124,45 @@ def stage_times():
         durations[stage] += elapsed-child
         if stack:
             stack[-1][1] += elapsed
+    # Time each component from generator yield to resume. Exclude the
+    # separate uncertainty audit, which walks the same generator on winners.
+    components = {}
+    active = None
+    def begin_component(code,offset,group):
+        nonlocal active
+        if stack and stack[-1][2]=='refinement':
+            n = len(group)
+            label = '1' if n==1 else '2-8' if n<=8 else '9-16' if n<=16 else '17-32' if n<=32 else '33+'
+            row = components.setdefault(label,dict(components=0,seeds=0,wall_s=0.))
+            row['components'] += 1
+            row['seeds'] += n
+            active = row,perf_counter()
+    def end_component(code,offset):
+        nonlocal active
+        if active is not None:
+            row,start = active
+            row['wall_s'] += perf_counter()-start
+            active = None
     mon.use_tool_id(mon.PROFILER_ID,'sorter-stages')
     try:
         mon.register_callback(mon.PROFILER_ID,mon.events.PY_START,enter)
         mon.register_callback(mon.PROFILER_ID,mon.events.PY_RETURN,leave)
+        mon.register_callback(mon.PROFILER_ID,mon.events.PY_YIELD,begin_component)
+        mon.register_callback(mon.PROFILER_ID,mon.events.PY_RESUME,end_component)
+        mon.set_local_events(mon.PROFILER_ID,_components.__code__,mon.events.PY_YIELD|mon.events.PY_RESUME)
         for code in names:
             mon.set_local_events(mon.PROFILER_ID,code,mon.events.PY_START|mon.events.PY_RETURN)
         worker.start()
-        yield durations,peaks
+        yield durations,peaks,components
     finally:
         done.set()
         if worker.ident is not None:
             worker.join()
         for code in names:
             mon.set_local_events(mon.PROFILER_ID,code,0)
+        mon.set_local_events(mon.PROFILER_ID,_components.__code__,0)
+        mon.register_callback(mon.PROFILER_ID,mon.events.PY_YIELD,None)
+        mon.register_callback(mon.PROFILER_ID,mon.events.PY_RESUME,None)
         mon.register_callback(mon.PROFILER_ID,mon.events.PY_START,None)
         mon.register_callback(mon.PROFILER_ID,mon.events.PY_RETURN,None)
         mon.free_tool_id(mon.PROFILER_ID)
@@ -151,7 +177,7 @@ def emit(handle,r,report):
 
 def measure(name):
     results = []
-    with stage_times() as (stages,peaks),tempfile.TemporaryFile() as output:
+    with stage_times() as (stages,peaks,components),tempfile.TemporaryFile() as output:
         start = perf_counter()
         for raw in acquire(name):
             b = spike_band(raw)
@@ -166,6 +192,7 @@ def measure(name):
                                 profiles=len(report['profiles']),noise=report['noise_screen']))
         wall = perf_counter()-start
         timings = dict(wall_s=wall,stage_s=dict(stages),other_s=wall-sum(stages.values()),output_bytes=output.tell(),
+                       refinement_by_seeds=components,
                        sampled_peak_rss_kib={k:v or None for k,v in peaks.items()},
                        max_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
     return dict(name=name,segments=results,timing=timings)

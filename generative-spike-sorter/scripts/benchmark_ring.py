@@ -58,24 +58,33 @@ def isolated(b):
     return out
 
 
-def ring(seed):
+def ring(seed, *, pairs_only=False):
     source = dandi()
     b, ref, tags = inject(source, seed)
     before = sha256(b.raw).hexdigest()
-    separated = isolated(b)
-    local = trains(sort_ring(b, innovation=True, sparse=True).refinement.events)
-    contrast = trains(sort_ring(b, innovation=True, sparse=True, neighborhood='contrast').refinement.events)
+    previous = sort_ring(b, innovation=True, sparse=True, neighborhood='overlap', spatial_split=True)
+    original = trains(previous.refinement.events)
+    parent = original.copy()
+    for r in previous.discoveries:
+        for row in r.diagnostics:
+            if row.get('kind')=='spatial_modes':
+                parent[row['parent']] = sorted(t for child in row['children'] for t in parent.pop(child))
     fit = production(b)
     full = trains(fit.refinement.events)
     diagnostics = [d for r in fit.discoveries for d in r.diagnostics]
     audit = [d for d in diagnostics if d.get('kind')=='cross_support']
     modes = [d for d in diagnostics if d.get('kind')=='spatial_modes']
-    parent = full.copy()
-    for row in modes:
-        parent[row['parent']] = sorted(t for child in row['children'] for t in parent.pop(child))
-    predictions = dict(isolated=separated, joint_local=local, joint_contrast=contrast,
-                       overlap=parent, ring=full,
-                       mountainsort5=comparator(b), lupin=lupin(b))
+    trials = [a for t in fit.refinement.trace for a in t.get('alternatives',())
+              if a.get('proposal')=='collision_pair']
+    if previous.seeds!=fit.seeds:
+        raise RuntimeError('competition must not change proposals')
+    predictions = dict(overlap=parent, partitioned=original, ring=full)
+    if not pairs_only:
+        predictions.update(isolated=isolated(b),
+                           joint_local=trains(sort_ring(b, innovation=True, sparse=True).refinement.events),
+                           joint_contrast=trains(sort_ring(b, innovation=True, sparse=True,
+                                                          neighborhood='contrast').refinement.events),
+                           mountainsort5=comparator(b), lupin=lupin(b))
     if before!=sha256(b.raw).hexdigest() or 'gensort.evaluation' in sys.modules:
         raise RuntimeError('input mutation or evaluator import during sorting')
     results = {}
@@ -94,6 +103,8 @@ def ring(seed):
     return dict(seed=seed, background_sha256=sha256(source.raw).hexdigest(), voltage_sha256=before,
                 seconds=len(source.raw)/source.clock.rate_hz, groups=source.group_ids,
                 reference={k:len(v) for k,v in ref.items()}, cross_support=audit,
+                pairs=[d for d in diagnostics if d.get('kind')=='collision_pair'],
+                pair_trials=len(trials), pair_wins=sum(a['won'] for a in trials),
                 spatial_modes=modes, covariance=fit.noise.covariance.tolist(), results=results)
 
 
@@ -183,4 +194,8 @@ if __name__=='__main__':
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
     action,*args = sys.argv[1:]
-    print(json.dumps({'ring':ring,'motion':motion}[action](*map(int,args)),sort_keys=True,allow_nan=False))
+    if action=='pairs':
+        result = ring(int(args[0]),pairs_only=True)
+    else:
+        result = {'ring':ring,'motion':motion}[action](*map(int,args))
+    print(json.dumps(result,sort_keys=True,allow_nan=False))

@@ -97,6 +97,37 @@ class RefinementTests(unittest.TestCase):
             self.assertTrue(r.trace[0]['truncated'])
             self.assertAlmostEqual(r.events[0].amplitude_rel,.35,places=3)
 
+    def test_delayed_compound_competes_with_independent_pair_and_keeps_neighbor(self):
+        from dataclasses import replace
+        from gensort.inference import Result
+        from gensort.inference.proposal_bank import collision_pairs
+        b,noise,units,c,seeds = example(np.zeros((1500,2)))
+        b = replace(b,group_ids=('a','b'))
+        units = [replace(u,group_ids=b.group_ids) for u in units]
+        wave = np.zeros((7,2))
+        wave[1,0],wave[3,1] = 25.,18.
+        norm = float(np.linalg.norm(wave))
+        units.append(replace(units[1],unit_id='mix',template_version='cross-support-1',
+                             baseline_amplitude_uv=norm))
+        c.append(fit_coefficients(wave/norm))
+        def event(i,t):
+            return replace(seeds[0],unit_id=units[i].unit_id,template_version=units[i].template_version,
+                           event_id=f'{i}@{t}',sample_index=t,time_seconds=b.clock.seconds(t))
+        left = Result('ok',units=units[:1],events=[event(0,t) for t in range(10,1490,50)])
+        right = Result('ok',units=units[1:],events=[event(2,t) for t in range(40,1490,50)])
+        right.events.extend(event(1,t) for t in range(25,1490,50))
+        pairs = collision_pairs(b,[left,right],units,c)
+        candidates = [event(i,t) for i,t in [(0,33),(0,48),(1,50),(2,50),(1,65)]]
+        b.raw[33,0] = 20.
+        for a,beta,expected in [(20.,20.,['0@33','0@48','1@50']),(25.,18.,['0@33','2@50'])]:
+            b.raw[48,0],b.raw[50,1] = a,beta
+            fit = refine(b,noise,units,c,candidates,hypotheses=4,sparse=True,backend='quadratic',pairs=pairs)
+            self.assertEqual(fit.trace[0]['selected'],expected)
+            self.assertTrue(fit.trace[0]['truncated'])
+        # If the first pulse only occurs with the compound, do not split it.
+        left.events = [event(0,t) for t in range(38,1490,50)]
+        self.assertFalse(collision_pairs(b,[left,right],units,c))
+
     def test_matched_innovation_uses_same_metric_and_center_as_likelihood(self):
         from gensort.inference.transfer import matched_seeds
         b,_,units,c,_ = example(np.zeros((100,2)))

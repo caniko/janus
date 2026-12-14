@@ -37,7 +37,7 @@ def _components(events, radius):
         yield component
 
 
-def _sparse(group, bank, cache, noise, target, start, penalty):
+def _sparse(group, bank, cache, noise, target, start, penalty, pairs):
     """Rank by bounded single-event gain, then take one residual pursuit pass.
 
     Integer centers only for proposals. Use local slices, not a dense Gram
@@ -62,7 +62,7 @@ def _sparse(group, bank, cache, noise, target, start, penalty):
     if not ranked:
         return
     ranked.sort(key=lambda row:row[:2])
-    yield (ranked[0][1],)
+    yield (ranked[0][1],),False
     chosen = []
     for _,i,energy,kernel,window in ranked:
         dot = float(np.sum(window*kernel))
@@ -71,7 +71,32 @@ def _sparse(group, bank, cache, noise, target, start, penalty):
             window -= amp*kernel
             chosen.append(i)
     if chosen:
-        yield tuple(sorted(chosen))
+        subset = tuple(sorted(chosen))
+        yield subset,False
+        if pairs:
+            proposal = _collision_subset(group,subset,pairs)
+            if proposal:
+                yield proposal,True
+
+
+def _collision_subset(group, chosen, pairs):
+    """One bounded substitution; retain pursuit picks outside the collision."""
+    for i in chosen:
+        pair = pairs.get(group[i].key)
+        if pair is None:
+            continue
+        center = group[i].sample_index
+        replacement = []
+        for key,lag in pair:
+            match = [(abs(e.sample_index-center-lag),j) for j,e in enumerate(group)
+                     if e.key==key and abs(e.sample_index-center-lag)<=1]
+            if not match:
+                break
+            replacement.append(min(match)[1])
+        if len(replacement)==2:
+            lo,hi = sorted(center+lag for _,lag in pair)
+            keep = [j for j in chosen if not lo-1<=group[j].sample_index<=hi+1]
+            return tuple(sorted(keep+replacement))
 
 
 def _hypotheses(n, budget):
@@ -87,15 +112,15 @@ def _hypotheses(n, budget):
 
 
 def refine(block, noise, units, coefficients, candidates, *, penalty=12., hypotheses=16, iterations=32,
-           backend='autograd', sparse=False, shared_transient=False):
+           backend='autograd', sparse=False, shared_transient=False, pairs=None):
     """One fixed, centered measured-voltage block; at most +/-1 sample from each seed.
 
     Compare current, null, joint and bounded leave-out sets. A complete prefix
     and tail are required; incomplete components are retained but not optimized.
-    The quadratic backend uses the identical cubic and likelihood on small
-    complete components. The autograd oracle handles larger neighborhoods.
-    With sparse=True a truncated search may try two extra subsets. Never
-    displace an existing alternative or change the event penalty.
+    The quadratic backend uses the identical cubic and likelihood on complete
+    components. The autograd oracle handles workspaces above the compile cap.
+    Sparse pursuit may add two subsets, plus one supported cross-group
+    replacement. Never displace an existing alternative or change its cost.
     Shared-transient competition requires noise fitted on full contrasts.
     Its null fits the same free common voltage as every spike hypothesis.
     """
@@ -134,18 +159,21 @@ def refine(block, noise, units, coefficients, candidates, *, penalty=12., hypoth
         objective = noise.condition(block.valid[sl])
         target = next(objective.whiten(y[sl]))
         compiled = None
-        if backend=='quadratic' and len(group)<=8 and len(group)*7*target.numel()<=2**20:
+        if backend=='quadratic':
             compiled = compile_component(group,bank,cache,noise,target,start,objective.normalization)
-        else:
+        if compiled is None:
             baseline = torch.tensor([bank[e.key][0].baseline_amplitude_uv for e in group],dtype=torch.float64)
             shapes = torch.from_numpy(np.stack([bank[e.key][1] for e in group]))
         seed = np.array([[_position(e)-start,e.amplitude_rel] for e in group],dtype=np.float64)
         alternatives = []
         subsets = list(_hypotheses(len(group), hypotheses))
+        replacement = None
         if sparse and len(subsets)<2**len(group):
-            for subset in _sparse(group,bank,cache,noise,target,start,penalty):
+            for subset,paired in _sparse(group,bank,cache,noise,target,start,penalty,pairs):
                 if subset not in subsets:
                     subsets.append(subset)
+                    if paired:
+                        replacement = subset
         for subset in subsets:
             if not subset:
                 best_loss = float(.5*target.square().sum()+objective.normalization)
@@ -190,6 +218,8 @@ def refine(block, noise, units, coefficients, candidates, *, penalty=12., hypoth
             else:
                 status = 'rollback_to_seed'
             alternatives.append(dict(ids=[ids[i] for i in indices],score=seed_loss,status=status))
+            if subset==replacement:
+                alternatives[-1].update(proposal='collision_pair',won=seed_loss<best_loss-1e-9)
             if seed_loss < best_loss-1e-9:
                 best_loss, best = seed_loss, []
                 for i,(t,amp) in zip(indices,x.reshape(-1,2)):

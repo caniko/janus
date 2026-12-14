@@ -119,6 +119,76 @@ def _compound(a,b,active,waves,trains,scale):
                 criterion_gain=gain,scales=scales,decision='use_superposition' if gain>0 else 'retain')
 
 
+def _independent(times, other, half, mid):
+    """Discovery events outside the other templates' windows, in both halves."""
+    t = np.asarray(times)
+    nearby = np.sort(other)
+    alone = np.searchsorted(nearby,t-half)==np.searchsorted(nearby,t+half,side='right')
+    return [int(np.count_nonzero(alone & mask)) for mask in (t<mid,t>=mid)]
+
+
+def collision_pairs(block, discoveries, units, coefficients):
+    """Nominate two local origins for a delayed cross-group superposition.
+
+    Keep the extended atom: even a close additive match is not proof of a
+    collision. The joint fit scores both explanations on measured voltage.
+    """
+    owners = {u.unit_id:i for i,d in enumerate(discoveries) for u in d.units}
+    groups = tuple(dict.fromkeys(block.group_ids))
+    waves = {u.key:integer_kernel(u,c) for u,c in zip(units,coefficients,strict=True)}
+    origins = {}
+    compounds = []
+    for key,wave in waves.items():
+        core = owners[key[0]]
+        half = len(wave)//2
+        energy = abs(wave)
+        t,ch = np.unravel_index(energy.argmax(),wave.shape)
+        primary = groups.index(block.group_ids[ch])
+        if t==half and primary==core:
+            origins.setdefault(core,[]).append(key)
+        elif key[1]=='cross-support-1' and t!=half:
+            # The largest lobe is displaced from the trigger. A distinct
+            # centered peak must also have a local source on another group.
+            second = groups.index(block.group_ids[energy[half].argmax()])
+            if second!=primary:
+                compounds.append((key,primary,second,int(t)-half))
+    if not compounds:
+        return {}
+    times = {u.unit_id:[] for u in units}
+    for d in discoveries:
+        for event in d.events:
+            if event.unit_id in times:
+                times[event.unit_id].append(event.sample_index)
+    mid = block.start+len(block.raw)//2
+    pairs = {}
+    for key,first,second,lag in compounds:
+        wave = waves[key]
+        half = len(wave)//2
+        y = wave.ravel()
+        best = .95
+        for a in origins.get(first,()):
+            left = np.zeros_like(wave)
+            left[max(lag,0):len(wave)+min(lag,0)] = waves[a][max(-lag,0):len(wave)-max(lag,0)]
+            for b in origins.get(second,()):
+                x = np.column_stack((left.ravel(),waves[b].ravel()))
+                gain,_,rank,_ = np.linalg.lstsq(x,y,rcond=None)
+                if rank!=2 or np.any((gain<.25)|(gain>4.)):
+                    continue
+                cosine = np.linalg.norm(x@gain)/np.linalg.norm(y)
+                if cosine<=best:
+                    continue
+                independent = [_independent(times[i[0]],times[j[0]]+times[key[0]],half,mid)
+                               for i,j in ((a,b),(b,a))]
+                if min(map(min,independent))>=8:
+                    best = cosine
+                    pairs[key] = ((a,lag),(b,0))
+                    audit = dict(kind='collision_pair',parent=key[0],primitives=[a[0],b[0]],
+                                 offsets=[lag,0],cosine=float(best),independent=independent)
+        if key in pairs:
+            discoveries[owners[key[0]]].diagnostics.append(audit)
+    return pairs
+
+
 def proposal_bank(block, discovery):
     """Return indices for matched filtering. Preserve P1 events and alternatives."""
     units = discovery.units

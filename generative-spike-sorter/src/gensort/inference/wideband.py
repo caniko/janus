@@ -8,7 +8,7 @@ from . import discover
 from .explicit import background
 from .footprint import split_footprints
 from .transient import contrasts
-from .proposal_bank import proposal_bank
+from .proposal_bank import collision_pairs, proposal_bank
 from .refine import refine
 from .transfer import integer_kernel, matched_seeds
 from ..contracts import Block,Clock
@@ -170,15 +170,19 @@ def _ring_bank(block, neighborhood):
 
 
 def sort_ring(block, *, innovation=False, neighborhood='local', sparse=False,
-              shared_transient=False, spatial_split=False):
+              shared_transient=False, spatial_split=False, compete=False):
     """Local unknown dictionaries, joint AR covariance and collision hypotheses.
 
     Contrast and overlap use a common-median proposal view on multi-group
     recordings. Only overlap extends support. Shared-transient competition
     preserves the raw proposals but profiles a common voltage in all fits.
     Spatial splits name provisional strata of the same parent waveform.
+    With compete=True, also test supported local pairs against extended atoms.
     """
+    if compete and (neighborhood!='overlap' or not sparse):
+        raise ValueError('collision competition requires sparse overlap proposals')
     discoveries,noise,n,units,coeff = _ring_bank(block,neighborhood)
+    pairs = collision_pairs(block,discoveries,units,coeff) if compete else None
     seeds = matched_seeds(block,units,coeff,noise=noise if innovation else None)
     if shared_transient:
         clean = np.ones(len(block.raw), bool)
@@ -186,7 +190,7 @@ def sort_ring(block, *, innovation=False, neighborhood='local', sparse=False,
             clean &= background(block, r.candidates)
         noise,n = fit_noise(block.voltage(), block.valid, clean, coordinates=contrasts(len(block.channel_ids)))
     result = refine(block,noise,units,coeff,seeds,hypotheses=4,iterations=16,backend='quadratic',
-                    sparse=sparse, shared_transient=shared_transient)
+                    sparse=sparse, shared_transient=shared_transient, pairs=pairs)
     if spatial_split:
         result = split_footprints(block, discoveries, units, coeff, result)
     return Ring(tuple(discoveries),noise,n,tuple(units),tuple(coeff),tuple(seeds),result)
@@ -196,7 +200,7 @@ def production(block, *, shared_transient=False):
     """Explicit CPU preset. A single group has no cross-support observations."""
     multi = len(set(block.group_ids)) > 1
     return sort_ring(block, innovation=multi, neighborhood='overlap' if multi else 'local',
-                     sparse=multi, spatial_split=multi, shared_transient=shared_transient)
+                     sparse=multi, spatial_split=multi, compete=multi, shared_transient=shared_transient)
 
 
 def residual(block,fit):

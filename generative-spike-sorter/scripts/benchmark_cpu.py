@@ -13,7 +13,7 @@ import torch
 from candidate_trace import source
 from collision_audit import trains
 from frozen_comparison import comparator, OPTIONS
-from gensort.inference.wideband import production, spike_band
+from gensort.inference.wideband import production, sort_ring, spike_band
 from paired_followup import checked_nwb
 from paired_ranges import FRAMES, opened
 from real_qualification import metrics
@@ -56,6 +56,17 @@ def lupin(block):
         return {str(k):(sorting.get_unit_spike_train(k)+block.start).tolist() for k in sorting.unit_ids}
 
 
+def overlap(block, updated, audit):
+    # Undoing a spatial partition is exact. A winning pair replacement
+    # changes event times and membership; refit the old arm in that case.
+    if audit['pair_wins']:
+        return trains(sort_ring(block,innovation=True,sparse=True,neighborhood='overlap').refinement.events)
+    parent = updated.copy()
+    for row in audit['spatial_modes']:
+        parent[row['parent']] = sorted(t for child in row['children'] for t in parent.pop(child))
+    return parent
+
+
 def explicit(block, shared=False):
     fit = production(block, shared_transient=shared)
     audit = [d for r in fit.discoveries for d in r.diagnostics if d.get('kind')=='spatial_modes']
@@ -63,6 +74,7 @@ def explicit(block, shared=False):
     disputed = {e['event_id'] for f in flags for e in f['alternatives'][1]['contested']}
     events = fit.refinement.events
     counts = dict(candidates=len(fit.seeds), rejected=len(fit.refinement.rejected),
+                  pair_wins=sum(a.get('won',False) for t in fit.refinement.trace for a in t.get('alternatives',())),
                   ambiguous_events=len(disputed), ambiguous_components=sum(bool(t.get('flags')) for t in fit.refinement.trace),
                   components=len(fit.refinement.trace), truncated=sum(t.get('truncated',False) for t in fit.refinement.trace),
                   abstention_rate=len(disputed)/(len(events)+len(disputed)) if events or disputed else None,
@@ -80,11 +92,7 @@ def predict(key, digest):
     b = spike_band(source(raw,key,30000.,1e6,0.))
     voltage = sha256(b.raw).hexdigest()
     updated, audit, _ = explicit(b)
-    # Partitioning preserves event times exactly. Recover the pre-split train
-    # by its recorded parent, never by choosing the best child from truth.
-    parent = updated.copy()
-    for row in audit['spatial_modes']:
-        parent[row['parent']] = sorted(t for child in row['children'] for t in parent.pop(child))
+    parent = overlap(b,updated,audit)
     other, nuisance, flags = explicit(b, True)
     predictions = dict(overlap=parent, production=updated, shared_transient=other,
                        mountainsort5=comparator(b), lupin=lupin(b))
