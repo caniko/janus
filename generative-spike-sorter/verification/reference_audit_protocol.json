@@ -1,0 +1,140 @@
+{
+  "version": "reference-audit-1",
+  "base": "c9c2aa2d38dfce95e812ac19de42349d350cd7e1247f050cbde9d63dc7ef0513",
+  "scope": "Real reference feasibility only, chosen from public metadata before reading voltage arrays. Headers and channel mappings inspected, analytic controls run. No sorting, task labels, threshold changes, biological classification, or training. Treat all inspected 002092 recordings and siblings as exposed development data.",
+  "question": "Does the shared recorded reference predict held spike-band voltage across contacts and time? No result on these mixtures can establish neural rejection or identify a local artifact: that requires a separately verified measurement during the event.",
+  "criterion": "Require a distinct pickup-only signal per active site, tracking its local disturbance during candidate spikes, with independent timing, gain and neural-response checks. A shared channel, stimulus trigger, band-filtered copy, or improved prediction is not sufficient. No P6 promotion regardless of prediction results.",
+  "citation": "Tuna, Tugce; Mourão, Flávio; Maren, Stephen (2026) 'Theta-paced stimulation of the thalamic nucleus reuniens entrains mPFC-HPC oscillations and facilitates the acquisition of extinction memories' data (Version 0.261119.2120) [Data set]. DANDI Archive. https://doi.org/10.48324/dandi.002092/0.261119.2120",
+  "license": [
+    "spdx:CC-BY-4.0"
+  ],
+  "inventory": "https://api.dandiarchive.org/api/dandisets/002092/versions/0.261119.2120/assets/?page_size=100",
+  "scope_of_download": "All 16 files, sorted by path. Public 64 KiB HTTP ranges, If-Match, exact Content-Range, maximum 12 MiB/file. Verify source tick, origin, rate, length, single fragment, scaling and contact role. No Units or interval labels. Keep failed stages. ETags bind the objects, hashes cover only the selected arrays.",
+  "selection": "First reported channel of each group WB01 reference, WB02 IL, WB09 PL, WB17 dCA1. Contiguous 40 kHz int16 samples. N=131072; non-overlapping starts 0, N and (floor(length/N)-1)*N. No epoch selection. No count rail exclusion. Report each file and contact. Baseline and extinction files and repeated windows are not independent replicates.",
+  "filter": "Use spike_band on each window separately: scale counts in uV, zero-phase third-order Butterworth 300–6000 Hz, polyphase decimate to 20 kHz and remove 10 ms from each edge. No filtering across fit/test or file boundaries.",
+  "prediction": "Use the first window only to estimate a signed single-tap coefficient with no intercept per contact. For integer delays -4..4 select maximum reduction (sum x*y)^2/sum x^2, tie-break by abs(delay) then delay. Positive delay means reference leads. For a flat reference use zero gain. Compare to g=1 at zero lag and a separately fitted shift control centered 2000 samples (100 ms) earlier. Shift is a timing comparison, not guaranteed independent. Never refit on the second (near) or last (late) window.",
+  "readout": "All methods use the same targets, starting 2004 frames in and trimming four on the right. Score sum (y[t]-g*x[t-delay])^2 / sum y[t]^2, with no subtraction equal to 1. Reject zero denominator. Report median, extremes, number below one, fit versus shifted wins and gain/delay variation; no tuning. Independent sessions not asserted. A lower ratio may reflect shared neural activity.",
+  "replay": "Two fresh single-thread CPU float64 replays on staged voltage must agree bytewise. Independently reconstruct resampling and held ratios, verify lag and gain against least squares.",
+  "source_sha256": {
+    "scripts/reference_audit.py": "ef35821a57246e5f9bf10ae4d901b467950e302918f343e1134a48cb4cf92c34",
+    "scripts/dandi_supplement.py": "3feb58ac7a9f0c4a8cdd1ca4ec5cde51c18e6d37cb69d83dbf7e581d0d5f5538",
+    "src/gensort/contracts.py": "25d6276e73642bfc2d565347d0c94464665b821cce6523582e7730bdeeaf375d",
+    "src/gensort/inference/wideband.py": "a11949fcf8bde4235957f83da2e012894fae6bf6f82ef21146565168dfcda9e3",
+    "verification/paired_monitor.json": "4f61dd3d6c86d209b08c1ea7cd10f7c728958fe95b1be81c442a72f72ba14d72",
+    "verification/optional_admission.json": "3b0b9565da1de63e37096aa2fc02aa1aad16a406c594b5dd3b0409a70d439315"
+  },
+  "assets": [
+    {
+      "asset_id": "1b3c2ba2-41ad-494e-83cb-d0e72f49f960",
+      "path": "sub-TTFM1/sub-TTFM1_ses-baseline_ecephys.nwb",
+      "size": 2286070861,
+      "etag": "8aea27692af710b53d351e4c5699959f-35",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/87d/8ec/87d8ecb9-1527-4141-b4d6-61eb4d222473"
+    },
+    {
+      "asset_id": "6f9c60ae-cf90-4893-99e8-8e0ac90486c1",
+      "path": "sub-TTFM1/sub-TTFM1_ses-extinction_ecephys.nwb",
+      "size": 8205514640,
+      "etag": "822e7a14d6698bbfb234b7f6abdcd11f-123",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/9e3/5b1/9e35b17f-1b16-492f-abb7-9aee15707910"
+    },
+    {
+      "asset_id": "657b3087-3619-4a53-aa26-aa5b5059f3df",
+      "path": "sub-TTFM10/sub-TTFM10_ses-baseline_ecephys.nwb",
+      "size": 2314841381,
+      "etag": "29fbddc913d946e5899089a7f68eb242-35",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/972/6a8/9726a83e-6d9c-4470-9b39-ce150a00c79b"
+    },
+    {
+      "asset_id": "0ead85d5-1e66-427f-a75e-9521c8d3c6f8",
+      "path": "sub-TTFM10/sub-TTFM10_ses-extinction_ecephys.nwb",
+      "size": 7975666429,
+      "etag": "8dc06f5562820ff4f242249c14c249d4-119",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/500/28e/50028ecf-169b-4543-8be2-15f9f2b30461"
+    },
+    {
+      "asset_id": "4683a273-7156-4b89-8bee-b2d06eeb932d",
+      "path": "sub-TTFM11/sub-TTFM11_ses-baseline_ecephys.nwb",
+      "size": 2307203505,
+      "etag": "90f81664eda9a7dea3c63305e68ac8fa-35",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/041/a83/041a83f2-342c-482f-89fe-3d74c2227524"
+    },
+    {
+      "asset_id": "9e726500-9f86-42b3-a5ee-c8387a5ba314",
+      "path": "sub-TTFM11/sub-TTFM11_ses-extinction_ecephys.nwb",
+      "size": 7886820333,
+      "etag": "9db41239f73c6aad3fbf470a4f9fba74-118",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/b64/bd9/b64bd9c6-247a-48d6-a6ad-dcdc041a68b0"
+    },
+    {
+      "asset_id": "31a7eeda-09d1-4c02-b08c-0ca19ce3affc",
+      "path": "sub-TTFM2/sub-TTFM2_ses-baseline_ecephys.nwb",
+      "size": 1876247028,
+      "etag": "14cf4dfe7d799b9190111076878ec022-28",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/869/199/86919939-517b-49c1-a3b9-89c468fc68ef"
+    },
+    {
+      "asset_id": "61c106f6-36b1-43d4-b5c9-36b67c72eddb",
+      "path": "sub-TTFM2/sub-TTFM2_ses-extinction_ecephys.nwb",
+      "size": 6130382281,
+      "etag": "253d93c47916a723cac66439cf610483-92",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/5d6/9ad/5d69ad3e-52c0-4cc6-b730-5626f0302beb"
+    },
+    {
+      "asset_id": "57226278-bca7-4402-b757-3c55da2ac61c",
+      "path": "sub-TTFM7-2/sub-TTFM7-2_ses-baseline_ecephys.nwb",
+      "size": 2265201175,
+      "etag": "dfa8f4c9d5b52db9e3200be8097f8495-34",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/79f/c14/79fc14d1-0e93-4fa8-8eaa-d8ce2b77bdc9"
+    },
+    {
+      "asset_id": "1a0e8034-4096-423c-89f5-0a6e2a3112a0",
+      "path": "sub-TTFM7-2/sub-TTFM7-2_ses-extinction_ecephys.nwb",
+      "size": 8781045750,
+      "etag": "6cbe33612bd264c72b6f897252d2adf6-131",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/6b3/fe7/6b3fe7c8-2c9a-483f-a269-3f8cf5148927"
+    },
+    {
+      "asset_id": "bd53816f-947d-4b01-8f7a-9703a39a8703",
+      "path": "sub-TTFM7/sub-TTFM7_ses-baseline_ecephys.nwb",
+      "size": 1863221725,
+      "etag": "20907dc941f142b33a24b90d87114f4b-28",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/6dc/93e/6dc93eda-4389-46f1-94db-a286ea696c5e"
+    },
+    {
+      "asset_id": "305c8fc5-5dcc-49bf-afd3-69d7fb85601b",
+      "path": "sub-TTFM7/sub-TTFM7_ses-extinction_ecephys.nwb",
+      "size": 2669293567,
+      "etag": "7b24b5705a60272f1678275b1950f320-40",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/b88/332/b8833246-4517-4e93-98b7-0281a7e0cf95"
+    },
+    {
+      "asset_id": "585b9b38-5197-4a49-8c57-5bd2319b7c53",
+      "path": "sub-TTFM8/sub-TTFM8_ses-baseline_ecephys.nwb",
+      "size": 2328447792,
+      "etag": "ef94bba2cfc079e1476dfd524a3d58e0-35",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/a93/080/a930805b-5463-484b-abd3-e9f3ad16235c"
+    },
+    {
+      "asset_id": "ab99ec19-b5fb-47c4-9ea5-815dcd546834",
+      "path": "sub-TTFM8/sub-TTFM8_ses-extinction_ecephys.nwb",
+      "size": 7811836824,
+      "etag": "3e4652e864e65120cd64a615a8c660ce-117",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/a59/ebd/a59ebd34-eb03-4acc-b624-bb542f4e7a32"
+    },
+    {
+      "asset_id": "9112ff41-6ed1-4732-9078-9614b0a578b4",
+      "path": "sub-TTFM9/sub-TTFM9_ses-baseline_ecephys.nwb",
+      "size": 2251859519,
+      "etag": "3213425cfbdcde01511d8382c16f1692-34",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/87e/540/87e54056-fa8a-4b83-91a3-4127b59052ee"
+    },
+    {
+      "asset_id": "33b027b2-be6f-40c5-abdc-c9a47e80b624",
+      "path": "sub-TTFM9/sub-TTFM9_ses-extinction_ecephys.nwb",
+      "size": 7685500282,
+      "etag": "c5c9889a6546d47472e30dfef5c654ae-115",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/acd/93b/acd93bae-74fb-4358-aaaa-4f8da71e19ef"
+    }
+  ]
+}

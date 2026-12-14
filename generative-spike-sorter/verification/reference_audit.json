@@ -1,0 +1,2652 @@
+{
+  "version": "reference-audit-1",
+  "base": "c9c2aa2d38dfce95e812ac19de42349d350cd7e1247f050cbde9d63dc7ef0513",
+  "protocol": {
+    "path": "verification/reference_audit_protocol.json",
+    "sha256": "9fad8ae43adbbb3b74a62bf00e2ffb31378207c75911da477a6d099e71506c22"
+  },
+  "catalog": {
+    "path": "verification/reference_catalog.json",
+    "sha256": "c8d91614a82ffef8833d525000caa3bbaf679273c8252ab15913a91757fc0a25"
+  },
+  "previous": {
+    "path": "verification/optional_admission_pre_reference_audit.json",
+    "sha256": "3b0b9565da1de63e37096aa2fc02aa1aad16a406c594b5dd3b0409a70d439315"
+  },
+  "citation": "Tuna, Tugce; Mourão, Flávio; Maren, Stephen (2026) 'Theta-paced stimulation of the thalamic nucleus reuniens entrains mPFC-HPC oscillations and facilitates the acquisition of extinction memories' data (Version 0.261119.2120) [Data set]. DANDI Archive. https://doi.org/10.48324/dandi.002092/0.261119.2120",
+  "license": [
+    "spdx:CC-BY-4.0"
+  ],
+  "decision": "NO-GO. A real shared reference predicts some held voltage but does not measure isolated pickup at each recording site. No evidence of independent neural rejection. No solver changes, waiver, teacher promotion or P6 training.",
+  "observations": [
+    "Inspected headers for 12 targeted DANDI hits plus the three archived recordings. DANDI 002092 marks channel 1 as a reference. Its wideband and spike-band signals are not independent sensors. Channel 64 measures behavior.",
+    "All 16 files staged with one continuous, synchronized 40 kHz fragment per selected stream. Three target channels per file. Contact order WB02, WB09, WB17; WB01 reference.",
+    "Subtracting WB01 directly increased energy in 39/48 near and 37/48 late comparisons. Fitting gain and delay reduced energy in 45/48 near and 32/48 late comparisons. The fit beat the separately fitted 100 ms shift in 38/48 and 35/48 respectively. These are descriptive comparisons, not independent trials or tests of sorting accuracy.",
+    "The late median energy ratio was 15.679 for direct subtraction and 0.969 for the fitted contrast. The largest direct ratio was 489.083 on WB09, TTFM1 extinction. On WB17 of the same recording it was 0.106. A shared channel is not a unit-gain measurement at every site.",
+    "Post hoc power decomposition, not a selection rule: if q=norm(prediction)/norm(target), the residual energy ratio is at least (1-q)^2. In 32/48 late windows the raw reference norm exceeded twice the target norm, forcing an increase regardless of correlation. None of the 16 late fitted increases were forced by this bound. This does not identify a source for the voltage."
+  ],
+  "limits": "Short unselected windows, one tap, three target channels. No examination of spike labels or intervention epochs. Clock alignment and ADC conversion are not a physical calibration of disturbance transfer. Lower voltage energy can mean subtraction of neural signal. All 002092 sessions exposed for development, not sealed evaluation. Do not equate path tokens with independent animals.",
+  "next": "Require separately sampled site-local pickup and independent calibration of gain, delay and neural rejection during transients. Do not infer this from held residuals. Teacher quality, split independence and runtime justification are still open.",
+  "environment": "Linux x86_64, CPython 3.12.13, numpy 2.3.5, scipy 1.17.0, h5py 3.16.0, requests 2.34.2, torch 2.15.0+cpu. Single-thread CPU float64.",
+  "execution": "Run each command in a fresh bash shell. Start stage, replay and project in generative-spike-sorter. The other commands start in the Git root and change directory themselves. Analytic control before staging. Use fresh output paths. Stage once and compare both offline replays before aggregating. The protocol source hash for optional_admission.json refers to previous.path. No raw files in Git.",
+  "commands": {
+    "stage": "set -eC; export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONHASHSEED=0;  .venv/bin/python scripts/reference_audit.py stage runs/reference-audit-v1 >runs/reference-audit-v1-index.jsonl; mv -n runs/reference-audit-v1-index.jsonl runs/reference-audit-v1/index.jsonl; wc -l runs/reference-audit-v1/index.jsonl; sha256sum runs/reference-audit-v1/index.jsonl",
+    "replay": "set -eC; export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONHASHSEED=0; for out in a b; do .venv/bin/python scripts/reference_audit.py replay runs/reference-audit-v1 >runs/reference-audit-v1-$out.jsonl; done; cmp runs/reference-audit-v1-{a,b}.jsonl; sha256sum runs/reference-audit-v1-{a,b}.jsonl",
+    "analytic": "cd generative-spike-sorter; export PYTHONPATH=scripts OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONHASHSEED=0; .venv/bin/python -c 'from reference_audit import coefficient, evaluate, LAG, SHIFT, FRAMES, grid\nimport numpy as np\nrng=np.random.default_rng(855827)\ndef problem(seed):\n    z=np.random.default_rng(seed).standard_normal(32768)\n    return np.column_stack([z,-1.25*np.roll(z,-4),.875*z,2*np.roll(z,4)])\nx=problem(1);y=problem(2)\ng,d=coefficient(x,0)\nnp.testing.assert_allclose(g,[-1.25,.875,2],atol=1e-12);np.testing.assert_array_equal(d,[-4,0,4])\nm={'\"'\"'fit'\"'\"':(g,d),'\"'\"'shifted'\"'\"':coefficient(x,SHIFT),'\"'\"'unit'\"'\"':(np.ones(3),np.zeros(3,int))}\ns=evaluate(y,m);assert max(s['\"'\"'fit'\"'\"'])<1e-24 and min(s['\"'\"'shifted'\"'\"'])>.98\nnp.testing.assert_allclose(s['\"'\"'unit'\"'\"'][1],(1-.875)**2/.875**2)\nx[:,0]=0;g,d=coefficient(x,0); assert not g.any() and not d.any()\nx[:,1]=0\ntry:evaluate(x,m)\nexcept ValueError:pass\nelse:raise AssertionError('\"'\"'zero denominator accepted'\"'\"')\na=rng.integers(-300,300,size=(FRAMES,4),dtype=np.int16)\np={'\"'\"'n'\"'\"':FRAMES*4,'\"'\"'start_s'\"'\"':-121.,'\"'\"'gain_uv'\"'\"':[.1]*4,'\"'\"'offset_uv'\"'\"':[0.]*4}\nassert grid(a,0,p).shape==(65136,4)\nnp.testing.assert_array_equal(grid(a,0,p),grid(a,2*FRAMES,p));print('\"'\"'lag, gain, shift, flat and independent-clock checks passed'\"'\"')' <<'DATA'\n{}\nDATA",
+    "isolation": "cd generative-spike-sorter; export PYTHONPATH=scripts OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONHASHSEED=0; .venv/bin/python -c 'import inspect\nimport numpy as np\nimport reference_audit as r\nfrom copy import deepcopy\nrng=np.random.default_rng(855829)\nx=rng.standard_normal((12000,4))\nmodels={'\"'\"'fit'\"'\"':r.coefficient(x,0),'\"'\"'shifted'\"'\"':r.coefficient(x,r.SHIFT)}\nfrozen=deepcopy(models)\nfor scale in (0.,1.,-2.):\n    z=rng.standard_normal(x.shape)\n    z[:,0]*=scale\n    r.evaluate(z,models)\n    for key in models:\n        for got,want in zip(models[key],frozen[key],strict=True):np.testing.assert_array_equal(got,want)\nassert r.aligned(x,2004)[0]==x[0,0] and r.aligned(x,-4)[-1]==x[-1,0]\ntry:r.coefficient(x,0,labels=np.zeros(12000))\nexcept TypeError:pass\nelse:raise AssertionError('\"'\"'unexpected label path'\"'\"')\nfor src in ('\"'\"'coefficient'\"'\"','\"'\"'evaluate'\"'\"','\"'\"'grid'\"'\"'):\n    f=getattr(r,src)\n    assert not {'\"'\"'requests'\"'\"','\"'\"'h5py'\"'\"','\"'\"'PROTOCOL'\"'\"','\"'\"'transport'\"'\"','\"'\"'load'\"'\"','\"'\"'open'\"'\"'}.intersection(f.__code__.co_names)\nprint('\"'\"'held-window immutability, shift boundaries and voltage-only checks passed'\"'\"')' <<'DATA'\n{}\nDATA",
+    "independent": "cd generative-spike-sorter; export PYTHONPATH=scripts OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONHASHSEED=0; .venv/bin/python -c 'import hashlib, json, numpy as np\nfrom pathlib import Path\nfrom scipy.signal import butter, sosfiltfilt, resample_poly\np=Path('\"'\"'runs/reference-audit-v1'\"'\"')\nmeta=list(map(json.loads,(p/'\"'\"'index.jsonl'\"'\"').read_text().splitlines()))\nassets=json.loads(Path('\"'\"'verification/reference_audit_protocol.json'\"'\"').read_text())['\"'\"'assets'\"'\"']\nresults=list(map(json.loads,Path('\"'\"'runs/reference-audit-v1-a.jsonl'\"'\"').read_text().splitlines()))\nassert len(meta)==len(results)==len(assets)==16\nerrors=[];ge=[];compared=0;checked=0\nsos=butter(3,[300,6000],fs=40000,btype='\"'\"'bandpass'\"'\"',output='\"'\"'sos'\"'\"')\nfor m,a,r in zip(meta,assets,results,strict=True):\n    assert a['\"'\"'asset_id'\"'\"']==m['\"'\"'asset'\"'\"']==r['\"'\"'asset'\"'\"']\n    assert m['\"'\"'starts'\"'\"']==[0,131072,131072*(m['\"'\"'n'\"'\"']//131072-1)]\n    assert m['\"'\"'tick_hz'\"'\"']==40000 and m['\"'\"'fetched'\"'\"']<=12*2**20\n    x=np.load(p/(m['\"'\"'asset'\"'\"']+'\"'\"'.npy'\"'\"'),allow_pickle=False)\n    assert x.shape==(3,131072,4) and hashlib.sha256(x).hexdigest()==m['\"'\"'counts_sha256'\"'\"']\n    data=x.astype(float)*np.array(m['\"'\"'gain_uv'\"'\"'])+np.array(m['\"'\"'offset_uv'\"'\"'])\n    y=resample_poly(sosfiltfilt(sos,data,axis=1),1,2,axis=1)[:,200:-200,:]\n    t=np.arange(2004,y.shape[1]-4)\n    for i in range(3):\n        target=y[0,t,i+1]\n        for name,shift in [('\"'\"'fit'\"'\"',0),('\"'\"'shifted'\"'\"',2000),('\"'\"'unit'\"'\"',0)]:\n            if name=='\"'\"'unit'\"'\"':delay,gain=0,1.0\n            else:\n                opts=[]\n                for j in range(-4,5):\n                    ref=y[0,t-j-shift,0]\n                    g=np.linalg.lstsq(ref[:,None],target,rcond=None)[0][0]\n                    opts.append((np.linalg.norm(target-g*ref),abs(j),j,g))\n                _,_,j,gain=min(opts);delay=j+shift; checked+=1\n            assert delay==r['\"'\"'models'\"'\"'][name]['\"'\"'delay'\"'\"'][i]\n            ge.append(abs(gain-r['\"'\"'models'\"'\"'][name]['\"'\"'gain'\"'\"'][i]))\n            for k,window in enumerate(('\"'\"'near'\"'\"','\"'\"'late'\"'\"'),1):\n                assert r[window]['\"'\"'frames'\"'\"']==len(t)\n                truth=y[k,t,i+1]; pred=gain*y[k,t-delay,0]\n                ratio=(np.linalg.norm(truth-pred)/np.linalg.norm(truth))**2\n                errors.append(abs(r[window][name][i]-ratio));compared+=1\nassert checked==96 and compared==288 and max(ge)<1e-10 and max(errors)<1e-10\nprint(json.dumps(dict(gains_checked=checked,ratios_checked=compared,max_gain_error=max(ge),max_ratio_error=max(errors))))' <<'DATA'\n{}\nDATA",
+    "summary": "cd generative-spike-sorter; export PYTHONPATH=scripts OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONHASHSEED=0; .venv/bin/python -c 'import json\nfrom pathlib import Path\nimport numpy as np\nrows=[json.loads(line) for line in Path('\"'\"'runs/reference-audit-v1-a.jsonl'\"'\"').read_text().splitlines()]\nassert len(rows)==len(set(r['\"'\"'asset'\"'\"'] for r in rows))==16\ns={'\"'\"'rails'\"'\"':int(sum(np.sum(r['\"'\"'rails'\"'\"']) for r in rows))}\nfor section in ('\"'\"'near'\"'\"','\"'\"'late'\"'\"'):\n    models={k:np.array([r[section][k] for r in rows]) for k in ('\"'\"'unit'\"'\"','\"'\"'fit'\"'\"','\"'\"'shifted'\"'\"')}\n    s[section]={}\n    for k,x in models.items():\n        s[section][k]=dict(median=float(np.median(x)),minimum=float(np.min(x)),maximum=float(np.max(x)),\n                           below_unsubtracted=int(np.sum(x<1)),by_contact_median=np.median(x,axis=0).tolist())\n    s[section]['\"'\"'fit_beats_shifted'\"'\"']=int(np.sum(models['\"'\"'fit'\"'\"']<models['\"'\"'shifted'\"'\"']))\n    s[section]['\"'\"'fit_beats_unit'\"'\"']=int(np.sum(models['\"'\"'fit'\"'\"']<models['\"'\"'unit'\"'\"']))\ns['\"'\"'gain_quartiles'\"'\"']=np.percentile([r['\"'\"'models'\"'\"']['\"'\"'fit'\"'\"']['\"'\"'gain'\"'\"'] for r in rows],[0,25,50,75,100],axis=None).tolist()\ns['\"'\"'delay_counts'\"'\"']={d:int(np.sum(np.array([r['\"'\"'models'\"'\"']['\"'\"'fit'\"'\"']['\"'\"'delay'\"'\"'] for r in rows])==d)) for d in range(-4,5)}\nprint(json.dumps(s,sort_keys=True,allow_nan=False))' <<'DATA'\n{}\nDATA",
+    "power": "cd generative-spike-sorter; export PYTHONPATH=scripts OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PYTHONHASHSEED=0; .venv/bin/python -c 'import json\nfrom pathlib import Path\nimport numpy as np\nfrom scipy.signal import butter,sosfiltfilt,resample_poly\np=Path('\"'\"'runs/reference-audit-v1'\"'\"')\nmeta=list(map(json.loads,(p/'\"'\"'index.jsonl'\"'\"').read_text().splitlines()))\nresults=list(map(json.loads,Path('\"'\"'runs/reference-audit-v1-a.jsonl'\"'\"').read_text().splitlines()))\nsos=butter(3,[300,6000],fs=40000,btype='\"'\"'bandpass'\"'\"',output='\"'\"'sos'\"'\"')\nout={}\nfor section,j in [('\"'\"'near'\"'\"',1),('\"'\"'late'\"'\"',2)]:\n    bound={k:[] for k in ('\"'\"'unit'\"'\"','\"'\"'fit'\"'\"','\"'\"'shifted'\"'\"')};rms=[];excess={k:[] for k in bound};error=0.\n    for m,r in zip(meta,results,strict=True):\n        x=np.load(p/(m['\"'\"'asset'\"'\"']+'\"'\"'.npy'\"'\"'),allow_pickle=False,mmap_mode='\"'\"'r'\"'\"')[j]\n        v=x.astype(float)*np.array(m['\"'\"'gain_uv'\"'\"'])+np.array(m['\"'\"'offset_uv'\"'\"'])\n        y=resample_poly(sosfiltfilt(sos,v,axis=0),1,2,axis=0)[200:-200]\n        t=np.arange(2004,len(y)-4);rms.append(float(np.sqrt(np.mean(y[t,0]**2))))\n        for name,model in r['\"'\"'models'\"'\"'].items():\n            for i,(g,d) in enumerate(zip(model['\"'\"'gain'\"'\"'],model['\"'\"'delay'\"'\"'],strict=True)):\n                a=y[t,i+1];b=y[t-d,0]*g\n                q=np.linalg.norm(b)/np.linalg.norm(a)\n                lb=(1-q)**2\n                observed=r[section][name][i]\n                exact=1+q*q-2*(a@b)/(a@a)\n                assert observed>=lb-1e-10\n                error=max(error,abs(exact-observed))\n                bound[name].append(float(q));excess[name].append(observed>1)\n    out[section]=dict(reference_rms_uv=rms,ratio_of_norms=bound,max_expansion_error=error,\n        raised={k:int(sum(v)) for k,v in excess.items()},guaranteed_increase={k:int(sum(q>2 for q in v)) for k,v in bound.items()})\nprint(json.dumps(out,allow_nan=False))' <<'DATA'\n{}\nDATA",
+    "project": "python3 scripts/task.py doctor && python3 scripts/task.py test && python3 scripts/task.py check && python3 scripts/task_readiness.py && git diff --check && git diff --cached --check"
+  },
+  "sha256": {
+    "runs/reference-audit-v1/index.jsonl": "5262812bfac559141fe32155453537a7b596b96c6ecb031f07d7d3f88a89edd6",
+    "runs/reference-audit-v1-a.jsonl": "90520d4af5303976fd47af1da9ba176514d39f70b5e7a0d3efbada1345fcf5d3",
+    "runs/reference-audit-v1-b.jsonl": "90520d4af5303976fd47af1da9ba176514d39f70b5e7a0d3efbada1345fcf5d3"
+  },
+  "voltage_stage_bytes": 67180484,
+  "independent": {
+    "gains_checked": 96,
+    "ratios_checked": 288,
+    "max_gain_error": 9.658940314238862e-15,
+    "max_ratio_error": 9.549694368615746e-12
+  },
+  "summary": {
+    "delay_counts": {
+      "-4": 0,
+      "-3": 3,
+      "-2": 5,
+      "-1": 4,
+      "0": 24,
+      "1": 4,
+      "2": 4,
+      "3": 0,
+      "4": 4
+    },
+    "gain_quartiles": [
+      -0.11590806687974325,
+      -0.016082227322697193,
+      0.010643480250180005,
+      0.1342015777166975,
+      0.9741525853002926
+    ],
+    "late": {
+      "fit": {
+        "below_unsubtracted": 32,
+        "by_contact_median": [
+          0.9969934008398391,
+          0.9956186116057697,
+          0.8759580165879646
+        ],
+        "maximum": 1.1619825547753087,
+        "median": 0.9694081756129733,
+        "minimum": 0.10357746849459938
+      },
+      "fit_beats_shifted": 35,
+      "fit_beats_unit": 45,
+      "shifted": {
+        "below_unsubtracted": 27,
+        "by_contact_median": [
+          1.0000307543813818,
+          0.9999784176738777,
+          0.9684994781905896
+        ],
+        "maximum": 1.212997657964444,
+        "median": 0.9998459399841648,
+        "minimum": 0.25201191701741915
+      },
+      "unit": {
+        "below_unsubtracted": 11,
+        "by_contact_median": [
+          26.870418510686576,
+          50.10277645029494,
+          11.785313494049593
+        ],
+        "maximum": 489.0833035835014,
+        "median": 15.678956079302559,
+        "minimum": 0.10594682881882436
+      }
+    },
+    "near": {
+      "fit": {
+        "below_unsubtracted": 45,
+        "by_contact_median": [
+          0.9816007322061253,
+          0.9935648212673328,
+          0.8820036329826955
+        ],
+        "maximum": 1.035042677917376,
+        "median": 0.9736344506351894,
+        "minimum": 0.029928231919048757
+      },
+      "fit_beats_shifted": 38,
+      "fit_beats_unit": 48,
+      "shifted": {
+        "below_unsubtracted": 30,
+        "by_contact_median": [
+          0.9997868196447363,
+          0.9997042384662987,
+          0.9568996817555051
+        ],
+        "maximum": 1.0300002041632381,
+        "median": 0.9980121294949229,
+        "minimum": 0.18090388901602564
+      },
+      "unit": {
+        "below_unsubtracted": 9,
+        "by_contact_median": [
+          25.539229328021364,
+          40.770168610352435,
+          8.435985678613342
+        ],
+        "maximum": 441.26615442891966,
+        "median": 11.029197885733858,
+        "minimum": 0.030357372325972812
+      }
+    },
+    "rails": 0
+  },
+  "posthoc": {
+    "scope": "Rows in index order; flat norm ratios are file-major, three contacts in WB02, WB09, WB17 order. Guaranteed increase means q > 2.",
+    "observations": {
+      "near": {
+        "reference_rms_uv": [
+          157.7592529122241,
+          138.87018756172452,
+          124.38279559011306,
+          175.58796370071025,
+          157.65004038297562,
+          25.86915263722663,
+          0.6552596076763245,
+          0.5429500433267843,
+          84.38710192895658,
+          102.33197940976581,
+          0.7718520013776934,
+          0.6325737770038898,
+          74.56965652192294,
+          21.494744759474592,
+          73.16824606011946,
+          17.204485022323617
+        ],
+        "ratio_of_norms": {
+          "unit": [
+            20.992872507275514,
+            20.32012503802574,
+            10.51305339201756,
+            18.932681798000058,
+            18.59656625024049,
+            1.0061877271554505,
+            9.923086194629184,
+            9.545404142198585,
+            4.36951019796777,
+            8.567384470559729,
+            11.906383010299345,
+            1.0024301726578524,
+            2.548427218631316,
+            15.73903944525841,
+            8.968775583516411,
+            1.491912327949371,
+            2.89473923081436,
+            1.1115998594998715,
+            0.9237392534089073,
+            0.8117114755205482,
+            3.3057344470581222,
+            2.7035578316706537,
+            0.7438517277344507,
+            2.7826298926026647,
+            6.502982099232269,
+            10.31935799261481,
+            6.6484399877229565,
+            7.940248022493014,
+            9.065484379915963,
+            1.0089601878181802,
+            2.39291223855245,
+            2.4274639098660566,
+            1.4466889241354792,
+            3.0844942198936987,
+            2.9340159140534157,
+            3.4029997205727924,
+            6.253887331971176,
+            4.527763540522875,
+            5.152140014899304,
+            1.8075316434938997,
+            1.454887609841703,
+            1.1730494854666003,
+            12.803686962042532,
+            7.640284994798665,
+            5.627317052945343,
+            2.9877082347933883,
+            1.8011145259606,
+            0.9722784947253922
+          ],
+          "fit": [
+            0.06213293875038841,
+            0.09519132469404439,
+            0.2624592809370532,
+            0.11175985973126289,
+            0.1051119203686388,
+            0.9801803757059077,
+            0.024905341493942617,
+            0.05709820059892895,
+            0.15193689133775523,
+            0.1914380483579866,
+            0.14921859177939606,
+            0.9617432798174796,
+            0.168243427012014,
+            0.0429681524352801,
+            0.25695578720830686,
+            0.07196183697587138,
+            0.07367105120727954,
+            0.8356731763440136,
+            0.6279514960674346,
+            0.4607931800954648,
+            0.23530056824779977,
+            0.4864734031081505,
+            0.6349752749572959,
+            0.3826399838971878,
+            0.12284881904788109,
+            0.23967955229161592,
+            0.1038995083329504,
+            0.23647029907735417,
+            0.23223851321590527,
+            0.8562690136691323,
+            0.31849102258022266,
+            0.1870454787001198,
+            0.7064912761203624,
+            0.3440095965489426,
+            0.21762473527186024,
+            0.32691175179724136,
+            0.05707436379740676,
+            0.03963768661218351,
+            0.408800546323062,
+            0.20950749862134316,
+            0.16649124411140614,
+            0.9023232806059751,
+            0.03513811715458986,
+            0.03978799077181278,
+            0.09817278648602168,
+            0.20209175450655736,
+            0.13386151208175145,
+            0.8433553725213144
+          ],
+          "shifted": [
+            0.056124932426774236,
+            0.08743188908472159,
+            0.23896999498687294,
+            0.09505613217770155,
+            0.09102235691400107,
+            0.8800407895914224,
+            0.03955027177407156,
+            0.06523731482094584,
+            0.10379196599768824,
+            0.18766067447306822,
+            0.14823101413723003,
+            0.8560827902856395,
+            0.15545743719052718,
+            0.043277928050671696,
+            0.25880996307564774,
+            0.08777891894125062,
+            0.0169498198059697,
+            0.6954429817904934,
+            0.005615619761224739,
+            0.009408319482664323,
+            0.005640048387712486,
+            0.01814802085737242,
+            0.00783527564519998,
+            0.00834863392319627,
+            0.11986904345557593,
+            0.22459171388838015,
+            0.10559361035813193,
+            0.20381201891995088,
+            0.2022405757515306,
+            0.7119404997842199,
+            0.010617644004164411,
+            0.01033044283525634,
+            0.02747507186258623,
+            0.01289833374847942,
+            0.0054045315813915015,
+            0.016610114256854217,
+            0.045355592670595836,
+            0.039271154811965796,
+            0.2562137193470751,
+            0.015969552830251234,
+            0.010704798819869183,
+            0.16045936639922198,
+            0.017410110267514912,
+            0.03604154353206176,
+            0.08032954091071717,
+            0.009528987095772283,
+            0.021948936851086016,
+            0.47773733382504663
+          ]
+        },
+        "max_expansion_error": 1.8474111129762605e-12,
+        "raised": {
+          "unit": 39,
+          "fit": 3,
+          "shifted": 18
+        },
+        "guaranteed_increase": {
+          "unit": 34,
+          "fit": 0,
+          "shifted": 0
+        }
+      },
+      "late": {
+        "reference_rms_uv": [
+          146.7498501684914,
+          139.4255811114338,
+          202.96431176042697,
+          80.45360346432669,
+          115.55230891813059,
+          18.572396102096977,
+          0.600988440356926,
+          1.886808627113842,
+          115.0904858495439,
+          208.2960186873219,
+          0.6420053959349548,
+          0.8357663462438559,
+          43.302606353315774,
+          16.9885931666564,
+          121.68536101369509,
+          15.06379577195362
+        ],
+        "ratio_of_norms": {
+          "unit": [
+            20.209090493142334,
+            20.39973409949389,
+            12.439638177850851,
+            20.68450354210088,
+            22.019951454486318,
+            1.0059198398527782,
+            17.82906020328933,
+            15.574200486616977,
+            4.054643391581951,
+            7.6451350440774215,
+            9.361314569410725,
+            0.9905271397451798,
+            5.875895263651499,
+            12.776362434372736,
+            13.284173156148418,
+            1.1473482450586163,
+            2.3406862085364564,
+            1.0062456536578706,
+            0.916182544059485,
+            0.7690197071844971,
+            3.135867974597982,
+            2.060892672391701,
+            1.7476917309241984,
+            4.66931081877232,
+            11.493180939902617,
+            13.917047306966884,
+            11.410280536397806,
+            7.686067419904672,
+            12.000448847718202,
+            0.9823628258299703,
+            2.7239888927552776,
+            2.7627571792967847,
+            0.9229545698350323,
+            0.9716328607100729,
+            0.853226499926998,
+            4.3554675322042575,
+            3.8792890663105157,
+            3.0907837493973105,
+            4.164325439434788,
+            1.6640776457036763,
+            1.251650418979985,
+            1.0829402343791135,
+            20.259003146458987,
+            11.03398610414973,
+            8.028442208860808,
+            2.6216404956702646,
+            1.5901796133110992,
+            0.8862663672013746
+          ],
+          "fit": [
+            0.059814776123854566,
+            0.09556683147003432,
+            0.31055663559692837,
+            0.12210053440688992,
+            0.12446129544792753,
+            0.9799194125974401,
+            0.044748057627405906,
+            0.09316158332468154,
+            0.14098814980929156,
+            0.17083871581638213,
+            0.11732088926059321,
+            0.9503233702562415,
+            0.3879185575757207,
+            0.03488006006695134,
+            0.3805921041243465,
+            0.055343501110010414,
+            0.05957211946527557,
+            0.7564705000529266,
+            0.6228144978032543,
+            0.43655787446195465,
+            0.22320955545283952,
+            0.370833373724988,
+            1.491884734561448,
+            0.6420874610727455,
+            0.2171196844791882,
+            0.32323681993478864,
+            0.17831757795663356,
+            0.22890971570666768,
+            0.30742854579031514,
+            0.8336967683111725,
+            0.3625565509563424,
+            0.21288112133550682,
+            0.45072533629407135,
+            0.10836493913679195,
+            0.06328533118164288,
+            0.4184112952584194,
+            0.035403309812304426,
+            0.027057621029168432,
+            0.33042163252258566,
+            0.19288002305130741,
+            0.1432336312708127,
+            0.8330101987099741,
+            0.05558885708429679,
+            0.05745286464378572,
+            0.14008625353487833,
+            0.1773305442899391,
+            0.11818451544932744,
+            0.768748364094314
+          ],
+          "shifted": [
+            0.05489875808677884,
+            0.08918663557659283,
+            0.2872932387844613,
+            0.10418927275275511,
+            0.10812884754019356,
+            0.8826716968995965,
+            0.07275364715704466,
+            0.10897625643553062,
+            0.09860637079132571,
+            0.16707968059641332,
+            0.11627056386258765,
+            0.843951109627066,
+            0.36233346971129626,
+            0.035514579080157774,
+            0.3875134532719138,
+            0.06751913681345047,
+            0.013708612575544003,
+            0.629668156734849,
+            0.005616577200835301,
+            0.008988240722103018,
+            0.005395302443160489,
+            0.013873524204461512,
+            0.018461327820609053,
+            0.014048701661183166,
+            0.21302389307228772,
+            0.3045547478318666,
+            0.18223499283933686,
+            0.20088367898261913,
+            0.2725931298334651,
+            0.7057914560004086,
+            0.0128338046138399,
+            0.012483749050873223,
+            0.018610490179740268,
+            0.004044678282094885,
+            0.0015644525772167237,
+            0.021160675637318875,
+            0.028506259648889958,
+            0.027162257075265154,
+            0.2098294659736201,
+            0.014577971683223659,
+            0.009131611743075127,
+            0.14688233386036723,
+            0.02650085368314826,
+            0.0500734471594241,
+            0.11028095798043326,
+            0.008431762402624369,
+            0.01954210305414206,
+            0.43911541393079917
+          ]
+        },
+        "max_expansion_error": 9.379164112033322e-12,
+        "raised": {
+          "unit": 37,
+          "fit": 16,
+          "shifted": 21
+        },
+        "guaranteed_increase": {
+          "unit": 32,
+          "fit": 0,
+          "shifted": 0
+        }
+      }
+    }
+  },
+  "index": [
+    {
+      "asset": "1b3c2ba2-41ad-494e-83cb-d0e72f49f960",
+      "fetched": 4107341,
+      "tick": 224,
+      "tick_hz": 40000.0,
+      "n": 24666702,
+      "start_s": -6624.173449999999,
+      "starts": [
+        0,
+        131072,
+        24510464
+      ],
+      "gain_uv": [
+        0.025431315104166668,
+        0.025431315104166668,
+        0.025431315104166668,
+        0.025431315104166668
+      ],
+      "offset_uv": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "counts_sha256": "31fd261bc6350c79514f64defcbc4955ff2308235d99790e3ed223dd1db509c5"
+    },
+    {
+      "asset": "6f9c60ae-cf90-4893-99e8-8e0ac90486c1",
+      "fetched": 4667280,
+      "tick": 352,
+      "tick_hz": 40000.0,
+      "n": 85450204,
+      "start_s": -8098.605500000001,
+      "starts": [
+        0,
+        131072,
+        85196800
+      ],
+      "gain_uv": [
+        0.025431315104166668,
+        0.025431315104166668,
+        0.025431315104166668,
+        0.025431315104166668
+      ],
+      "offset_uv": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "counts_sha256": "9961390180ceb93167ff5ffffcfeffb4e47e06461faaef3369a36ed284ef7c4d"
+    },
+    {
+      "asset": "657b3087-3619-4a53-aa26-aa5b5059f3df",
+      "fetched": 3910949,
+      "tick": 245,
+      "tick_hz": 40000.0,
+      "n": 24609600,
+      "start_s": -4580.4577500000005,
+      "starts": [
+        0,
+        131072,
+        24379392
+      ],
+      "gain_uv": [
+        0.025431315104166668,
+        0.025431315104166668,
+        0.025431315104166668,
+        0.025431315104166668
+      ],
+      "offset_uv": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "counts_sha256": "410cfb47a914e4edfd88e12d4068f56d1f5610f331a54aca72f7a7d6c9635850"
+    },
+    {
+      "asset": "0ead85d5-1e66-427f-a75e-9521c8d3c6f8",
+      "fetched": 3801853,
+      "tick": 438,
+      "tick_hz": 40000.0,
+      "n": 85384204,
+      "start_s": -5108.2412,
+      "starts": [
+        0,
+        131072,
+        85196800
+      ],
+      "gain_uv": [
+        0.025431315104166668,
+        0.025431315104166668,
+        0.025431315104166668,
+        0.025431315104166668
+      ],
+      "offset_uv": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "counts_sha256": "d45e019b9bca05b7e1447a5b6571d777daff5886caad4610cffd50ca8b7db883"
+    },
+    {
+      "asset": "4683a273-7156-4b89-8bee-b2d06eeb932d",
+      "fetched": 4399537,
+      "tick": 71,
+      "tick_hz": 40000.0,
+      "n": 24669502,
+      "start_s": -10075.791099999999,
+      "starts": [
+        0,
+        131072,
+        24510464
+      ],
+      "gain_uv": [
+        0.025431315104166668,
+        0.025431315104166668,
+        0.025431315104166668,
+        0.025431315104166668
+      ],
+      "offset_uv": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "counts_sha256": "6304ff75dafa1c241a96af505565a280b4dcea76d1ce299f11c9cdae0893627a"
+    },
+    {
+      "asset": "9e726500-9f86-42b3-a5ee-c8387a5ba314",
+      "fetched": 4281325,
+      "tick": 158,
+      "tick_hz": 40000.0,
+      "n": 85353502,
+      "start_s": -14484.06275,
+      "starts": [
+        0,
+        131072,
+        85196800
+      ],
+      "gain_uv": [
+        0.025431315104166668,
+        0.025431315104166668,
+        0.025431315104166668,
+        0.025431315104166668
+      ],
+      "offset_uv": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "counts_sha256": "591a0d72c1d85296398ef6bbd962517c7736472e8752858d801f333b2beb17c8"
+    },
+    {
+      "asset": "31a7eeda-09d1-4c02-b08c-0ca19ce3affc",
+      "fetched": 3817972,
+      "tick": 161,
+      "tick_hz": 40000.0,
+      "n": 24626800,
+      "start_s": -5043.67435,
+      "starts": [
+        0,
+        131072,
+        24379392
+      ],
+      "gain_uv": [
+        0.0095367431640625,
+        0.0095367431640625,
+        0.0095367431640625,
+        0.0095367431640625
+      ],
+      "offset_uv": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "counts_sha256": "17e274e0787984f623c7de5cdd47b86bd029e4b05dcb4e9cf2c96292020e98ef"
+    },
+    {
+      "asset": "61c106f6-36b1-43d4-b5c9-36b67c72eddb",
+      "fetched": 4142537,
+      "tick": 202,
+      "tick_hz": 40000.0,
+      "n": 85554080,
+      "start_s": -6070.7753,
+      "starts": [
+        0,
+        131072,
+        85327872
+      ],
+      "gain_uv": [
+        0.0152587890625,
+        0.0152587890625,
+        0.0152587890625,
+        0.0152587890625
+      ],
+      "offset_uv": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "counts_sha256": "f838fb2f0099969051978d05fee128cb66c62d1d65c595fcd02f6bbf0eee8162"
+    },
+    {
+      "asset": "57226278-bca7-4402-b757-3c55da2ac61c",
+      "fetched": 4471319,
+      "tick": 77,
+      "tick_hz": 40000.0,
+      "n": 24644302,
+      "start_s": -2909.1886,
+      "starts": [
+        0,
+        131072,
+        24510464
+      ],
+      "gain_uv": [
+        0.025431315104166668,
+        0.025431315104166668,
+        0.025431315104166668,
+        0.025431315104166668
+      ],
+      "offset_uv": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "counts_sha256": "cfaab7a5a43284b177503bf355303e1834d41be37ce7b6f291e1b83df1d4e28d"
+    },
+    {
+      "asset": "1a0e8034-4096-423c-89f5-0a6e2a3112a0",
+      "fetched": 4202486,
+      "tick": 448,
+      "tick_hz": 40000.0,
+      "n": 85411004,
+      "start_s": -1694.3507000000002,
+      "starts": [
+        0,
+        131072,
+        85196800
+      ],
+      "gain_uv": [
+        0.025431315104166668,
+        0.025431315104166668,
+        0.025431315104166668,
+        0.025431315104166668
+      ],
+      "offset_uv": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "counts_sha256": "e2c3a005f1f29b373ed63bd553e6a9685c7d93fbcd20e9d77cffd896ce353e61"
+    },
+    {
+      "asset": "bd53816f-947d-4b01-8f7a-9703a39a8703",
+      "fetched": 3965405,
+      "tick": 232,
+      "tick_hz": 40000.0,
+      "n": 24644800,
+      "start_s": -473.4384,
+      "starts": [
+        0,
+        131072,
+        24510464
+      ],
+      "gain_uv": [
+        0.0095367431640625,
+        0.0095367431640625,
+        0.0095367431640625,
+        0.0095367431640625
+      ],
+      "offset_uv": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "counts_sha256": "806166e0ee1a0959c38aec8c3633dc113915b5f4bc64e6d6f2d0a0c92f6fe743"
+    },
+    {
+      "asset": "305c8fc5-5dcc-49bf-afd3-69d7fb85601b",
+      "fetched": 3682303,
+      "tick": 18,
+      "tick_hz": 40000.0,
+      "n": 38202918,
+      "start_s": -3639.84155,
+      "starts": [
+        0,
+        131072,
+        38010880
+      ],
+      "gain_uv": [
+        0.0152587890625,
+        0.0152587890625,
+        0.0152587890625,
+        0.0152587890625
+      ],
+      "offset_uv": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "counts_sha256": "95b5b3da8c1738dc185a9fe370e627d9c0b06f4fac9dbc8083df2b0acd55e475"
+    },
+    {
+      "asset": "585b9b38-5197-4a49-8c57-5bd2319b7c53",
+      "fetched": 4410160,
+      "tick": 284,
+      "tick_hz": 40000.0,
+      "n": 24684604,
+      "start_s": -8394.062899999999,
+      "starts": [
+        0,
+        131072,
+        24510464
+      ],
+      "gain_uv": [
+        0.025431315104166668,
+        0.025431315104166668,
+        0.025431315104166668,
+        0.025431315104166668
+      ],
+      "offset_uv": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "counts_sha256": "97f88a1b981895ac8971c7bde647146d3e5afd9c59e8101a208856022760a1e8"
+    },
+    {
+      "asset": "ab99ec19-b5fb-47c4-9ea5-815dcd546834",
+      "fetched": 4664216,
+      "tick": 197,
+      "tick_hz": 40000.0,
+      "n": 85414000,
+      "start_s": -11347.24835,
+      "starts": [
+        0,
+        131072,
+        85196800
+      ],
+      "gain_uv": [
+        0.025431315104166668,
+        0.025431315104166668,
+        0.025431315104166668,
+        0.025431315104166668
+      ],
+      "offset_uv": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "counts_sha256": "5b6bd970b4cf20ef8790ef4c45319bdaf46b42368f0c79e5fa4ec0619f3a20c1"
+    },
+    {
+      "asset": "9112ff41-6ed1-4732-9078-9614b0a578b4",
+      "fetched": 4236863,
+      "tick": 100,
+      "tick_hz": 40000.0,
+      "n": 24629902,
+      "start_s": -11984.87165,
+      "starts": [
+        0,
+        131072,
+        24379392
+      ],
+      "gain_uv": [
+        0.025431315104166668,
+        0.025431315104166668,
+        0.025431315104166668,
+        0.025431315104166668
+      ],
+      "offset_uv": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "counts_sha256": "7ed25b6ff1bcf1d795bd161097411b6d1b5ed7f45daf50215a6ea7a4593bba34"
+    },
+    {
+      "asset": "33b027b2-be6f-40c5-abdc-c9a47e80b624",
+      "fetched": 4418938,
+      "tick": 17,
+      "tick_hz": 40000.0,
+      "n": 85375200,
+      "start_s": -17786.017350000002,
+      "starts": [
+        0,
+        131072,
+        85196800
+      ],
+      "gain_uv": [
+        0.025431315104166668,
+        0.025431315104166668,
+        0.025431315104166668,
+        0.025431315104166668
+      ],
+      "offset_uv": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "counts_sha256": "eecc5e161a4aad4b0640c7b31f128f5c78f2d1d753d392e0c5e7c60f33e996a3"
+    }
+  ],
+  "results": [
+    {
+      "asset": "1b3c2ba2-41ad-494e-83cb-d0e72f49f960",
+      "late": {
+        "fit": [
+          0.9992294639210887,
+          0.9982819242374301,
+          0.9516520007603828
+        ],
+        "frames": 63128,
+        "rms_uv": [
+          7.261576181188779,
+          7.193713871600546,
+          11.796954868814748
+        ],
+        "shifted": [
+          0.9991988537763106,
+          0.997364100158779,
+          0.9608433069351684
+        ],
+        "unit": [
+          409.46032321336196,
+          417.3897172293163,
+          161.54443476665583
+        ]
+      },
+      "models": {
+        "fit": {
+          "delay": [
+            -2,
+            -2,
+            0
+          ],
+          "gain": [
+            0.0029597168651938686,
+            0.004684585121712869,
+            -0.024965085893726695
+          ]
+        },
+        "shifted": {
+          "delay": [
+            1997,
+            1997,
+            1999
+          ],
+          "gain": [
+            0.0027056976740395793,
+            0.004354504978565749,
+            -0.02300434404736417
+          ]
+        },
+        "unit": {
+          "delay": [
+            0,
+            0,
+            0
+          ],
+          "gain": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "near": {
+        "fit": [
+          0.9964925492289691,
+          0.9924480629698739,
+          0.9273430497050861
+        ],
+        "frames": 63128,
+        "rms_uv": [
+          7.514895965644991,
+          7.76369498794933,
+          15.006035547389974
+        ],
+        "shifted": [
+          0.9971044157318376,
+          0.9936351939161566,
+          0.928833283319422
+        ],
+        "unit": [
+          441.26615442891966,
+          413.2229392726784,
+          117.19388254921236
+        ]
+      },
+      "rails": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "asset": "6f9c60ae-cf90-4893-99e8-8e0ac90486c1",
+      "late": {
+        "fit": [
+          1.000313115538822,
+          1.0145901211571682,
+          0.10357746849459938
+        ],
+        "frames": 63128,
+        "rms_uv": [
+          6.740581461268788,
+          6.3317842184901245,
+          138.6050613454841
+        ],
+        "shifted": [
+          0.9995208242540675,
+          1.0146439477176408,
+          0.3740976016100416
+        ],
+        "unit": [
+          427.98993877527084,
+          489.0833035835014,
+          0.10594682881882436
+        ]
+      },
+      "models": {
+        "fit": {
+          "delay": [
+            -2,
+            -2,
+            0
+          ],
+          "gain": [
+            0.005903014543822143,
+            0.005652223806926059,
+            0.9741525853002926
+          ]
+        },
+        "shifted": {
+          "delay": [
+            1999,
+            1999,
+            2001
+          ],
+          "gain": [
+            0.005042026121342368,
+            0.004915326865236324,
+            0.8783353788203432
+          ]
+        },
+        "unit": {
+          "delay": [
+            0,
+            0,
+            0
+          ],
+          "gain": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "near": {
+        "fit": [
+          0.9931641208075933,
+          0.9956405117594886,
+          0.029928231919048757
+        ],
+        "frames": 63128,
+        "rms_uv": [
+          7.334945415730478,
+          7.467517696172985,
+          138.01618109010172
+        ],
+        "shifted": [
+          0.992740759884778,
+          0.9953045678055497,
+          0.19918017694415152
+        ],
+        "unit": [
+          357.92348589291083,
+          345.86995803300175,
+          0.030357372325972812
+        ]
+      },
+      "rails": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "asset": "657b3087-3619-4a53-aa26-aa5b5059f3df",
+      "late": {
+        "fit": [
+          1.0048324191328717,
+          0.9882426925681297,
+          0.9557147811492714
+        ],
+        "frames": 63128,
+        "rms_uv": [
+          11.383904111949862,
+          13.032085463060193,
+          50.05725341513684
+        ],
+        "shifted": [
+          0.9956665676288698,
+          0.9924844433893139,
+          0.9670820658587642
+        ],
+        "unit": [
+          317.7478128984811,
+          244.60908091493727,
+          19.222103034148123
+        ]
+      },
+      "models": {
+        "fit": {
+          "delay": [
+            0,
+            4,
+            -1
+          ],
+          "gain": [
+            -0.0025098382706201317,
+            0.005981753133138269,
+            -0.03477205718546875
+          ]
+        },
+        "shifted": {
+          "delay": [
+            2003,
+            2004,
+            1999
+          ],
+          "gain": [
+            0.004083498871503825,
+            0.007002152012241719,
+            -0.02433663018224178
+          ]
+        },
+        "unit": {
+          "delay": [
+            0,
+            0,
+            0
+          ],
+          "gain": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "near": {
+        "fit": [
+          1.0025196625862032,
+          0.9938232341608302,
+          0.970093515319259
+        ],
+        "frames": 63128,
+        "rms_uv": [
+          12.534688619094633,
+          13.030647391893789,
+          28.466072844494715
+        ],
+        "shifted": [
+          0.9966791893177566,
+          0.993792469290774,
+          0.97168759558972
+        ],
+        "unit": [
+          98.71086315421896,
+          91.97440984900855,
+          21.149338437885792
+        ]
+      },
+      "rails": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "asset": "0ead85d5-1e66-427f-a75e-9521c8d3c6f8",
+      "late": {
+        "fit": [
+          1.0093098549332227,
+          1.0073968719401512,
+          0.11661195302950668
+        ],
+        "frames": 63128,
+        "rms_uv": [
+          10.523503247552568,
+          8.594263430396703,
+          81.22301776105223
+        ],
+        "shifted": [
+          1.0072923710134574,
+          1.0064770248222061,
+          0.25201191701741915
+        ],
+        "unit": [
+          59.52261262122693,
+          89.13652470437192,
+          0.1190628310900908
+        ]
+      },
+      "models": {
+        "fit": {
+          "delay": [
+            -3,
+            4,
+            0
+          ],
+          "gain": [
+            -0.022344981304990814,
+            0.012532658052499831,
+            0.9594117436304865
+          ]
+        },
+        "shifted": {
+          "delay": [
+            1996,
+            2003,
+            2000
+          ],
+          "gain": [
+            -0.02183196762010007,
+            0.012408726439120738,
+            0.8511959967441239
+          ]
+        },
+        "unit": {
+          "delay": [
+            0,
+            0,
+            0
+          ],
+          "gain": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "near": {
+        "fit": [
+          0.9678005255417501,
+          0.9771753859511197,
+          0.06850692595080038
+        ],
+        "frames": 63128,
+        "rms_uv": [
+          20.494932181937987,
+          14.747380757768513,
+          175.1622890950642
+        ],
+        "shifted": [
+          0.9678910972735884,
+          0.9760044312161845,
+          0.18090388901602564
+        ],
+        "unit": [
+          75.79128842186543,
+          141.7005820289239,
+          0.06988554788109078
+        ]
+      },
+      "rails": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "asset": "4683a273-7156-4b89-8bee-b2d06eeb932d",
+      "late": {
+        "fit": [
+          0.9099844632747496,
+          0.9915357247787685,
+          1.066642941609472
+        ],
+        "frames": 63128,
+        "rms_uv": [
+          19.665481383397225,
+          9.04422596898595,
+          8.698494634169128
+        ],
+        "shifted": [
+          0.9373192983547574,
+          0.9945819656478454,
+          1.0681156173501547
+        ],
+        "unit": [
+          36.77283887036742,
+          159.3444380153303,
+          180.19900501114427
+        ]
+      },
+      "models": {
+        "fit": {
+          "delay": [
+            4,
+            -2,
+            0
+          ],
+          "gain": [
+            0.0660184965933917,
+            0.0027300313439400288,
+            -0.02865004089081707
+          ]
+        },
+        "shifted": {
+          "delay": [
+            2004,
+            1998,
+            2000
+          ],
+          "gain": [
+            0.06168419404236629,
+            0.002780466745299211,
+            -0.02917955038533569
+          ]
+        },
+        "unit": {
+          "delay": [
+            0,
+            0,
+            0
+          ],
+          "gain": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "near": {
+        "fit": [
+          0.9628092610165909,
+          0.9971188925743248,
+          0.9293096390403642
+        ],
+        "frames": 63128,
+        "rms_uv": [
+          61.86170012249569,
+          10.01649693625167,
+          17.577654710495633
+        ],
+        "shifted": [
+          0.9693804653822443,
+          0.9969844058658041,
+          0.9338251233743302
+        ],
+        "unit": [
+          7.653254210552312,
+          247.78857537138225,
+          86.21088808215526
+        ]
+      },
+      "rails": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "asset": "9e726500-9f86-42b3-a5ee-c8387a5ba314",
+      "late": {
+        "fit": [
+          1.0002910407067211,
+          1.0069148617511192,
+          0.30109043954475573
+        ],
+        "frames": 63128,
+        "rms_uv": [
+          16.187235376952206,
+          7.934594579300592,
+          18.457119327257022
+        ],
+        "shifted": [
+          0.9980221508959553,
+          1.0004001584478752,
+          0.4616285317308827
+        ],
+        "unit": [
+          2.562692607743805,
+          7.080974007130918,
+          0.3216562030396467
+        ]
+      },
+      "models": {
+        "fit": {
+          "delay": [
+            2,
+            2,
+            0
+          ],
+          "gain": [
+            0.04823622096431895,
+            0.025450818707671633,
+            0.7517751726956835
+          ]
+        },
+        "shifted": {
+          "delay": [
+            2002,
+            2000,
+            2000
+          ],
+          "gain": [
+            0.0587332606372241,
+            -0.005845228616626942,
+            0.6245380582475427
+          ]
+        },
+        "unit": {
+          "delay": [
+            0,
+            0,
+            0
+          ],
+          "gain": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "near": {
+        "fit": [
+          0.9879896368508834,
+          0.9940629058701155,
+          0.32128823925640493
+        ],
+        "frames": 63128,
+        "rms_uv": [
+          17.339593052886503,
+          8.936608991183272,
+          23.272000635971366
+        ],
+        "shifted": [
+          0.9851155897177256,
+          0.9994106013886224,
+          0.535636923213988
+        ],
+        "unit": [
+          3.201591877031677,
+          9.231475138523935,
+          0.40390791120994984
+        ]
+      },
+      "rails": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "asset": "31a7eeda-09d1-4c02-b08c-0ca19ce3affc",
+      "late": {
+        "fit": [
+          0.6516307241880988,
+          0.8118758784612636,
+          0.9321659755135605
+        ],
+        "frames": 63128,
+        "rms_uv": [
+          0.6559701931167813,
+          0.7814994007855017,
+          0.1916497904966722
+        ],
+        "shifted": [
+          0.9999517280613033,
+          1.0000214921860393,
+          1.0000026979400867
+        ],
+        "unit": [
+          0.7563149389266227,
+          0.9242791449847457,
+          9.180712980499797
+        ]
+      },
+      "models": {
+        "fit": {
+          "delay": [
+            0,
+            0,
+            0
+          ],
+          "gain": [
+            0.6797930192422625,
+            0.5676809974873885,
+            0.07117951306016161
+          ]
+        },
+        "shifted": {
+          "delay": [
+            2004,
+            1996,
+            2003
+          ],
+          "gain": [
+            -0.00607631856761213,
+            -0.011584297541959505,
+            -0.0017053277586648488
+          ]
+        },
+        "unit": {
+          "delay": [
+            0,
+            0,
+            0
+          ],
+          "gain": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "near": {
+        "fit": [
+          0.5874338757979916,
+          0.7501253212775648,
+          0.9303400811609995
+        ],
+        "frames": 63128,
+        "rms_uv": [
+          0.709355594945436,
+          0.807256799290792,
+          0.19821906997383262
+        ],
+        "shifted": [
+          1.0000913437997236,
+          1.000310569111377,
+          1.0001693547617716
+        ],
+        "unit": [
+          0.6663311433915117,
+          0.8446769897000286,
+          10.171387798910594
+        ]
+      },
+      "rails": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "asset": "61c106f6-36b1-43d4-b5c9-36b67c72eddb",
+      "late": {
+        "fit": [
+          0.4386364938194292,
+          0.35579045115251356,
+          0.27227135451268947
+        ],
+        "frames": 63128,
+        "rms_uv": [
+          0.9155297858981548,
+          1.0796003629977045,
+          0.4040871769615725
+        ],
+        "shifted": [
+          0.9808725526552485,
+          0.9687080903757173,
+          0.9760701245355373
+        ],
+        "unit": [
+          1.3632740323764043,
+          0.6924024097904602,
+          14.389914007599389
+        ]
+      },
+      "models": {
+        "fit": {
+          "delay": [
+            0,
+            0,
+            -1
+          ],
+          "gain": [
+            0.17993822710555302,
+            0.8536315118756802,
+            0.13751332705110916
+          ]
+        },
+        "shifted": {
+          "delay": [
+            1996,
+            1998,
+            1999
+          ],
+          "gain": [
+            0.0067262847413648115,
+            0.010554724177080485,
+            0.003006332614470987
+          ]
+        },
+        "unit": {
+          "delay": [
+            0,
+            0,
+            0
+          ],
+          "gain": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "near": {
+        "fit": [
+          0.7580120139534304,
+          0.5903774396129894,
+          0.8664204726743786
+        ],
+        "frames": 63128,
+        "rms_uv": [
+          0.2008279745180343,
+          0.7299170292720133,
+          0.19512118545486687
+        ],
+        "shifted": [
+          1.0003182927151741,
+          1.0001149823820177,
+          1.0000652987541097
+        ],
+        "unit": [
+          5.649176744436769,
+          0.601129175631875,
+          6.70058355831609
+        ]
+      },
+      "rails": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "asset": "57226278-bca7-4402-b757-3c55da2ac61c",
+      "late": {
+        "fit": [
+          1.052298602396269,
+          1.0348589754685584,
+          1.0084212650305657
+        ],
+        "frames": 63128,
+        "rms_uv": [
+          10.013806138731034,
+          8.269748841906226,
+          10.086560578630419
+        ],
+        "shifted": [
+          1.0514039604614862,
+          1.0296948659504217,
+          1.0145289442709284
+        ],
+        "unit": [
+          133.936631202411,
+          195.62762044514102,
+          135.4294249291309
+        ]
+      },
+      "models": {
+        "fit": {
+          "delay": [
+            -1,
+            2,
+            -3
+          ],
+          "gain": [
+            0.018891172830339673,
+            0.023226014341670667,
+            -0.015627699959372885
+          ]
+        },
+        "shifted": {
+          "delay": [
+            2000,
+            2002,
+            1997
+          ],
+          "gain": [
+            0.018529267416910408,
+            0.021877096529247964,
+            -0.015966211507019767
+          ]
+        },
+        "unit": {
+          "delay": [
+            0,
+            0,
+            0
+          ],
+          "gain": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "near": {
+        "fit": [
+          1.0196601110044097,
+          1.035042677917376,
+          0.9984193226524306
+        ],
+        "frames": 63128,
+        "rms_uv": [
+          12.97667756749925,
+          8.17755348630694,
+          12.692767338621655
+        ],
+        "shifted": [
+          1.018298076336311,
+          1.0300002041632381,
+          1.0017246700920257
+        ],
+        "unit": [
+          43.6382392781283,
+          108.90864845600228,
+          46.668944203442216
+        ]
+      },
+      "rails": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "asset": "1a0e8034-4096-423c-89f5-0a6e2a3112a0",
+      "late": {
+        "fit": [
+          1.0147306268278238,
+          1.1619825547753087,
+          0.1514507135499745
+        ],
+        "frames": 63128,
+        "rms_uv": [
+          27.100467288108256,
+          17.357352323278075,
+          212.03572978378824
+        ],
+        "shifted": [
+          1.1063178630046466,
+          1.212997657964444,
+          0.5671043861883187
+        ],
+        "unit": [
+          55.64926051557241,
+          139.6070616874533,
+          0.14618014110043634
+        ]
+      },
+      "models": {
+        "fit": {
+          "delay": [
+            2,
+            1,
+            0
+          ],
+          "gain": [
+            -0.029782430273494434,
+            -0.025618089015336992,
+            0.8486648175095652
+          ]
+        },
+        "shifted": {
+          "delay": [
+            2002,
+            2001,
+            2000
+          ],
+          "gain": [
+            -0.02614781792072633,
+            -0.022725440864050022,
+            0.7187855292492736
+          ]
+        },
+        "unit": {
+          "delay": [
+            0,
+            0,
+            0
+          ],
+          "gain": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "near": {
+        "fit": [
+          0.9655921750940543,
+          0.9665658714437998,
+          0.2782682200723217
+        ],
+        "frames": 63128,
+        "rms_uv": [
+          12.887756039846776,
+          11.288087334470035,
+          101.4232084132604
+        ],
+        "shifted": [
+          0.9709023929965279,
+          0.9691440678203083,
+          0.4919921353981868
+        ],
+        "unit": [
+          65.92233627711371,
+          86.14468302761303,
+          0.30362724287621284
+        ]
+      },
+      "rails": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "asset": "bd53816f-947d-4b01-8f7a-9703a39a8703",
+      "late": {
+        "fit": [
+          0.74486578978182,
+          0.8494649426617716,
+          0.851486100060005
+        ],
+        "frames": 63128,
+        "rms_uv": [
+          0.23568576129015614,
+          0.23237850968081367,
+          0.6955980466619326
+        ],
+        "shifted": [
+          1.0000425066222738,
+          1.0000021557199705,
+          0.999869751474735
+        ],
+        "unit": [
+          5.515620704359578,
+          6.091054320634592,
+          1.131732799776616
+        ]
+      },
+      "models": {
+        "fit": {
+          "delay": [
+            0,
+            0,
+            0
+          ],
+          "gain": [
+            0.1330976612718936,
+            0.0770538659462256,
+            0.48835051152586345
+          ]
+        },
+        "shifted": {
+          "delay": [
+            1999,
+            1997,
+            1996
+          ],
+          "gain": [
+            0.004534121925519502,
+            0.004348631642198444,
+            0.019405751668705225
+          ]
+        },
+        "unit": {
+          "delay": [
+            0,
+            0,
+            0
+          ],
+          "gain": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "near": {
+        "fit": [
+          0.8666307133874902,
+          0.9599841962060801,
+          0.8296895477883293
+        ],
+        "frames": 63128,
+        "rms_uv": [
+          0.3225575885911354,
+          0.31796641681905746,
+          0.533530041255375
+        ],
+        "shifted": [
+          1.0000036602737767,
+          1.0003135330826851,
+          1.0005767369069336
+        ],
+        "unit": [
+          4.961867118366472,
+          5.919212417149921,
+          1.7220894017577877
+        ]
+      },
+      "rails": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "asset": "305c8fc5-5dcc-49bf-afd3-69d7fb85601b",
+      "late": {
+        "fit": [
+          0.8694242202634201,
+          0.9507869049308525,
+          1.1363094276079708
+        ],
+        "frames": 63128,
+        "rms_uv": [
+          0.8601668181879722,
+          0.9795363204440636,
+          0.19188900848513066
+        ],
+        "shifted": [
+          1.0000190021404898,
+          0.999954679627785,
+          1.0008005562945719
+        ],
+        "unit": [
+          0.6679974965086477,
+          0.9745041843489902,
+          19.566638536082298
+        ]
+      },
+      "models": {
+        "fit": {
+          "delay": [
+            0,
+            1,
+            0
+          ],
+          "gain": [
+            0.11152868899225826,
+            0.07417245917959403,
+            0.09606575922439853
+          ]
+        },
+        "shifted": {
+          "delay": [
+            2004,
+            2001,
+            1997
+          ],
+          "gain": [
+            0.004167053809534445,
+            -0.001835462519147557,
+            0.004863366467265411
+          ]
+        },
+        "unit": {
+          "delay": [
+            0,
+            0,
+            0
+          ],
+          "gain": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "near": {
+        "fit": [
+          0.9327487562289121,
+          0.9794167960820341,
+          0.9812884912554584
+        ],
+        "frames": 63128,
+        "rms_uv": [
+          0.2050818487271121,
+          0.21559998157268787,
+          0.18588710812395187
+        ],
+        "shifted": [
+          1.0003082515763257,
+          0.9999978755439751,
+          0.9998823723262013
+        ],
+        "unit": [
+          8.850013962910433,
+          8.709771701139728,
+          11.273148370222234
+        ]
+      },
+      "rails": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "asset": "585b9b38-5197-4a49-8c57-5bd2319b7c53",
+      "late": {
+        "fit": [
+          0.9947573377585895,
+          1.0014025745305988,
+          0.9004299331159241
+        ],
+        "frames": 63128,
+        "rms_uv": [
+          11.162510865553944,
+          14.010234899727108,
+          10.398468367350533
+        ],
+        "shifted": [
+          1.0001686692836582,
+          0.9998221284935948,
+          0.9565968402442079
+        ],
+        "unit": [
+          16.96799815100573,
+          11.069028196217955,
+          20.972477638946415
+        ]
+      },
+      "models": {
+        "fit": {
+          "delay": [
+            1,
+            -3,
+            0
+          ],
+          "gain": [
+            -0.009126237268329894,
+            0.00875430244786018,
+            -0.0793457757632489
+          ]
+        },
+        "shifted": {
+          "delay": [
+            2004,
+            2004,
+            1999
+          ],
+          "gain": [
+            -0.007303451480419429,
+            -0.008734484717869148,
+            -0.05007898197112404
+          ]
+        },
+        "unit": {
+          "delay": [
+            0,
+            0,
+            0
+          ],
+          "gain": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "near": {
+        "fit": [
+          0.999809052699334,
+          0.9999337222470979,
+          0.8975867932910122
+        ],
+        "frames": 63128,
+        "rms_uv": [
+          11.9237288047559,
+          16.46942377942988,
+          14.473530670027857
+        ],
+        "shifted": [
+          1.0003191887464247,
+          1.0013779570875887,
+          0.9421117679212901
+        ],
+        "unit": [
+          40.29321125479725,
+          21.601529105860667,
+          30.941464726432923
+        ]
+      },
+      "rails": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "asset": "ab99ec19-b5fb-47c4-9ea5-815dcd546834",
+      "late": {
+        "fit": [
+          0.9454443979925188,
+          0.9711262886088678,
+          0.329426243978798
+        ],
+        "frames": 63128,
+        "rms_uv": [
+          10.209014711854229,
+          13.572953685024087,
+          15.687470672281888
+        ],
+        "shifted": [
+          1.0001234873823865,
+          1.0000155500228751,
+          0.9822397477813146
+        ],
+        "unit": [
+          4.560801685963963,
+          2.9982208046208885,
+          0.3988916928354732
+        ]
+      },
+      "models": {
+        "fit": {
+          "delay": [
+            0,
+            0,
+            0
+          ],
+          "gain": [
+            -0.11590806687974325,
+            -0.1144358113885656,
+            0.7692116076817177
+          ]
+        },
+        "shifted": {
+          "delay": [
+            1998,
+            2004,
+            2001
+          ],
+          "gain": [
+            -0.008815033371950921,
+            0.007341061711863383,
+            0.13647811619667805
+          ]
+        },
+        "unit": {
+          "delay": [
+            0,
+            0,
+            0
+          ],
+          "gain": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "near": {
+        "fit": [
+          0.9804537029327065,
+          0.9973114703638369,
+          0.2959524838940485
+        ],
+        "frames": 63128,
+        "rms_uv": [
+          11.891766784190807,
+          14.774161669995541,
+          18.323817559090195
+        ],
+        "shifted": [
+          1.0003877562101187,
+          1.0004815006722094,
+          0.9943568100246889
+        ],
+        "unit": [
+          4.814498285196322,
+          3.3824177842458902,
+          0.40229066462508783
+        ]
+      },
+      "rails": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "asset": "9112ff41-6ed1-4732-9078-9614b0a578b4",
+      "late": {
+        "fit": [
+          1.0019142269612813,
+          0.9957406790658393,
+          0.9622465374596718
+        ],
+        "frames": 63128,
+        "rms_uv": [
+          6.006483148948224,
+          11.028232215004467,
+          15.156783576195368
+        ],
+        "shifted": [
+          1.0006563050757882,
+          0.9979589232564495,
+          0.9699168905224148
+        ],
+        "unit": [
+          411.0071334661418,
+          124.63849326310898,
+          68.6649662639603
+        ]
+      },
+      "models": {
+        "fit": {
+          "delay": [
+            1,
+            4,
+            -1
+          ],
+          "gain": [
+            -0.002744367219316369,
+            0.00520762319593589,
+            -0.017445809412670113
+          ]
+        },
+        "shifted": {
+          "delay": [
+            2004,
+            2003,
+            2000
+          ],
+          "gain": [
+            -0.0013489962483546846,
+            0.004679919095050368,
+            -0.01416180856403607
+          ]
+        },
+        "unit": {
+          "delay": [
+            0,
+            0,
+            0
+          ],
+          "gain": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "near": {
+        "fit": [
+          0.9974715132025617,
+          0.999742182245852,
+          0.9873569836139838
+        ],
+        "frames": 63128,
+        "rms_uv": [
+          5.714623161049778,
+          9.576638320420136,
+          13.002332260952489
+        ],
+        "shifted": [
+          0.9995915331625949,
+          0.9989198432580083,
+          0.9968085310066609
+        ],
+        "unit": [
+          166.28004252783467,
+          59.93880811484421,
+          33.94265921304794
+        ]
+      },
+      "rails": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "asset": "33b027b2-be6f-40c5-abdc-c9a47e80b624",
+      "late": {
+        "fit": [
+          0.9676900626170788,
+          0.9954965441457002,
+          0.3041781246141141
+        ],
+        "frames": 63128,
+        "rms_uv": [
+          5.745942587029765,
+          9.473015278184574,
+          16.996916874462514
+        ],
+        "shifted": [
+          1.000080094955225,
+          0.997481803432576,
+          0.5378547603501521
+        ],
+        "unit": [
+          8.815563338615403,
+          3.7772000733206417,
+          0.3019605944718291
+        ]
+      },
+      "models": {
+        "fit": {
+          "delay": [
+            0,
+            0,
+            0
+          ],
+          "gain": [
+            -0.06764106084827684,
+            -0.07432148825203565,
+            0.8674010348850815
+          ]
+        },
+        "shifted": {
+          "delay": [
+            2001,
+            2002,
+            2000
+          ],
+          "gain": [
+            -0.003219833366924978,
+            0.012303029915952567,
+            0.4960236534664221
+          ]
+        },
+        "unit": {
+          "delay": [
+            0,
+            0,
+            0
+          ],
+          "gain": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "near": {
+        "fit": [
+          0.9827477614795442,
+          0.9933064083738354,
+          0.23736320755512594
+        ],
+        "frames": 63128,
+        "rms_uv": [
+          5.758422064768093,
+          9.552132734673233,
+          17.6950175445183
+        ],
+        "shifted": [
+          0.9999821061268777,
+          1.00048747945705,
+          0.8274906069714842
+        ],
+        "unit": [
+          10.78524740124548,
+          4.575176118909026,
+          0.24612865515144716
+        ]
+      },
+      "rails": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  ]
+}
