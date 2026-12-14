@@ -156,6 +156,70 @@ class RefinementTests(unittest.TestCase):
         self.assertEqual(incomplete.events,tuple(primary))
         self.assertEqual(incomplete.rejected,(extra,))
 
+    def test_isolated_remote_gain_rejects_stationary_and_ignores_collisions(self):
+        from dataclasses import replace
+        from gensort.inference.cross_time import estimate
+        b,_,units,c,event,groups,_ = self._delayed_compound()
+        y = np.zeros((400000,2))
+        b = replace(b,clock=replace(b.clock,length=len(y)),raw=y,valid=np.ones_like(y,bool))
+        wave = np.zeros((7,2))
+        wave[3] = 20.,10.
+        norm = float(np.linalg.norm(wave))
+        units[0] = replace(units[0],template_version='cross-support-1',baseline_amplitude_uv=norm)
+        c[0] = fit_coefficients(wave/norm)
+        pairs = {units[2].key:((units[0].key,-2),(units[1].key,0))}
+        times = np.arange(500,399500,2000)
+        def pulse(i,t):
+            return replace(event(i,50),sample_index=int(t),event_id=f'{i}@{t}',
+                           time_seconds=b.clock.seconds(int(t)))
+        events = [pulse(0,t) for t in times]
+        amplitude = np.linspace(.6,1.4,len(times))
+        y[times,0] = 20*amplitude
+        y[times,1] = 10*amplitude
+        self.assertFalse(estimate(b,groups,units,c,pairs,events)[0])
+        y[times,1] *= np.interp(times,[50000,350000],[.5,1.5])
+        curves,used = estimate(b,groups,units,c,pairs,events)
+        channel,_,g = curves[units[0].key]
+        self.assertEqual(channel,1)
+        np.testing.assert_allclose(g,np.linspace(.5,1.5,4),atol=.07)
+        # A nearby second spike invalidates the whole observation, not just its peak.
+        for t in times[:100]+500:
+            events.extend((pulse(0,t),pulse(1,t+2)))
+            y[t] = 20.,19.
+        events.sort(key=lambda e:e.sample_index)
+        other,selected = estimate(b,groups,units,c,pairs,events)
+        self.assertEqual(used,selected)
+        np.testing.assert_array_equal(other[units[0].key][2],g)
+        self.assertFalse(estimate(b,groups,units,c,pairs,events[:10])[0])
+
+    def test_temporal_refit_preserves_reserved_beam_and_physical_core(self):
+        from dataclasses import replace
+        from gensort.inference.cross_time import rescore
+        from gensort.inference.transfer import integer_kernel
+        b,noise,units,c,event,_,_ = self._delayed_compound()
+        wave = np.zeros((7,2))
+        wave[3] = 20.,10.
+        norm = float(np.linalg.norm(wave))
+        units[0] = replace(units[0],template_version='cross-support-1',baseline_amplitude_uv=norm)
+        c[0] = fit_coefficients(wave/norm)
+        seeds = [event(i,t) for i,t in [(0,48),(2,50),(1,50)]]
+        pairs = {units[2].key:((units[0].key,-2),(units[1].key,0))}
+        b.raw[48],b.raw[50,1] = [20.,5.],20.
+        fit = refine(b,noise,units,c,seeds,hypotheses=4,sparse=True,backend='quadratic',
+                     pairs=pairs,reserved={'1@50':'2@50'})
+        curves = {units[0].key:(1,[0.,1.],[.5,.5])}
+        self.assertIs(rescore(b,noise,units,c,seeds,fit,pairs,curves,{'0@48'}),fit)
+        new = rescore(b,noise,units,c,seeds,fit,pairs,curves,set())
+        self.assertEqual([a['ids'] for a in new.trace[0]['alternatives']],
+                         [a['ids'] for a in fit.trace[0]['alternatives']])
+        self.assertEqual(new.trace[0]['selected'],['0@48','1@50'])
+        self.assertLess(new.trace[0]['after'],fit.trace[0]['after'])
+        self.assertEqual(new.events[0].key,units[-1].key)
+        rendered = integer_kernel(units[-1],c[-1])[1:-1]
+        np.testing.assert_allclose(rendered[3],[20.,5.])
+        self.assertAlmostEqual(np.linalg.norm(rendered),units[-1].baseline_amplitude_uv)
+        np.testing.assert_allclose(integer_kernel(units[0],c[0])[4],[20.,10.])
+
     def test_reserved_partner_cannot_fill_both_slots_at_zero_lag(self):
         b,noise,units,c,event,_,_ = self._delayed_compound()
         anchor,partner = event(2,50),event(1,50)

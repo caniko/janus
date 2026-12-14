@@ -5,6 +5,7 @@ import torch
 from scipy.signal import butter,sosfiltfilt,resample_poly
 
 from . import discover
+from . import cross_time
 from .explicit import background
 from .footprint import split_footprints
 from .transient import contrasts
@@ -169,7 +170,7 @@ def _ring_bank(block, neighborhood):
     return discoveries,noise,n,units,coeff
 
 
-def _local_partners(block, discoveries, units, coeff, noise, seeds, pairs):
+def _local_partners(block, discoveries, units, coeff, noise, seeds, pairs, calibration=None):
     """Reserve a missing centered partner, never a new standalone detection."""
     present = {(e.key,e.sample_index) for e in seeds}
     anchors = []
@@ -197,7 +198,7 @@ def _local_partners(block, discoveries, units, coeff, noise, seeds, pairs):
         ix = np.flatnonzero(np.asarray(block.group_ids)==group)
         marginal = replace(noise, coordinates=noise.coordinates[ix], phi=noise.phi[ix],
                            covariance=noise.covariance[np.ix_(ix,ix)])
-        for _,t,u,_,amp in _score_proposals(block,*zip(*bank),7.,'reference',marginal,None):
+        for _,t,u,_,amp in _score_proposals(block,*zip(*bank),7.,'reference',marginal,calibration):
             peaks[u.key,t+block.start] = amp
 
     def peak(key,t):
@@ -216,7 +217,8 @@ def _local_partners(block, discoveries, units, coeff, noise, seeds, pairs):
 
 
 def sort_ring(block, *, innovation=False, neighborhood='local', sparse=False,
-              shared_transient=False, spatial_split=False, compete=False, local_pairs=False):
+              shared_transient=False, spatial_split=False, compete=False, local_pairs=False,
+              varying_cross=False):
     """Local unknown dictionaries, joint AR covariance and collision hypotheses.
 
     Contrast and overlap use a common-median proposal view on multi-group
@@ -225,11 +227,15 @@ def sort_ring(block, *, innovation=False, neighborhood='local', sparse=False,
     Spatial splits name provisional strata of the same parent waveform.
     With compete=True, also test supported local pairs against extended atoms.
     With local_pairs=True, require independent peaks to restore a missing partner.
+    With varying_cross=True, re-score a frozen beam with isolated-spike
+    estimates of the dominant remote contact. Requires measured coordinates.
     """
     if compete and (neighborhood!='overlap' or not sparse):
         raise ValueError('collision competition requires sparse overlap proposals')
     if local_pairs and not (compete and innovation):
         raise ValueError('local pairs require innovation matching and collision competition')
+    if varying_cross and (not compete or shared_transient):
+        raise ValueError('varying cross support requires competition in measured coordinates')
     discoveries,noise,n,units,coeff = _ring_bank(block,neighborhood)
     pairs = collision_pairs(block,discoveries,units,coeff) if compete else None
     seeds = matched_seeds(block,units,coeff,noise=noise if innovation else None)
@@ -245,17 +251,20 @@ def sort_ring(block, *, innovation=False, neighborhood='local', sparse=False,
     result = refine(block,noise,units,coeff,seeds,hypotheses=4,iterations=16,backend='quadratic',
                     sparse=sparse, shared_transient=shared_transient, pairs=pairs,
                     reserved={e.event_id:anchor for anchor,e in partners.items()})
+    if varying_cross and pairs:
+        curves,used = cross_time.estimate(block,discoveries,units,coeff,pairs,result.events)
+        result = cross_time.rescore(block,noise,units,coeff,seeds,result,pairs,curves,used)
     if spatial_split:
         result = split_footprints(block, discoveries, units, coeff, result)
     return Ring(tuple(discoveries),noise,n,tuple(units),tuple(coeff),tuple(seeds),result)
 
 
-def production(block, *, shared_transient=False):
+def production(block, *, shared_transient=False, varying_cross=False):
     """Explicit CPU preset. A single group has no cross-support observations."""
     multi = len(set(block.group_ids)) > 1
     return sort_ring(block, innovation=multi, neighborhood='overlap' if multi else 'local',
                      sparse=multi, spatial_split=multi, compete=multi, local_pairs=multi,
-                     shared_transient=shared_transient)
+                     shared_transient=shared_transient,varying_cross=multi and varying_cross)
 
 
 def residual(block,fit):

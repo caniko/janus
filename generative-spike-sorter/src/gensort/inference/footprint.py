@@ -97,13 +97,14 @@ def split_footprints(block, discoveries, units, coefficients, result):
     """Preserve seed IDs, parent bank and fitted voltage; stratify only replicated cross-support."""
     by_unit = defaultdict(list)
     for event in result.events:
-        by_unit[event.key].append(event)
+        by_unit[event.unit_id].append(event)
     owners = {u.unit_id:r for r in discoveries for u in r.units}
     assignments = {}
     children = []
     isolated = None
+    versions = {u.key:(u,c) for u,c in zip(units,coefficients,strict=True)}
     for u, c in zip(units, coefficients, strict=True):
-        events = by_unit[u.key]
+        events = by_unit[u.unit_id]
         if u.template_version != 'cross-support-1' or len(events) < 2*MIN_SUPPORT:
             continue
         split = _partition(block, events)
@@ -124,7 +125,12 @@ def split_footprints(block, discoveries, units, coefficients, result):
         ids = [f'{u.unit_id}:spatial:{i}' for i in range(2)]
         owners[u.unit_id].diagnostics.append(dict(kind='spatial_modes', parent=u.unit_id,
             children=ids, identity='unresolved', **audit))
-        children.extend((replace(u, unit_id=key), c) for key in ids)
+        # A spatial stratum is not a new waveform: retain the exact calibrated
+        # version used to score each event, including any temporal modulation.
+        for label,key in enumerate(ids):
+            for version in sorted({e.key for e,j in zip(events,labels,strict=True) if j==label}):
+                parent,shape = versions[version]
+                children.append((replace(parent,unit_id=key),shape))
         for event, label in zip(events, labels, strict=True):
             assignments[event.event_id] = replace(event, unit_id=ids[label])
     if not children:

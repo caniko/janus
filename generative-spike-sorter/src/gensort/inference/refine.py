@@ -118,7 +118,8 @@ def _hypotheses(n, budget):
 
 
 def refine(block, noise, units, coefficients, candidates, *, penalty=12., hypotheses=16, iterations=32,
-           backend='autograd', sparse=False, shared_transient=False, pairs=None, reserved=None):
+           backend='autograd', sparse=False, shared_transient=False, pairs=None, reserved=None,
+           _frozen=None):
     """One fixed, centered measured-voltage block; at most +/-1 sample from each seed.
 
     Compare current, null, joint and bounded leave-out sets. A complete prefix
@@ -130,6 +131,8 @@ def refine(block, noise, units, coefficients, candidates, *, penalty=12., hypoth
     pair. They never enter pursuit, the base beam or incomplete-support calls.
     Shared-transient competition requires noise fitted on full contrasts.
     Its null fits the same free common voltage as every spike hypothesis.
+    Internal waveform comparisons replay an existing trace instead of
+    nominating new subsets from the changed templates.
     """
     if (block.clock.rate_hz is None or block.operator_id!='measured_uv' or not np.isfinite(penalty)
             or backend not in ('autograd','quadratic') or penalty < 0 or hypotheses < 2 or iterations < 1
@@ -164,14 +167,21 @@ def refine(block, noise, units, coefficients, candidates, *, penalty=12., hypoth
     for group in _components(candidates,radius):
         start = group[0].sample_index-radius-HISTORY
         stop = group[-1].sample_index+radius+1+HISTORY
-        primary = group
-        if reserved and any(e.event_id in reserved for e in group):
+        frozen = None if _frozen is None else _frozen[group[0].event_id]
+        if frozen is not None:
+            ordered = {e.event_id:e for e in group}
+            group = [ordered[i] for i in frozen['ids']]
+            primary = group[:len(group)-len(frozen.get('reserved',()))]
+        elif reserved and any(e.event_id in reserved for e in group):
             primary = [e for e in group if e.event_id not in reserved]
             group = primary+[e for e in group if e.event_id in reserved]
+        else:
+            primary = group
         ids = [e.event_id for e in group]
         row = dict(ids=ids)
         if len(primary)<len(group):
-            row['reserved'] = {i:reserved[i] for i in ids[len(primary):]}
+            row['reserved'] = frozen['reserved'] if frozen is not None else {
+                i:reserved[i] for i in ids[len(primary):]}
         sl = slice(start-block.start,stop-block.start)
         if start<block.start or stop>block.stop or not block.valid[sl].all():
             row['status'] = 'incomplete_support'
@@ -191,9 +201,20 @@ def refine(block, noise, units, coefficients, candidates, *, penalty=12., hypoth
             shapes = torch.from_numpy(np.stack([bank[e.key][1] for e in group]))
         seed = np.array([[_position(e)-start,e.amplitude_rel] for e in group],dtype=np.float64)
         alternatives = []
-        subsets = list(_hypotheses(len(primary), hypotheses))
-        replacement = None
-        if sparse and len(subsets)<2**len(primary):
+        replacement = local = None
+        if frozen is not None:
+            index = {i:j for j,i in enumerate(ids)}
+            subsets = []
+            for trial in frozen['alternatives']:
+                subset = tuple(index[i] for i in trial['ids'])
+                subsets.append(subset)
+                if trial.get('proposal')=='local_pair':
+                    local = subset
+                elif trial.get('proposal')=='collision_pair':
+                    replacement = subset
+        else:
+            subsets = list(_hypotheses(len(primary), hypotheses))
+        if frozen is None and sparse and len(subsets)<2**len(primary):
             for subset,paired in _sparse(primary,bank,cache,noise,target,start,penalty,pairs):
                 if subset not in subsets:
                     subsets.append(subset)
@@ -201,9 +222,8 @@ def refine(block, noise, units, coefficients, candidates, *, penalty=12., hypoth
                         replacement = subset
         # Defer the local alternative until the ordinary search has chosen
         # a winner. Retain its neighbors outside the contested span.
-        if len(primary)<len(group):
+        if frozen is None and len(primary)<len(group):
             subsets.append(None)
-        local = None
         winner = None
         for subset in subsets:
             if subset is None:

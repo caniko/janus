@@ -8,7 +8,7 @@ import sys
 import numpy as np
 import torch
 from collision_audit import trains,hard
-from fetch_montague import TARGET
+from fetch_montague import FOLLOWING, FRAMES, TARGET
 from gensort.contracts import Block,Clock
 from gensort.inference import discover
 from gensort.inference.transfer import integer_kernel
@@ -22,11 +22,13 @@ def gin():
             yield r.read(k,0,c.length,r.channel_ids)
 
 
-def dandi():
-    with np.load(TARGET,allow_pickle=False) as z:
+def dandi(*, following=False):
+    with np.load(FOLLOWING if following else TARGET,allow_pickle=False) as z:
         m = json.loads(str(z['metadata']))
         y,t = z['counts'],z['times']
-    if (sha256(y).hexdigest()!=m['counts_sha256'] or sha256(t).hexdigest()!=m['timestamps_sha256']
+    if (m.get('first_frame',0)!=(FRAMES if following else 0) or y.shape!=(FRAMES,8)
+            or t.shape!=(FRAMES+1,) or not np.isfinite(t).all()
+            or sha256(y).hexdigest()!=m['counts_sha256'] or sha256(t).hexdigest()!=m['timestamps_sha256']
             or np.max(abs(t-t[0]-np.arange(len(t))/30000))>.5/30000):
         raise ValueError('digest or clock mismatch')
     return Block(Clock('0','montague:nominal',len(y),float(t[0]),30000.),0,tuple(m['channels']),tuple(m['groups']),

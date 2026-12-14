@@ -13,16 +13,18 @@ import torch
 
 from benchmark_cpu import comparator, lupin, scores
 from collision_audit import trains
+from gensort.inference import cross_time
 from gensort.inference.mechanics import deformation
 from gensort.inference.motion import fit_relative, spline, translation
 from gensort.inference.quadratic import compile_component
-from gensort.inference.transfer import _score_proposals, _select_seeds
-from gensort.inference.wideband import production, sort_ring, spike_band
+from gensort.inference.refine import refine
+from gensort.inference.transfer import _score_proposals, _select_seeds, matched_seeds
+from gensort.inference.wideband import _local_partners, production, sort_ring, spike_band
 from gensort.objective import HISTORY, Noise
 from real_qualification import dandi
 
 
-def inject(block, seed):
+def inject(block, seed, *, period=60):
     """Two converging spatial footprints, each visible on both tetrodes."""
     rng = np.random.default_rng(seed)
     fs = block.clock.rate_hz
@@ -32,7 +34,7 @@ def inject(block, seed):
     for i, t in enumerate(np.arange(.1, len(y)/fs-.1, .080)):
         kind = ('isolated','burst','collision')[i%3]
         # Approach the boundary and then separate. Distinct second lobes.
-        cross = .25 + .55*np.sin(np.pi*t/60)**2
+        cross = .25 + .55*np.sin(np.pi*t/period)**2
         for k, shape in enumerate(([-.13,.14,-.38,-1.,-cross,-.19,.10,0.],
                                    [0.,.17,-.22,-cross,-1.,.34,-.16,-.12])):
             origin = t + k*(.00013 if kind=='collision' else .023)
@@ -361,6 +363,94 @@ def starts(seed):
                 mapping=mapping,cascade=cascade,**result)
 
 
+def _transfer(train,test):
+    """Freeze discovery, calibration, temporal curves and noise on another acquisition span."""
+    fit = sort_ring(train,innovation=True,sparse=True,neighborhood='overlap',compete=True,local_pairs=True)
+    units,coeff = list(fit.units),list(fit.coefficients)
+    keys = {u.unit_id:u.key for u in units}
+    pairs = {keys[d['parent']]:tuple((keys[k],lag) for k,lag in zip(d['primitives'],d['offsets'],strict=True))
+             for r in fit.discoveries for d in r.diagnostics if d.get('kind')=='collision_pair'}
+    curves,_ = cross_time.estimate(train,fit.discoveries,units,coeff,pairs,fit.refinement.events)
+    seeds = matched_seeds(test,units,coeff,noise=fit.noise,calibration=train)
+    partners = _local_partners(test,fit.discoveries,units,coeff,fit.noise,seeds,pairs,calibration=train)
+    seeds.extend(partners.values())
+    seeds.sort(key=lambda e:(e.sample_index,e.key))
+    result = refine(test,fit.noise,units,coeff,seeds,hypotheses=4,iterations=16,backend='quadratic',
+                    sparse=True,pairs=pairs,reserved={e.event_id:i for i,e in partners.items()})
+    static = replace(fit,seeds=tuple(seeds),refinement=result)
+    updated = cross_time.rescore(test,fit.noise,units,coeff,seeds,result,pairs,curves,set())
+    return static,replace(static,units=tuple(units),coefficients=tuple(coeff),refinement=updated)
+
+
+def temporal(seed, held_out=0):
+    source = dandi()
+    if held_out:
+        if held_out==1:
+            # Split raw first. Each half has a separate filter, clock and jitter.
+            n = len(source.raw)//2
+            train,_,_ = inject(replace(source,raw=source.raw[:n],valid=source.valid[:n]),seed,period=30)
+            b,ref,tags = inject(replace(source,start=n,raw=source.raw[n:],valid=source.valid[n:]),seed+1,period=30)
+        elif held_out==2:
+            other = dandi(following=True)
+            if abs(other.clock.origin_s-source.clock.origin_s-60)>.5/source.clock.rate_hz:
+                raise ValueError('expected consecutive one-minute acquisitions')
+            train,_,_ = inject(source,seed)
+            b,ref,tags = inject(other,seed+1)
+        else:
+            raise ValueError('use 0 for replay, 1 for the half split or 2 for the next minute')
+        calibration = sha256(train.raw).hexdigest()
+        voltage = sha256(b.raw).hexdigest()
+        static,updated = _transfer(train,b)
+        if calibration!=sha256(train.raw).hexdigest():
+            raise RuntimeError('calibration mutation')
+    else:
+        b,ref,tags = inject(source,seed)
+        calibration = voltage = sha256(b.raw).hexdigest()
+        static = production(b)
+        updated = production(b,varying_cross=True)
+    if voltage!=sha256(b.raw).hexdigest() or 'gensort.evaluation' in sys.modules:
+        raise RuntimeError('input mutation or evaluator import during sorting')
+    if static.seeds!=updated.seeds or any(not np.array_equal(getattr(static.noise,k),getattr(updated.noise,k))
+                                         for k in ('phi','covariance','coordinates')):
+        raise RuntimeError('changed seed bank or innovation model')
+    def beam(row):
+        return row['ids'],row.get('reserved'),[(a['ids'],a.get('proposal')) for a in row.get('alternatives',())]
+    changed = {}
+    for left,right in zip(static.refinement.trace,updated.refinement.trace,strict=True):
+        if beam(left)!=beam(right):
+            raise RuntimeError('candidate subsets changed')
+        if right.get('cross_time'):
+            changed[left['ids'][0]] = right
+        elif left!=right:
+            raise RuntimeError('unexpected change outside replay')
+    results = {}
+    for name,fit in [('static',static),('varying',updated)]:
+        bank = {u.key:u for u in fit.units}
+        for e in fit.refinement.events:
+            e.validate(b.clock,bank[e.key])
+        pred = trains(fit.refinement.events)
+        row = scores(ref,pred,b.clock.rate_hz,tags)
+        hits = round(row['by_type_recall']['collision']*len(ref)*tags.count('collision'))
+        results[name] = dict(row,collision_hits=hits,sha256=sha256(json.dumps(pred,sort_keys=True).encode()).hexdigest())
+    contests = []
+    _cascade(static,[],ref,tags,results['static']['mapping'],b.clock.rate_hz,contests=contests)
+    transitions = Counter()
+    def outcome(row,mask):
+        return 'pair' if any(ok and sorted(a['ids'])==row['selected']
+                             for a,ok in zip(row['alternatives'],mask,strict=True)) else 'rival'
+    for row,mask,*_ in contests:
+        other = changed.get(row['ids'][0],row)
+        transitions[outcome(row,mask)+'/'+outcome(other,mask)] += 1
+    return dict(seed=seed,held_out=bool(held_out),calibration_sha256=calibration,voltage_sha256=voltage,
+                test_start_s=b.clock.origin_s,seconds=b.clock.length/b.clock.rate_hz,
+                candidates=len(static.seeds),trials=sum(len(r.get('alternatives',())) for r in static.refinement.trace),
+                rescored_components=len(changed),collision_events=len(ref)*tags.count('collision'),
+                rescored_contests=sum(r['ids'][0] in changed for r,*_ in contests),transitions=transitions,
+                profile_gain=sum(r['static_loss']-r['after'] for r in changed.values()),
+                curves=[d for r in updated.discoveries for d in r.diagnostics if d.get('kind')=='cross_time'],
+                results=results)
+
+
 def ring(seed, *, pairs_only=False):
     source = dandi()
     b, ref, tags = inject(source, seed)
@@ -501,5 +591,6 @@ if __name__=='__main__':
     if action=='pairs':
         result = ring(int(args[0]),pairs_only=True)
     else:
-        result = {'ring':ring,'motion':motion,'sources':sources,'starts':starts}[action](*map(int,args))
+        result = {'ring':ring,'motion':motion,'sources':sources,'starts':starts,
+                  'temporal':temporal}[action](*map(int,args))
     print(json.dumps(result,sort_keys=True,allow_nan=False))
