@@ -79,7 +79,7 @@ def _sparse(group, bank, cache, noise, target, start, penalty, pairs):
                 yield proposal,True
 
 
-def _collision_subset(group, chosen, pairs):
+def _collision_subset(group, chosen, pairs, partners=None):
     """One bounded substitution; retain pursuit picks outside the collision."""
     for i in chosen:
         pair = pairs.get(group[i].key)
@@ -88,6 +88,12 @@ def _collision_subset(group, chosen, pairs):
         center = group[i].sample_index
         replacement = []
         for key,lag in pair:
+            if partners is not None and lag==0:
+                partner = partners.get(group[i].event_id)
+                if partner is None:
+                    break
+                replacement.append(partner)
+                continue
             match = [(abs(e.sample_index-center-lag),j) for j,e in enumerate(group)
                      if e.key==key and abs(e.sample_index-center-lag)<=1]
             if not match:
@@ -112,15 +118,16 @@ def _hypotheses(n, budget):
 
 
 def refine(block, noise, units, coefficients, candidates, *, penalty=12., hypotheses=16, iterations=32,
-           backend='autograd', sparse=False, shared_transient=False, pairs=None):
+           backend='autograd', sparse=False, shared_transient=False, pairs=None, reserved=None):
     """One fixed, centered measured-voltage block; at most +/-1 sample from each seed.
 
     Compare current, null, joint and bounded leave-out sets. A complete prefix
     and tail are required; incomplete components are retained but not optimized.
     The quadratic backend uses the identical cubic and likelihood on complete
     components. The autograd oracle handles workspaces above the compile cap.
-    Sparse pursuit may add two subsets, plus one supported cross-group
-    replacement. Never displace an existing alternative or change its cost.
+    Sparse pursuit may add two subsets and one cross-group replacement.
+    Reserved IDs may only replace their own winning compound in a joint
+    pair. They never enter pursuit, the base beam or incomplete-support calls.
     Shared-transient competition requires noise fitted on full contrasts.
     Its null fits the same free common voltage as every spike hypothesis.
     """
@@ -134,6 +141,13 @@ def refine(block, noise, units, coefficients, candidates, *, penalty=12., hypoth
         raise ValueError('fit shared-transient noise in contrast coordinates')
     if not candidates:
         return Refinement((),(),())
+    if reserved:
+        by_id = {e.event_id:e for e in candidates}
+        for partner,anchor in reserved.items():
+            a,b = by_id.get(anchor),by_id.get(partner)
+            if (not a or not b or anchor in reserved or not pairs or a.key not in pairs or pairs[a.key][1]!=(b.key,0)
+                    or _position(a)!=_position(b)):
+                raise ValueError('reserved partner must match a centered collision source')
     bank = {u.key:(u,c) for u,c in zip(units,coefficients)}
     if len(bank)!=len(units) or len({c.shape for c in coefficients})!=1:
         raise ValueError('one common grid and unique unit versions required')
@@ -149,11 +163,21 @@ def refine(block, noise, units, coefficients, candidates, *, penalty=12., hypoth
     for group in _components(candidates,radius):
         start = group[0].sample_index-radius-HISTORY
         stop = group[-1].sample_index+radius+1+HISTORY
+        primary = group
+        if reserved and any(e.event_id in reserved for e in group):
+            primary = [e for e in group if e.event_id not in reserved]
+            group = primary+[e for e in group if e.event_id in reserved]
         ids = [e.event_id for e in group]
+        row = dict(ids=ids)
+        if len(primary)<len(group):
+            row['reserved'] = {i:reserved[i] for i in ids[len(primary):]}
         sl = slice(start-block.start,stop-block.start)
         if start<block.start or stop>block.stop or not block.valid[sl].all():
-            trace.append(dict(ids=ids,status='incomplete_support'))
-            kept.extend(group)
+            row['status'] = 'incomplete_support'
+            trace.append(row)
+            kept.extend(primary)
+            if group is not primary:
+                rejected.extend(group[len(primary):])
             continue
         clock = Clock(block.clock.segment_id,block.clock.clock_id,stop-start,block.clock.seconds(start),block.clock.rate_hz)
         objective = noise.condition(block.valid[sl])
@@ -166,15 +190,29 @@ def refine(block, noise, units, coefficients, candidates, *, penalty=12., hypoth
             shapes = torch.from_numpy(np.stack([bank[e.key][1] for e in group]))
         seed = np.array([[_position(e)-start,e.amplitude_rel] for e in group],dtype=np.float64)
         alternatives = []
-        subsets = list(_hypotheses(len(group), hypotheses))
+        subsets = list(_hypotheses(len(primary), hypotheses))
         replacement = None
-        if sparse and len(subsets)<2**len(group):
-            for subset,paired in _sparse(group,bank,cache,noise,target,start,penalty,pairs):
+        if sparse and len(subsets)<2**len(primary):
+            for subset,paired in _sparse(primary,bank,cache,noise,target,start,penalty,pairs):
                 if subset not in subsets:
                     subsets.append(subset)
                     if paired:
                         replacement = subset
+        # Defer the local alternative until the ordinary search has chosen
+        # a winner. Retain its neighbors outside the contested span.
+        if len(primary)<len(group):
+            subsets.append(None)
+        local = None
+        winner = None
         for subset in subsets:
+            if subset is None:
+                selected = {e.event_id for e in best}
+                chosen = [i for i,e in enumerate(primary) if e.event_id in selected]
+                partners = {reserved[ids[i]]:i for i in range(len(primary),len(group))}
+                local = _collision_subset(primary,chosen,pairs,partners)
+                if not local:
+                    break
+                subset = local
             if not subset:
                 best_loss = float(.5*target.square().sum()+objective.normalization)
                 best = []
@@ -199,10 +237,10 @@ def refine(block, noise, units, coefficients, candidates, *, penalty=12., hypoth
                     return loss.item(), torch.autograd.grad(loss,z)[0].numpy()
 
             initial = evaluate(x0)[0]
-            if len(indices)==len(group):
+            if subset==subsets[1]:
                 before = initial
                 if initial < best_loss:
-                    best_loss, best = initial, group
+                    best_loss, best = initial, primary
             seed_loss, x = initial, x0
             for shift in (-.5,.5):
                 trial = x0.copy()
@@ -218,19 +256,27 @@ def refine(block, noise, units, coefficients, candidates, *, penalty=12., hypoth
             else:
                 status = 'rollback_to_seed'
             alternatives.append(dict(ids=[ids[i] for i in indices],score=seed_loss,status=status))
-            if subset==replacement:
-                alternatives[-1].update(proposal='collision_pair',won=seed_loss<best_loss-1e-9)
+            if subset==replacement or subset==local:
+                proposal = 'local_pair' if subset==local else 'collision_pair'
+                alternatives[-1].update(proposal=proposal,won=False)
             if seed_loss < best_loss-1e-9:
+                winner = alternatives[-1]
                 best_loss, best = seed_loss, []
                 for i,(t,amp) in zip(indices,x.reshape(-1,2)):
                     index, offset = canonical(float(t))
                     index += start
                     best.append(replace(group[i],sample_index=index,fractional_offset=offset,
                                         time_seconds=block.clock.seconds(index,offset), amplitude_rel=float(amp)))
-        row = dict(ids=ids, before=before, after=best_loss, selected=sorted(e.event_id for e in best),
+        if winner and 'proposal' in winner:
+            winner['won'] = True
+        row.update(before=before, after=best_loss, selected=sorted(e.event_id for e in best),
                    truncated=len(alternatives)<2**len(group), alternatives=alternatives)
         if shared_transient:
-            best = resolve_aliases(group, bank, best, row)
+            # An unused reserve is not an independent synchrony hypothesis.
+            eligible = primary
+            if group is not primary:
+                eligible = primary+[e for e in group[len(primary):] if e.event_id in row['selected']]
+            best = resolve_aliases(eligible, bank, best, row)
         trace.append(row)
         selected = set(row['selected'])
         kept.extend(best)

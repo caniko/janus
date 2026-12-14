@@ -23,7 +23,7 @@ from gensort.inference.explicit import background
 from gensort.inference.refine import refine,_components
 from gensort.inference.transfer import matched_seeds
 from gensort.inference.waveform import fit_waveforms
-from gensort.inference.wideband import spike_band,production,_ring_bank
+from gensort.inference.wideband import spike_band,production,_ring_bank,_local_partners
 from gensort.inference.footprint import split_footprints
 from gensort.inference.proposal_bank import proposal_bank, collision_pairs
 from gensort.objective import fit_noise,HISTORY
@@ -97,7 +97,7 @@ def stage_times():
               cluster:'pca_isosplit',_detect:'proposal',matched_seeds:'proposal',refine:'refinement',
               discover:'dictionary_and_alignment',proposal_bank:'dictionary_and_alignment',
               _ring_bank:'dictionary_and_alignment',split_footprints:'spatial_split',
-              collision_pairs:'dictionary_and_alignment',
+              collision_pairs:'dictionary_and_alignment',_local_partners:'proposal',
               audit_updates:'burst_update',audit_profiles:'uncertainty',
               diagnostics:'residual_sta_ccg',emit:'output'}
     names = {fn.__code__:label for fn,label in stages.items()}

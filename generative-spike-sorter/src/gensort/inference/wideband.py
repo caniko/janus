@@ -10,7 +10,7 @@ from .footprint import split_footprints
 from .transient import contrasts
 from .proposal_bank import collision_pairs, proposal_bank
 from .refine import refine
-from .transfer import integer_kernel, matched_seeds
+from .transfer import _score_proposals, integer_kernel, matched_seeds
 from ..contracts import Block,Clock
 from ..model import fit_coefficients, render
 from ..objective import fit_noise
@@ -169,8 +169,54 @@ def _ring_bank(block, neighborhood):
     return discoveries,noise,n,units,coeff
 
 
+def _local_partners(block, discoveries, units, coeff, noise, seeds, pairs):
+    """Reserve a missing centered partner, never a new standalone detection."""
+    present = {(e.key,e.sample_index) for e in seeds}
+    anchors = []
+    for e in seeds:
+        if e.key not in pairs:
+            continue
+        (a,lag),(b,_) = pairs[e.key]
+        t = e.sample_index
+        # A seed can move one sample. Do not duplicate overlapping ranges.
+        if (any((a,t+lag+j) in present for j in (-1,0,1))
+                and not any((b,t+j) in present for j in range(-2,3))):
+            anchors.append(e)
+    if not anchors:
+        return {}
+
+    # Marginal AR innovations use only the originating contacts, before
+    # any nuisance contrast. Never use these scores for model selection.
+    needed = {key for e in anchors for key,_ in pairs[e.key]}
+    peaks = {}
+    for group,d in zip(dict.fromkeys(block.group_ids),discoveries,strict=True):
+        owned = {u.unit_id for u in d.units}
+        bank = [(u,c) for u,c in zip(units,coeff,strict=True) if u.key in needed and u.unit_id in owned]
+        if not bank:
+            continue
+        ix = np.flatnonzero(np.asarray(block.group_ids)==group)
+        marginal = replace(noise, coordinates=noise.coordinates[ix], phi=noise.phi[ix],
+                           covariance=noise.covariance[np.ix_(ix,ix)])
+        for _,t,u,_,amp in _score_proposals(block,*zip(*bank),7.,'reference',marginal,None):
+            peaks[u.key,t+block.start] = amp
+
+    def peak(key,t):
+        return next((j for j in range(t-1,t+2) if (key,j) in peaks),None)
+    partners = {}
+    for e in anchors:
+        (a,lag),(b,_) = pairs[e.key]
+        left,right = peak(a,e.sample_index+lag),peak(b,e.sample_index)
+        if left is None or right is None or (left-right)*lag<=0 or abs(left-right-lag)>1:
+            continue
+        # Keep the compound's clock and support. Both centers can move
+        # within the same +/-1 bound as the original full-ring seeds.
+        partners[e.event_id] = replace(e,event_id=e.event_id+':local',unit_id=b[0],
+                                       template_version=b[1],amplitude_rel=peaks[b,right])
+    return partners
+
+
 def sort_ring(block, *, innovation=False, neighborhood='local', sparse=False,
-              shared_transient=False, spatial_split=False, compete=False):
+              shared_transient=False, spatial_split=False, compete=False, local_pairs=False):
     """Local unknown dictionaries, joint AR covariance and collision hypotheses.
 
     Contrast and overlap use a common-median proposal view on multi-group
@@ -178,19 +224,27 @@ def sort_ring(block, *, innovation=False, neighborhood='local', sparse=False,
     preserves the raw proposals but profiles a common voltage in all fits.
     Spatial splits name provisional strata of the same parent waveform.
     With compete=True, also test supported local pairs against extended atoms.
+    With local_pairs=True, require independent peaks to restore a missing partner.
     """
     if compete and (neighborhood!='overlap' or not sparse):
         raise ValueError('collision competition requires sparse overlap proposals')
+    if local_pairs and not (compete and innovation):
+        raise ValueError('local pairs require innovation matching and collision competition')
     discoveries,noise,n,units,coeff = _ring_bank(block,neighborhood)
     pairs = collision_pairs(block,discoveries,units,coeff) if compete else None
     seeds = matched_seeds(block,units,coeff,noise=noise if innovation else None)
+    partners = _local_partners(block,discoveries,units,coeff,noise,seeds,pairs) if local_pairs and pairs else {}
+    if partners:
+        seeds.extend(partners.values())
+        seeds.sort(key=lambda e:(e.sample_index,e.key))
     if shared_transient:
         clean = np.ones(len(block.raw), bool)
         for r in discoveries:
             clean &= background(block, r.candidates)
         noise,n = fit_noise(block.voltage(), block.valid, clean, coordinates=contrasts(len(block.channel_ids)))
     result = refine(block,noise,units,coeff,seeds,hypotheses=4,iterations=16,backend='quadratic',
-                    sparse=sparse, shared_transient=shared_transient, pairs=pairs)
+                    sparse=sparse, shared_transient=shared_transient, pairs=pairs,
+                    reserved={e.event_id:anchor for anchor,e in partners.items()})
     if spatial_split:
         result = split_footprints(block, discoveries, units, coeff, result)
     return Ring(tuple(discoveries),noise,n,tuple(units),tuple(coeff),tuple(seeds),result)
@@ -200,7 +254,8 @@ def production(block, *, shared_transient=False):
     """Explicit CPU preset. A single group has no cross-support observations."""
     multi = len(set(block.group_ids)) > 1
     return sort_ring(block, innovation=multi, neighborhood='overlap' if multi else 'local',
-                     sparse=multi, spatial_split=multi, compete=multi, shared_transient=shared_transient)
+                     sparse=multi, spatial_split=multi, compete=multi, local_pairs=multi,
+                     shared_transient=shared_transient)
 
 
 def residual(block,fit):

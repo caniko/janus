@@ -44,9 +44,15 @@ If a delayed cross-group waveform resembles a sum of two independently
 observed local templates, the solver can test that pair alongside the
 single waveform. Search `collision_pair` in discovery diagnostics for
 the proposed origins and offsets, and in refinement alternatives for
-the scored replacement. Both candidates must already exist. A waveform
-match alone never assigns two spikes. Large components still have a
-bounded search, even when their voltage scores use exact quadratics.
+the scored replacement when both candidates survived matching.
+
+If the centered partner is missing, the solver checks each group's
+peaks separately. Both peaks must reproduce the direction and timing
+of the delay. `reserved` in the refinement trace links a provisional
+partner to its compound. A `local_pair` alternative can replace that
+compound only if it wins on the full recording channels. The reserved
+partner cannot fire alone. Use `scripts/benchmark_ring.py sources SEED`
+on the staged Montague recording to compare the two searches.
 
 `config.json` records input digests, code and environment. Each segment's
 manifest has the bank and noise fit. Core records contain selected events,

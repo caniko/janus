@@ -97,7 +97,7 @@ class RefinementTests(unittest.TestCase):
             self.assertTrue(r.trace[0]['truncated'])
             self.assertAlmostEqual(r.events[0].amplitude_rel,.35,places=3)
 
-    def test_delayed_compound_competes_with_independent_pair_and_keeps_neighbor(self):
+    def _delayed_compound(self):
         from dataclasses import replace
         from gensort.inference import Result
         from gensort.inference.proposal_bank import collision_pairs
@@ -116,7 +116,11 @@ class RefinementTests(unittest.TestCase):
         left = Result('ok',units=units[:1],events=[event(0,t) for t in range(10,1490,50)])
         right = Result('ok',units=units[1:],events=[event(2,t) for t in range(40,1490,50)])
         right.events.extend(event(1,t) for t in range(25,1490,50))
-        pairs = collision_pairs(b,[left,right],units,c)
+        return b,noise,units,c,event,(left,right),collision_pairs(b,[left,right],units,c)
+
+    def test_delayed_compound_competes_with_independent_pair_and_keeps_neighbor(self):
+        from gensort.inference.proposal_bank import collision_pairs
+        b,noise,units,c,event,(left,right),pairs = self._delayed_compound()
         candidates = [event(i,t) for i,t in [(0,33),(0,48),(1,50),(2,50),(1,65)]]
         b.raw[33,0] = 20.
         for a,beta,expected in [(20.,20.,['0@33','0@48','1@50']),(25.,18.,['0@33','2@50'])]:
@@ -127,6 +131,46 @@ class RefinementTests(unittest.TestCase):
         # If the first pulse only occurs with the compound, do not split it.
         left.events = [event(0,t) for t in range(38,1490,50)]
         self.assertFalse(collision_pairs(b,[left,right],units,c))
+
+    def test_local_partner_only_competes_against_the_winning_compound(self):
+        from gensort.inference.wideband import _local_partners
+        b,noise,units,c,event,discoveries,pairs = self._delayed_compound()
+        primary = [event(i,t) for i,t in [(0,33),(0,48),(2,50),(1,65)]]
+        b.raw[33,0] = 20.
+        for a,beta,expected in [(20.,20.,['0@33','0@48','2@50:local']),(25.,18.,['0@33','2@50'])]:
+            b.raw[48,0],b.raw[50,1] = a,beta
+            partners = _local_partners(b,discoveries,units,c,noise,primary,pairs)
+            extra = partners['2@50']
+            for backend in ('quadratic','autograd'):
+                options = dict(hypotheses=4,sparse=True,backend=backend,pairs=pairs)
+                previous = refine(b,noise,units,c,primary,**options)
+                fit = refine(b,noise,units,c,primary+[extra],reserved={extra.event_id:'2@50'},**options)
+                row, = fit.trace
+                self.assertEqual(row['selected'],expected)
+                self.assertEqual([e.unit_id for e in fit.events],['0','0','1'] if a==20. else ['0','mix'])
+                self.assertEqual([x['ids'] for x in row['alternatives'][:-1]],
+                                 [x['ids'] for x in previous.trace[0]['alternatives']])
+                self.assertLessEqual(row['after'],previous.trace[0]['after']+1e-9)
+        b.valid[33] = False
+        incomplete = refine(b,noise,units,c,primary+[extra],reserved={extra.event_id:'2@50'},**options)
+        self.assertEqual(incomplete.events,tuple(primary))
+        self.assertEqual(incomplete.rejected,(extra,))
+
+    def test_local_partner_requires_distinct_peaks_and_unoccupied_support(self):
+        from gensort.inference.wideband import _local_partners
+        b,noise,units,c,event,discoveries,pairs = self._delayed_compound()
+        primary = [event(0,48),event(2,50)]
+        def reserve(seeds):
+            return _local_partners(b,discoveries,units,c,noise,seeds,pairs)
+        b.raw[48,0] = 20.
+        self.assertFalse(reserve(primary))
+        b.raw[50,1] = 20.
+        self.assertEqual(reserve(primary)['2@50'].unit_id,'1')
+        self.assertFalse(reserve(primary+[event(1,52)]))
+        # Both contacts fire at the same time within the allowed lag windows.
+        b.raw[:] = 0.
+        b.raw[49] = 20.
+        self.assertFalse(reserve(primary))
 
     def test_matched_innovation_uses_same_metric_and_center_as_likelihood(self):
         from gensort.inference.transfer import matched_seeds
