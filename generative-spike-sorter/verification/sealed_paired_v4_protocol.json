@@ -1,0 +1,138 @@
+{
+  "dataset": "DANDI 000618 draft. SpikeForest paired NWB.",
+  "catalog": "https://api.dandiarchive.org/api/dandisets/000618/versions/draft/assets/?path=sub-paired-{collection}&page_size=100",
+  "counts": {
+    "kampff": 15,
+    "boyden": 19,
+    "crcns": 0,
+    "mea64c": 0
+  },
+  "excluded": [
+    "m26",
+    "m57",
+    "m14",
+    "m113",
+    "m108",
+    "m139",
+    "m15",
+    "m52",
+    "Boyden 419",
+    "Kampff 2014-11-25 Pair 3-0"
+  ],
+  "selection": "Exclude all windows and sibling cells. Two sessions per nonempty eligible collection. First distinct Kampff sessions by path, treating 0A/0B as siblings. Boyden: numeric series then numeric suffix, one per series. Regular 30 kHz, >=8 contacts, >=30 s. Directory, HTTP HEAD, session/acquisition headers and electrode indices only. No voltage screening, event counts or Units access. No replacements. Session tokens do not establish animal independence.",
+  "cases": {
+    "kampff9": {
+      "session": "paired_kampff/2015_09_03_Pair_9_0A",
+      "rate": 30000.0,
+      "start": 0.0,
+      "size": 1139284384,
+      "asset_id": "3451a737-b7e3-427e-a6a1-14a5b3ad02cf",
+      "path": "sub-paired-kampff/sub-paired-kampff_ses-paired-kampff-2015-09-03-Pair-9-0A_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/e4e/897/e4e897c9-36cb-4a5b-a587-cc3b4eaa68d4",
+      "etag": "81baf9b296d2c8bf081c9a87d8e5de36-17",
+      "shape": [
+        17797440,
+        32
+      ],
+      "dtype": "int16",
+      "unit": "volts",
+      "conversion": 1.0,
+      "offset": 0.0,
+      "bytes": 524288
+    },
+    "kampff14": {
+      "session": "paired_kampff/c14",
+      "rate": 30000.0,
+      "start": 0.0,
+      "size": 2073941360,
+      "asset_id": "e4a54ebe-9677-41d0-8f1f-d2d2ad3ffb73",
+      "path": "sub-paired-kampff/sub-paired-kampff_ses-paired-kampff-c14_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/b59/2c4/b592c43f-38cc-4d0c-b85f-4cae62dfd011",
+      "etag": "76ddebd0098d7c39432786b9a95366bc-31",
+      "shape": [
+        32401361,
+        32
+      ],
+      "dtype": "int16",
+      "unit": "volts",
+      "conversion": 1.0,
+      "offset": 0.0,
+      "bytes": 524288
+    },
+    "boyden509": {
+      "session": "paired_boyden32c/509_1_1",
+      "rate": 30000.0,
+      "start": 0.0,
+      "size": 934606736,
+      "asset_id": "332cea7e-f896-4ebe-a36c-fff0886e55ec",
+      "path": "sub-paired-boyden/sub-paired-boyden_ses-paired-boyden32c-509-1-1_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/dd7/3f6/dd73f62e-ee9a-49cd-8e52-70a6198cca77",
+      "etag": "f556cde5ec9ffa6ab95bf341f7ec1ac7-14",
+      "shape": [
+        14599904,
+        32
+      ],
+      "dtype": "int16",
+      "unit": "volts",
+      "conversion": 1.0,
+      "offset": 0.0,
+      "bytes": 524288
+    },
+    "boyden513": {
+      "session": "paired_boyden32c/513_1_1",
+      "rate": 30000.0,
+      "start": 0.0,
+      "size": 926298976,
+      "asset_id": "7f854fb2-e068-4879-9a8c-a5f47cad6492",
+      "path": "sub-paired-boyden/sub-paired-boyden_ses-paired-boyden32c-513-1-1_ecephys.nwb",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/070/f7a/070f7a04-eded-4817-af01-e0dbfc6156cf",
+      "etag": "dc44f7f66cc481c4c52967375a620937-14",
+      "shape": [
+        14469930,
+        32
+      ],
+      "dtype": "int16",
+      "unit": "volts",
+      "conversion": 1.0,
+      "offset": 0.0,
+      "bytes": 524288
+    }
+  },
+  "acquisition": "First 900000 frames, all channels in file order. Verify ETag, size, clock, affine conversion to microvolts, and electrode indices. Retain x,y,z without projection or use in fitting. Consecutive groups of four are logical. Same spike_band for all arms, ticks [150,449850) at 15 kHz.",
+  "arms": [
+    "baseline_5cfac5f",
+    "production",
+    "mountainsort5",
+    "lupin"
+  ],
+  "options": {
+    "mountainsort5": {
+      "scheme": "1",
+      "filter": false,
+      "whiten": true,
+      "whitening_seed": 113,
+      "progress_bar": false,
+      "n_jobs": 1
+    },
+    "lupin": {
+      "seed": 113,
+      "job_kwargs": {
+        "n_jobs": 1
+      },
+      "n_peaks_per_channel": 20000
+    }
+  },
+  "methods": "Default explicit CPU, MS5 and seeded Lupin as in v3. No tuning or training. Two fresh single-threaded processes per arm/session. Require identical bytes and commit all 16 SHA-256 seals before any new reference read.",
+  "baseline": "5cfac5fdba237ada5ef6ea0cb756f9edaf6d485df4f7f7f5a99e6b700f5e033b",
+  "adr28": "7127290944e4c42ea6110bdd1c6944adacf377b6db0d66bc62a03c46f0b7676c",
+  "metric": "Score every cell. Hungarian maximum hits within 3 ticks (0.2 ms), one-to-one. Median absolute matched timing error in microseconds. Unmapped nonempty reference: zero F1 and recall, undefined precision. Empty references reported without replacement. Sorted union any-train hits are an upper bound only. No timing correction. STA uses only complete interpolated \u00b18-tick snippets; report trigger counts. Null when unavailable.",
+  "gate": "Both ADR-28 tiers required. Pooled mapped-count F1 >= MS5 and Lupin. No loss >=0.20 to best comparator where best F1 >=0.50. Noise zero, ring F1 >=0.89 and burst >=0.97 both, independent production review PASS. Identifiable iff reference-triggered peak >=8 SD or best comparator F1 >=0.50. Nonempty tier, mean F1 >=0.70 and within 0.03 or better on >=2/3. No rounding.",
+  "runner_sha256": "709b6d3c203089b2c865af30cb294fa3c5ab607def1d445bb42746c194d369fa",
+  "support_sha256": {
+    "src/gensort/__init__.py": "7aea038d4cdc974e99f8c9a83f6157e9fba1790c1418b9a1f92a38dcb4213ac3",
+    "src/gensort/core.py": "ccabfb3bf385b37e74d8fe78a0280905ccfe8ab834686bb72f9446025e3927fd",
+    "src/gensort/evaluation.py": "8444755572f9bb14e8bf1df9d84ba41a5185a41fc97f6a25ff72f3c80c803694"
+  },
+  "candidate": "93730e0d41e534bf1877c4d9b0a06e75acc8bcc535db2f5d0723d84eaa51b2dd",
+  "controls_sha256": "4c2261ebc5169781b93c4b1cfbf5796af3fb0e20b25e5f5d4acb015cf59885f7"
+}
