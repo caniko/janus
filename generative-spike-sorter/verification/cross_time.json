@@ -1,0 +1,1064 @@
+{
+  "solver_commit": "34fafa36717ebfa3b541fe7077d72dc657792bc91185ef2132be5144f3117af3",
+  "base_commit": "a7b01124dc0e946669885767ac3ceadf194c7ed950aa6888d8ed9876dd8aa228",
+  "baseline": {
+    "verification/local_partners.json": "50c836046d7b5405019112ed311834d31c9e8fe82470a1953774710b431380f2",
+    "verification/collision_starts.json": "828aee9028ad8d7e49d18ae10680f703a40b3cbb23366bb50fbf7707f1e668b7"
+  },
+  "scope": "Opt-in production solver, CPU only. Montague DANDI 000115, two jitter seeds on the same acquisition, not independent animals. No training or new paired subjects. Only m14, m113 and m57 used for the paired regression check.",
+  "environment": "Single CPU thread OMP, MKL, OPENBLAS and NUMBA; PYTHONHASHSEED=0. CPython 3.12.13 .venv, PYTHONPATH=src:scripts:runs/ms5-stack:<isolated numba+llvmlite target>:runs/sorrel-051. systemd-run --user --pipe --wait --same-dir MemoryMax=5G MemorySwapMax=0.",
+  "hardware": "AMD Ryzen 9 9950X3D, Linux x86_64; one CPU thread, float64, CPython 3.12.13, Torch 2.15.0+cpu",
+  "method": {
+    "model": "Only primitives of a nominated delayed pair. Use isolated provisional wins, not labeled events. Project both contacts on the dominant core lobe. Estimate a linear spline in seconds for the strongest remote contact relative to its stationary waveform. Bound observations to [0.25, 2] and smooth bin medians. Keep a curve only if it beats both fixed and constant recalibration on each alternating fold and the combined gain exceeds the complexity charge.",
+    "refinement": "Round the interpolated gain to 1% steps, preserving core voltage and unit identity. Refit all original alternatives in each eligible component. Keep the 16-iteration budget, +/-1 sample, relative amplitude [0.25, 4], innovation model and cost 12 per atom. No spatial splitting on transfer. No extra per-collision gain. Profile gain is summed static minus varying penalized loss on rescored components, not a probability, identity test or net model evidence.",
+    "design": "Two refractory trains, both on both tetrodes, 240 uV scale, cross-loading 0.25 to 0.80 and back. Independent sub-sample jitter. 500 isolated, 996 burst (including second pulse at 3 ms and 55% gain), 498 collision events (pair centers 130 us apart before jitter). Injected before filtering. Both runs use the same background and schedule; only sub-sample jitter varies. Not independent biological replicates.",
+    "signal": "DANDI 000115, Montague 60 s acquisition, two synchronous quartets. real_qualification.dandi checks both ADC and timestamps; nominal 30 kHz. Analysis 300\u20136000 Hz, polyphase /2, trim 10 ms at both edges. Common filtered input for all arms.",
+    "metric": "Map trains after fitting by one-to-one hits within 0.2 ms. Precision and F1 use mapped trains only. median_us is median absolute matched time error. Collision hits count events. Transitions count contests, one per injected collision with a clean pair trial; static/varying indicate the selected hypothesis. Neighbors outside the collision window are allowed.",
+    "replay": "Mode 0: transductive first minute. The gain fit and its test components are disjoint by accepted event IDs, but bank discovery and noise see the whole minute. Includes post-fit spatial splitting. This is not a holdout.",
+    "held": "Mode 1: original 30/30 split. Split raw voltage before injecting and filtering. Repeat the trajectory over 30 s. No supported curves, no rescoring. Preserve the failed activation test.",
+    "minute": "Mode 2: supplemental transfer after the short split did not activate. Fit on [0,60) s, test on [60,120) s of the same acquisition. Fresh jitter (seed + 1) and different real background, but same deterministic injection schedule and gain trajectory. Freeze the bank, projection calibration, temporal curves and noise. Evaluate gain at elapsed time from the start of the test block, not by extrapolating absolute time.",
+    "checks": "Before matching, require identical filtered inputs, candidate events, innovation parameters, ordered subsets, reserved partners and proposal types across arms. Check unmodified components, validate every output against its template version and reject premature evaluator imports. SHA-256 values for predictions use sorted-key JSON of the trains."
+  },
+  "protocol": {
+    "files_sha256": {
+      "brief": "3b3fb552287b4bd819e59559b9597e3b05e7206d69d852f2de7b2009bd52b707",
+      "plan": "71758cc7cb0470b74a4a9cb1afb1064de8c09081221a8e79a374a52ddaa524ad",
+      "transfer": "4b9c2b6daabc398ed9880b8fcf5d2876cfe5639ef160a616c87db5f2520f088a"
+    },
+    "promotion": "Require increased collision hits and mapped F1 on both development jitters, no decline in mapped precision or burst/isolated recall, and held-out improvement. Require no opened m14,m113,m57 precision/F1 loss and no control regression. A supplemental transfer cannot replace the original gate."
+  },
+  "source_sha256": {
+    "scripts/benchmark_ring.py": "df760948d595a72da2a4a5d8a10822fb2b5cb50a9e30bec907234e060135b2b0",
+    "scripts/fetch_montague.py": "061a27705b32da47ccf6a422917086a00742b4ea435588af0c0a9ec31442062f",
+    "scripts/real_qualification.py": "669cfc5f984f64fc63241d4b2b04fcfe603a0331ae002458528b8ee84fc32ab1",
+    "src/gensort/inference/cross_time.py": "bca705321895c1ec17bf6a526fec79db8b4ac3e7c07942ae9c2aaf78e944978f",
+    "src/gensort/inference/footprint.py": "69a54b06c622ada944b7f5bc3b05f0f459fa72f8b93948de6e438cf9b086fbd8",
+    "src/gensort/inference/refine.py": "935838f79d85385c25d8aba77be06c84df758ab106f1194242d7e481e30e3e95",
+    "src/gensort/inference/wideband.py": "c536d699e876ea0676e35dad897fd84792e1620b676cfe26690e8d746170237c",
+    "tests/test_refine.py": "e8d62b06a7833cf28bb76d9e8616c8798712d369566613c0f88d8f401d61c0f4"
+  },
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "commands": [
+    "Only for absent inputs: .venv/bin/python scripts/fetch_montague.py and .venv/bin/python scripts/fetch_montague.py --following. Both refuse to overwrite.",
+    "for mode in 0 1 2; do for seed in 730217 730219; do .venv/bin/python scripts/benchmark_ring.py temporal \"$seed\" \"$mode\"; done; done",
+    "PYTHONPATH=tests:src:scripts:runs/sorrel-051 .venv/bin/python -m unittest -v test_refine test_quadratic test_wideband test_proposal_bank test_dandi_supplement",
+    "PYTHONPATH=runs/sorrel-051 python3 scripts/task.py test",
+    "python3 scripts/task.py check",
+    ".venv/bin/python scripts/identity_audit.py"
+  ],
+  "following": {
+    "doi": "10.48324/dandi.000115/0.210914.1732",
+    "asset": "5c57cd15-b351-4f44-969c-65680c3753ef",
+    "path": "sub-montague/sub-montague_ses-montague-04_behavior+ecephys.nwb",
+    "series": "/acquisition/e-series",
+    "etag": "9309cd36c7abf8aa14837de559578d24-2202",
+    "size": 147712111445,
+    "license": "CC-BY-4.0",
+    "citation": "Gillespie et al. (2021)",
+    "rows": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "channels": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "groups": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1",
+      "1",
+      "1"
+    ],
+    "gain": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "offset": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "first_frame": 1800000,
+    "frames": 1800000,
+    "filtering": "unknown",
+    "bytes": 69464917,
+    "budget": 134217728,
+    "max_clock_error_s": 3.7117004580977664e-07,
+    "start_s": 1595352685.1299999,
+    "end_s": 1595352745.1299999,
+    "counts_sha256": "fe07abd9ba8c03562715dddbbdfca06ad21b24038a09d4a8b470283fb29c15c5",
+    "timestamps_sha256": "763da27f4dbf090626d2aafc95c391a6a9f710133ffc7df3efd4f85b59596662"
+  },
+  "runs": {
+    "replay": {
+      "730217": {
+        "calibration_sha256": "8a2442f9e1b675583aa913d07a7c077ac1e785d0a08763601d220ca10372a66e",
+        "candidates": 14204,
+        "collision_events": 498,
+        "curves": [
+          {
+            "centered": 457,
+            "channel": "4",
+            "charge": 36.74810034536523,
+            "cross_gain": [
+              138.5519236926457,
+              153.91399165430968
+            ],
+            "gain": [
+              0.6231713968647591,
+              0.7282858578179373,
+              0.9816645621169552,
+              1.2193553554398295,
+              1.4323255912538002,
+              1.5425126301794778,
+              1.5790589338536858,
+              1.5023846015022995,
+              1.2460610129020697,
+              1.0051340619215448,
+              0.8043842679706176,
+              0.6323537012870407
+            ],
+            "isolated": 524,
+            "kind": "cross_time",
+            "knots_s": [
+              2.4991666666666665,
+              7.4975,
+              12.495833333333334,
+              17.494166666666665,
+              22.4925,
+              27.49083333333333,
+              32.48916666666666,
+              37.4875,
+              42.48583333333333,
+              47.48416666666667,
+              52.482499999999995,
+              57.48083333333333
+            ],
+            "parent": "0:0:3",
+            "status": "supported"
+          },
+          {
+            "centered": 453,
+            "channel": "3",
+            "charge": 36.6953527528982,
+            "cross_gain": [
+              69.02438897590902,
+              79.96870706030255
+            ],
+            "gain": [
+              0.5235508480988139,
+              0.653372651711236,
+              0.775363182651421,
+              1.014243832246865,
+              1.19660889378529,
+              1.296217503344145,
+              1.3244646359798535,
+              1.2762771789396747,
+              1.0696949768497435,
+              0.7750480018026277,
+              0.5776907840089609,
+              0.4647874040594521
+            ],
+            "isolated": 594,
+            "kind": "cross_time",
+            "knots_s": [
+              2.4991666666666665,
+              7.4975,
+              12.495833333333334,
+              17.494166666666665,
+              22.4925,
+              27.49083333333333,
+              32.48916666666666,
+              37.4875,
+              42.48583333333333,
+              47.48416666666667,
+              52.482499999999995,
+              57.48083333333333
+            ],
+            "parent": "0:1:2",
+            "status": "supported"
+          }
+        ],
+        "held_out": false,
+        "profile_gain": 2966.083319873674,
+        "rescored_components": 502,
+        "rescored_contests": 240,
+        "results": {
+          "static": {
+            "by_type_recall": {
+              "burst": 0.9738955823293173,
+              "collision": 0.3614457831325301,
+              "isolated": 0.994
+            },
+            "collision_hits": 180,
+            "fn": 347,
+            "mapped_events": 1679,
+            "mapped_f1": 0.8968145929757692,
+            "mapped_precision": 0.9809410363311495,
+            "mapping": {
+              "a": "0:0:3",
+              "b": "0:1:2:spatial:1"
+            },
+            "median_us": 5.495799416288112,
+            "recall": 0.8259779338014042,
+            "sha256": "e2994d3ad8dc6dacb273f2e0e74e7cfa3ddf5eda3196b5b2e816316ac0d3a908",
+            "tp": 1647
+          },
+          "varying": {
+            "by_type_recall": {
+              "burst": 0.9738955823293173,
+              "collision": 0.5622489959839357,
+              "isolated": 0.994
+            },
+            "collision_hits": 280,
+            "fn": 247,
+            "mapped_events": 1774,
+            "mapped_f1": 0.9272823779193206,
+            "mapped_precision": 0.9847801578354002,
+            "mapping": {
+              "a": "0:0:3",
+              "b": "0:1:2:spatial:1"
+            },
+            "median_us": 5.3282676031813025,
+            "recall": 0.8761283851554664,
+            "sha256": "0e1dc5c784f510f433a519159bc2c89b55f49389d1b8dd005a0f07b3f2fd3f96",
+            "tp": 1747
+          }
+        },
+        "seconds": 60.0,
+        "seed": 730217,
+        "test_start_s": 1595352625.1299999,
+        "transitions": {
+          "pair/pair": 65,
+          "pair/rival": 11,
+          "rival/pair": 60,
+          "rival/rival": 104
+        },
+        "trials": 17773,
+        "voltage_sha256": "8a2442f9e1b675583aa913d07a7c077ac1e785d0a08763601d220ca10372a66e"
+      },
+      "730219": {
+        "calibration_sha256": "253f5cb6d7f35554c6aafdf48505069c3585eff69aa7f89602be1ebaa5b1bdae",
+        "candidates": 13959,
+        "collision_events": 498,
+        "curves": [
+          {
+            "centered": 455,
+            "channel": "4",
+            "charge": 36.7217845137057,
+            "cross_gain": [
+              155.15705934386895,
+              144.82449510484034
+            ],
+            "gain": [
+              0.6418997869278898,
+              0.7347048535529542,
+              1.0102820084571666,
+              1.2537135774087653,
+              1.4753950020381261,
+              1.5875530807048954,
+              1.6492747468036435,
+              1.5465209599297716,
+              1.2821042701527439,
+              1.0251692295448898,
+              0.8053202212388298,
+              0.6552724382493978
+            ],
+            "isolated": 518,
+            "kind": "cross_time",
+            "knots_s": [
+              2.4991666666666665,
+              7.4975,
+              12.495833333333334,
+              17.494166666666665,
+              22.4925,
+              27.49083333333333,
+              32.48916666666666,
+              37.4875,
+              42.48583333333333,
+              47.48416666666667,
+              52.482499999999995,
+              57.48083333333333
+            ],
+            "parent": "0:0:3",
+            "status": "supported"
+          },
+          {
+            "centered": 427,
+            "channel": "3",
+            "charge": 36.34070407937175,
+            "cross_gain": [
+              78.1616469799939,
+              69.06027159362243
+            ],
+            "gain": [
+              0.5244921948045315,
+              0.6660216132857717,
+              0.7703824961070114,
+              1.0113506304149344,
+              1.1975324035497261,
+              1.2863534586999184,
+              1.3051886398829893,
+              1.2339716264814768,
+              1.1046094657690808,
+              0.7837785518206329,
+              0.5637493506151865,
+              0.5039558889290815
+            ],
+            "isolated": 565,
+            "kind": "cross_time",
+            "knots_s": [
+              2.4991666666666665,
+              7.4975,
+              12.495833333333334,
+              17.494166666666665,
+              22.4925,
+              27.49083333333333,
+              32.48916666666666,
+              37.4875,
+              42.48583333333333,
+              47.48416666666667,
+              52.482499999999995,
+              57.48083333333333
+            ],
+            "parent": "0:1:2",
+            "status": "supported"
+          }
+        ],
+        "held_out": false,
+        "profile_gain": 3169.708684968568,
+        "rescored_components": 527,
+        "rescored_contests": 217,
+        "results": {
+          "static": {
+            "by_type_recall": {
+              "burst": 0.9839357429718876,
+              "collision": 0.5060240963855421,
+              "isolated": 0.996
+            },
+            "collision_hits": 252,
+            "fn": 264,
+            "mapped_events": 1790,
+            "mapped_f1": 0.9143763213530656,
+            "mapped_precision": 0.9664804469273743,
+            "mapping": {
+              "a": "0:0:3",
+              "b": "0:1:2:spatial:1"
+            },
+            "median_us": 5.155086788969736,
+            "recall": 0.8676028084252758,
+            "sha256": "38692c01a7cf2626ea9f74f980f1f05481357e7e9af6761af8bc16b60bfaaae3",
+            "tp": 1730
+          },
+          "varying": {
+            "by_type_recall": {
+              "burst": 0.9839357429718876,
+              "collision": 0.6867469879518072,
+              "isolated": 0.996
+            },
+            "collision_hits": 342,
+            "fn": 174,
+            "mapped_events": 1855,
+            "mapped_f1": 0.9457001818654196,
+            "mapped_precision": 0.9811320754716981,
+            "mapping": {
+              "a": "0:0:3",
+              "b": "0:1:2:spatial:1"
+            },
+            "median_us": 4.871583159547299,
+            "recall": 0.9127382146439318,
+            "sha256": "edb96f00b02ed14dee13bb089bfaa2f4fb8ce51ffb3c67dd180b1a1fdf1d04b8",
+            "tp": 1820
+          }
+        },
+        "seconds": 60.0,
+        "seed": 730219,
+        "test_start_s": 1595352625.1299999,
+        "transitions": {
+          "pair/pair": 98,
+          "pair/rival": 6,
+          "rival/pair": 52,
+          "rival/rival": 61
+        },
+        "trials": 18523,
+        "voltage_sha256": "253f5cb6d7f35554c6aafdf48505069c3585eff69aa7f89602be1ebaa5b1bdae"
+      }
+    },
+    "held": {
+      "730217": {
+        "calibration_sha256": "02ab011db732ac627b85ececa07e46c93cb4ffa90da5b9ab1cc12ce4ca740e43",
+        "candidates": 6262,
+        "collision_events": 248,
+        "curves": [],
+        "held_out": true,
+        "profile_gain": 0,
+        "rescored_components": 0,
+        "rescored_contests": 0,
+        "results": {
+          "static": {
+            "by_type_recall": {
+              "burst": 0.9959677419354839,
+              "collision": 0.9596774193548387,
+              "isolated": 1.0
+            },
+            "collision_hits": 238,
+            "fn": 12,
+            "mapped_events": 1344,
+            "mapped_f1": 0.8400342172797263,
+            "mapped_precision": 0.7306547619047619,
+            "mapping": {
+              "a": "0:0:2",
+              "b": "0:1:2"
+            },
+            "median_us": 11.94747885359296,
+            "recall": 0.9879275653923542,
+            "sha256": "e2ae49a5192382c6de689491b221d77ac012a61b33725a19830c6357225641ac",
+            "tp": 982
+          },
+          "varying": {
+            "by_type_recall": {
+              "burst": 0.9959677419354839,
+              "collision": 0.9596774193548387,
+              "isolated": 1.0
+            },
+            "collision_hits": 238,
+            "fn": 12,
+            "mapped_events": 1344,
+            "mapped_f1": 0.8400342172797263,
+            "mapped_precision": 0.7306547619047619,
+            "mapping": {
+              "a": "0:0:2",
+              "b": "0:1:2"
+            },
+            "median_us": 11.94747885359296,
+            "recall": 0.9879275653923542,
+            "sha256": "e2ae49a5192382c6de689491b221d77ac012a61b33725a19830c6357225641ac",
+            "tp": 982
+          }
+        },
+        "seconds": 30.0,
+        "seed": 730217,
+        "test_start_s": 1595352655.1299999,
+        "transitions": {
+          "pair/pair": 85,
+          "rival/rival": 23
+        },
+        "trials": 9006,
+        "voltage_sha256": "f327cd9fc9921600dcc2130557fed44e94874077eff916240ab0c463d876005d"
+      },
+      "730219": {
+        "calibration_sha256": "7f1484ed9fce23ff120d51263a108c11be869532244f9c65605541eb0541a706",
+        "candidates": 6285,
+        "collision_events": 248,
+        "curves": [],
+        "held_out": true,
+        "profile_gain": 0,
+        "rescored_components": 0,
+        "rescored_contests": 0,
+        "results": {
+          "static": {
+            "by_type_recall": {
+              "burst": 0.9959677419354839,
+              "collision": 0.9717741935483871,
+              "isolated": 1.0
+            },
+            "collision_hits": 241,
+            "fn": 9,
+            "mapped_events": 1351,
+            "mapped_f1": 0.8400852878464818,
+            "mapped_precision": 0.7290895632864545,
+            "mapping": {
+              "a": "0:0:2",
+              "b": "0:1:2"
+            },
+            "median_us": 10.588808062796792,
+            "recall": 0.9909456740442656,
+            "sha256": "d4b19e65865b291e3eedc77f09e5dba23eb003c508bd7f06f90a117bf444f3cf",
+            "tp": 985
+          },
+          "varying": {
+            "by_type_recall": {
+              "burst": 0.9959677419354839,
+              "collision": 0.9717741935483871,
+              "isolated": 1.0
+            },
+            "collision_hits": 241,
+            "fn": 9,
+            "mapped_events": 1351,
+            "mapped_f1": 0.8400852878464818,
+            "mapped_precision": 0.7290895632864545,
+            "mapping": {
+              "a": "0:0:2",
+              "b": "0:1:2"
+            },
+            "median_us": 10.588808062796792,
+            "recall": 0.9909456740442656,
+            "sha256": "d4b19e65865b291e3eedc77f09e5dba23eb003c508bd7f06f90a117bf444f3cf",
+            "tp": 985
+          }
+        },
+        "seconds": 30.0,
+        "seed": 730219,
+        "test_start_s": 1595352655.1299999,
+        "transitions": {
+          "pair/pair": 82,
+          "rival/rival": 25
+        },
+        "trials": 9044,
+        "voltage_sha256": "6ae2b91a02e57b1f5ff22c85f72268ca1772d1154ee13805e0bdbdadcd8b41f6"
+      }
+    },
+    "minute": {
+      "730217": {
+        "calibration_sha256": "8a2442f9e1b675583aa913d07a7c077ac1e785d0a08763601d220ca10372a66e",
+        "candidates": 13330,
+        "collision_events": 498,
+        "curves": [
+          {
+            "centered": 457,
+            "channel": "4",
+            "charge": 36.74810034536523,
+            "cross_gain": [
+              138.5519236926457,
+              153.91399165430968
+            ],
+            "gain": [
+              0.6231713968647591,
+              0.7282858578179373,
+              0.9816645621169552,
+              1.2193553554398295,
+              1.4323255912538002,
+              1.5425126301794778,
+              1.5790589338536858,
+              1.5023846015022995,
+              1.2460610129020697,
+              1.0051340619215448,
+              0.8043842679706176,
+              0.6323537012870407
+            ],
+            "isolated": 524,
+            "kind": "cross_time",
+            "knots_s": [
+              2.4991666666666665,
+              7.4975,
+              12.495833333333334,
+              17.494166666666665,
+              22.4925,
+              27.49083333333333,
+              32.48916666666666,
+              37.4875,
+              42.48583333333333,
+              47.48416666666667,
+              52.482499999999995,
+              57.48083333333333
+            ],
+            "parent": "0:0:3",
+            "status": "supported"
+          },
+          {
+            "centered": 453,
+            "channel": "3",
+            "charge": 36.6953527528982,
+            "cross_gain": [
+              69.02438897590902,
+              79.96870706030255
+            ],
+            "gain": [
+              0.5235508480988139,
+              0.653372651711236,
+              0.775363182651421,
+              1.014243832246865,
+              1.19660889378529,
+              1.296217503344145,
+              1.3244646359798535,
+              1.2762771789396747,
+              1.0696949768497435,
+              0.7750480018026277,
+              0.5776907840089609,
+              0.4647874040594521
+            ],
+            "isolated": 594,
+            "kind": "cross_time",
+            "knots_s": [
+              2.4991666666666665,
+              7.4975,
+              12.495833333333334,
+              17.494166666666665,
+              22.4925,
+              27.49083333333333,
+              32.48916666666666,
+              37.4875,
+              42.48583333333333,
+              47.48416666666667,
+              52.482499999999995,
+              57.48083333333333
+            ],
+            "parent": "0:1:2",
+            "status": "supported"
+          }
+        ],
+        "held_out": true,
+        "profile_gain": 5985.0817185081605,
+        "rescored_components": 885,
+        "rescored_contests": 233,
+        "results": {
+          "static": {
+            "by_type_recall": {
+              "burst": 0.9789156626506024,
+              "collision": 0.46184738955823296,
+              "isolated": 0.986
+            },
+            "collision_hits": 230,
+            "fn": 296,
+            "mapped_events": 2198,
+            "mapped_f1": 0.8101145038167938,
+            "mapped_precision": 0.7725204731574158,
+            "mapping": {
+              "a": "0:0:3",
+              "b": "0:1:2"
+            },
+            "median_us": 5.523865560341316,
+            "recall": 0.8515546639919759,
+            "sha256": "a5877e375cffee14a4804475414000bbe5fa432dff50e4894ce00c92fb57f19c",
+            "tp": 1698
+          },
+          "varying": {
+            "by_type_recall": {
+              "burst": 0.9789156626506024,
+              "collision": 0.6184738955823293,
+              "isolated": 0.986
+            },
+            "collision_hits": 308,
+            "fn": 218,
+            "mapped_events": 2267,
+            "mapped_f1": 0.8336071344754752,
+            "mapped_precision": 0.7834142037935597,
+            "mapping": {
+              "a": "0:0:3",
+              "b": "0:1:2"
+            },
+            "median_us": 5.183995996291439,
+            "recall": 0.8906720160481444,
+            "sha256": "4e09b9cc5bae83cbe49df02951cd564f4c5b9de47f974a177379574a60e36732",
+            "tp": 1776
+          }
+        },
+        "seconds": 60.0,
+        "seed": 730217,
+        "test_start_s": 1595352685.1299999,
+        "transitions": {
+          "pair/pair": 82,
+          "pair/rival": 7,
+          "rival/pair": 47,
+          "rival/rival": 97
+        },
+        "trials": 16609,
+        "voltage_sha256": "95e9411fa67745f40c0321362b575aa8fd790a8fa4e54a2ff644267273612d3a"
+      },
+      "730219": {
+        "calibration_sha256": "253f5cb6d7f35554c6aafdf48505069c3585eff69aa7f89602be1ebaa5b1bdae",
+        "candidates": 12875,
+        "collision_events": 498,
+        "curves": [
+          {
+            "centered": 455,
+            "channel": "4",
+            "charge": 36.7217845137057,
+            "cross_gain": [
+              155.15705934386895,
+              144.82449510484034
+            ],
+            "gain": [
+              0.6418997869278898,
+              0.7347048535529542,
+              1.0102820084571666,
+              1.2537135774087653,
+              1.4753950020381261,
+              1.5875530807048954,
+              1.6492747468036435,
+              1.5465209599297716,
+              1.2821042701527439,
+              1.0251692295448898,
+              0.8053202212388298,
+              0.6552724382493978
+            ],
+            "isolated": 518,
+            "kind": "cross_time",
+            "knots_s": [
+              2.4991666666666665,
+              7.4975,
+              12.495833333333334,
+              17.494166666666665,
+              22.4925,
+              27.49083333333333,
+              32.48916666666666,
+              37.4875,
+              42.48583333333333,
+              47.48416666666667,
+              52.482499999999995,
+              57.48083333333333
+            ],
+            "parent": "0:0:3",
+            "status": "supported"
+          },
+          {
+            "centered": 427,
+            "channel": "3",
+            "charge": 36.34070407937175,
+            "cross_gain": [
+              78.1616469799939,
+              69.06027159362243
+            ],
+            "gain": [
+              0.5244921948045315,
+              0.6660216132857717,
+              0.7703824961070114,
+              1.0113506304149344,
+              1.1975324035497261,
+              1.2863534586999184,
+              1.3051886398829893,
+              1.2339716264814768,
+              1.1046094657690808,
+              0.7837785518206329,
+              0.5637493506151865,
+              0.5039558889290815
+            ],
+            "isolated": 565,
+            "kind": "cross_time",
+            "knots_s": [
+              2.4991666666666665,
+              7.4975,
+              12.495833333333334,
+              17.494166666666665,
+              22.4925,
+              27.49083333333333,
+              32.48916666666666,
+              37.4875,
+              42.48583333333333,
+              47.48416666666667,
+              52.482499999999995,
+              57.48083333333333
+            ],
+            "parent": "0:1:2",
+            "status": "supported"
+          }
+        ],
+        "held_out": true,
+        "profile_gain": 5380.179628750716,
+        "rescored_components": 882,
+        "rescored_contests": 212,
+        "results": {
+          "static": {
+            "by_type_recall": {
+              "burst": 0.9789156626506024,
+              "collision": 0.5522088353413654,
+              "isolated": 0.994
+            },
+            "collision_hits": 275,
+            "fn": 247,
+            "mapped_events": 2289,
+            "mapped_f1": 0.81578332944198,
+            "mapped_precision": 0.763215377894277,
+            "mapping": {
+              "a": "0:0:3",
+              "b": "0:1:2"
+            },
+            "median_us": 5.213797519293924,
+            "recall": 0.8761283851554664,
+            "sha256": "6cc6d73fdd86f33a2f3930ed9e4dab64718f4b27c7f2f3ef9ef5aa31768e1a54",
+            "tp": 1747
+          },
+          "varying": {
+            "by_type_recall": {
+              "burst": 0.9789156626506024,
+              "collision": 0.678714859437751,
+              "isolated": 0.994
+            },
+            "collision_hits": 338,
+            "fn": 184,
+            "mapped_events": 2329,
+            "mapped_f1": 0.8373814480684709,
+            "mapped_precision": 0.777157578359811,
+            "mapping": {
+              "a": "0:0:3",
+              "b": "0:1:2"
+            },
+            "median_us": 5.08587701478973,
+            "recall": 0.9077231695085256,
+            "sha256": "788ca41bee337b0ec1045b1c5343f1058fb9987aaceaab13cd0f2fd4acf50f77",
+            "tp": 1810
+          }
+        },
+        "seconds": 60.0,
+        "seed": 730219,
+        "test_start_s": 1595352685.1299999,
+        "transitions": {
+          "pair/pair": 113,
+          "pair/rival": 6,
+          "rival/pair": 38,
+          "rival/rival": 55
+        },
+        "trials": 17223,
+        "voltage_sha256": "733536e8b3ee50b44f9e57189a78973de69708679716cd3135796c306764d5b9"
+      }
+    }
+  },
+  "development": {
+    "method": "For m14, m113 and m57 only, validate source and filtered digests against sealed_paired_v2.development, then run production(block, varying_cross=True). Compare sorted train JSON SHA-256 to local_partners.paired.cells before reusing its scores. No timestamps reopened. The three train digests match exactly.",
+    "cells": {
+      "m14": {
+        "cell": "m14",
+        "voltage": "aa08630bd98786fb28ebf099e2aa6419d34e502a7593f0415e006873553112e8",
+        "sha256": "6d8408b02bcfc943482402f02297769515291cb704e228084f266d218c21aab4",
+        "events": 5052,
+        "curves": [
+          {
+            "kind": "cross_time",
+            "parent": "m14:0:2",
+            "channel": "5",
+            "isolated": 91,
+            "status": "fixed",
+            "centered": 59
+          },
+          {
+            "kind": "cross_time",
+            "parent": "m14:1:0",
+            "channel": "1",
+            "isolated": 326,
+            "status": "fixed",
+            "centered": 273
+          }
+        ],
+        "rescored": 0,
+        "scores": {
+          "mapping": {
+            "1": "m14:2:1:spatial:1"
+          },
+          "tp": 18,
+          "fn": 8,
+          "mapped_events": 119,
+          "mapped_precision": 0.15126050420168066,
+          "recall": 0.6923076923076923,
+          "mapped_f1": 0.2482758620689655,
+          "median_us": 42.65860039546775
+        }
+      },
+      "m113": {
+        "cell": "m113",
+        "voltage": "061ac114c4bd399ce34273732dc84f7fcd211ecdabcc31fc7cea030704957cb8",
+        "sha256": "aa1cb8f77cc8050f58bc5a3156af8d64a6b4eaca0727741b2b1c110d5c8f2c2c",
+        "events": 1885,
+        "curves": [],
+        "rescored": 0,
+        "scores": {
+          "mapping": {
+            "1": "m113:1:1:spatial:0"
+          },
+          "tp": 76,
+          "fn": 24,
+          "mapped_events": 163,
+          "mapped_precision": 0.4662576687116564,
+          "recall": 0.76,
+          "mapped_f1": 0.5779467680608364,
+          "median_us": 88.85968145720351
+        }
+      },
+      "m57": {
+        "cell": "m57",
+        "voltage": "b499f0a192b5079e301b7b6dc041fd3346b6c84de5384aadc410be3d325692f1",
+        "sha256": "b084c0cb8497328b6d4fd0da0d46359ae9d42ab49aa71a35ae41bcb599d6c868",
+        "events": 3240,
+        "curves": [],
+        "rescored": 0,
+        "scores": {
+          "mapping": {
+            "1": "m57:3:2:spatial:0"
+          },
+          "tp": 78,
+          "fn": 26,
+          "mapped_events": 130,
+          "mapped_precision": 0.6,
+          "recall": 0.75,
+          "mapped_f1": 0.6666666666666666,
+          "median_us": 42.11187797676151
+        }
+      }
+    }
+  },
+  "checks": {
+    "tests": {
+      "pre": {
+        "passed": 143,
+        "skips": 0,
+        "log_sha256": "6f213770b6aadcdd1a505fe027a957da4ea6a97f5aebe2f84979bc8a1725760e"
+      },
+      "focused": {
+        "passed": 24,
+        "skips": 0,
+        "log_sha256": "f1dd706b39dc2d398f734b45565c37cf957040d2e2cf29517087b246da733455"
+      },
+      "post": {
+        "passed": 145,
+        "skips": 0,
+        "log_sha256": "7fff10c6f44cf226920a2863f5ab3febaaa113636d4a3460fe679dd7f12d0472"
+      }
+    },
+    "integration": "Includes Sorrel/Phy and NWB round-trip. Static package and import-boundary checks passed. CPU only.",
+    "ingress": "The two cached clips share ETag, contacts, grouping, gains and offsets. The first right endpoint equals the next start. Both write guards and the incompatible shared-transient objective check passed.",
+    "identity": {
+      "cases": 34,
+      "sha256": "d18b050b246d0edbc64740551ab23c6f7cb4976cf330848afa4cecd50cef6449",
+      "comparison": "Byte-identical to the previous identity audit, including 26 synthetic controls and eight original hybrid runs."
+    },
+    "opt_in": "Run production(block, varying_cross=True) on neighborhood_audit.fixture and identity_audit.injections before importing evaluation. The 14 neighborhood event hashes match, including six empty nulls. All eight single-group injection score vectors match local_partners. These controls check fallback, not an active adaptation.",
+    "neighborhood": {
+      "boundary:0": {
+        "events": 238,
+        "rescored": 0,
+        "sha256": "e4b3d5de6b4272e4c9742dc5918ae7e5fe5e11399ade550fe1f81d9cc5e0548c",
+        "trains": 2
+      },
+      "boundary:80917": {
+        "events": 238,
+        "rescored": 0,
+        "sha256": "cec3cbb6dea55f05ed5ccf0b122eeda72e85ca585dc79117882a50b20716c432",
+        "trains": 2
+      },
+      "common:0": {
+        "events": 0,
+        "rescored": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "trains": 0
+      },
+      "common:80917": {
+        "events": 0,
+        "rescored": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "trains": 0
+      },
+      "dandi:0": {
+        "events": 251,
+        "rescored": 0,
+        "sha256": "8719d7a16a65cf9858176e0b73aaf4b847050e218ab3e6455f84cad239497019",
+        "trains": 3
+      },
+      "dandi:80917": {
+        "events": 415,
+        "rescored": 0,
+        "sha256": "1147b4c55dd80b2d854b65a0c78045239d78dc2fd8f52cfa014ea958a46da030",
+        "trains": 4
+      },
+      "dense:0": {
+        "events": 769,
+        "rescored": 0,
+        "sha256": "44a79fe743ab0751e58a0b09f78ec7a734f3758aae6e80aabead5ad3a73122fb",
+        "trains": 12
+      },
+      "dense:80917": {
+        "events": 722,
+        "rescored": 0,
+        "sha256": "611fba1b33201ed9dc9a8837ae7bb832e9fb2d598e3ff438e048ae72c5495227",
+        "trains": 10
+      },
+      "identical:0": {
+        "events": 178,
+        "rescored": 0,
+        "sha256": "0bee5fbb9b02c32dd90b0f06d942e252e50cea676cd803256125fda6d54528c1",
+        "trains": 1
+      },
+      "identical:80917": {
+        "events": 178,
+        "rescored": 0,
+        "sha256": "785f49604fc1b1d38106c5b35fd1ca4892613f9071f4629082fa38afe27568f2",
+        "trains": 1
+      },
+      "transient:0": {
+        "events": 0,
+        "rescored": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "trains": 0
+      },
+      "transient:80917": {
+        "events": 0,
+        "rescored": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "trains": 0
+      },
+      "white:0": {
+        "events": 0,
+        "rescored": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "trains": 0
+      },
+      "white:80917": {
+        "events": 0,
+        "rescored": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "trains": 0
+      }
+    },
+    "hybrid_mapped_f1": {
+      "dandi:0": 0.9808917197452229,
+      "dandi:1": 0.931637519872814,
+      "dandi:2": 0.957345971563981,
+      "dandi:3": 0.9508196721311475,
+      "gin:0": 0.9704510108864697,
+      "gin:1": 0.937888198757764,
+      "gin:2": 0.9807073954983923,
+      "gin:3": 0.9609984399375975
+    },
+    "artifacts_sha256": {
+      "final-replay-730217": "c07979a9ecee1f230efac7ccfe1bb341e7ebb17d4070d76f1f87d923056ad70a",
+      "final-held-730217": "1a05563b959900c2e7994f9d8dc1c03b731333ce157ad98a1456c854705fb1ba",
+      "final-minute-730217": "7dbbb4aa27cebefcf7333f06119ba66c454027a1ee67771c8e8a079ed603902b",
+      "final-replay-730219": "bcd1907271377e463ef3daf90b1ffe389eb0c46250f0878ff3ed5cde42ee934d",
+      "final-held-730219": "e8f39bcc6529cf0fdae8d716b45f32b6d46da6d1effb0c1d5f4bae7ddfec8140",
+      "final-minute-730219": "fc00f2ba04554a482beddb5dc26f685e51d57d97173bac53d9034ed8b39ec6e8",
+      "final-m14": "f990951cfda331afdba8ec436f58e168e063fc76df9007a8324fc533dfec4a84",
+      "final-m113": "772febd5fdf82cc7ffed6149d949aefa300f8adb3b24e74f7594eb8ddc335d44",
+      "final-m57": "73ce79179957737bf6a2f16e7c8e08d92203f29875edd518f8dffef572c0cb8e",
+      "final-hybrid": "a7bfe7443e83d960d262ee290c1e9a87f7f8a88c752188f18b0c6e33b45695e4",
+      "final-control": "3a52a584bcfcba0c5f6a13a7d8df2c39cce7eb228d8288558bcea59618c85aca",
+      "identity": "d18b050b246d0edbc64740551ab23c6f7cb4976cf330848afa4cecd50cef6449",
+      "following": "fbe55e82ab5fd926b8ae9402544154d095879175585da020a9c200764f3e1573"
+    }
+  },
+  "decision": {
+    "promote_default": false,
+    "ship": false,
+    "P6": "NO-GO",
+    "replay": "PASS: +100 and +90 collision hits of 498. Mapped precision and F1 improved. Isolated and burst recall unchanged.",
+    "held": "NO IMPROVEMENT: 30 s calibration produced no curves. The static and varying arms returned identical predictions on both second halves. The preregistered promotion gate was not met.",
+    "minute": "Supplemental only: +78 and +63 hits of 498. Mapped F1 rose from 0.810 to 0.834 and from 0.816 to 0.837. No isolated or burst recall loss. This measures transfer to different background voltage, not a new animal or trajectory.",
+    "paired": "No improvement or regression in the three opened paired recordings. No supported curves. Not evidence of better biological precision.",
+    "next": "Before any promotion, test a mismatched gain trajectory and a stationary test interval after calibration on a changing one. Measure false splits as well as recovered collisions."
+  }
+}

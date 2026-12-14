@@ -63,3 +63,23 @@ Next, test whether isolated spikes predict changes in the waveform on the
 other tetrode. Hold out the collisions and keep candidates and cost fixed.
 The replay measures score changes, not recall or biological identity. See
 `verification/collision_starts.json`.
+
+## ADR-26 — Estimate remote contact gain from isolated spikes
+
+`production(block, varying_cross=True)` lets a delayed pair compete with
+time-varying waveforms. For each supported source, fit a bounded gain on
+its strongest remote contact. Keep its local voltage, polarity and timing
+reference fixed. Reject the curve unless it predicts isolated spikes better
+than both the original template and a constant gain in both validation folds.
+
+Do not fit a gain to a collision. Exclude calibration components from the
+replay, keep the original candidate subsets and charge 12 per event.
+Record each applied waveform as a version of the same unit, including after
+a spatial split. This option requires measured voltages and cannot be
+combined with shared-transient contrasts.
+
+Keep the option off by default. The short calibration produced no supported
+curves. The longer transfer improved collision recovery on new voltage, but
+the injected trajectory repeated and the three opened paired recordings
+kept their previous predictions. This is not evidence of physical motion
+or better biological precision. See `verification/cross_time.json`.
