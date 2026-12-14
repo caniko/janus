@@ -106,3 +106,40 @@ Require mapped precision and recall of at least 0.80 and F1 no worse than
 either CPU comparator on each sealed cell. P6 training remains **NO-GO**.
 Passing these gates is necessary, not sufficient: ADR-22 still requires an
 initialization bottleneck, grouped splits and calibration.
+
+## ADR-28 — Judge explicit CPU recovery on all cells and identifiable cells
+
+Supersede ADR-27's per-cell 80/80 rule. The m52 triggered peak was only
+1.30 noise SD. Neither comparator recovered more than 2 of 170 spikes.
+Keep such cells in the pooled result. Report both gates, including failures.
+
+Close the m15 history-follower branch. Leave it off. Keep ADR-27's freeze
+on remote gain, collisions and pickup. Test general recall changes on m108,
+m57, m14, m113, m15 and Boyden 419, with m139 and m52 as weak-signal checks.
+Exclude all eight, m26 and voltage-exposed Kampff 2014-11-25 Pair 3-0,
+including every sibling and window of those sessions, from future seals.
+
+Freeze voltage-only predictions twice and commit matching hashes before
+opening references. Map trains one-to-one by maximum hit count at 0.2 ms.
+An unmapped nonempty cell has zero F1. Report empty references without
+replacement. Neither timing shifts nor unions of trains earn gate credit.
+
+1. **All sealed cells.** Sum hits, mapped calls and reference counts before
+   computing F1. Production must match or beat both MountainSort5 and seeded
+   Lupin. A comparator-solvable cell has best comparator F1 >= 0.50. A loss
+   of 0.20 F1 or more to that best score on any such cell is catastrophic
+   and fails the release. Require zero events on every all-noise control,
+   Montague ring F1 >= 0.89 and burst recall >= 0.97 on both jitters, and
+   independent review PASS on the full production diff since `570a730`.
+2. **Identifiable cells.** Include every comparator-solvable cell and every
+   cell with reference-triggered peak >= 8 noise SD. As in paired v3, take
+   the maximum absolute mean spike-band waveform over contacts and lags
+   -8 through +8 ticks at 15 kHz, interpolating fractional reference times
+   and dividing each contact by median absolute voltage / 0.67448975.
+   Require a nonempty tier, unweighted mean production F1 >= 0.70 and
+   production F1 >= best comparator F1 minus 0.03 on at least two thirds
+   of this tier. Apply all thresholds before rounding.
+
+P6 remains **NO-GO** until explicit CPU v1.0 passes or profiling shows
+initialization consumes more than half of total solver time. Neither route
+waives grouped splits or calibration.
