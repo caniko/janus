@@ -1,0 +1,21 @@
+{
+  "scope": "Opened diagnostic only. Test a waveform time landmark on the exact additions from the rejected follower trial. We know the prior timing errors. No detector change, deletion, reassignment, reference-derived shift, new seal or promotion.",
+  "source_commit": "6b2d5fdf5e196846baaa8171efa84a4168ba6dcf1f6dab14e064b11b7475ee3b",
+  "source": "follower_trial.json",
+  "source_sha256": "81791a1d6a72d6cb882d0ef2db1b43e6b537e9dc9adadbcddfca73b11e7a8505",
+  "prediction_file_sha256": {
+    "m15": "82b4825d1a9a6b64974334d22ad3afafe8d18a2c5cab0cb980ec68da1c64e71a",
+    "m52": "81205ac4af950e708eaa643fc11c399c1d6f0418207478110ea6847fc490c343",
+    "boyden419": "937a6cb1bb900750c8900ab17f40a1e104333d6b3182d5efecb1f7f36769d520",
+    "m108": "437b09e99407c7724e9b9b3bdfb48a142c4c727e597923154846f5d33fce44fb",
+    "m14": "d4b4cca218a7398baffd57c7b5e4765819003c2b879b9493711ede4cb3262501",
+    "m57": "9d4bf530e9793520cbb6ce2a0af1d5514a1869cd1ad5d6633201b15120c42239",
+    "m113": "b6d3242ad699539684909e15e7ccac6d1fe1807b51643327d4e99e6397b82040",
+    "m139": "f5fcd5b52b98d83c8444afeffdef5810b78fa4346f38075f77e804153fb1f28d"
+  },
+  "population": "Verify all eight prediction files. Only m15 has additions. Use their existing unit and original baseline train without selecting a new mapping. Process all 48. Run two byte-identical voltage-only measurements before reading paired timestamps.",
+  "landmark": "Train separately on the opposite time half. Use the same common-median voltage contrast divided by each contact’s median absolute contrast / 0.67448975. Select leaders of same-train 2–10 ms doublets after >20 ms of silence. Require eight complete pairs. At the strongest absolute median leader sample within ±0.2 ms of rounded onset, project onto its four strongest signed contact weights (unit L2). On held-out calls take the positive local crest with greatest projection within ±0.2 ms of the rounded call, then the first descending half-height crossing within 0.4 ms of the crest, linearly interpolated. Ties go to the earlier crest. Unsupported calls keep the original fractional time. Report the crest itself as a control, never as an alternative to select.",
+  "score": "Fixed one-to-one 0.2 ms match, with prior baseline calls untouched. Report strict gains and losses versus frozen additions and by half. Separate near misses (>0.2 to 0.5 ms) from calls outside 0.5 ms. The latter cannot be declared false extracellular spikes from partial ground truth.",
+  "specificity": "Permute measured displacements among supported additions within each time half 999 times (NumPy default_rng seed 413093). Require strict hits above the higher 99th percentile, no net loss in either half, and at least 26 of 48 hits to preserve baseline precision (83/154). Otherwise do not credit waveform-specific timing. Also repeat the original 199 circular reference shifts for time locking, not identity.",
+  "context": "Associate each addition to the nearest preceding qualifying doublet ending 2–20 ms before it, allowing 0.2 ms alignment and two ticks of rounding/refinement on the lag. Report unlinked and ambiguous calls. For unique links count how many parents match the observed neuron at 0.2 and 0.5 ms, by original follower timing class. Report other-sorter coincidence at 0.2 ms as context only. Do not infer identity or independence from repeated calls within a burst."
+}
