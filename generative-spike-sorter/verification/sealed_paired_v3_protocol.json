@@ -1,0 +1,45 @@
+{
+  "dataset": "DANDI 000618 draft; paired SpikeForest assets, directory and HTTP HEAD metadata only.",
+  "excluded": [
+    "m26",
+    "m57",
+    "m14",
+    "m113",
+    "m108",
+    "m139"
+  ],
+  "rule": "Use both remaining English m-tokens. Prefer an unsuffixed session, then lexicographically first path within token. For the third, take the numerically first Boyden 32c series and its numerically first recording. No reuse of another suffix or window. Different session tokens, not verified animal splits. No screening on voltage, event count, or scores. No replacement after selection.",
+  "cases": {
+    "m15": {
+      "path": "sub-paired-english/sub-paired-english_ses-paired-english-m15-190315-145422_ecephys.nwb",
+      "asset_id": "7006db34-eb02-4453-b747-97ec1d3c4018",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/285/0bc/2850bca9-d4d3-4097-b090-beb42746547a",
+      "size": 893295688,
+      "etag": "f52c774f69d75cd0c60b2e71156ce1b6-14"
+    },
+    "m52": {
+      "path": "sub-paired-english/sub-paired-english_ses-paired-english-m52-190731-145204-cell1_ecephys.nwb",
+      "asset_id": "2df38d6e-2ef8-43f4-b2ea-0afa584e107e",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/d1e/c2b/d1ec2be9-6554-473e-bcbd-bced4e57b5a7",
+      "size": 1526644752,
+      "etag": "8e87bd1ef443f51abc3a40ae146d08a8-23"
+    },
+    "boyden419": {
+      "path": "sub-paired-boyden/sub-paired-boyden_ses-paired-boyden32c-419-1-7_ecephys.nwb",
+      "asset_id": "a274b18c-ae6e-44b2-aa1f-f7c060887661",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/09a/438/09a438ea-11f0-4dba-88fd-b4f2674da908",
+      "size": 949611016,
+      "etag": "88b20b1b06aef846f6e7281ddc0b60f1-15"
+    }
+  },
+  "acquisition": "First 30 s from time zero. All extracellular contacts in file order, consecutive logical groups of four. Use NWB rate, conversion, offset, no rescaling by activity. Require regular time base and continuous support. Use spike_band as in v2. Only acquisition, channel and session metadata before sealing; no Units reads.",
+  "arms": [
+    "baseline_570a730",
+    "production",
+    "mountainsort5",
+    "lupin"
+  ],
+  "methods": "Same filtered input, default CPU production at each revision. v2 benchmark_cpu comparator options, seed 113 for MS5 whitening and Lupin. No shared-transient option, training or tuning. Two independent processes per arm and recording; exact prediction byte equality. Commit all SHA-256 seals before any new reference read.",
+  "metric": "v2 Hungarian maximal matched count within 0.2 ms, one-to-one. Score every reference cell in the usable window. Precision undefined if unmapped, recall and F1 zero for unmapped nonempty truth. Report no-truth cases, do not replace them. Median absolute timing error (us). Same ambiguity and abstention denominators as v2; null if unavailable.",
+  "gate": "For every cell require measured precision and recall >=0.80 and F1 >= MS5 and Lupin. No exemption for abstentions or low SNR. P6 remains NO-GO without ADR-22 prerequisites."
+}
