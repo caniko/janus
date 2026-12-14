@@ -1,0 +1,122 @@
+{
+  "protocol_sha256": "9012da72fe09c0b2c3e3ba6c71106f2c4da58b2ea3c4a41f880325649028d686",
+  "baseline": "570a730bcfab952a41f683e91517670375e8f9b104a4c35b3e387a7a028c5113",
+  "candidate": "5cfac5fdba237ada5ef6ea0cb756f9edaf6d485df4f7f7f5a99e6b700f5e033b",
+  "options": {
+    "lupin": {
+      "seed": 113,
+      "job_kwargs": {
+        "n_jobs": 1
+      },
+      "n_peaks_per_channel": 20000
+    },
+    "mountainsort5": {
+      "scheme": "1",
+      "filter": false,
+      "whiten": true,
+      "whitening_seed": 113,
+      "progress_bar": false,
+      "n_jobs": 1
+    }
+  },
+  "sessions": {
+    "m15": {
+      "bytes": 60726344,
+      "key": "m15",
+      "raw": "8893f7f5538068592cf33ab6c260047ceb551b84234028789d8661cc5e80be18",
+      "session": "paired_english/m15_190315_145422",
+      "arms": {
+        "baseline_570a730": {
+          "sha256": "af2ce49bbdc9e20a6c91b28cad31b65020285bd9271ed9d9ebb1ce6c59134541",
+          "bytes": 40733,
+          "replays": 2
+        },
+        "production": {
+          "sha256": "e9bc3953bbeb8f1325e919e97f773d386734cba9df2a787646d8c4702a425ec7",
+          "bytes": 41756,
+          "replays": 2
+        },
+        "mountainsort5": {
+          "sha256": "932ba026831de84d73b3352130eb71075fde4b70db5a00737a69a28db1d22a31",
+          "bytes": 14670,
+          "replays": 2
+        },
+        "lupin": {
+          "sha256": "bbb2781b92afb229bbd51e193a4c079e1ed64b4006439817f1c3f4649d6ddf86",
+          "bytes": 27540,
+          "replays": 2
+        }
+      },
+      "voltage": "b96c94f7fb7247032d3b9f2a489af192085d7bf851ee3a5790585c55a000b371"
+    },
+    "m52": {
+      "bytes": 60735504,
+      "key": "m52",
+      "raw": "503ed3210428adf954209ab784a5e01e2ad413cd1e343785a3c33b9c93221588",
+      "session": "paired_english/m52_190731_145204_cell1",
+      "arms": {
+        "baseline_570a730": {
+          "sha256": "f17f83db1f4dc42c53c01ef70b9b569294f66bb1afb8d1f6c1faee9da5ab767a",
+          "bytes": 35461,
+          "replays": 2
+        },
+        "production": {
+          "sha256": "7f18797ab957f7a504dc368b90122977e207804af4511602fd6c2570d2f9100c",
+          "bytes": 36329,
+          "replays": 2
+        },
+        "mountainsort5": {
+          "sha256": "c42bb8f57fd3ce27b3e0ef77957f16c31a58e49667bf36d0b4284452c0826159",
+          "bytes": 2974,
+          "replays": 2
+        },
+        "lupin": {
+          "sha256": "8293ee14dd25303b9a9a0567ec85a7dc76da6244781b57f3303f4be117831c63",
+          "bytes": 15442,
+          "replays": 2
+        }
+      },
+      "voltage": "fe84ad3fafdabf6ae37f9ef353f131918d1998b8972496db6f2de9bfcf99177e"
+    },
+    "boyden419": {
+      "bytes": 60418568,
+      "key": "boyden419",
+      "raw": "7525f37a2db105e1c7af0deb8206a5ea43af610cfba7e198a82e016726d8b16c",
+      "session": "paired_boyden32c/419_1_7",
+      "arms": {
+        "baseline_570a730": {
+          "sha256": "81eda97f8b015754330ac9174432de10df37d03431ab5b22b65766745911f8de",
+          "bytes": 73198,
+          "replays": 2
+        },
+        "production": {
+          "sha256": "06c318f5ea7818677757675ed63a2fc4642ca1a51f5e9c9149c07a64641cdedb",
+          "bytes": 77064,
+          "replays": 2
+        },
+        "mountainsort5": {
+          "sha256": "f86e774f9580df8b4bfe930b835edaf5b6fbec38b60d8dfb10f98529e58d8c0a",
+          "bytes": 14134,
+          "replays": 2
+        },
+        "lupin": {
+          "sha256": "f10d2e6b59122e498ed85b879be6e0a8c6296340c3b46bfbdbf16faec906263f",
+          "bytes": 26258,
+          "replays": 2
+        }
+      },
+      "voltage": "9ed29752779ac72107296a0a6818ab84d9251a2058aa0c3a6ea5cff23340a1f1"
+    }
+  },
+  "versions": {
+    "isosplit5": "0.2.3",
+    "llvmlite": "0.50.0",
+    "mountainsort5": "0.5.10",
+    "numba": "0.68.1",
+    "numpy": "2.3.5",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.0",
+    "spikeinterface": "0.106.0",
+    "torch": "2.15.0+cpu"
+  }
+}
