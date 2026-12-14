@@ -1,0 +1,401 @@
+{
+  "protocol": "follower_landmark_protocol.json",
+  "protocol_commit": "d8f73af10a030cb87a59399fb74009830ae5fe5ec7d9bd2e323e1ae2bc9e9fb2",
+  "diagnostic_commit": "516b87ef5a59a419eeffd8fa325661f719bb068272990cfe10e868e50fc3cee2",
+  "production_solver": "5cfac5fdba237ada5ef6ea0cb756f9edaf6d485df4f7f7f5a99e6b700f5e033b",
+  "source": "follower_trial.json",
+  "source_commit": "6b2d5fdf5e196846baaa8171efa84a4168ba6dcf1f6dab14e064b11b7475ee3b",
+  "method": {
+    "command": [
+      "scripts/follower_landmark.py ROOT FOLDER > MEASUREMENT",
+      "scripts/follower_landmark.py ROOT FOLDER MEASUREMENT"
+    ],
+    "inputs": "ROOT is the v3 acquisition and prediction matrix. FOLDER holds the eight corrected trial predictions, not the pre-review versions. Validate their SHA-256 hashes and the v3 seals. Only m15 has added calls. No new recordings or seals.",
+    "environment": "Single CPU thread OMP, MKL, OPENBLAS and NUMBA; PYTHONHASHSEED=0. CPython 3.12.13 .venv, PYTHONPATH=src:scripts:runs/ms5-stack:<isolated numba+llvmlite target>:runs/sorrel-051. systemd-run --user --pipe --wait --same-dir MemoryMax=7G MemorySwapMax=0.",
+    "replay": "The two voltage-only measurement files matched byte for byte before scoring. The score command also recomputes the measurement and compares it before reading paired times. Spike-band clock: 15 kHz, interval [150, 449850). The paired reference is unchanged.",
+    "reference_sha256": "6cababd86f940c972c8a1f44d18e6ab46c8bd831853a16540513dd18884ddec5",
+    "score_file_sha256": "93cf43c3741eb2a2f178a3f9b593671138649e732edcbe03eb9455bd8a3ab58e",
+    "definitions": "Fold order is evaluation half, first then second. Projection scales use common-median contrast in the archived spike-band units. Displacement and lag arrays give quartiles [25%, 50%, 75%]. Keep the original fractional timestamp where the requested marker is absent. Score all 202 mapped calls at 0.2 ms. Only 48 additions can change. Support refers to the half-height marker for all three rows.",
+    "context": "Classes use distance from the frozen addition to the nearest paired timestamp: strict <=0.2 ms, near_miss >0.2 to 0.5 ms, outside >0.5 ms. Parent counts are per addition, not independent samples. Comparator coincidences use the original call and any event in the named sorter within 0.2 ms, not necessarily a match to the paired timestamp.",
+    "exploratory": "After scoring, break coincidences down by train and measure lag from the second call of each linked doublet. Count temporal order once per doublet with both strict and outside calls. Outside first requires every outside call to precede every strict hit in that doublet. Adding these diagnostics left all preregistered output fields unchanged."
+  },
+  "results": {
+    "circular_shifts": {
+      "mean": 0.035175879396984924,
+      "observed": 14,
+      "p99": 1,
+      "rank_p": 0.005
+    },
+    "displacement_us": [
+      0.0,
+      328.98424661058624,
+      407.7618852587572
+    ],
+    "folds": [
+      {
+        "channels": [
+          20,
+          21,
+          23,
+          18
+        ],
+        "scale": [
+          36735382.94831178,
+          33861203.43838924,
+          35125080.455814995,
+          40589821.299806654
+        ],
+        "training_pairs": 19,
+        "weights": [
+          -0.7735048868125912,
+          -0.45060864878999246,
+          -0.3482786973445523,
+          -0.27810786520463526
+        ]
+      },
+      {
+        "channels": [
+          20,
+          21,
+          23,
+          18
+        ],
+        "scale": [
+          40956076.08586232,
+          37542053.76613415,
+          38827342.29760884,
+          44079381.37435186
+        ],
+        "training_pairs": 26,
+        "weights": [
+          -0.7510872149718882,
+          -0.45821357765166293,
+          -0.3709887317886312,
+          -0.2971122239950736
+        ]
+      }
+    ],
+    "gates": {
+      "no_half_loss": false,
+      "preserve_precision": false,
+      "specific": false
+    },
+    "measurement_sha256": "b17d4db652c4fdcae411e863a4e37d013be78de203a1c55a5feeaaa9bffd3d45",
+    "parent_context": {
+      "near_miss": {
+        "ambiguous": 0,
+        "calls": 6,
+        "distinct_doublets": 5,
+        "other_sorter": {
+          "lupin": 6,
+          "mountainsort5": 0
+        },
+        "parents_200us": {
+          "both": 5,
+          "neither": 0,
+          "one": 1
+        },
+        "parents_500us": {
+          "both": 5,
+          "neither": 0,
+          "one": 1
+        },
+        "unlinked": 0
+      },
+      "outside": {
+        "ambiguous": 0,
+        "calls": 19,
+        "distinct_doublets": 17,
+        "other_sorter": {
+          "lupin": 17,
+          "mountainsort5": 7
+        },
+        "parents_200us": {
+          "both": 12,
+          "neither": 0,
+          "one": 7
+        },
+        "parents_500us": {
+          "both": 17,
+          "neither": 0,
+          "one": 2
+        },
+        "unlinked": 0
+      },
+      "strict": {
+        "ambiguous": 0,
+        "calls": 23,
+        "distinct_doublets": 19,
+        "other_sorter": {
+          "lupin": 23,
+          "mountainsort5": 0
+        },
+        "parents_200us": {
+          "both": 11,
+          "neither": 0,
+          "one": 12
+        },
+        "parents_500us": {
+          "both": 22,
+          "neither": 0,
+          "one": 1
+        },
+        "unlinked": 0
+      }
+    },
+    "permutations": {
+      "mean": 15.168168168168169,
+      "observed": 14,
+      "p99": 19,
+      "rank_p": 0.867
+    },
+    "posthoc": {
+      "coinciding_units": {
+        "lupin": {
+          "14": {
+            "coincidences": {
+              "near_miss": 0,
+              "outside": 0,
+              "strict": 1
+            },
+            "events": 154,
+            "paired_hits": 0
+          },
+          "45": {
+            "coincidences": {
+              "near_miss": 6,
+              "outside": 17,
+              "strict": 23
+            },
+            "events": 181,
+            "paired_hits": 102
+          }
+        },
+        "mountainsort5": {
+          "11": {
+            "coincidences": {
+              "near_miss": 0,
+              "outside": 7,
+              "strict": 0
+            },
+            "events": 81,
+            "paired_hits": 12
+          }
+        }
+      },
+      "lag_from_second_parent_ms": {
+        "near_miss": [
+          12.33844440169584,
+          15.311887943668019,
+          16.569560577422088
+        ],
+        "outside": [
+          3.4242790970019996,
+          3.486091459542513,
+          7.10127333192601
+        ],
+        "strict": [
+          11.637770538485105,
+          14.69951472611768,
+          17.180957579249903
+        ]
+      },
+      "order": {
+        "all": {
+          "doublets": 31,
+          "interleaved": 0,
+          "outside_first": 8,
+          "outside_last": 0
+        },
+        "first": {
+          "doublets": 17,
+          "interleaved": 0,
+          "outside_first": 4,
+          "outside_last": 0
+        },
+        "second": {
+          "doublets": 14,
+          "interleaved": 0,
+          "outside_first": 4,
+          "outside_last": 0
+        }
+      }
+    },
+    "reference": 218,
+    "scores": {
+      "crest": {
+        "additions": {
+          "calls": 48,
+          "gained": 3,
+          "hits": 26,
+          "lost": 0
+        },
+        "by_half": [
+          {
+            "calls": 29,
+            "gained": 2,
+            "hits": 13,
+            "lost": 0
+          },
+          {
+            "calls": 19,
+            "gained": 1,
+            "hits": 13,
+            "lost": 0
+          }
+        ],
+        "from_near": {
+          "calls": 6,
+          "gained": 3,
+          "hits": 3,
+          "lost": 0
+        },
+        "from_outside": {
+          "calls": 19,
+          "gained": 0,
+          "hits": 0,
+          "lost": 0
+        },
+        "mapped_events": 202,
+        "mapped_f1": 0.5190476190476191,
+        "mapped_precision": 0.5396039603960396,
+        "median_us": 100.0,
+        "recall": 0.5,
+        "tp": 109,
+        "with_landmark": {
+          "calls": 31,
+          "gained": 2,
+          "hits": 17,
+          "lost": 0
+        },
+        "without_landmark": {
+          "calls": 17,
+          "gained": 1,
+          "hits": 9,
+          "lost": 0
+        }
+      },
+      "frozen": {
+        "additions": {
+          "calls": 48,
+          "gained": 0,
+          "hits": 23,
+          "lost": 0
+        },
+        "by_half": [
+          {
+            "calls": 29,
+            "gained": 0,
+            "hits": 11,
+            "lost": 0
+          },
+          {
+            "calls": 19,
+            "gained": 0,
+            "hits": 12,
+            "lost": 0
+          }
+        ],
+        "from_near": {
+          "calls": 6,
+          "gained": 0,
+          "hits": 0,
+          "lost": 0
+        },
+        "from_outside": {
+          "calls": 19,
+          "gained": 0,
+          "hits": 0,
+          "lost": 0
+        },
+        "mapped_events": 202,
+        "mapped_f1": 0.5047619047619047,
+        "mapped_precision": 0.5247524752475248,
+        "median_us": 132.76505679726446,
+        "recall": 0.48623853211009177,
+        "tp": 106,
+        "with_landmark": {
+          "calls": 31,
+          "gained": 0,
+          "hits": 15,
+          "lost": 0
+        },
+        "without_landmark": {
+          "calls": 17,
+          "gained": 0,
+          "hits": 8,
+          "lost": 0
+        }
+      },
+      "half_height": {
+        "additions": {
+          "calls": 48,
+          "gained": 1,
+          "hits": 14,
+          "lost": 10
+        },
+        "by_half": [
+          {
+            "calls": 29,
+            "gained": 1,
+            "hits": 6,
+            "lost": 6
+          },
+          {
+            "calls": 19,
+            "gained": 0,
+            "hits": 8,
+            "lost": 4
+          }
+        ],
+        "from_near": {
+          "calls": 6,
+          "gained": 1,
+          "hits": 1,
+          "lost": 0
+        },
+        "from_outside": {
+          "calls": 19,
+          "gained": 0,
+          "hits": 0,
+          "lost": 0
+        },
+        "mapped_events": 202,
+        "mapped_f1": 0.46190476190476193,
+        "mapped_precision": 0.4801980198019802,
+        "median_us": 115.57227968296502,
+        "recall": 0.44495412844036697,
+        "tp": 97,
+        "with_landmark": {
+          "calls": 31,
+          "gained": 1,
+          "hits": 6,
+          "lost": 10
+        },
+        "without_landmark": {
+          "calls": 17,
+          "gained": 0,
+          "hits": 8,
+          "lost": 0
+        }
+      }
+    },
+    "supported": 31,
+    "unit": "m15:7:1"
+  },
+  "interpretation": [
+    "Reject half-height timing. Only 31 of 48 calls yielded a crossing. It lost ten strict hits, recovered one near miss and recovered no outside calls. Hits fell in both halves. The count was below the 99th percentile of within-half displacement permutations. Circular shifts test time locking, not the value of the landmark.",
+    "The crest control recovered three near misses without losing a hit. It was not the registered primary marker. No substitution or retuning.",
+    "All 19 outside calls followed a doublet with at least one strict paired match. Lupin train 45, its mapped train, coincided with 17 of the 19. MS5 train 11 coincided with seven. Agreement on an extracellular event does not establish its source.",
+    "Exploratory: all eight doublets containing both outside and strict calls had the outside calls first (four in each half). Lag distributions differ, but these data do not establish whether the earlier waveform is a separate spike, a response to the doublet or missing from the paired reference."
+  ],
+  "decision": "Keep the follower pass off. No change to production, its detection floor, its timestamps, or the sealed v3 scores. Explicit CPU v1.0 and P6 remain NO-GO.",
+  "next": "Test whether the preceding doublet alone predicts the early waveform on held-out voltage. Compare with a distinct extra spike before assigning it to the paired train. Do not select a lag cutoff on m15.",
+  "checks": {
+    "command": "python -m unittest discover -s tests -p 'test_follower*.py' -v",
+    "passed": 7,
+    "skipped": 0,
+    "negative": "Rejected both an altered measurement and pre-review input hashes.",
+    "independent_counts": "The sorted greedy coverage_count reproduced all three one-to-one counts. Direct nearest-event checks reproduced the per-unit coincidences and within-doublet order."
+  }
+}
