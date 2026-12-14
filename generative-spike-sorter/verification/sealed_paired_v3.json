@@ -1,0 +1,467 @@
+{
+  "protocol": "sealed_paired_v3_protocol.json",
+  "protocol_commit": "06b491d89e6502eb9d2cf1701df8d1dd403cfabf26e17995cad904a41fb177fa",
+  "seals": "sealed_paired_v3_seals.json",
+  "seal_commit": "7a4b90ec678805aed11a7f99c8fe1cf80736e4deda48b5752f0c84a3d6b90c6c",
+  "baseline": "570a730bcfab952a41f683e91517670375e8f9b104a4c35b3e387a7a028c5113",
+  "seals_sha256": "7dceb8ec50b95e573f0e64a33fb9b4762f0fcff500648399379ed8ddb730970f",
+  "candidate": "5cfac5fdba237ada5ef6ea0cb756f9edaf6d485df4f7f7f5a99e6b700f5e033b",
+  "sealed": {
+    "m15": {
+      "reference_bytes": 695368,
+      "scores": {
+        "baseline_570a730": {
+          "cells": {
+            "1": {
+              "mapping": "m15:7:1",
+              "reference": 218,
+              "mapped_events": 154,
+              "tp": 83,
+              "fn": 135,
+              "mapped_precision": 0.538961038961039,
+              "recall": 0.38073394495412843,
+              "mapped_f1": 0.44623655913978494,
+              "median_us": 96.81159476022003
+            }
+          },
+          "trains": 25,
+          "events": 2038,
+          "ambiguous_events": 0,
+          "ambiguous_components": 0,
+          "components": 992,
+          "abstention_rate": 0.0,
+          "ambiguity_rate": 0.0,
+          "truncated": 451
+        },
+        "production": {
+          "cells": {
+            "1": {
+              "mapping": "m15:7:1",
+              "reference": 218,
+              "mapped_events": 154,
+              "tp": 83,
+              "fn": 135,
+              "mapped_precision": 0.538961038961039,
+              "recall": 0.38073394495412843,
+              "mapped_f1": 0.44623655913978494,
+              "median_us": 96.81159476022003
+            }
+          },
+          "trains": 36,
+          "events": 2038,
+          "ambiguous_events": 0,
+          "ambiguous_components": 0,
+          "components": 992,
+          "abstention_rate": 0.0,
+          "ambiguity_rate": 0.0,
+          "truncated": 451
+        },
+        "mountainsort5": {
+          "cells": {
+            "1": {
+              "mapping": "9",
+              "reference": 218,
+              "mapped_events": 45,
+              "tp": 44,
+              "fn": 174,
+              "mapped_precision": 0.9777777777777777,
+              "recall": 0.2018348623853211,
+              "mapped_f1": 0.33460076045627374,
+              "median_us": 133.33333333333334
+            }
+          },
+          "trains": 16,
+          "events": 1836,
+          "ambiguous_events": null,
+          "ambiguous_components": null,
+          "components": null,
+          "abstention_rate": null,
+          "ambiguity_rate": null,
+          "truncated": null
+        },
+        "lupin": {
+          "cells": {
+            "1": {
+              "mapping": "45",
+              "reference": 218,
+              "mapped_events": 181,
+              "tp": 102,
+              "fn": 116,
+              "mapped_precision": 0.56353591160221,
+              "recall": 0.46788990825688076,
+              "mapped_f1": 0.5112781954887218,
+              "median_us": 166.66666666666666
+            }
+          },
+          "trains": 36,
+          "events": 3520,
+          "ambiguous_events": null,
+          "ambiguous_components": null,
+          "components": null,
+          "abstention_rate": null,
+          "ambiguity_rate": null,
+          "truncated": null
+        }
+      }
+    },
+    "m52": {
+      "reference_bytes": 704528,
+      "scores": {
+        "baseline_570a730": {
+          "cells": {
+            "1": {
+              "mapping": "m52:5:0:spatial:0",
+              "reference": 170,
+              "mapped_events": 288,
+              "tp": 2,
+              "fn": 168,
+              "mapped_precision": 0.006944444444444444,
+              "recall": 0.011764705882352941,
+              "mapped_f1": 0.008733624454148471,
+              "median_us": 140.4087113118294
+            }
+          },
+          "trains": 17,
+          "events": 1641,
+          "ambiguous_events": 0,
+          "ambiguous_components": 0,
+          "components": 632,
+          "abstention_rate": 0.0,
+          "ambiguity_rate": 0.0,
+          "truncated": 154
+        },
+        "production": {
+          "cells": {
+            "1": {
+              "mapping": "m52:5:0:spatial:0:waveform:0",
+              "reference": 170,
+              "mapped_events": 25,
+              "tp": 1,
+              "fn": 169,
+              "mapped_precision": 0.04,
+              "recall": 0.0058823529411764705,
+              "mapped_f1": 0.010256410256410256,
+              "median_us": 197.36336269027865
+            }
+          },
+          "trains": 25,
+          "events": 1641,
+          "ambiguous_events": 0,
+          "ambiguous_components": 0,
+          "components": 632,
+          "abstention_rate": 0.0,
+          "ambiguity_rate": 0.0,
+          "truncated": 154
+        },
+        "mountainsort5": {
+          "cells": {
+            "1": {
+              "mapping": null,
+              "reference": 170,
+              "mapped_events": 0,
+              "tp": 0,
+              "fn": 170,
+              "mapped_precision": null,
+              "recall": 0.0,
+              "mapped_f1": 0.0,
+              "median_us": null
+            }
+          },
+          "trains": 2,
+          "events": 282,
+          "ambiguous_events": null,
+          "ambiguous_components": null,
+          "components": null,
+          "abstention_rate": null,
+          "ambiguity_rate": null,
+          "truncated": null
+        },
+        "lupin": {
+          "cells": {
+            "1": {
+              "mapping": "10",
+              "reference": 170,
+              "mapped_events": 371,
+              "tp": 2,
+              "fn": 168,
+              "mapped_precision": 0.005390835579514825,
+              "recall": 0.011764705882352941,
+              "mapped_f1": 0.0073937153419593345,
+              "median_us": 100.0
+            }
+          },
+          "trains": 17,
+          "events": 1892,
+          "ambiguous_events": null,
+          "ambiguous_components": null,
+          "components": null,
+          "abstention_rate": null,
+          "ambiguity_rate": null,
+          "truncated": null
+        }
+      }
+    },
+    "boyden419": {
+      "reference_bytes": 524288,
+      "scores": {
+        "baseline_570a730": {
+          "cells": {
+            "1": {
+              "mapping": "boyden419:1:5",
+              "reference": 163,
+              "mapped_events": 260,
+              "tp": 50,
+              "fn": 113,
+              "mapped_precision": 0.19230769230769232,
+              "recall": 0.3067484662576687,
+              "mapped_f1": 0.2364066193853428,
+              "median_us": 119.50172359647695
+            }
+          },
+          "trains": 33,
+          "events": 3692,
+          "ambiguous_events": 0,
+          "ambiguous_components": 0,
+          "components": 1682,
+          "abstention_rate": 0.0,
+          "ambiguity_rate": 0.0,
+          "truncated": 1115
+        },
+        "production": {
+          "cells": {
+            "1": {
+              "mapping": "boyden419:6:2",
+              "reference": 163,
+              "mapped_events": 57,
+              "tp": 37,
+              "fn": 126,
+              "mapped_precision": 0.6491228070175439,
+              "recall": 0.22699386503067484,
+              "mapped_f1": 0.33636363636363636,
+              "median_us": 47.92801333630147
+            }
+          },
+          "trains": 58,
+          "events": 3692,
+          "ambiguous_events": 0,
+          "ambiguous_components": 0,
+          "components": 1682,
+          "abstention_rate": 0.0,
+          "ambiguity_rate": 0.0,
+          "truncated": 1115
+        },
+        "mountainsort5": {
+          "cells": {
+            "1": {
+              "mapping": "6",
+              "reference": 163,
+              "mapped_events": 138,
+              "tp": 61,
+              "fn": 102,
+              "mapped_precision": 0.4420289855072464,
+              "recall": 0.37423312883435583,
+              "mapped_f1": 0.4053156146179402,
+              "median_us": 200.0
+            }
+          },
+          "trains": 10,
+          "events": 1726,
+          "ambiguous_events": null,
+          "ambiguous_components": null,
+          "components": null,
+          "abstention_rate": null,
+          "ambiguity_rate": null,
+          "truncated": null
+        },
+        "lupin": {
+          "cells": {
+            "1": {
+              "mapping": "7",
+              "reference": 163,
+              "mapped_events": 38,
+              "tp": 13,
+              "fn": 150,
+              "mapped_precision": 0.34210526315789475,
+              "recall": 0.07975460122699386,
+              "mapped_f1": 0.12935323383084577,
+              "median_us": 66.66666666666667
+            }
+          },
+          "trains": 20,
+          "events": 3295,
+          "ambiguous_events": null,
+          "ambiguous_components": null,
+          "components": null,
+          "abstention_rate": null,
+          "ambiguity_rate": null,
+          "truncated": null
+        }
+      }
+    }
+  },
+  "environment": "Single CPU thread OMP, MKL, OPENBLAS and NUMBA; PYTHONHASHSEED=0. CPython 3.12.13 .venv, PYTHONPATH=src:scripts:runs/ms5-stack:<isolated numba+llvmlite target>:runs/sorrel-051. systemd-run --user --pipe --wait --same-dir MemoryMax=7G MemorySwapMax=0.",
+  "support_sha256": {
+    "src/gensort/__init__.py": "7aea038d4cdc974e99f8c9a83f6157e9fba1790c1418b9a1f92a38dcb4213ac3",
+    "src/gensort/core.py": "ccabfb3bf385b37e74d8fe78a0280905ccfe8ab834686bb72f9446025e3927fd",
+    "src/gensort/evaluation.py": "8444755572f9bb14e8bf1df9d84ba41a5185a41fc97f6a25ff72f3c80c803694"
+  },
+  "commands": [
+    "scripts/paired_v3.py stage ROOT KEY",
+    "scripts/paired_v3.py predict ROOT KEY ARM REPLAY REVISION",
+    "scripts/paired_v3.py seal ROOT CANDIDATE",
+    "scripts/paired_v3.py score ROOT"
+  ],
+  "replay": "For each key, two fresh processes per arm. Baseline uses the archived 570a730 solver first on PYTHONPATH and its own revision; other arms use the candidate. Both solvers use the same local package initializer and core module. Versions, comparator options, session IDs, raw and filtered voltage hashes and prediction digests in the seals. Verified 12 pairs of separate byte-identical files and committed all seals before reading any Units timestamps. No replacements.",
+  "window": "First 30 s at 30 kHz on all 32 channels. Score 150 <= tick < 449850 on the 15 kHz spike-band clock.",
+  "metric": "v2 Hungarian maximal matched count within 0.2 ms, one-to-one. Score every reference cell in the usable window. Precision undefined if unmapped, recall and F1 zero for unmapped nonempty truth. Report no-truth cases, do not replace them. Median absolute timing error (us). Same ambiguity and abstention denominators as v2; null if unavailable.",
+  "rate_definitions": "Per recording, not conditioned on the paired target. Ambiguity: flagged refinement components / components. Abstention: explicitly withheld events / (emitted + withheld). No shared transient model. Zero flags do not imply absence of artifacts or complete search. Truncation is separate. Null if unavailable.",
+  "gate": "For every cell require measured precision and recall >=0.80 and F1 >= MS5 and Lupin. No exemption for abstentions or low SNR. P6 remains NO-GO without ADR-22 prerequisites.",
+  "cell_gates": {
+    "m15": {
+      "1": {
+        "passed": false,
+        "precision": false,
+        "recall": false,
+        "vs_ms5": true,
+        "vs_lupin": false
+      }
+    },
+    "m52": {
+      "1": {
+        "passed": false,
+        "precision": false,
+        "recall": false,
+        "vs_ms5": true,
+        "vs_lupin": true
+      }
+    },
+    "boyden419": {
+      "1": {
+        "passed": false,
+        "precision": false,
+        "recall": false,
+        "vs_ms5": false,
+        "vs_lupin": true
+      }
+    }
+  },
+  "pooled": {
+    "baseline_570a730": {
+      "tp": 135,
+      "mapped_events": 702,
+      "reference_events": 551,
+      "mapped_precision": 0.19230769230769232,
+      "recall": 0.24500907441016334,
+      "mapped_f1": 0.2154828411811652
+    },
+    "production": {
+      "tp": 121,
+      "mapped_events": 236,
+      "reference_events": 551,
+      "mapped_precision": 0.5127118644067796,
+      "recall": 0.21960072595281308,
+      "mapped_f1": 0.30749682337992373
+    },
+    "mountainsort5": {
+      "tp": 105,
+      "mapped_events": 183,
+      "reference_events": 551,
+      "mapped_precision": 0.5737704918032787,
+      "recall": 0.19056261343012704,
+      "mapped_f1": 0.28610354223433243
+    },
+    "lupin": {
+      "tp": 117,
+      "mapped_events": 590,
+      "reference_events": 551,
+      "mapped_precision": 0.19830508474576272,
+      "recall": 0.21234119782214156,
+      "mapped_f1": 0.20508326029798424
+    }
+  },
+  "posthoc": {
+    "method": "After scoring, concatenate all trains per arm, sort by time, and match one-to-one within the same 0.2 ms window. any_train_matches is an upper bound for relabeling these events; chance coincidences and unrelated cells can contribute. extra_over_best subtracts mapped hits. These are not gate scores. Baseline and candidate event times are identical as multisets in each session.",
+    "results": {
+      "m15": {
+        "baseline_570a730": {
+          "any_train_matches": 124,
+          "unmatched": 94,
+          "extra_over_best": 41,
+          "matching_trains": 7
+        },
+        "production": {
+          "any_train_matches": 124,
+          "unmatched": 94,
+          "extra_over_best": 41,
+          "matching_trains": 8
+        },
+        "mountainsort5": {
+          "any_train_matches": 72,
+          "unmatched": 146,
+          "extra_over_best": 28,
+          "matching_trains": 5
+        },
+        "lupin": {
+          "any_train_matches": 193,
+          "unmatched": 25,
+          "extra_over_best": 91,
+          "matching_trains": 10
+        }
+      },
+      "m52": {
+        "baseline_570a730": {
+          "any_train_matches": 3,
+          "unmatched": 167,
+          "extra_over_best": 1,
+          "matching_trains": 2
+        },
+        "production": {
+          "any_train_matches": 3,
+          "unmatched": 167,
+          "extra_over_best": 2,
+          "matching_trains": 3
+        },
+        "mountainsort5": {
+          "any_train_matches": 0,
+          "unmatched": 170,
+          "extra_over_best": 0,
+          "matching_trains": 0
+        },
+        "lupin": {
+          "any_train_matches": 4,
+          "unmatched": 166,
+          "extra_over_best": 2,
+          "matching_trains": 3
+        }
+      },
+      "boyden419": {
+        "baseline_570a730": {
+          "any_train_matches": 140,
+          "unmatched": 23,
+          "extra_over_best": 90,
+          "matching_trains": 23
+        },
+        "production": {
+          "any_train_matches": 140,
+          "unmatched": 23,
+          "extra_over_best": 103,
+          "matching_trains": 26
+        },
+        "mountainsort5": {
+          "any_train_matches": 63,
+          "unmatched": 100,
+          "extra_over_best": 2,
+          "matching_trains": 3
+        },
+        "lupin": {
+          "any_train_matches": 31,
+          "unmatched": 132,
+          "extra_over_best": 18,
+          "matching_trains": 12
+        }
+      }
+    }
+  },
+  "decision": "Do not ship explicit CPU v1.0. None of three cells passed. P6 remains NO-GO. All three recordings are now open and excluded from future seals.",
+  "next": "Trace detection, timing and refinement losses on m15: at most 124/218 references coincide with any emitted event vs 193 for Lupin. Check clock alignment and spike-triggered signal on m52 before attributing near-zero coverage to the solver. On Boyden 419_1_7, test whether the 140/163 coincidences across 26 trains reflect fragmentation or unrelated units; the mapped train recovered 37."
+}

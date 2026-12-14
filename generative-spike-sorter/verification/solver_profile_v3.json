@@ -1,0 +1,324 @@
+{
+  "entry": "gensort.inference.wideband.production; shared_transient=False",
+  "hardware": "AMD Ryzen 9 9950X3D, Linux x86_64; one CPU thread, float64, CPython 3.12.13, Torch 2.15.0+cpu",
+  "environment": "Single CPU thread OMP, MKL, OPENBLAS and NUMBA; PYTHONHASHSEED=0. CPython 3.12.13 .venv, PYTHONPATH=src:scripts:runs/ms5-stack:<isolated numba+llvmlite target>:runs/sorrel-051. systemd-run --user --pipe --wait --same-dir MemoryMax=7G MemorySwapMax=0.",
+  "scope": "One fresh process per source, locally staged acquisition through buffered write, excludes Python startup and network staging. CPython 3.12 local monitoring exclusive stage timers. Includes PCA worker startup and wait; dictionary includes residual discovery bookkeeping. AR/spatial whitening combines discovery noise model and full-ring fit; within-solver likelihood evaluations count under refinement. Output includes residual/STA/CCG and bounded diagnostics. No universal throughput claim; jobs shared the host.",
+  "bounded_diagnostics": "Shadow waveform/burst update up to four iterations on supported units of the first 2 s per segment; not applied to sorter. Fixed-time uncertainty profiles on first 16 eligible components/segment, <=4 events, <=16 hypotheses. Not exhaustive. Missing support reported. Output hash covers rendered report and events.",
+  "motion": "Not run. Fixed geometry: no independent calibration of displacement or field gradients.",
+  "rss": "Linux process RSS in KiB sampled via /proc/self/statm every 5 ms while the named stage ran. Absolute, not incremental; excludes subprocesses. Null = no sample (absent or too short); sampling and GIL stalls can miss peaks. max_rss_kib is the separate getrusage(RUSAGE_SELF) high-water mark. Page accounting can differ between these interfaces.",
+  "initializer": "As in 04df8b7: PCA/ISO-SPLIT + dictionary and alignment + proposal. The free-initializer bound removes all three from measured wall time; no model inference overhead included.",
+  "solver_commit": "5cfac5fdba237ada5ef6ea0cb756f9edaf6d485df4f7f7f5a99e6b700f5e033b",
+  "speedup_commit": "4af0fcb0efdeed07cf46f78c43d858a9c4c54bdeffa20479915abe2e5e473c76",
+  "command": "for name in gin dandi dense; do systemd-run --user -q --pipe --wait --collect --same-dir -p MemoryMax=7G -p MemorySwapMax=0 --setenv=PYTHONPATH --setenv=NUMBA_NUM_THREADS=1 --setenv=OMP_NUM_THREADS=1 --setenv=MKL_NUM_THREADS=1 --setenv=OPENBLAS_NUM_THREADS=1 --setenv=PYTHONHASHSEED=0 \"$PWD/.venv/bin/python\" scripts/profile_solver.py \"$name\" </dev/null > \"$q/profile-$name.json\"; done",
+  "source_digests": {
+    "scripts/profile_solver.py": "cb353e53d48282b8ae920b27ff5b867b5ff06f424581aed758fe5e56b85ab060",
+    "scripts/fetch_dense.py": "39adea7168236ecb1e0826f28f5cd1a86d732209e8b327ac1407488cd1c99b64",
+    "src/gensort/inference/wideband.py": "567cb08f882f7b527dfeb0147d3890d97f9ded16e823163fffcaf43eb0bcd10e",
+    "scripts/real_qualification.py": "669cfc5f984f64fc63241d4b2b04fcfe603a0331ae002458528b8ee84fc32ab1",
+    "src/gensort/inference/footprint.py": "b7321f0a956cccc6660a9bd651329b311cc7c3b1e1748262ed14f608bf58081c",
+    "src/gensort/inference/quadratic.py": "d8fb99b77c36992413a945d924c94c228e5d9855d0d70bd240b33961c1fb7307",
+    "src/gensort/inference/refine.py": "935838f79d85385c25d8aba77be06c84df758ab106f1194242d7e481e30e3e95"
+  },
+  "recordings": {
+    "gin": {
+      "name": "gin",
+      "segments": [
+        {
+          "frames": 342559,
+          "channels": 4,
+          "seconds": 10.70496875,
+          "units": 0,
+          "proposals": 0,
+          "events": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "output_hash": "0ec1933b81d409e6bb0df8d36acaa5c103e3d567cd951a095557fcb1fa0cfe14",
+          "updates": "insufficient_support",
+          "profiles": 0,
+          "noise": "noise_model_inadequate"
+        },
+        {
+          "frames": 352031,
+          "channels": 4,
+          "seconds": 11.00096875,
+          "units": 1,
+          "proposals": 82,
+          "events": 28,
+          "sha256": "e317b18919459d7b8c1145082681f9922d49885d5ac46f33eda8fe1d4153ec33",
+          "output_hash": "56827856ffa6ebabba6bb79ae001c996cb0167af9fc314c00f1faf397478b766",
+          "updates": "insufficient_support",
+          "profiles": 16,
+          "noise": "noise_model_inadequate"
+        },
+        {
+          "frames": 348447,
+          "channels": 4,
+          "seconds": 10.88896875,
+          "units": 2,
+          "proposals": 257,
+          "events": 218,
+          "sha256": "cabc958cb304615c77734c660671967a84fa25bde1cb789f6c9efb2d47fae2c5",
+          "output_hash": "7c13fd27b40c21bd55a43de6d5ff0786881739dd03352fc3e1a5c68326ff9aab",
+          "updates": "shadow_only",
+          "profiles": 16,
+          "noise": "noise_model_inadequate"
+        },
+        {
+          "frames": 351999,
+          "channels": 4,
+          "seconds": 10.99996875,
+          "units": 2,
+          "proposals": 575,
+          "events": 486,
+          "sha256": "891a9a04509edc3c1b721af9a6a90fb1632e0b8b395eb51e12796455674c01e7",
+          "output_hash": "918ba12744e6528b973a46541c7fd0a0d323c63b3750b2d0ef8309231f1f19b4",
+          "updates": "shadow_only",
+          "profiles": 16,
+          "noise": "noise_model_inadequate"
+        }
+      ],
+      "timing": {
+        "wall_s": 2.0413743800017983,
+        "stage_s": {
+          "input": 0.033809068001573905,
+          "filter": 0.11178582001593895,
+          "whitening": 0.4915992339811055,
+          "pca_isosplit": 0.24224790901644155,
+          "proposal": 0.08691552000527736,
+          "refinement": 0.4519646379922051,
+          "dictionary_and_alignment": 0.06287760502891615,
+          "spatial_split": 0.0,
+          "burst_update": 0.06250653600727674,
+          "uncertainty": 0.03656580101232976,
+          "residual_sta_ccg": 0.4559005200135289,
+          "output": 0.0032071919995360076
+        },
+        "other_s": 0.0019945369276683778,
+        "output_bytes": 351106,
+        "refinement_by_seeds": {
+          "1": {
+            "components": 206,
+            "seeds": 206,
+            "wall_s": 0.1024827980727423
+          },
+          "2-8": {
+            "components": 189,
+            "seeds": 540,
+            "wall_s": 0.28314805403351784
+          },
+          "9-16": {
+            "components": 12,
+            "seeds": 134,
+            "wall_s": 0.049663269994198345
+          },
+          "17-32": {
+            "components": 2,
+            "seeds": 34,
+            "wall_s": 0.009977148991310969
+          }
+        },
+        "sampled_peak_rss_kib": {
+          "input": 402556,
+          "filter": 488884,
+          "whitening": 492268,
+          "pca_isosplit": 481180,
+          "proposal": 481152,
+          "refinement": 447428,
+          "dictionary_and_alignment": 481180,
+          "spatial_split": null,
+          "burst_update": 445588,
+          "uncertainty": 446136,
+          "residual_sta_ccg": 468772,
+          "output": 445588
+        },
+        "max_rss_kib": 488596
+      }
+    },
+    "dandi": {
+      "name": "dandi",
+      "segments": [
+        {
+          "frames": 1800000,
+          "channels": 8,
+          "seconds": 60.0,
+          "units": 15,
+          "proposals": 12739,
+          "events": 6389,
+          "sha256": "53f4fc18df8a0a872fa5d02fd8f91157f013b894ddf2a0521f493087039dcca8",
+          "output_hash": "ae1b480467d7bd5733e0479abd430c3337037e32e63a8726debdf0c11e7fc1a1",
+          "updates": "shadow_only",
+          "profiles": 16,
+          "noise": "noise_model_inadequate"
+        }
+      ],
+      "timing": {
+        "wall_s": 12.516202270999202,
+        "stage_s": {
+          "input": 0.04562044198974036,
+          "filter": 0.2991952169977594,
+          "whitening": 0.9337506419979036,
+          "pca_isosplit": 0.19154092798999045,
+          "proposal": 1.1351489890075754,
+          "refinement": 8.012088857998606,
+          "dictionary_and_alignment": 0.6663433550129412,
+          "spatial_split": 0.0998607850051485,
+          "burst_update": 0.08948984800372273,
+          "uncertainty": 0.08759716199710965,
+          "residual_sta_ccg": 0.9270301760116126,
+          "output": 0.026837851997697726
+        },
+        "other_s": 0.001698016989394091,
+        "output_bytes": 3216924,
+        "refinement_by_seeds": {
+          "1": {
+            "components": 482,
+            "seeds": 482,
+            "wall_s": 0.2717085560580017
+          },
+          "2-8": {
+            "components": 2711,
+            "seeds": 9710,
+            "wall_s": 6.379082789848326
+          },
+          "9-16": {
+            "components": 190,
+            "seeds": 2065,
+            "wall_s": 1.0985361810016911
+          },
+          "17-32": {
+            "components": 14,
+            "seeds": 273,
+            "wall_s": 0.12455073297314811
+          },
+          "33+": {
+            "components": 5,
+            "seeds": 209,
+            "wall_s": 0.09523482499935199
+          }
+        },
+        "sampled_peak_rss_kib": {
+          "input": 428184,
+          "filter": 878104,
+          "whitening": 901284,
+          "pca_isosplit": 773476,
+          "proposal": 825224,
+          "refinement": 631944,
+          "dictionary_and_alignment": 774904,
+          "spatial_split": 633184,
+          "burst_update": 681440,
+          "uncertainty": 681708,
+          "residual_sta_ccg": 902560,
+          "output": 682652
+        },
+        "max_rss_kib": 900624
+      }
+    },
+    "dense": {
+      "name": "dense",
+      "segments": [
+        {
+          "frames": 1800000,
+          "channels": 32,
+          "seconds": 60.0,
+          "units": 129,
+          "proposals": 36893,
+          "events": 9211,
+          "sha256": "20b074da02f22d21a77e3272f5b97e64b498763b6e712c74c1f8714bf8538abb",
+          "output_hash": "be2f12e14390fdbbbd66fa29c90b7a702ad31162ea94cc8995eae013912f9990",
+          "updates": "shadow_only",
+          "profiles": 16,
+          "noise": "noise_model_inadequate"
+        }
+      ],
+      "timing": {
+        "wall_s": 59.55057449999731,
+        "stage_s": {
+          "input": 0.08401227899594232,
+          "filter": 2.2794960970059037,
+          "whitening": 6.976247157028411,
+          "pca_isosplit": 0.7409550759912236,
+          "proposal": 11.511092179993284,
+          "refinement": 19.953029495998635,
+          "dictionary_and_alignment": 3.8380180279928027,
+          "spatial_split": 0.7557908439921448,
+          "burst_update": 0.647384358002455,
+          "uncertainty": 1.2420174989965744,
+          "residual_sta_ccg": 11.435326455000904,
+          "output": 0.056326288991840556
+        },
+        "other_s": 0.03087874200718943,
+        "output_bytes": 5809026,
+        "refinement_by_seeds": {
+          "33+": {
+            "components": 316,
+            "seeds": 20858,
+            "wall_s": 9.735781607101671
+          },
+          "17-32": {
+            "components": 320,
+            "seeds": 7340,
+            "wall_s": 3.933595732130925
+          },
+          "9-16": {
+            "components": 492,
+            "seeds": 6038,
+            "wall_s": 3.650490991101833
+          },
+          "2-8": {
+            "components": 568,
+            "seeds": 2417,
+            "wall_s": 1.9795104030054063
+          },
+          "1": {
+            "components": 240,
+            "seeds": 240,
+            "wall_s": 0.22369257890386507
+          }
+        },
+        "sampled_peak_rss_kib": {
+          "input": 499656,
+          "filter": 2354188,
+          "whitening": 2194928,
+          "pca_isosplit": 1361696,
+          "proposal": 2082324,
+          "refinement": 1215008,
+          "dictionary_and_alignment": 1498208,
+          "spatial_split": 990332,
+          "burst_update": 1004080,
+          "uncertainty": 1004344,
+          "residual_sta_ccg": 2349636,
+          "output": 1005672
+        },
+        "max_rss_kib": 2350356
+      }
+    }
+  },
+  "sources": {
+    "gin": "GIN, 4 channels",
+    "dandi": "Montague, 8 channels",
+    "dense": "Kampff, 32 channels"
+  },
+  "bounds": {
+    "gin": {
+      "recording_s": 43.594875,
+      "initializer_s": 0.39204103405063506,
+      "initializer_fraction": 0.1920475920003903,
+      "free_initializer_speedup": 1.2376966639357836,
+      "refinement_fraction": 0.22140213104457937
+    },
+    "dandi": {
+      "recording_s": 60.0,
+      "initializer_s": 1.993033272010507,
+      "initializer_fraction": 0.15923626263443233,
+      "free_initializer_speedup": 1.1893947794815463,
+      "refinement_fraction": 0.6401373743026749
+    },
+    "dense": {
+      "recording_s": 60.0,
+      "initializer_s": 16.09006528397731,
+      "initializer_fraction": 0.2701916046834785,
+      "free_initializer_speedup": 1.3702226590121578,
+      "refinement_fraction": 0.33506023516195527
+    }
+  },
+  "decision": "P6 NO-GO. Refinement took 64.0% on Montague and 33.5% on Kampff. Even free initialization would yield at most 1.19x and 1.37x there. No model trained."
+}

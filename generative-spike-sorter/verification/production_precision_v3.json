@@ -1,0 +1,863 @@
+{
+  "solver_commit": "5cfac5fdba237ada5ef6ea0cb756f9edaf6d485df4f7f7f5a99e6b700f5e033b",
+  "baseline": "570a730bcfab952a41f683e91517670375e8f9b104a4c35b3e387a7a028c5113",
+  "diagnosis": "bio_precision_diagnosis_v3.json",
+  "environment": "Single CPU thread OMP, MKL, OPENBLAS and NUMBA; PYTHONHASHSEED=0. CPython 3.12.13 .venv, PYTHONPATH=src:scripts:runs/ms5-stack:<isolated numba+llvmlite target>:runs/sorrel-051. systemd-run --user --pipe --wait --same-dir MemoryMax=7G MemorySwapMax=0.",
+  "source_note": "Both runs use the same local support modules not tracked in the starting checkout.",
+  "support_sha256": {
+    "src/gensort/__init__.py": "7aea038d4cdc974e99f8c9a83f6157e9fba1790c1418b9a1f92a38dcb4213ac3",
+    "src/gensort/core.py": "ccabfb3bf385b37e74d8fe78a0280905ccfe8ab834686bb72f9446025e3927fd",
+    "src/gensort/evaluation.py": "8444755572f9bb14e8bf1df9d84ba41a5185a41fc97f6a25ff72f3c80c803694"
+  },
+  "development_only": true,
+  "method": "Use bio_diagnosis.voltage(key) for each opened recording. Run default production on each block; hash collision_audit.trains(refinement.events) as JSON with sort_keys=True. Score those trains against the paired neuron with benchmark_cpu.scores at 15000 Hz, 0.2 ms tolerance. Comparator and baseline scores from the pre-change diagnosis. All five voltage hashes and both comparator scores match v2. The baseline is 570a730, not v2 (m14: 119 mapped calls, not 122).",
+  "change": "Split contested origins only when temporal waveform modes replicate across folds. Reassign an existing rival winner only with support from a rejected seed and agreement of both prototypes. Keep its fit, time, amplitude and calibration; these are provisional identities, not new detections.",
+  "opened": {
+    "m108": {
+      "source_sha256": "92a6334379aed38c208f6f18fbf9cae1fa5e05767e3d2043dc7e8362effee88d",
+      "voltage_sha256": "e20819df9d761d9f3016746e6f0d456710d5dc40b3d39f96a31ccad67dd747db",
+      "prediction_sha256": "b67c96e9ded79295a70d0e976819440740847749af7da80450876c72b48bbd27",
+      "reference_events": 18,
+      "trains": 31,
+      "events": 4033,
+      "reassigned": 144,
+      "scores": {
+        "baseline_570a730": {
+          "mapping": {
+            "1": "m108:3:2"
+          },
+          "tp": 13,
+          "fn": 5,
+          "mapped_events": 206,
+          "mapped_precision": 0.06310679611650485,
+          "recall": 0.7222222222222222,
+          "mapped_f1": 0.11607142857142858,
+          "median_us": 22.89336211591338
+        },
+        "production": {
+          "mapping": {
+            "1": "m108:3:2:waveform:1"
+          },
+          "tp": 10,
+          "fn": 8,
+          "mapped_events": 10,
+          "mapped_precision": 1.0,
+          "recall": 0.5555555555555556,
+          "mapped_f1": 0.7142857142857143,
+          "median_us": 28.615125352128718
+        },
+        "mountainsort5": {
+          "mapping": {
+            "1": "11"
+          },
+          "tp": 2,
+          "fn": 16,
+          "mapped_events": 92,
+          "mapped_precision": 0.021739130434782608,
+          "recall": 0.1111111111111111,
+          "mapped_f1": 0.03636363636363636,
+          "median_us": 33.333333333333336
+        },
+        "lupin": {
+          "mapping": {
+            "1": "49"
+          },
+          "tp": 13,
+          "fn": 5,
+          "mapped_events": 16,
+          "mapped_precision": 0.8125,
+          "recall": 0.7222222222222222,
+          "mapped_f1": 0.7647058823529411,
+          "median_us": 9.701276818911235e-10
+        }
+      }
+    },
+    "m57": {
+      "source_sha256": "804860783ea1aa29bceec00320a95fa56997bb6dbdf7e73627efaed9dfad4967",
+      "voltage_sha256": "b499f0a192b5079e301b7b6dc041fd3346b6c84de5384aadc410be3d325692f1",
+      "prediction_sha256": "291c6a1c538639a9480f585dd2a6967023cf9a082b7a96c5b5d86cd438400d12",
+      "reference_events": 104,
+      "trains": 33,
+      "events": 3240,
+      "reassigned": 13,
+      "scores": {
+        "baseline_570a730": {
+          "mapping": {
+            "1": "m57:3:2:spatial:0"
+          },
+          "tp": 78,
+          "fn": 26,
+          "mapped_events": 130,
+          "mapped_precision": 0.6,
+          "recall": 0.75,
+          "mapped_f1": 0.6666666666666666,
+          "median_us": 42.11187797676151
+        },
+        "production": {
+          "mapping": {
+            "1": "m57:3:2:spatial:0:waveform:2"
+          },
+          "tp": 90,
+          "fn": 14,
+          "mapped_events": 114,
+          "mapped_precision": 0.7894736842105263,
+          "recall": 0.8653846153846154,
+          "mapped_f1": 0.8256880733944955,
+          "median_us": 43.34147697372828
+        },
+        "mountainsort5": {
+          "mapping": {
+            "1": "3"
+          },
+          "tp": 91,
+          "fn": 13,
+          "mapped_events": 136,
+          "mapped_precision": 0.6691176470588235,
+          "recall": 0.875,
+          "mapped_f1": 0.7583333333333333,
+          "median_us": 33.333333333333336
+        },
+        "lupin": {
+          "mapping": {
+            "1": "35"
+          },
+          "tp": 98,
+          "fn": 6,
+          "mapped_events": 136,
+          "mapped_precision": 0.7205882352941176,
+          "recall": 0.9423076923076923,
+          "mapped_f1": 0.8166666666666667,
+          "median_us": 4.850638409455618e-10
+        }
+      }
+    },
+    "m14": {
+      "source_sha256": "2f82a07f75b683a31ca69cd638400154d2217f6e3fc988c63949b22229520775",
+      "voltage_sha256": "aa08630bd98786fb28ebf099e2aa6419d34e502a7593f0415e006873553112e8",
+      "prediction_sha256": "c5b60ca489682035346b36610ab118ca3b3b4ad3fd884a09bc68e85653425ac4",
+      "reference_events": 26,
+      "trains": 44,
+      "events": 5052,
+      "reassigned": 414,
+      "scores": {
+        "baseline_570a730": {
+          "mapping": {
+            "1": "m14:2:1:spatial:1"
+          },
+          "tp": 18,
+          "fn": 8,
+          "mapped_events": 119,
+          "mapped_precision": 0.15126050420168066,
+          "recall": 0.6923076923076923,
+          "mapped_f1": 0.2482758620689655,
+          "median_us": 42.65860039546775
+        },
+        "production": {
+          "mapping": {
+            "1": "m14:2:1:spatial:1:waveform:2"
+          },
+          "tp": 14,
+          "fn": 12,
+          "mapped_events": 55,
+          "mapped_precision": 0.2545454545454545,
+          "recall": 0.5384615384615384,
+          "mapped_f1": 0.345679012345679,
+          "median_us": 42.65860039546775
+        },
+        "mountainsort5": {
+          "mapping": {
+            "1": "8"
+          },
+          "tp": 6,
+          "fn": 20,
+          "mapped_events": 227,
+          "mapped_precision": 0.02643171806167401,
+          "recall": 0.23076923076923078,
+          "mapped_f1": 0.04743083003952569,
+          "median_us": 66.66666666666667
+        },
+        "lupin": {
+          "mapping": {
+            "1": "46"
+          },
+          "tp": 11,
+          "fn": 15,
+          "mapped_events": 168,
+          "mapped_precision": 0.06547619047619048,
+          "recall": 0.4230769230769231,
+          "mapped_f1": 0.1134020618556701,
+          "median_us": 66.66666666666667
+        }
+      }
+    },
+    "m113": {
+      "source_sha256": "c9cdae315e1ac909c0abc6c05c9c5f86f9ddf97909dd680d972b92f946316687",
+      "voltage_sha256": "061ac114c4bd399ce34273732dc84f7fcd211ecdabcc31fc7cea030704957cb8",
+      "prediction_sha256": "b2f60c05a207a3fe565c529ff425a25119ed4b48a87ad900504fc00fde3f0126",
+      "reference_events": 100,
+      "trains": 21,
+      "events": 1885,
+      "reassigned": 0,
+      "scores": {
+        "baseline_570a730": {
+          "mapping": {
+            "1": "m113:1:1:spatial:0"
+          },
+          "tp": 76,
+          "fn": 24,
+          "mapped_events": 163,
+          "mapped_precision": 0.4662576687116564,
+          "recall": 0.76,
+          "mapped_f1": 0.5779467680608364,
+          "median_us": 88.85968145720351
+        },
+        "production": {
+          "mapping": {
+            "1": "m113:1:1:spatial:0:waveform:0"
+          },
+          "tp": 67,
+          "fn": 33,
+          "mapped_events": 118,
+          "mapped_precision": 0.5677966101694916,
+          "recall": 0.67,
+          "mapped_f1": 0.6146788990825688,
+          "median_us": 88.87688147757824
+        },
+        "mountainsort5": {
+          "mapping": {
+            "1": "1"
+          },
+          "tp": 45,
+          "fn": 55,
+          "mapped_events": 113,
+          "mapped_precision": 0.39823008849557523,
+          "recall": 0.45,
+          "mapped_f1": 0.4225352112676056,
+          "median_us": 66.66666666666667
+        },
+        "lupin": {
+          "mapping": {
+            "1": "37"
+          },
+          "tp": 83,
+          "fn": 17,
+          "mapped_events": 195,
+          "mapped_precision": 0.4256410256410256,
+          "recall": 0.83,
+          "mapped_f1": 0.5627118644067797,
+          "median_us": 133.33333333333334
+        }
+      }
+    },
+    "m139": {
+      "source_sha256": "8d6e9c1d9c22367b3180b230d547fe498cdce2f619a9de0a238446a140767c49",
+      "voltage_sha256": "be83d9c0ac6db768688edbf863635690dc604a87ac14cdf4eb0ab155dc3821c0",
+      "prediction_sha256": "e8b8acbdad19b800b1df119b4b9cca392bff1f1b454d1c7019f830487a9e5265",
+      "reference_events": 139,
+      "trains": 58,
+      "events": 8977,
+      "reassigned": 2,
+      "scores": {
+        "baseline_570a730": {
+          "mapping": {
+            "1": "m139:2:0:spatial:1"
+          },
+          "tp": 13,
+          "fn": 126,
+          "mapped_events": 320,
+          "mapped_precision": 0.040625,
+          "recall": 0.09352517985611511,
+          "mapped_f1": 0.05664488017429194,
+          "median_us": 18.26180568120132
+        },
+        "production": {
+          "mapping": {
+            "1": "m139:2:0:spatial:1:waveform:3"
+          },
+          "tp": 10,
+          "fn": 129,
+          "mapped_events": 145,
+          "mapped_precision": 0.06896551724137931,
+          "recall": 0.07194244604316546,
+          "mapped_f1": 0.07042253521126761,
+          "median_us": 20.267204955841105
+        },
+        "mountainsort5": {
+          "mapping": {
+            "1": "12"
+          },
+          "tp": 4,
+          "fn": 135,
+          "mapped_events": 246,
+          "mapped_precision": 0.016260162601626018,
+          "recall": 0.02877697841726619,
+          "mapped_f1": 0.02077922077922078,
+          "median_us": 83.33333333333333
+        },
+        "lupin": {
+          "mapping": {
+            "1": "52"
+          },
+          "tp": 7,
+          "fn": 132,
+          "mapped_events": 484,
+          "mapped_precision": 0.014462809917355372,
+          "recall": 0.050359712230215826,
+          "mapped_f1": 0.02247191011235955,
+          "median_us": 66.66666666666667
+        }
+      }
+    }
+  },
+  "pooled_over": [
+    "m14",
+    "m113",
+    "m57",
+    "m108"
+  ],
+  "pooled": {
+    "baseline_570a730": {
+      "tp": 185,
+      "mapped_events": 618,
+      "reference_events": 248,
+      "mapped_precision": 0.2993527508090615,
+      "recall": 0.7459677419354839,
+      "mapped_f1": 0.42725173210161665
+    },
+    "production": {
+      "tp": 181,
+      "mapped_events": 297,
+      "reference_events": 248,
+      "mapped_precision": 0.6094276094276094,
+      "recall": 0.7298387096774194,
+      "mapped_f1": 0.6642201834862386
+    },
+    "mountainsort5": {
+      "tp": 144,
+      "mapped_events": 568,
+      "reference_events": 248,
+      "mapped_precision": 0.2535211267605634,
+      "recall": 0.5806451612903226,
+      "mapped_f1": 0.35294117647058826
+    },
+    "lupin": {
+      "tp": 205,
+      "mapped_events": 515,
+      "reference_events": 248,
+      "mapped_precision": 0.39805825242718446,
+      "recall": 0.8266129032258065,
+      "mapped_f1": 0.5373525557011796
+    }
+  },
+  "interpretation": "Mapped nonmatches on four development cells fell from 433 to 116. Hits fell from 185 to 181: +12 on m57, -3 on m108, -4 on m14 and -9 on m113. Precision and F1 improved, but recalls did not hold on each cell. A cleaner child can fragment one biological train. m139 remains weak despite its repeatable average. Reassigned counts cover the whole recording, not just the mapped train.",
+  "checks": {
+    "command": "PYTHONPATH=runs/sorrel-051 python3 scripts/task.py test",
+    "tests": 147,
+    "skips": 0,
+    "baseline_tests": 145,
+    "baseline_skips": 0,
+    "review": "Independent review unavailable: antigravity/gemini-4-neon ACP model selection failed: Unknown model ID: gemini-4-neon. Not a pass.",
+    "ring_command": "scripts/benchmark_ring.py pairs SEED",
+    "ring_reference": "local_partners.json:challenge.runs[SEED].results.local. Train SHA-256, F1, timing and burst recall unchanged.",
+    "ring": {
+      "730217": {
+        "voltage_sha256": "8a2442f9e1b675583aa913d07a7c077ac1e785d0a08763601d220ca10372a66e",
+        "seconds": 60.0,
+        "results": {
+          "by_type_recall": {
+            "burst": 0.9738955823293173,
+            "collision": 0.3614457831325301,
+            "isolated": 0.994
+          },
+          "events": 7271,
+          "fn": 347,
+          "mapped_events": 1679,
+          "mapped_f1": 0.8968145929757692,
+          "mapped_precision": 0.9809410363311495,
+          "mapping": {
+            "a": "0:0:3",
+            "b": "0:1:2:spatial:1"
+          },
+          "median_us": 5.495799416288112,
+          "other_train_coincidences": {
+            "a": 336,
+            "b": 402
+          },
+          "recall": 0.8259779338014042,
+          "sha256": "e2994d3ad8dc6dacb273f2e0e74e7cfa3ddf5eda3196b5b2e816316ac0d3a908",
+          "tp": 1647,
+          "trains": 13
+        }
+      },
+      "730219": {
+        "voltage_sha256": "253f5cb6d7f35554c6aafdf48505069c3585eff69aa7f89602be1ebaa5b1bdae",
+        "seconds": 60.0,
+        "results": {
+          "by_type_recall": {
+            "burst": 0.9839357429718876,
+            "collision": 0.5060240963855421,
+            "isolated": 0.996
+          },
+          "events": 7517,
+          "fn": 264,
+          "mapped_events": 1790,
+          "mapped_f1": 0.9143763213530656,
+          "mapped_precision": 0.9664804469273743,
+          "mapping": {
+            "a": "0:0:3",
+            "b": "0:1:2:spatial:1"
+          },
+          "median_us": 5.155086788969736,
+          "other_train_coincidences": {
+            "a": 350,
+            "b": 452
+          },
+          "recall": 0.8676028084252758,
+          "sha256": "38692c01a7cf2626ea9f74f980f1f05481357e7e9af6761af8bc16b60bfaaae3",
+          "tp": 1730,
+          "trains": 15
+        }
+      }
+    },
+    "identity": {
+      "command": "scripts/identity_audit.py",
+      "cases": 34,
+      "sha256": "d18b050b246d0edbc64740551ab23c6f7cb4976cf330848afa4cecd50cef6449",
+      "reference": "local_partners.json:checks.identity"
+    },
+    "shared_transient": {
+      "method": "Two fresh replays and transient_controls.py score. All three file hashes match shared_transient.json.",
+      "sha256": {
+        "1": "e4c618a83013cae32b5c064760300007c8f9fc558457ac163f5f927f128f150e",
+        "2": "e4c618a83013cae32b5c064760300007c8f9fc558457ac163f5f927f128f150e",
+        "score": "a9ab522348fbf685becb73949f8f18923db18f5e990a847406de9c563205a222"
+      }
+    },
+    "controls_method": "Run describe(production(block)) for each neighborhood_audit.fixture(name, seed) and production for each identity_audit.injections() block before scoring via benchmark_cpu.scores. Compare all archived score fields to production_precision_v2.json:checks. Neighborhood digests are event hashes vs 570a730; hybrid digests are input voltage hashes vs v2. Six noise, common and transient controls emitted no calls.",
+    "exception": "dense:0: one unmapped background train (0:7:1) split into five groups (20, 33, 12, 13, 17); no reassignment. Removing the waveform suffix restored the baseline event hash. Mapped scores unchanged.",
+    "neighborhood": {
+      "white:0": {
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "baseline": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "events": 0,
+        "scores": null,
+        "score_parity": true
+      },
+      "white:80917": {
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "baseline": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "events": 0,
+        "scores": null,
+        "score_parity": true
+      },
+      "common:0": {
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "baseline": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "events": 0,
+        "scores": null,
+        "score_parity": true
+      },
+      "common:80917": {
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "baseline": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "events": 0,
+        "scores": null,
+        "score_parity": true
+      },
+      "transient:0": {
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "baseline": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "events": 0,
+        "scores": null,
+        "score_parity": true
+      },
+      "transient:80917": {
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "baseline": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "events": 0,
+        "scores": null,
+        "score_parity": true
+      },
+      "boundary:0": {
+        "digest": "e4b3d5de6b4272e4c9742dc5918ae7e5fe5e11399ade550fe1f81d9cc5e0548c",
+        "baseline": "e4b3d5de6b4272e4c9742dc5918ae7e5fe5e11399ade550fe1f81d9cc5e0548c",
+        "events": 238,
+        "scores": {
+          "mapping": {
+            "a": "development:0:0",
+            "b": "development:2:0"
+          },
+          "tp": 238,
+          "fn": 0,
+          "mapped_events": 238,
+          "mapped_precision": 1.0,
+          "recall": 1.0,
+          "mapped_f1": 1.0,
+          "median_us": 5.009507754463509,
+          "by_type_recall": {
+            "isolated": 1.0,
+            "burst": 1.0,
+            "collision": 1.0
+          }
+        },
+        "score_parity": true
+      },
+      "boundary:80917": {
+        "digest": "cec3cbb6dea55f05ed5ccf0b122eeda72e85ca585dc79117882a50b20716c432",
+        "baseline": "cec3cbb6dea55f05ed5ccf0b122eeda72e85ca585dc79117882a50b20716c432",
+        "events": 238,
+        "scores": {
+          "mapping": {
+            "a": "development:0:0",
+            "b": "development:2:0"
+          },
+          "tp": 238,
+          "fn": 0,
+          "mapped_events": 238,
+          "mapped_precision": 1.0,
+          "recall": 1.0,
+          "mapped_f1": 1.0,
+          "median_us": 5.243888706142267,
+          "by_type_recall": {
+            "isolated": 1.0,
+            "burst": 1.0,
+            "collision": 1.0
+          }
+        },
+        "score_parity": true
+      },
+      "identical:0": {
+        "digest": "0bee5fbb9b02c32dd90b0f06d942e252e50cea676cd803256125fda6d54528c1",
+        "baseline": "0bee5fbb9b02c32dd90b0f06d942e252e50cea676cd803256125fda6d54528c1",
+        "events": 178,
+        "scores": {
+          "mapping": {
+            "a": "development:0:0"
+          },
+          "tp": 89,
+          "fn": 89,
+          "mapped_events": 178,
+          "mapped_precision": 0.5,
+          "recall": 0.5,
+          "mapped_f1": 0.5,
+          "median_us": 3.6880807053724616,
+          "by_type_recall": {
+            "isolated": 0.5
+          }
+        },
+        "score_parity": true
+      },
+      "identical:80917": {
+        "digest": "785f49604fc1b1d38106c5b35fd1ca4892613f9071f4629082fa38afe27568f2",
+        "baseline": "785f49604fc1b1d38106c5b35fd1ca4892613f9071f4629082fa38afe27568f2",
+        "events": 178,
+        "scores": {
+          "mapping": {
+            "a": "development:0:0"
+          },
+          "tp": 89,
+          "fn": 89,
+          "mapped_events": 178,
+          "mapped_precision": 0.5,
+          "recall": 0.5,
+          "mapped_f1": 0.5,
+          "median_us": 3.3092639915897357,
+          "by_type_recall": {
+            "isolated": 0.5
+          }
+        },
+        "score_parity": true
+      },
+      "dandi:0": {
+        "digest": "8719d7a16a65cf9858176e0b73aaf4b847050e218ab3e6455f84cad239497019",
+        "baseline": "8719d7a16a65cf9858176e0b73aaf4b847050e218ab3e6455f84cad239497019",
+        "events": 251,
+        "scores": {
+          "mapping": {
+            "a": "0:0:1",
+            "b": "0:1:0"
+          },
+          "tp": 123,
+          "fn": 115,
+          "mapped_events": 222,
+          "mapped_precision": 0.5540540540540541,
+          "recall": 0.5168067226890757,
+          "mapped_f1": 0.5347826086956522,
+          "median_us": 8.711111223783519,
+          "by_type_recall": {
+            "isolated": 0.5,
+            "burst": 0.49166666666666664,
+            "collision": 0.5862068965517241
+          }
+        },
+        "score_parity": true
+      },
+      "dandi:80917": {
+        "digest": "1147b4c55dd80b2d854b65a0c78045239d78dc2fd8f52cfa014ea958a46da030",
+        "baseline": "1147b4c55dd80b2d854b65a0c78045239d78dc2fd8f52cfa014ea958a46da030",
+        "events": 415,
+        "scores": {
+          "mapping": {
+            "a": "0:0:0",
+            "b": "0:1:2"
+          },
+          "tp": 232,
+          "fn": 6,
+          "mapped_events": 233,
+          "mapped_precision": 0.9957081545064378,
+          "recall": 0.9747899159663865,
+          "mapped_f1": 0.9851380042462845,
+          "median_us": 10.074725233486484,
+          "by_type_recall": {
+            "isolated": 1.0,
+            "burst": 0.95,
+            "collision": 1.0
+          }
+        },
+        "score_parity": true
+      },
+      "dense:0": {
+        "digest": "9b0281127e5c2b653f591d54d1b30a02dc75a4c93c9c2cd4796b9ae3bbd8807c",
+        "baseline": "44a79fe743ab0751e58a0b09f78ec7a734f3758aae6e80aabead5ad3a73122fb",
+        "events": 769,
+        "scores": {
+          "mapping": {
+            "a": "0:1:1",
+            "b": "0:7:2"
+          },
+          "tp": 238,
+          "fn": 0,
+          "mapped_events": 248,
+          "mapped_precision": 0.9596774193548387,
+          "recall": 1.0,
+          "mapped_f1": 0.9794238683127572,
+          "median_us": 3.6374381160082216,
+          "by_type_recall": {
+            "isolated": 1.0,
+            "burst": 1.0,
+            "collision": 1.0
+          }
+        },
+        "score_parity": true
+      },
+      "dense:80917": {
+        "digest": "611fba1b33201ed9dc9a8837ae7bb832e9fb2d598e3ff438e048ae72c5495227",
+        "baseline": "611fba1b33201ed9dc9a8837ae7bb832e9fb2d598e3ff438e048ae72c5495227",
+        "events": 722,
+        "scores": {
+          "mapping": {
+            "a": "0:0:1",
+            "b": "0:7:2"
+          },
+          "tp": 238,
+          "fn": 0,
+          "mapped_events": 245,
+          "mapped_precision": 0.9714285714285714,
+          "recall": 1.0,
+          "mapped_f1": 0.9855072463768116,
+          "median_us": 3.8387915499091227,
+          "by_type_recall": {
+            "isolated": 1.0,
+            "burst": 1.0,
+            "collision": 1.0
+          }
+        },
+        "score_parity": true
+      }
+    },
+    "hybrid": {
+      "gin:0": {
+        "digest": "63b44f17cb04cf447da03a3c6f96e299e874f29daf53a58bb30c6ff304912d88",
+        "baseline": "63b44f17cb04cf447da03a3c6f96e299e874f29daf53a58bb30c6ff304912d88",
+        "events": 331,
+        "scores": {
+          "mapping": {
+            "a": "3:CSC:1",
+            "b": "3:CSC:2"
+          },
+          "tp": 312,
+          "fn": 0,
+          "mapped_events": 331,
+          "mapped_precision": 0.9425981873111783,
+          "recall": 1.0,
+          "mapped_f1": 0.9704510108864697,
+          "median_us": 3.2548394227660538,
+          "by_type_recall": {
+            "isolated": 1.0,
+            "burst": 1.0,
+            "collision": 1.0
+          }
+        },
+        "score_parity": true
+      },
+      "gin:1": {
+        "digest": "c00eb8c3f7a422eb8a6a1a2f9a1898918be092667589ee9541ad700d4a011ea3",
+        "baseline": "c00eb8c3f7a422eb8a6a1a2f9a1898918be092667589ee9541ad700d4a011ea3",
+        "events": 398,
+        "scores": {
+          "mapping": {
+            "a": "0:CSC:1",
+            "b": "0:CSC:2"
+          },
+          "tp": 302,
+          "fn": 10,
+          "mapped_events": 332,
+          "mapped_precision": 0.9096385542168675,
+          "recall": 0.967948717948718,
+          "mapped_f1": 0.937888198757764,
+          "median_us": 1.856419976320467,
+          "by_type_recall": {
+            "isolated": 1.0,
+            "burst": 0.9358974358974359,
+            "collision": 1.0
+          }
+        },
+        "score_parity": true
+      },
+      "gin:2": {
+        "digest": "d00c697a00187fe5b6092e45d983b0038887a7b74abec19fd4c832cbaa11e253",
+        "baseline": "d00c697a00187fe5b6092e45d983b0038887a7b74abec19fd4c832cbaa11e253",
+        "events": 328,
+        "scores": {
+          "mapping": {
+            "a": "1:CSC:1",
+            "b": "1:CSC:2"
+          },
+          "tp": 305,
+          "fn": 7,
+          "mapped_events": 310,
+          "mapped_precision": 0.9838709677419355,
+          "recall": 0.9775641025641025,
+          "mapped_f1": 0.9807073954983923,
+          "median_us": 2.97157639050738,
+          "by_type_recall": {
+            "isolated": 1.0,
+            "burst": 0.9551282051282052,
+            "collision": 1.0
+          }
+        },
+        "score_parity": true
+      },
+      "gin:3": {
+        "digest": "882fab9b4db68df630a506a36963fff3526c07e8c9916ef68833a44d4cb78655",
+        "baseline": "882fab9b4db68df630a506a36963fff3526c07e8c9916ef68833a44d4cb78655",
+        "events": 369,
+        "scores": {
+          "mapping": {
+            "a": "2:CSC:2",
+            "b": "2:CSC:3"
+          },
+          "tp": 308,
+          "fn": 4,
+          "mapped_events": 329,
+          "mapped_precision": 0.9361702127659575,
+          "recall": 0.9871794871794872,
+          "mapped_f1": 0.9609984399375975,
+          "median_us": 2.16420847846166,
+          "by_type_recall": {
+            "isolated": 1.0,
+            "burst": 0.9743589743589743,
+            "collision": 1.0
+          }
+        },
+        "score_parity": true
+      },
+      "dandi:0": {
+        "digest": "8dc5e957517038a65d1d083a2a419a13df94c9ecb1f97825dceda21169b865f7",
+        "baseline": "8dc5e957517038a65d1d083a2a419a13df94c9ecb1f97825dceda21169b865f7",
+        "events": 320,
+        "scores": {
+          "mapping": {
+            "a": "0:0:1",
+            "b": "0:0:2"
+          },
+          "tp": 308,
+          "fn": 4,
+          "mapped_events": 316,
+          "mapped_precision": 0.9746835443037974,
+          "recall": 0.9871794871794872,
+          "mapped_f1": 0.9808917197452229,
+          "median_us": 4.906283419162112,
+          "by_type_recall": {
+            "isolated": 1.0,
+            "burst": 0.9743589743589743,
+            "collision": 1.0
+          }
+        },
+        "score_parity": true
+      },
+      "dandi:1": {
+        "digest": "deca3d909430ff0a817a1df33ae1ca1ed3939b73b3fd94d55fa4ca7849190f01",
+        "baseline": "deca3d909430ff0a817a1df33ae1ca1ed3939b73b3fd94d55fa4ca7849190f01",
+        "events": 369,
+        "scores": {
+          "mapping": {
+            "a": "0:0:1",
+            "b": "0:0:2"
+          },
+          "tp": 293,
+          "fn": 19,
+          "mapped_events": 317,
+          "mapped_precision": 0.9242902208201893,
+          "recall": 0.9391025641025641,
+          "mapped_f1": 0.931637519872814,
+          "median_us": 3.9923260774230585,
+          "by_type_recall": {
+            "isolated": 1.0,
+            "burst": 0.9743589743589743,
+            "collision": 0.8076923076923077
+          }
+        },
+        "score_parity": true
+      },
+      "dandi:2": {
+        "digest": "2aaeddede2a674e9409d29810e0b844c5376c9162ff2bbfa9dfd909f2c1e9185",
+        "baseline": "2aaeddede2a674e9409d29810e0b844c5376c9162ff2bbfa9dfd909f2c1e9185",
+        "events": 373,
+        "scores": {
+          "mapping": {
+            "a": "0:0:1",
+            "b": "0:0:2"
+          },
+          "tp": 303,
+          "fn": 9,
+          "mapped_events": 321,
+          "mapped_precision": 0.9439252336448598,
+          "recall": 0.9711538461538461,
+          "mapped_f1": 0.957345971563981,
+          "median_us": 3.1731266072407984,
+          "by_type_recall": {
+            "isolated": 1.0,
+            "burst": 0.9615384615384616,
+            "collision": 0.9615384615384616
+          }
+        },
+        "score_parity": true
+      },
+      "dandi:3": {
+        "digest": "de8ead46acf23c2c9da9a006709a14b9efc5b6a51a0df086efd43bc5134024ba",
+        "baseline": "de8ead46acf23c2c9da9a006709a14b9efc5b6a51a0df086efd43bc5134024ba",
+        "events": 313,
+        "scores": {
+          "mapping": {
+            "a": "0:0:1",
+            "b": "0:0:2"
+          },
+          "tp": 290,
+          "fn": 22,
+          "mapped_events": 298,
+          "mapped_precision": 0.9731543624161074,
+          "recall": 0.9294871794871795,
+          "mapped_f1": 0.9508196721311475,
+          "median_us": 2.782279441210752,
+          "by_type_recall": {
+            "isolated": 1.0,
+            "burst": 0.8589743589743589,
+            "collision": 1.0
+          }
+        },
+        "score_parity": true
+      }
+    }
+  }
+}
