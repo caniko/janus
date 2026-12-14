@@ -83,3 +83,26 @@ curves. The longer transfer improved collision recovery on new voltage, but
 the injected trajectory repeated and the three opened paired recordings
 kept their previous predictions. This is not evidence of physical motion
 or better biological precision. See `verification/cross_time.json`.
+
+## ADR-27 — Biological precision gates the CPU release
+
+The Montague hybrid tests recovery of injected spikes. It cannot establish
+cell identity in tissue. On m108, Production and Lupin each matched 13 of
+18 reference spikes, but called 206 and 16 events respectively. See
+`verification/sealed_paired_v2.json`.
+
+Keep `varying_cross=False`. The option remains experimental. Freeze remote
+gain, synthetic collision recovery, optimizer starts and pickup-sensor work
+until the explicit CPU solver passes the paired biological gates. Ring runs
+are regression checks only.
+
+Open m108 and m139 for development alongside m14, m113 and m57. Future seals
+require previously unopened recordings. Exclude all six sessions (these five
+and m26), including sibling cells and other windows. Commit replay hashes
+before reading any new reference timestamps. Never reuse a scored session
+as an independent test.
+
+Require mapped precision and recall of at least 0.80 and F1 no worse than
+either CPU comparator on each sealed cell. P6 training remains **NO-GO**.
+Passing these gates is necessary, not sufficient: ADR-22 still requires an
+initialization bottleneck, grouped splits and calibration.
