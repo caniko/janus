@@ -1,0 +1,36 @@
+{
+  "protocol_commit": "f36002314a9267a2dd7d8a13b194e5b3d177017aacbd8bcdb9c78903a1e5b817",
+  "protocol_sha256": "13a887344e07d5a297f5fd5015a8fad0d9e43502636cbb69eb51d51d34d153e4",
+  "solver_commit": "91881b6054c711d91a1a3dae68c1ac532213cc8c73f8965751baa37ae4ec9bf1",
+  "method": "All five arms regenerated together in two fresh CPU processes per acquisition. cmp and SHA-256 on complete prediction JSON, including flags and diagnostics. Commit both seals before reading either Units table. Use the commands and gate in sealed_paired_v2_protocol.json.",
+  "amendment": "Before labels: reject BOTH original replay pairs. Only Lupin differed. A development trace on m113 found unseeded NumPy default_rng calls in SI 0.106.0 matched-filter noise estimation, uniform peak selection and analyzer sampling. Inside the single-worker Lupin call only, supply successive SeedSequence(113) children for omitted seeds; keep explicit seeds, sorter settings and all other arms unchanged. No draw selection. Both revised complete predictions match, and all non-Lupin data match both initial files.",
+  "source_sha256": "a1dde4231ba40bfdbb0d8514b8e74b7e324eb593ba7cdd37e316d38904b6a6d6",
+  "sessions": {
+    "m108": {
+      "acquisition_sha256": "92a6334379aed38c208f6f18fbf9cae1fa5e05767e3d2043dc7e8362effee88d",
+      "analysis_sha256": "e20819df9d761d9f3016746e6f0d456710d5dc40b3d39f96a31ccad67dd747db",
+      "prediction_sha256": [
+        "98de6369b66e12c5a3b953c322cb0db02866828501f4b1a992f2f7525d2e577c",
+        "98de6369b66e12c5a3b953c322cb0db02866828501f4b1a992f2f7525d2e577c"
+      ],
+      "bytes_each": 331277,
+      "discarded_pair": [
+        "602cc9df284176799a82fc7c787a6e3d15069cb639348f1184aee7b413571769",
+        "5ee39a7ef373410e896e3443ef0b992f7a148521af582c75b632cf461012ef23"
+      ]
+    },
+    "m139": {
+      "acquisition_sha256": "8d6e9c1d9c22367b3180b230d547fe498cdce2f619a9de0a238446a140767c49",
+      "analysis_sha256": "be83d9c0ac6db768688edbf863635690dc604a87ac14cdf4eb0ab155dc3821c0",
+      "prediction_sha256": [
+        "62368f81645a25a8a75fae69857c7150a5dbe64a934bd0f5be82cbaaee035ae8",
+        "62368f81645a25a8a75fae69857c7150a5dbe64a934bd0f5be82cbaaee035ae8"
+      ],
+      "bytes_each": 634085,
+      "discarded_pair": [
+        "9772eae27ecf48fd5648fa278b81934e7b283f0c1e86e4cdb849a39963395fcd",
+        "da111f2c0aae90f60718671deb3367d69da47772580d44a1f52f7ce7db78d55e"
+      ]
+    }
+  }
+}

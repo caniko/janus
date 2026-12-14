@@ -1,5 +1,5 @@
 """CPU benchmark CLI: voltage-only predictions, then SHA-256 gated paired scoring."""
-from contextlib import redirect_stdout
+from contextlib import contextmanager, redirect_stdout
 from hashlib import sha256
 from importlib.metadata import version
 import json
@@ -22,18 +22,37 @@ from real_qualification import metrics
 LUPIN = dict(seed=113, job_kwargs=dict(n_jobs=1), n_peaks_per_channel=20000)
 
 
+@contextmanager
+def _lupin_rng(seed):
+    # SI 0.106 omits seed in matched-filter noise chunks, peak selection
+    # and analyzer sampling. This CLI runs one sorter at a time, n_jobs=1.
+    # Leave explicit seeds (including existing Generators) untouched.
+    original = np.random.default_rng
+    stream = np.random.SeedSequence(seed)
+
+    def seeded(seed=None):
+        return original(stream.spawn(1)[0] if seed is None else seed)
+
+    np.random.default_rng = seeded
+    try:
+        yield
+    finally:
+        np.random.default_rng = original
+
+
 def lupin(block):
     import spikeinterface as si
     import spikeinterface.sorters as sorters
-    np.random.seed(113)
-    torch.manual_seed(113)
+    np.random.seed(LUPIN['seed'])
+    torch.manual_seed(LUPIN['seed'])
     with tempfile.TemporaryDirectory() as tmp, redirect_stdout(sys.stderr):
         r = si.NumpyRecording(block.raw, block.clock.rate_hz)
         n = len(block.channel_ids)
         # Same all-contact neighborhood as MS5. Logical order, not anatomy.
         r.set_dummy_probe_from_locations(np.c_[np.arange(n), np.zeros(n)])
         raw = r.save(folder=Path(tmp)/'voltage', progress_bar=False)
-        sorting = sorters.run_sorter('lupin', raw, folder=Path(tmp)/'lupin', verbose=False, **LUPIN)
+        with _lupin_rng(LUPIN['seed']):
+            sorting = sorters.run_sorter('lupin', raw, folder=Path(tmp)/'lupin', verbose=False, **LUPIN)
         return {str(k):(sorting.get_unit_spike_train(k)+block.start).tolist() for k in sorting.unit_ids}
 
 
