@@ -145,9 +145,10 @@ def refine(block, noise, units, coefficients, candidates, *, penalty=12., hypoth
         by_id = {e.event_id:e for e in candidates}
         for partner,anchor in reserved.items():
             a,b = by_id.get(anchor),by_id.get(partner)
-            if (not a or not b or anchor in reserved or not pairs or a.key not in pairs or pairs[a.key][1]!=(b.key,0)
-                    or _position(a)!=_position(b)):
-                raise ValueError('reserved partner must match a centered collision source')
+            pair = pairs.get(a.key) if a and pairs else None
+            if (not b or anchor in reserved or not pair or len(pair)!=2
+                    or pair[0][1]==0 or pair[1]!=(b.key,0) or _position(a)!=_position(b)):
+                raise ValueError('reserved partner requires a delayed source and a centered source')
     bank = {u.key:(u,c) for u,c in zip(units,coefficients)}
     if len(bank)!=len(units) or len({c.shape for c in coefficients})!=1:
         raise ValueError('one common grid and unique unit versions required')

@@ -156,6 +156,16 @@ class RefinementTests(unittest.TestCase):
         self.assertEqual(incomplete.events,tuple(primary))
         self.assertEqual(incomplete.rejected,(extra,))
 
+    def test_reserved_partner_cannot_fill_both_slots_at_zero_lag(self):
+        b,noise,units,c,event,_,_ = self._delayed_compound()
+        anchor,partner = event(2,50),event(1,50)
+        b.raw[50,1] = 35.
+        pair = ((units[0].key,0),(partner.key,0))
+        for backend in ('quadratic','autograd'):
+            with self.assertRaisesRegex(ValueError,'delayed source'):
+                refine(b,noise,units,c,[anchor,partner],backend=backend,
+                       pairs={anchor.key:pair},reserved={partner.event_id:anchor.event_id})
+
     def test_local_partner_requires_distinct_peaks_and_unoccupied_support(self):
         from gensort.inference.wideband import _local_partners
         b,noise,units,c,event,discoveries,pairs = self._delayed_compound()
