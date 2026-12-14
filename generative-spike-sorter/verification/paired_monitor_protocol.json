@@ -1,0 +1,154 @@
+{
+  "version": "paired-monitor-1",
+  "base": "dbbb80d1e518e6343bf14352b7ec9221bd35f9c01c6f2214893b08aa481b0069",
+  "scope": "Prospective measurement study only. No such matched monitors established in the inspected recordings. No biological claim, solver change, training, threshold change, or P6 admission. Frozen after the noiseless example and generator checks and before staging fresh seeds.",
+  "precedent": {
+    "verification/interval_reference_v2.json": "f706aa1d9d75f3a33663bc3afef0ce34b8bf1c1e31b99734838e6865d344d39a",
+    "verification/interval_reference_v2_protocol.json": "4ae2e3638d8f88da4f81973ca164ec04f2e8ef879b8bbc2dffccf6961836032b",
+    "verification/optional_admission.json": "0be531e76306157f2613a9908557f92cac3a9af6f1897b6dd3cbd803b085a60f",
+    "verification/gate_a_gin_check.json": "571636c63c80060745ac5149ab04a66fdefb92cc81d43fd33735e94ec82c285b",
+    "verification/real_data_qualification.json": "faf2f2c3c0202adc2cb9b5301caba59c91a1180f09b8349f6a2274b6646b1660"
+  },
+  "source_sha256": {
+    "scripts/paired_monitor.py": "45c92f02a624dca53d81f9942e8e5df921d30f284e605ca17008a14cca83cf7e",
+    "scripts/monitor_controls.py": "5fa04f46f9789e5b6ce9c5c6e6381734a7567bf20ebe1c8e059a4e2922c002a2",
+    "scripts/interval_reference.py": "43930b9e114716a35671f07b066871e65f135fdb4f088ec4cf410569f77b9e02",
+    "scripts/interval_controls.py": "4e974247bc21608ec1412b14b42520f7be244ca0dd5a559bce7a3f3645aa9a4c",
+    "scripts/train_mixing.py": "45f43ef11aa8dc7139d5dfa84d3977192fc363b0676166ecbe7bab23a4bbbeb5",
+    "scripts/long_mixing.py": "8bc51dbac29e96ec983a6e075bd111d07346b313f801ede6166f9e82c02c8470",
+    "scripts/probe_competition.py": "6f17db9d402fee06ee96beaefea3adee91f19e2e601632a6c873359d72a7c1b5",
+    "scripts/witness_transfer.py": "48d92d35e239cbb2614a7ea168c76e69016b6397527c73e5c8ae8e832723cc26",
+    "scripts/witness_controls.py": "a3e95507f0c55e70d2936ca4cbc016ee7c47173133125da2fee71bfc887edecb",
+    "scripts/bracket_pilot.py": "7d5c813df7da08c31355d66655feee507c83d88a914b493968a48ef2a891d35e",
+    "scripts/bracket_controls.py": "14247d8e0d8aa1dce135f56ae1d9979084a58d86ed36ffd099545505147f67a1",
+    "scripts/local_pilot.py": "39869aa833c067989f4d8c7d73f21dc2972c7b52a5f1924642d32857c3cfed1a",
+    "scripts/pilot_controls.py": "b5ef7100bfc5646f243fb0cb092986ab5cd931bdd350fef0a88ae5e741344d12",
+    "scripts/subset_refit.py": "46daf8da914e83271bb3669dc547c03a89d3ec81d0202202e7b7e8f5af2ddbe5",
+    "scripts/subset_controls.py": "b28a7616f8be67af1c4e54217925674d27c506ba70111e98221b6e4c803d5c22",
+    "scripts/calibrated_transient.py": "00cd1be336404a57c16206ad5ced1581096d98a8dfc93f2ff33e1b6989b96133",
+    "scripts/pickup_controls.py": "636ddd452af6953880c9c09a823e455287c379a6bbbfe86650b4802bcce1f5f4",
+    "scripts/shared_transient.py": "2524097fc5827ebefeef1bf766ccdbada0bd42a716a4c9c70cb5795fec83b5ae",
+    "scripts/transient_controls.py": "89aa76e457405730c27d39fb6d62446c69eb53fe61e9dae2dd89d1c81534e02f",
+    "scripts/candidate_trace.py": "00e28ef8cb8a7390f7aef2ea5a94f215f0acb20f95cdeda68891f1b03117abd1",
+    "scripts/proposal_union.py": "c2ef7c8728476f059b1bdfdc0dc9d5d02cf47ed865232869fc173afc7f625a40",
+    "scripts/union_controls.py": "530b7b24e03cbd63d96547cc78ae5aadaf02ec7e7949451c53b1287cd7356136",
+    "scripts/held_whitening.py": "ef2ad7a508b887f8b56b4081cf114578d5a3456fe4bc9eb29bcc3e8675dddc8d",
+    "scripts/independent_eval.py": "aed6557565b86c6c3e55e54eddedb9f156b2e5fc8dfb99604064cb40fbe78c01",
+    "src/gensort/evaluation.py": "8444755572f9bb14e8bf1df9d84ba41a5185a41fc97f6a25ff72f3c80c803694",
+    "src/gensort/contracts.py": "25d6276e73642bfc2d565347d0c94464665b821cce6523582e7730bdeeaf375d",
+    "src/gensort/model.py": "eee2e14e837359b1d948ae4613c2d079f058ff076bc58d75e9182a9999df7e66",
+    "src/gensort/objective.py": "7e06845c28f2f25f7a426bced5bac81c59ac1924b97a3aab58e2686ee9b0cf7c",
+    "src/gensort/inference/transfer.py": "88511e053c5958f5b455ea0889e3ff7940fad392b8590e4ff2bed5c45d3782e3",
+    "src/gensort/inference/refine.py": "4dc9461fb7ff10c3de559cf89bd24fecfb6c5ec4112e428a71f3a894a138ca8b",
+    "src/gensort/inference/quadratic.py": "7d957d5ce60d7e2a28c5af163a66669417556a8da9b5437a0f6ceaba4c07bea6"
+  },
+  "seeds": [
+    2416289,
+    2447303,
+    2478319,
+    2509333,
+    2540351
+  ],
+  "correlations": [
+    0.0,
+    0.5,
+    0.85
+  ],
+  "regimes": [
+    "flat",
+    "unequal"
+  ],
+  "groups": {
+    "primary": [
+      "noise",
+      "gap_0",
+      "gap_1",
+      "gap_3",
+      "gap_6",
+      "gap_12",
+      "gap_24",
+      "gap_90",
+      "weak_sync",
+      "common",
+      "ringing",
+      "dense",
+      "shared_spike_shape",
+      "sync_plus_common",
+      "weak_plus_ringing",
+      "sync_minus_shared",
+      "gain_skew",
+      "group_delay",
+      "off_support",
+      "off_support_inverted",
+      "drift_only",
+      "drift_with_pair"
+    ],
+    "late": [
+      "late_only",
+      "late_with_pair"
+    ],
+    "revert": [
+      "revert_only",
+      "revert_with_pair"
+    ],
+    "after": [
+      "after_ringing",
+      "after_weak_plus_ringing"
+    ],
+    "driven": [
+      "driven_noise",
+      "driven_gap_0",
+      "driven_weak_sync",
+      "driven_ringing",
+      "driven_revert_only",
+      "driven_revert_with_pair"
+    ],
+    "hidden": [
+      "hidden_revert_only",
+      "hidden_revert_with_pair"
+    ],
+    "alias": [
+      "alias_only",
+      "alias_pair"
+    ],
+    "incomplete": [
+      "held_missing",
+      "proxy_missing"
+    ],
+    "upstream": [
+      "upstream_alias_only",
+      "upstream_alias_pair"
+    ],
+    "gain": [
+      "gain_alias_only",
+      "gain_alias_pair"
+    ],
+    "lag": [
+      "lag_alias_only",
+      "lag_alias_pair"
+    ],
+    "leak": [
+      "leak_alias_only",
+      "leak_alias_pair"
+    ]
+  },
+  "arms": {
+    "joint": "Unmodified eight-channel joint baseline.",
+    "stable": "Previous whole-overlap screen with pilot, second veto comparator.",
+    "local": "Previous in-window screen, including identical-input abstention. Descriptive only.",
+    "monitor_joint": "Same two active plus two monitor voltages as the proposed arm; joint proposals only.",
+    "monitor_union": "Primary acquisition test. Bounded joint plus marginal union after simultaneous common-mode subtraction. No per-case switching or fallback."
+  },
+  "design": "Five unused seeds, three correlations and two response regimes. Within seed, trials reuse voltage, phase, noise and times. Sessions across conditions are not independent replications. Reuse 40 control designs per session from interval-reference-2, 1200 original clips. In each add eight monitor-only interventions with identical active samples to the alias clips. 1440 augmented clips total. No exclusions. Generate independent electronics noise per site with seed stream 6, reusing the draw for paired contrasts. Same 8192-sample calibration length and 2560 active frames per clip at 15 kHz. Guard frames for the preceding raw baseline only.",
+  "known_inputs": "Original oracle-assisted development bank on contacts 0 and 4 (31 coefficients, baseline 20 uV, width 1.30) and physical innovation covariance, unit diagonal with correlation only between those contacts. Zero AR4. Repeat all 12 prior case designs with fresh seeds, width 1.55 analytic injections, uniform +/-0.45 sample phase, independent 0.8-1.2 gains. Twelve occurrences per window, three pairs each for dense. No event labels in fit.",
+  "timing": "Same paired timing designs as witness-transfer-1. Late and reverted repeat drift voltage. Post-only repeats ringing and weak_plus_ringing. No monitor batches are staged. As pre/post differ only outside the observed voltage these repetitions test invariance and are scored separately.",
+  "controls": "Repeat the 20 preceding designs with fresh seeds. Flat replicates the preceding model. Apply the regime-specific transfer to nuisance only on 0 and 4, never to the neural pulses. In unequal, one active contact has gain uniform 0.65 to 0.90 with +1 sample delay and the other 1.10 to 1.35 with -1 delay; swap each seed. Witness contacts remain at gain one and zero relative delay. Both regimes include quartet gain skew, one-sample group lag, inverted cancellation, off-support pickup and mixtures. Add held-only departures drift_only and drift_with_pair: damped oscillation with gain factors (0.8,1.2) and lag changes (+1,-1) beyond calibration on contacts (0,4), without and with synchronous pairs. All enter the same criterion.",
+  "interventions": "No shared excitation in noise, gap, weak_sync and dense cases. Reverted oscillations in revert_only and revert_with_pair have no independent drive between events. For each driven case add independent unit SD Gaussian pickup per quartet throughout the clip, including on witness guards. Apply the same true gain and delay on the active contact as for the original nuisance. Driven revert controls hold the changed transfer throughout the clip. Hidden counterparts use the initial transfer for the added drive except within the known ringing support expanded by two samples on each side (35 frames), where the changed transfer applies. They match driven revert clips on every witness and every active sample inside those intervals. Only evaluation knows this support. Report fitted transfer agreement at the artifact and away from it separately. The injection model is not a physiological claim.",
+  "limits": "Unchanged training-only MAD scores, 7 sigma, 0.25 norm floor, 3-sample peak spacing, 0.8 shifted correlation suppression. Preserve joint seeds; deduplicate same unit/version within two samples and add at most two marginal seeds per component without crossing eight. Refinement: event penalty 12, relative gain [0.25,4], time +/-1 sample, 4 hypotheses plus sparse extensions, 16 iterations, quadratic with existing fallback. No retuning.",
+  "scoring": "Require byte-identical fresh CPU float64 forecasts before separate scoring. Fixed unit ID and one-to-one matching within 3 samples (0.2 ms) including fractional time. Independent earliest-feasible count check and Hungarian count sensitivity. Pool per case and correlation over all five seeds. Every event in a no-spike window is false. No relabeling or dropping controls. Unresolved rows are not detections; reference events still count as missed. Compare per (response regime, correlation, case), not by an aggregate score. Retain all incompletely searched components and failures.",
+  "measurement": "At each of the two active contacts suppose an auxiliary sensor measures the actual local pickup after its time-varying transfer with independent unit Gaussian noise, no neural response and exact synchronization and scaling. It is not a copy of the active signal nor a recording of the upstream common drive. The generator constructs the sensor waveform from the disturbance alone and checks it against the original mixture. No clean voltage, case ID, event times, labels, pilot or response parameter enters the augmented fit. Two extra simultaneous channels cost 30000 sample values/s at 15 kHz. Not a hardware availability claim.",
+  "model": "y=s+a+e, m=a+u. Profiling arbitrary two-site a per frame under both hypotheses leaves y-m with innovation covariance C_active+I. Calibration uses the same difference including electronics noise. Restrict the bank to sites 0 and 4, its only nonzero coordinates. No additional gain, delay or leakage estimates. Joint and marginal scores both use this measured contrast. The variance penalty is real even on quiet data. All controls use the same fitting function.",
+  "alias": "Same original voltage at gain 1.5 without spikes or gain 0.5 plus two spikes. Matched monitors see 1.5 vs 0.5 times the waveform, each with additive sensor noise. This intentionally changes the observations, not the old labels. Compare their predictions separately. The original ambiguity rule remains in force on identical inputs, including the upstream intervention. A correct call in the distinguishable pair does not count as a pass on the identical pair.",
+  "stress": "Repeat the noisy aliases with one monitor fault: upstream records the unit-gain waveform before local transfer (byte-identical inputs in both labelings); gain multiplies the disturbance by 0.8; lag records it one frame late; leak includes half the neural voltage. Noise unaffected by any intervention. Lag and gain are faults of the monitor path, not changes to active measurements. The original incomplete-pickup controls remove signal only from pre-existing witnesses, not the new path.",
+  "criterion": "Retain all interval-reference-2 vetoes. Strictly better F1 than joint for gap_0 at 0.85 in BOTH regimes, fewer primary misses than stable, no FP or FN increase vs either joint or stable in ANY stratum (including each fault), zero calls on the augmented identical inputs. Report original unaugmented identical-input calls separately. No replacing the primary with monitor_joint. The prior identical-input contradiction remains; the study measures information gained, not a way to waive the gate. No production or P6 promotion regardless of outcome."
+}
