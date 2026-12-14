@@ -184,6 +184,16 @@ def _contested(times, origin, rejected, tolerance):
     return False
 
 
+def _relabel(event, target, versions, children):
+    source, shape = versions[event.key]
+    version = f'origin:{source.unit_id}:{source.template_version}'
+    if (target, version) not in versions:
+        unit = replace(source, unit_id=target, template_version=version)
+        versions[unit.key] = unit, shape
+        children.append((unit, shape))
+    return replace(event, unit_id=target, template_version=version)
+
+
 def _resolve_rivals(block, result, targets, assignments, versions, children):
     """Relabel an existing winner, never insert a rejected seed or move a fit."""
     times = np.array([e.sample_index+e.fractional_offset for e in result.events])
@@ -220,15 +230,94 @@ def _resolve_rivals(block, result, targets, assignments, versions, children):
         claimed.add(i)
         occupied[key].append(times[i])
         winner = result.events[i]
-        source, shape = versions[winner.key]
-        version = f'origin:{source.unit_id}:{source.template_version}'
-        if (key, version) not in versions:
-            unit = replace(source, unit_id=key, template_version=version)
-            versions[unit.key] = unit, shape
-            children.append((unit, shape))
-        assignments[winner.event_id] = replace(winner, unit_id=key, template_version=version)
+        assignments[winner.event_id] = _relabel(winner, key, versions, children)
         audit.setdefault('reassigned', []).append(dict(event=winner.event_id, seed=seed_id,
-            origin=source.unit_id, target=key, min_cosine=-neg_score))
+            origin=winner.unit_id, target=key, min_cosine=-neg_score))
+
+
+def _cross_origin(block, events, origins, owners, assignments, versions, children):
+    """Find replicated directions among winners from independent proposal groups.
+
+    Compare at nearby lags, but never move a fitted time or combine voltages.
+    A claim needs eight distinct wins from each of two *other* groups.
+    A previous cross-group reassignment cannot vote for either origin.
+    """
+    rate = block.clock.rate_hz
+    radius = max(1, round(.00033*rate))
+    lag = max(1, round(.00027*rate))
+    times = np.array([e.sample_index-block.start+e.fractional_offset for e in events])
+    labels = [assignments.get(e.event_id, e).unit_id for e in events]
+    trains = defaultdict(list)
+    valid = np.flatnonzero((times >= radius+lag) & (times < len(block.raw)-radius-lag-1))
+    for i in valid:
+        trains[labels[i]].append(i)
+    anchors = []
+    for key, ix in trains.items():
+        if len(ix) < 16:
+            continue
+        x = _windows(block, times[ix], radius).reshape(len(ix), -1)
+        norms = np.linalg.norm(x, axis=1, keepdims=True)
+        np.divide(x, norms, out=x, where=norms > 0)
+        means = np.stack([half.mean(axis=0) for half in np.array_split(x, 2)])
+        strength = np.linalg.norm(means, axis=1)
+        if strength.min() < .85:
+            continue
+        means /= strength[:, None]
+        if means[0] @ means[1] >= .95:
+            anchors.append((-strength.min(), key, means))
+    if not anchors:
+        return
+
+    # Bound the sliding windows and score matrix, retaining only strong claims.
+    anchors.sort(key=lambda row: row[:2])
+    bank = np.concatenate([a[2] for a in anchors]).T
+    claims = defaultdict(list)
+    for start in range(0, len(valid), 512):
+        ix = valid[start:start+512]
+        windows = _windows(block, times[ix], radius+lag)
+        best = np.zeros((len(ix), len(anchors)))
+        for offset in range(2*lag+1):
+            x = windows[:, offset:offset+2*radius+1].reshape(len(ix), -1)
+            norm = np.linalg.norm(x, axis=1, keepdims=True)
+            scores = (x @ bank).reshape(len(ix), -1, 2).min(axis=2)
+            np.divide(scores, norm, out=scores, where=norm > 0)
+            np.maximum(best, scores, out=best)
+        for i, j in zip(*np.nonzero(best >= .80)):
+            claims[j].append((-best[i, j], ix[i]))
+
+    claimed = np.zeros(len(events), bool)
+    refractory = .001*rate
+    for j, (_, anchor, _) in enumerate(anchors):
+        if len(claims[j]) < 24:
+            continue
+        taken = claimed.copy()
+        chosen = []
+        for neg_score, i in sorted(claims[j]):
+            if not taken[i]:
+                chosen.append((i, -float(neg_score)))
+                left = np.searchsorted(times, times[i]-refractory)
+                right = np.searchsorted(times, times[i]+refractory, side='right')
+                taken[left:right] = True
+        group = origins[anchor]
+        counts = defaultdict(int)
+        own = 0
+        for i, _ in chosen:
+            origin = origins[events[i].unit_id]
+            if origin == origins[labels[i]]:
+                counts[origin] += 1
+                own += labels[i] == anchor
+        if own < 8 or sum(n >= 8 for g, n in counts.items() if g != group) < 2:
+            continue
+        target = f'{anchor}:consensus'
+        moves = []
+        for i, score in chosen:
+            claimed[i] = True
+            e = events[i]
+            assignments[e.event_id] = _relabel(e, target, versions, children)
+            moves.append(dict(event=e.event_id, origin=e.unit_id, previous=labels[i],
+                              target=target, min_cosine=score))
+        owners[anchor].diagnostics.append(dict(kind='spatial_modes', parent=anchor,
+            children=[target], identity='unresolved', reassigned=moves))
 
 
 def split_footprints(block, discoveries, units, coefficients, result, *, waveform=False):
@@ -298,6 +387,9 @@ def split_footprints(block, discoveries, units, coefficients, result, *, wavefor
         if len(ids) == 1:
             continue
         audit.update(kind='spatial_modes', parent=u.unit_id, children=ids, identity='unresolved')
+        for key in ids:
+            origins[key] = origins[u.unit_id]
+            owners[key] = owners[u.unit_id]
         owners[u.unit_id].diagnostics.append(audit)
         # A spatial stratum is not a new waveform: retain the exact calibrated
         # version used to score each event, including any temporal modulation.
@@ -307,10 +399,12 @@ def split_footprints(block, discoveries, units, coefficients, result, *, wavefor
                 children.append((replace(parent,unit_id=key),shape))
         for event, label in zip(events, labels, strict=True):
             assignments[event.event_id] = replace(event, unit_id=ids[label])
-    if not children:
-        return result
     if targets:
         _resolve_rivals(block, result, targets, assignments, versions, children)
+    if waveform and len(discoveries) >= 3 and result.events:
+        _cross_origin(block, result.events, origins, owners, assignments, versions, children)
+    if not children:
+        return result
     for unit, c in children:
         units.append(unit)
         coefficients.append(c)

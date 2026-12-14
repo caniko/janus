@@ -1,4 +1,5 @@
 import unittest
+from dataclasses import replace
 from importlib.util import find_spec
 from types import SimpleNamespace
 
@@ -74,3 +75,45 @@ class ContestedFootprints(unittest.TestCase):
                 ids, _, (strong, _) = self.run_case(**opts)
                 self.assertEqual(set(ids.values()), {'a'})
                 self.assertEqual(strong.unit_id, 'b')
+
+    def test_fragmented_winners_require_two_independent_groups(self):
+        from gensort.inference.footprint import split_footprints
+        from gensort.inference.refine import Refinement
+        from gensort.inference.wideband import residual
+
+        clock = Clock('s', 'adc', 6000, 0., 15000.)
+        y = np.zeros((5000, 6))
+        b = Block(clock, 500, tuple('abcdef'), tuple('xxyyzz'), y,
+                  np.ones_like(y, bool), (1.,)*6, (0.,)*6)
+        units = [Unit(unit_id=name, template_version='cross-support-1',
+                      baseline_amplitude_uv=20.+i, reference_grid_id='r', baseline_status='estimated',
+                      calibration_record_id=name, support_channel_ids=b.channel_ids,
+                      group_ids=('x','y','z')) for i, name in enumerate('abc')]
+        discoveries = [SimpleNamespace(units=[u], diagnostics=[]) for u in units]
+        coeff = [np.eye(11, 6, i-5) for i in range(3)]
+        events = []
+        for i, name in enumerate('a'*16 + 'bc'*8 + 'b'):
+            t = 600+100*i
+            # A different contact wins the last event. Gain and time origin
+            # vary across the other fragments, but the spatial shape repeats.
+            y[t-b.start, 4 if i == 32 else 0] = -20. if name == 'a' else -8.
+            tick = t + {'a':0, 'b':2, 'c':-2}[name]
+            events.append(Event(unit_id=name, template_version='cross-support-1', event_id=str(i),
+                                segment_id='s', clock_id='adc', sample_index=tick, fractional_offset=0.,
+                                time_seconds=clock.seconds(tick), amplitude_rel=1., status='provisional'))
+        # A simultaneous copy cannot supply the eighth independent win.
+        duplicate = replace(events[0], unit_id='c', event_id='copy')
+        short = Refinement((events[0], duplicate, *events[1:31]), (), ())
+        self.assertEqual(split_footprints(b, discoveries, units, coeff, short, waveform=True).events,
+                         short.events)
+        before = Refinement((events[0], duplicate, *events[1:]), (), ())
+        def voltage(result):
+            return residual(b, SimpleNamespace(units=units, coefficients=coeff, refinement=result))
+        expected = voltage(before)
+        after = split_footprints(b, discoveries, units, coeff, before, waveform=True)
+        np.testing.assert_array_equal(expected, voltage(after))
+        self.assertEqual([e.event_id for e in before.events], [e.event_id for e in after.events])
+        target = after.events[0].unit_id
+        self.assertEqual(sum(e.unit_id == target for e in after.events), 32)
+        self.assertEqual(after.events[1].unit_id, 'c')
+        self.assertEqual(after.events[-1].unit_id, 'b')
