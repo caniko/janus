@@ -1,0 +1,851 @@
+{
+  "method": {
+    "status": "Opened development analysis only. The v3 predictions, 0.2 ms gates and failed release decision stand. No solver changes or new seals.",
+    "source": "sealed_paired_v3.json",
+    "source_commit": "547e4bb1447e5da34883ec45bedbebbb11186a3ab7d99217abcf341db8dffb06",
+    "script": "scripts/paired_recall.py",
+    "command": [
+      "scripts/paired_recall.py trace ROOT > TRACE",
+      "scripts/paired_recall.py score ROOT TRACE"
+    ],
+    "inputs": "ROOT is the original v3 acquisition and prediction directory. Verify the complete two-replay matrix, raw and spike-band hashes, solver version, exact m15 final trains and selected seeds. Re-read the NWB clocks and paired timestamps after prediction. Require exact agreement with every archived cell score and the production and Lupin coverage ceilings.",
+    "environment": "Single CPU thread OMP, MKL, OPENBLAS and NUMBA; PYTHONHASHSEED=0. CPython 3.12.13 .venv, PYTHONPATH=src:scripts:runs/ms5-stack:<isolated numba+llvmlite target>:runs/sorrel-051. systemd-run --user --pipe --wait --same-dir MemoryMax=7G MemorySwapMax=0.",
+    "metrics": "15 kHz ticks. Strict: at most 3 ticks (0.2 ms); wide: at most 7.5 ticks (0.5 ms) for diagnosis only. All paired windows are disjoint including circular wrap. Each reference counts at most once per stage even with duplicate trains. Any-train coverage ignores identity; a nearby event need not be the paired neuron.",
+    "triggered": "Full spike-band voltage, fractional interpolation over +/-8 ticks, per-channel scale median(abs(voltage))/0.67448975. Peak of absolute mean over contacts and lags vs the same maximum for each of 199 circular shifts (bio_diagnosis.triggered). Temporal check chooses channel and lag on seconds 0-15 only, then measures that fixed location on seconds 15-30. This is a synchronized average, not single-spike SNR. Channel indices are zero-based.",
+    "controls": "999 circular shifts of the entire reference train by one common signed offset per draw, sampled without replacement from 375 to 3750 ticks (25 to 250 ms), seed 413093. For m52 and Boyden compare distinct reference hits to pooled coverage in each shift. For individual trains compare to the maximum count over all production trains in each shift; supported means (1 + number at least as large)/1000 <= 0.05. Shift ranks measure time locking, not physical identity. Simultaneous hits in multiple trains count once in the union.",
+    "m15": "Partition priority: mapped train then other trains within 0.2 ms, then any event only at 0.2-0.5 ms. For the rest, inspect +/-0.5 ms: seed kept but moved out, tested then rejected, untested, proposal vetoed, discovery cluster only, raw trigger only, or none. Independent stage coverages overlap. A cluster is not required for a proposal. A gap >20 ms starts a run in the paired reference, counting the first observation as position 1. Trough: median per-event magnitude of the most negative sample within +/-8 ticks on the channel selected by the first half STA.",
+    "gates": "On the original parent bank only, separately count local projection peaks passing the 0.25 relative amplitude floor, the 7-sigma matched-filter floor, and both (proposal). Matched means after duplicate suppression. Require exact agreement with production seeds for the joint gate. Separate gates need not involve the same unit. For references with neither proposal nor output within 0.5 ms, compare context with the same subset shifted. Prior mapped means a frozen mapped-train event >0.5 ms and <=20 ms before the reference. This uses a target selected by evaluation; it is not an inference rule."
+  },
+  "script_sha256": "e57fb7a13608dcfb2f56a9890efe03601dede8769325909ed2cdfc08aec15caf",
+  "seals_sha256": "7dceb8ec50b95e573f0e64a33fb9b4762f0fcff500648399379ed8ddb730970f",
+  "sessions": {
+    "boyden419": {
+      "chance": {
+        "matched": 140,
+        "multi_train_references": 73,
+        "null_mean": 8.36936936936937,
+        "null_p95": 13,
+        "pooled_p": 0.001,
+        "supported": {
+          "boyden419:1:3": {
+            "events": 42,
+            "first_half": 16,
+            "hits": 31,
+            "max_train_p": 0.001,
+            "outside_mapped": 31,
+            "second_half": 15
+          },
+          "boyden419:1:4": {
+            "events": 263,
+            "first_half": 4,
+            "hits": 8,
+            "max_train_p": 0.001,
+            "outside_mapped": 8,
+            "second_half": 4
+          },
+          "boyden419:1:5:waveform:0": {
+            "events": 46,
+            "first_half": 14,
+            "hits": 21,
+            "max_train_p": 0.001,
+            "outside_mapped": 19,
+            "second_half": 7
+          },
+          "boyden419:1:5:waveform:1": {
+            "events": 214,
+            "first_half": 18,
+            "hits": 29,
+            "max_train_p": 0.001,
+            "outside_mapped": 9,
+            "second_half": 11
+          },
+          "boyden419:2:0:waveform:0": {
+            "events": 30,
+            "first_half": 11,
+            "hits": 27,
+            "max_train_p": 0.001,
+            "outside_mapped": 26,
+            "second_half": 16
+          },
+          "boyden419:2:0:waveform:2": {
+            "events": 26,
+            "first_half": 4,
+            "hits": 7,
+            "max_train_p": 0.001,
+            "outside_mapped": 7,
+            "second_half": 3
+          },
+          "boyden419:3:5": {
+            "events": 38,
+            "first_half": 4,
+            "hits": 10,
+            "max_train_p": 0.001,
+            "outside_mapped": 10,
+            "second_half": 6
+          },
+          "boyden419:3:6": {
+            "events": 91,
+            "first_half": 5,
+            "hits": 5,
+            "max_train_p": 0.016,
+            "outside_mapped": 2,
+            "second_half": 0
+          },
+          "boyden419:4:0": {
+            "events": 66,
+            "first_half": 5,
+            "hits": 7,
+            "max_train_p": 0.001,
+            "outside_mapped": 2,
+            "second_half": 2
+          },
+          "boyden419:4:1:waveform:2": {
+            "events": 69,
+            "first_half": 0,
+            "hits": 5,
+            "max_train_p": 0.016,
+            "outside_mapped": 5,
+            "second_half": 5
+          },
+          "boyden419:4:3": {
+            "events": 13,
+            "first_half": 2,
+            "hits": 7,
+            "max_train_p": 0.001,
+            "outside_mapped": 7,
+            "second_half": 5
+          },
+          "boyden419:5:1": {
+            "events": 20,
+            "first_half": 3,
+            "hits": 6,
+            "max_train_p": 0.003,
+            "outside_mapped": 5,
+            "second_half": 3
+          },
+          "boyden419:6:2": {
+            "events": 57,
+            "first_half": 26,
+            "hits": 37,
+            "max_train_p": 0.001,
+            "outside_mapped": 0,
+            "second_half": 11
+          },
+          "boyden419:6:3": {
+            "events": 16,
+            "first_half": 3,
+            "hits": 11,
+            "max_train_p": 0.001,
+            "outside_mapped": 9,
+            "second_half": 8
+          }
+        },
+        "supported_outside_mapped": 97,
+        "supported_union": 134,
+        "trains_with_matches": 26
+      },
+      "clock": {
+        "duration_s": 494.46456666666666,
+        "first_s": 0.02,
+        "last_s": 29.560033333333333,
+        "max_acquisition_grid_error_ticks": 9.313225746154785e-10,
+        "reference_sha256": "353f1938987b25312facadd5f0de31430b91172d54ed6974307785388cae9c14"
+      },
+      "coverage": {
+        "lupin": {
+          "any_train": 31,
+          "any_train_wide": 161,
+          "mapped": 13
+        },
+        "production": {
+          "any_train": 140,
+          "any_train_wide": 161,
+          "mapped": 37
+        }
+      },
+      "reference": 163,
+      "triggered": {
+        "channel": 15,
+        "lag_ticks": 3,
+        "peak_channel_sta_sd": [
+          3.835,
+          2.836,
+          2.201,
+          2.402,
+          3.767,
+          4.989,
+          2.181,
+          -4.168,
+          -7.748,
+          -9.011,
+          -14.497,
+          -21.239,
+          -21.101,
+          -16.073,
+          -11.192,
+          -7.06,
+          -3.702
+        ],
+        "peak_sd": 21.239356140937193,
+        "shift_peak_p95_sd": 0.4575047767248291,
+        "shift_rank_p": 0.005,
+        "split_signed_sd": [
+          -20.886801146940222,
+          -21.596263665724237
+        ],
+        "temporal_check": {
+          "channel": 15,
+          "first_sd": -20.303752198362996,
+          "lag_ticks": 3,
+          "second_peak_lag_ticks": 4,
+          "second_sd": -22.284316388487586
+        }
+      }
+    },
+    "m15": {
+      "clock": {
+        "duration_s": 465.13666666666666,
+        "first_s": 0.13886666666666667,
+        "last_s": 29.8857,
+        "max_acquisition_grid_error_ticks": 9.313225746154785e-10,
+        "reference_sha256": "6cababd86f940c972c8a1f44d18e6ab46c8bd831853a16540513dd18884ddec5"
+      },
+      "coverage": {
+        "lupin": {
+          "any_train": 193,
+          "any_train_wide": 209,
+          "mapped": 102
+        },
+        "production": {
+          "any_train": 124,
+          "any_train_wide": 141,
+          "mapped": 83
+        }
+      },
+      "losses": {
+        "all": {
+          "lupin_any": 193,
+          "lupin_mapped": 102,
+          "median_trough_sd": 7.456655795819607,
+          "n": 218,
+          "strict": {
+            "amplitude": 218,
+            "cluster": 167,
+            "final": 124,
+            "kept_seed": 130,
+            "lupin": 193,
+            "lupin_mapped": 102,
+            "mapped": 83,
+            "matched": 135,
+            "no_singleton": 0,
+            "null_component": 0,
+            "proposal": 135,
+            "rejected": 112,
+            "rejected_tested": 112,
+            "snr": 135,
+            "trigger": 160,
+            "truncated": 113
+          },
+          "wide": {
+            "amplitude": 218,
+            "cluster": 182,
+            "final": 141,
+            "kept_seed": 142,
+            "lupin": 209,
+            "lupin_mapped": 118,
+            "mapped": 100,
+            "matched": 144,
+            "no_singleton": 0,
+            "null_component": 0,
+            "proposal": 144,
+            "rejected": 117,
+            "rejected_tested": 117,
+            "snr": 144,
+            "trigger": 184,
+            "truncated": 116
+          }
+        },
+        "by_ordinal": {
+          "1": {
+            "lupin_any": 46,
+            "lupin_mapped": 0,
+            "median_trough_sd": 20.6746788273824,
+            "n": 46,
+            "strict": {
+              "amplitude": 46,
+              "cluster": 46,
+              "final": 46,
+              "kept_seed": 46,
+              "lupin": 46,
+              "lupin_mapped": 0,
+              "mapped": 46,
+              "matched": 46,
+              "no_singleton": 0,
+              "null_component": 0,
+              "proposal": 46,
+              "rejected": 46,
+              "rejected_tested": 46,
+              "snr": 46,
+              "trigger": 46,
+              "truncated": 46
+            },
+            "wide": {
+              "amplitude": 46,
+              "cluster": 46,
+              "final": 46,
+              "kept_seed": 46,
+              "lupin": 46,
+              "lupin_mapped": 0,
+              "mapped": 46,
+              "matched": 46,
+              "no_singleton": 0,
+              "null_component": 0,
+              "proposal": 46,
+              "rejected": 46,
+              "rejected_tested": 46,
+              "snr": 46,
+              "trigger": 46,
+              "truncated": 46
+            }
+          },
+          "2": {
+            "lupin_any": 45,
+            "lupin_mapped": 0,
+            "median_trough_sd": 16.892802065584846,
+            "n": 46,
+            "strict": {
+              "amplitude": 46,
+              "cluster": 45,
+              "final": 37,
+              "kept_seed": 41,
+              "lupin": 45,
+              "lupin_mapped": 0,
+              "mapped": 31,
+              "matched": 45,
+              "no_singleton": 0,
+              "null_component": 0,
+              "proposal": 45,
+              "rejected": 45,
+              "rejected_tested": 45,
+              "snr": 45,
+              "trigger": 45,
+              "truncated": 45
+            },
+            "wide": {
+              "amplitude": 46,
+              "cluster": 45,
+              "final": 45,
+              "kept_seed": 45,
+              "lupin": 45,
+              "lupin_mapped": 0,
+              "mapped": 45,
+              "matched": 45,
+              "no_singleton": 0,
+              "null_component": 0,
+              "proposal": 45,
+              "rejected": 45,
+              "rejected_tested": 45,
+              "snr": 45,
+              "trigger": 45,
+              "truncated": 45
+            }
+          },
+          "3": {
+            "lupin_any": 32,
+            "lupin_mapped": 32,
+            "median_trough_sd": 4.028992491227667,
+            "n": 46,
+            "strict": {
+              "amplitude": 46,
+              "cluster": 12,
+              "final": 3,
+              "kept_seed": 3,
+              "lupin": 32,
+              "lupin_mapped": 32,
+              "mapped": 1,
+              "matched": 3,
+              "no_singleton": 0,
+              "null_component": 0,
+              "proposal": 3,
+              "rejected": 2,
+              "rejected_tested": 2,
+              "snr": 3,
+              "trigger": 10,
+              "truncated": 1
+            },
+            "wide": {
+              "amplitude": 46,
+              "cluster": 20,
+              "final": 7,
+              "kept_seed": 7,
+              "lupin": 41,
+              "lupin_mapped": 41,
+              "mapped": 1,
+              "matched": 7,
+              "no_singleton": 0,
+              "null_component": 0,
+              "proposal": 7,
+              "rejected": 4,
+              "rejected_tested": 4,
+              "snr": 7,
+              "trigger": 21,
+              "truncated": 3
+            }
+          },
+          "4": {
+            "lupin_any": 38,
+            "lupin_mapped": 38,
+            "median_trough_sd": 5.135396845304044,
+            "n": 46,
+            "strict": {
+              "amplitude": 46,
+              "cluster": 35,
+              "final": 15,
+              "kept_seed": 16,
+              "lupin": 38,
+              "lupin_mapped": 38,
+              "mapped": 1,
+              "matched": 17,
+              "no_singleton": 0,
+              "null_component": 0,
+              "proposal": 17,
+              "rejected": 5,
+              "rejected_tested": 5,
+              "snr": 17,
+              "trigger": 30,
+              "truncated": 8
+            },
+            "wide": {
+              "amplitude": 46,
+              "cluster": 39,
+              "final": 19,
+              "kept_seed": 20,
+              "lupin": 44,
+              "lupin_mapped": 44,
+              "mapped": 3,
+              "matched": 21,
+              "no_singleton": 0,
+              "null_component": 0,
+              "proposal": 21,
+              "rejected": 6,
+              "rejected_tested": 6,
+              "snr": 21,
+              "trigger": 40,
+              "truncated": 8
+            }
+          },
+          "5": {
+            "lupin_any": 24,
+            "lupin_mapped": 24,
+            "median_trough_sd": 6.572960626040006,
+            "n": 26,
+            "strict": {
+              "amplitude": 26,
+              "cluster": 22,
+              "final": 17,
+              "kept_seed": 18,
+              "lupin": 24,
+              "lupin_mapped": 24,
+              "mapped": 3,
+              "matched": 18,
+              "no_singleton": 0,
+              "null_component": 0,
+              "proposal": 18,
+              "rejected": 12,
+              "rejected_tested": 12,
+              "snr": 18,
+              "trigger": 21,
+              "truncated": 9
+            },
+            "wide": {
+              "amplitude": 26,
+              "cluster": 24,
+              "final": 18,
+              "kept_seed": 18,
+              "lupin": 25,
+              "lupin_mapped": 25,
+              "mapped": 4,
+              "matched": 19,
+              "no_singleton": 0,
+              "null_component": 0,
+              "proposal": 19,
+              "rejected": 14,
+              "rejected_tested": 14,
+              "snr": 19,
+              "trigger": 24,
+              "truncated": 10
+            }
+          },
+          "6": {
+            "lupin_any": 7,
+            "lupin_mapped": 7,
+            "median_trough_sd": 6.043718091048425,
+            "n": 7,
+            "strict": {
+              "amplitude": 7,
+              "cluster": 6,
+              "final": 5,
+              "kept_seed": 5,
+              "lupin": 7,
+              "lupin_mapped": 7,
+              "mapped": 1,
+              "matched": 5,
+              "no_singleton": 0,
+              "null_component": 0,
+              "proposal": 5,
+              "rejected": 1,
+              "rejected_tested": 1,
+              "snr": 5,
+              "trigger": 7,
+              "truncated": 3
+            },
+            "wide": {
+              "amplitude": 7,
+              "cluster": 7,
+              "final": 5,
+              "kept_seed": 5,
+              "lupin": 7,
+              "lupin_mapped": 7,
+              "mapped": 1,
+              "matched": 5,
+              "no_singleton": 0,
+              "null_component": 0,
+              "proposal": 5,
+              "rejected": 1,
+              "rejected_tested": 1,
+              "snr": 5,
+              "trigger": 7,
+              "truncated": 3
+            }
+          },
+          "7": {
+            "lupin_any": 1,
+            "lupin_mapped": 1,
+            "median_trough_sd": 8.554268437776976,
+            "n": 1,
+            "strict": {
+              "amplitude": 1,
+              "cluster": 1,
+              "final": 1,
+              "kept_seed": 1,
+              "lupin": 1,
+              "lupin_mapped": 1,
+              "mapped": 0,
+              "matched": 1,
+              "no_singleton": 0,
+              "null_component": 0,
+              "proposal": 1,
+              "rejected": 1,
+              "rejected_tested": 1,
+              "snr": 1,
+              "trigger": 1,
+              "truncated": 1
+            },
+            "wide": {
+              "amplitude": 1,
+              "cluster": 1,
+              "final": 1,
+              "kept_seed": 1,
+              "lupin": 1,
+              "lupin_mapped": 1,
+              "mapped": 0,
+              "matched": 1,
+              "no_singleton": 0,
+              "null_component": 0,
+              "proposal": 1,
+              "rejected": 1,
+              "rejected_tested": 1,
+              "snr": 1,
+              "trigger": 1,
+              "truncated": 1
+            }
+          }
+        },
+        "context_without_proposal": {
+          "amplitude": {
+            "observed": 74,
+            "shift_mean": 68.007007007007,
+            "shift_p95": 72
+          },
+          "cluster": {
+            "observed": 38,
+            "shift_mean": 8.204204204204204,
+            "shift_p95": 12
+          },
+          "prior_mapped_20ms": {
+            "observed": 64,
+            "shift_mean": 2.004004004004004,
+            "shift_p95": 5
+          },
+          "trigger": {
+            "observed": 40,
+            "shift_mean": 9.305305305305305,
+            "shift_p95": 14
+          }
+        },
+        "gate_overlap_without_proposal": {
+          "amplitude_0_snr_0": 0,
+          "amplitude_0_snr_1": 0,
+          "amplitude_1_snr_0": 74,
+          "amplitude_1_snr_1": 0
+        },
+        "no_final_0_2ms": {
+          "lupin_any": 69,
+          "lupin_mapped": 61,
+          "median_trough_sd": 4.497250451566611,
+          "n": 94,
+          "strict": {
+            "amplitude": 94,
+            "cluster": 43,
+            "final": 0,
+            "kept_seed": 6,
+            "lupin": 69,
+            "lupin_mapped": 61,
+            "mapped": 0,
+            "matched": 11,
+            "no_singleton": 0,
+            "null_component": 0,
+            "proposal": 11,
+            "rejected": 10,
+            "rejected_tested": 10,
+            "snr": 11,
+            "trigger": 36,
+            "truncated": 10
+          },
+          "wide": {
+            "amplitude": 94,
+            "cluster": 58,
+            "final": 17,
+            "kept_seed": 18,
+            "lupin": 85,
+            "lupin_mapped": 77,
+            "mapped": 9,
+            "matched": 20,
+            "no_singleton": 0,
+            "null_component": 0,
+            "proposal": 20,
+            "rejected": 13,
+            "rejected_tested": 13,
+            "snr": 20,
+            "trigger": 60,
+            "truncated": 13
+          }
+        },
+        "no_final_0_5ms": {
+          "lupin_any": 53,
+          "lupin_mapped": 53,
+          "median_trough_sd": 4.135400621660514,
+          "n": 77,
+          "strict": {
+            "amplitude": 77,
+            "cluster": 29,
+            "final": 0,
+            "kept_seed": 0,
+            "lupin": 53,
+            "lupin_mapped": 53,
+            "mapped": 0,
+            "matched": 1,
+            "no_singleton": 0,
+            "null_component": 0,
+            "proposal": 1,
+            "rejected": 1,
+            "rejected_tested": 1,
+            "snr": 1,
+            "trigger": 23,
+            "truncated": 1
+          },
+          "wide": {
+            "amplitude": 77,
+            "cluster": 41,
+            "final": 0,
+            "kept_seed": 1,
+            "lupin": 68,
+            "lupin_mapped": 68,
+            "mapped": 0,
+            "matched": 3,
+            "no_singleton": 0,
+            "null_component": 0,
+            "proposal": 3,
+            "rejected": 2,
+            "rejected_tested": 2,
+            "snr": 3,
+            "trigger": 43,
+            "truncated": 2
+          }
+        },
+        "partition": {
+          "cluster_no_proposal": {
+            "lupin_any": 30,
+            "lupin_mapped": 30,
+            "median_trough_sd": 4.788451994499663,
+            "n": 38
+          },
+          "fit_moved_out": {
+            "lupin_any": 1,
+            "lupin_mapped": 1,
+            "median_trough_sd": 3.6764019030326547,
+            "n": 1
+          },
+          "mapped": {
+            "lupin_any": 83,
+            "lupin_mapped": 6,
+            "median_trough_sd": 19.357733077768312,
+            "n": 83
+          },
+          "no_trigger_or_proposal": {
+            "lupin_any": 19,
+            "lupin_mapped": 19,
+            "median_trough_sd": 3.4985076474809054,
+            "n": 34
+          },
+          "only_0.2_to_0.5_ms": {
+            "lupin_any": 16,
+            "lupin_mapped": 8,
+            "median_trough_sd": 8.730438014581779,
+            "n": 17
+          },
+          "other_train": {
+            "lupin_any": 41,
+            "lupin_mapped": 35,
+            "median_trough_sd": 7.123318441764506,
+            "n": 41
+          },
+          "rejected_tested": {
+            "lupin_any": 2,
+            "lupin_mapped": 2,
+            "median_trough_sd": 4.805189767190242,
+            "n": 2
+          },
+          "trigger_only": {
+            "lupin_any": 1,
+            "lupin_mapped": 1,
+            "median_trough_sd": 4.478153399046933,
+            "n": 2
+          }
+        },
+        "peaks": {
+          "amplitude": 104016,
+          "matched": 6261,
+          "proposal": 8398,
+          "snr": 13190
+        }
+      },
+      "reference": 218,
+      "triggered": {
+        "channel": 20,
+        "lag_ticks": -2,
+        "peak_channel_sta_sd": [
+          2.593,
+          2.074,
+          0.968,
+          -1.215,
+          -4.222,
+          -7.575,
+          -9.778,
+          -8.82,
+          -6.563,
+          -4.942,
+          -3.695,
+          -2.593,
+          -1.544,
+          -0.627,
+          0.106,
+          0.776,
+          1.432
+        ],
+        "peak_sd": 9.777737475648538,
+        "shift_peak_p95_sd": 0.3495085445312516,
+        "shift_rank_p": 0.005,
+        "split_signed_sd": [
+          -10.220923581053752,
+          -9.334551370243341
+        ],
+        "temporal_check": {
+          "channel": 20,
+          "first_sd": -10.127491547317678,
+          "lag_ticks": -2,
+          "second_peak_lag_ticks": -2,
+          "second_sd": -9.240905644714527
+        }
+      }
+    },
+    "m52": {
+      "chance": {
+        "matched": 3,
+        "multi_train_references": 0,
+        "null_mean": 2.3183183183183185,
+        "null_p95": 5,
+        "pooled_p": 0.405,
+        "supported": {},
+        "supported_outside_mapped": 0,
+        "supported_union": 0,
+        "trains_with_matches": 3
+      },
+      "clock": {
+        "duration_s": 795.0,
+        "first_s": 0.294,
+        "last_s": 29.939433333333334,
+        "max_acquisition_grid_error_ticks": 1.862645149230957e-09,
+        "reference_sha256": "973d4cd3996570a39f06ee3c81c00fbb8b21997c2fae8e2b38033805c3cfeba1"
+      },
+      "coverage": {
+        "lupin": {
+          "any_train": 4,
+          "any_train_wide": 9,
+          "mapped": 2
+        },
+        "production": {
+          "any_train": 3,
+          "any_train_wide": 5,
+          "mapped": 1
+        }
+      },
+      "reference": 170,
+      "triggered": {
+        "channel": 17,
+        "lag_ticks": 1,
+        "peak_channel_sta_sd": [
+          0.276,
+          0.22,
+          0.076,
+          -0.061,
+          -0.125,
+          -0.289,
+          -0.181,
+          -0.09,
+          -0.887,
+          -1.296,
+          -0.83,
+          -0.378,
+          -0.15,
+          -0.052,
+          0.111,
+          0.226,
+          0.256
+        ],
+        "peak_sd": 1.2957507869616895,
+        "shift_peak_p95_sd": 0.5465476622913094,
+        "shift_rank_p": 0.005,
+        "split_signed_sd": [
+          -1.3011751291306735,
+          -1.2903264447927065
+        ],
+        "temporal_check": {
+          "channel": 17,
+          "first_sd": -1.2469518066986154,
+          "lag_ticks": 1,
+          "second_peak_lag_ticks": 1,
+          "second_sd": -1.354689815071636
+        }
+      }
+    }
+  },
+  "solver": "5cfac5fdba237ada5ef6ea0cb756f9edaf6d485df4f7f7f5a99e6b700f5e033b",
+  "trace_sha256": "a08eeb23ada7089bcad904face907381f19f0fb624abea25e972d26a6cb38bf7",
+  "findings": {
+    "m15": "Of 94 strict misses across all outputs, 17 have an event only within the wider window. One retained seed moved out of the wider window and two near seeds lost refinement. The other 74 lack a proposal even within 0.5 ms; none has a peak passing the 7-sigma projection threshold. Discovery nevertheless clustered 38 of them. The third reference in a burst has a median 4.03 SD trough vs 20.67 SD for the first. Production and Lupin mapped trains share just six reference hits. Their preferred burst positions differ.",
+    "m52": "NWB clocks agree. A negative mean waveform peaks at channel 17, +1 tick in both time halves. Its full-window peak is 1.30 SD vs 0.55 at the shifted 95th percentile. The 3/170 production coincidences do not exceed shifted controls (rank p=0.405). Evidence for an aligned weak average, not for individual detectability or gross clock error.",
+    "boyden419": "Production matches 140/163 across trains vs a shifted 95th percentile of 13. Fourteen trains exceed the 5% max-count test, twelve with hits in both halves. Together they cover 97 references outside the mapped 37. Of the 140 total, 73 coincide with multiple trains. Evidence for distributed and duplicate time locking, not permission to merge whole trains. At 0.5 ms both production and Lupin have 161 matches; the primary comparison is sensitive to event timing."
+  },
+  "decision": "Do not ship v1.0 or train P6. Test a voltage-only, history-conditioned proposal for attenuated within-burst spikes against shifted controls and precision losses. Of 74 missing references without a proposal, 64 followed a mapped event within 20 ms vs 2.0 on average after shifts. Removing the SNR floor globally would admit 104016 peaks instead of 8398, with amplitude-only peaks near 68 of 74 shifted references on average. No claim of recovery from those peaks."
+}
