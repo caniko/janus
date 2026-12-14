@@ -1,0 +1,79 @@
+{
+  "version": "paired-rejection-1",
+  "base": "3cc32943043b71f38ae9c39561074ef71ff71c6457e54df33356921cf70c402c",
+  "source_sha256": {
+    "scripts/paired_contrasts.py": "b73876e62763e2e2b23cf46e6789ad1544164ec50ab8483e9e0dbfc74799fad7",
+    "scripts/paired_rejection.py": "9d27cf3da17d3820cf17599824be203e6c1fd8540ce6437d4567ad9133ff0dc3",
+    "scripts/paired_ranges.py": "cd085f960be2b338584d47410a92810cd4aadd42f31fd1ab33039bed7c6dc76a",
+    "scripts/dandi_supplement.py": "3feb58ac7a9f0c4a8cdd1ca4ec5cde51c18e6d37cb69d83dbf7e581d0d5f5538",
+    "src/gensort/contracts.py": "25d6276e73642bfc2d565347d0c94464665b821cce6523582e7730bdeeaf375d",
+    "src/gensort/inference/wideband.py": "a11949fcf8bde4235957f83da2e012894fae6bf6f82ef21146565168dfcda9e3"
+  },
+  "precedent": {
+    "verification/reference_hybrid.json": "d2a42ea87042735ed184793926e68b6ecfce5cbb57d624f4787ef4ae10bd372c",
+    "verification/reference_audit.json": "ee9670b2ade7391eed2e92680b6e119e4ef6c38e295d2c5b936f45ed627cc898",
+    "verification/reference_audit_protocol.json": "9fad8ae43adbbb3b74a62bf00e2ffb31378207c75911da477a6d099e71506c22",
+    "verification/paired_range_protocol.json": "b8af429feca07e06a85900e23d46d93b04675c74b4211784791c5ff1d0685026",
+    "verification/long_mixing.json": "822b9a67133568a009f8bed51e8ab8f7ddfa6c4f17b92481f32efe4b89c38d22",
+    "verification/m57_protocol.json": "a98d850210c7f38fbb2630775c04b282783f8faf97ce89368eff19ce0463b56f",
+    "verification/comparator_benchmark.json": "b15830665308d552673a8081fb8c216bcd07d5649b815e07a66662a7543574ae",
+    "verification/optional_admission.json": "05d8ce295f381a8b4283509a6c10ed5cd1cd1dae7abb49126811f0521db65e7a"
+  },
+  "question": "Does a fitted leave-one-contact-out mean remove reproducible voltage locked to spikes of a separately observed cell? Can lower overall energy coexist with weaker normalized paired signal?",
+  "scope": "Development stress test of a proxy, not a sensor calibration or sorting benchmark. No claims about DANDI 002092 from another probe. No altered solver, P6, training, or partition. Fixed after prior session results and DANDI 002092 metadata audit, before this contrast replay or opening any Units for this experiment.",
+  "source": "SpikeForest PAIRED_ENGLISH, DANDI 000618 draft. All four prior English development sessions with cached voltage. CC-BY-4.0. Not a sealed set or four independently verified animals. No selection by event count. One paired train per file expected. Use [0,90) s per file.",
+  "assets": {
+    "m26": "fa7562ee-e978-425e-a07a-02165a698612",
+    "m57": "172f686e-2352-452f-9677-bd6d84b5fd4e",
+    "m14": "d640df3f-a20f-4a2e-96d3-7e439273bc5d",
+    "m113": "e5844f6e-b5cb-4dd0-8082-89daead209de"
+  },
+  "inputs": {
+    "m113": [
+      [
+        "runs/m113-acquisition.npy",
+        "c9cdae315e1ac909c0abc6c05c9c5f86f9ddf97909dd680d972b92f946316687"
+      ],
+      [
+        "runs/m113-long-tail.npy",
+        "3ae066b122a18b0b75897346c5c36dbc0a28e8665c011e030228b7a9feeb9b60"
+      ]
+    ],
+    "m14": [
+      [
+        "runs/m14-acquisition.npy",
+        "2f82a07f75b683a31ca69cd638400154d2217f6e3fc988c63949b22229520775"
+      ],
+      [
+        "runs/m14-long-tail.npy",
+        "9361eebd4b6dd8a9a28defb6d896b09267a95f7f86c8f81cb29b29148a4561ed"
+      ]
+    ],
+    "m26": [
+      [
+        "runs/paired-rejection-v1-m26-cal.npy",
+        "0b3b388d13e67282c2586dc4b8bbdc411d4573388f3241ece40eda619786abc8"
+      ],
+      [
+        "runs/paired-rejection-v1-m26-held.npy",
+        "a789484bc0a4bac82620c8eaf54c0c5e6d5f442f558bdcce2b933b803241afb9"
+      ]
+    ],
+    "m57": [
+      [
+        "runs/m57-acquisition.npy",
+        "804860783ea1aa29bceec00320a95fa56997bb6dbdf7e73627efaed9dfad4967"
+      ],
+      [
+        "runs/paired-rejection-v1-m57-held.npy",
+        "19b5a00edcb4c29df79e61f939e66f79bbc63ef626f51d635f5c29be3d20f50a"
+      ]
+    ]
+  },
+  "acquisition": "See commands.stage for acquisition-only staging, commands.inputs for repeatable input checks. m26 and m57 pinned whole NWB SHA-256, m14 and m113 pinned count digests from prior range receipts. int16, declared 1 V/count, no reliable absolute physical scale. 30 kHz, NWB origin zero, all contacts in source order. Filter three disjoint 30 s windows independently with spike_band (300–6000 Hz, polyphase /2, trim 10 ms/edge).",
+  "contrast": "Per target, average all other contacts without itself. Initial 30 s only: fit one signed least-squares gain without intercept at the lag maximizing removed energy over -3..3 15 kHz frames (tie: smallest absolute then signed lag). Positive means reference leads. Flat reference: null tap, unchanged. Compare unchanged, subtract fitted prediction, subtract the same prediction delayed another 100 ms. Use common filtered support [1503,N-3) on each block. Freeze the same parameters for both later windows; no event alignment, gain or noise fitting to labels.",
+  "seal": "Two fresh CPU float64 single-thread processes with only voltage array paths and array hashes on stdin. Require identical metadata, gains, delays, RMS and SHA-256 of every full contrast before obtaining the Units. Verify all recorded contrast hashes on replay. Labels only enter evaluation. Fail on mismatched sessions or seals.",
+  "readout": "Paired times in seconds on the NWB clock. Per held block keep all centers in [0.4,29.6) s locally so controls share support. Report usable and total count; unsupported if either empty. Nearest grid index floor(t*15000+0.5). No latency optimization. Average 31 samples centered on each trigger (-1 to +1 ms). Let A,B denote the two held average waveforms of a contact, X,Y the corresponding contrast averages. Raw reproducibility = mean(A*B) divided by product of held raw RMS. Removed projection = smaller of mean(A*(B-Y)) and mean((A-X)*B), with same denominator. Report both directions. Contrast reproducibility uses mean(X*Y) with both the raw and the contrast RMS denominators (undefined if zero). Signed cross-products, not probabilities or SNR estimates.",
+  "controls": "199 independent pairs of whole-train shifts per session (same schedule across sessions and arms). PCG64 seed 413093 draws 199x2 uniform integer magnitudes 375..3750 at 15 kHz then independent signs. Preserve within-block spacing and common support. No wrap. Secondary control: 100 ms extra prediction delay, no refit.",
+  "criterion": "For each session, require positive raw reproducibility strictly above the largest raw control across all shifts and contacts. On these contacts flag removed voltage only if both projections positive and their minimum strictly exceeds the largest shifted minimum over all contacts and shifts of the same arm. Count flagged contacts, lower RMS in both windows and lower contrast-normalized reproducibility versus raw, reporting delayed flags separately. No significance inference: clocks, shifts and contacts can be dependent. No promotion even for zero flags; non-detection does not establish neural rejection. Retain all outcomes."
+}
