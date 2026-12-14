@@ -46,3 +46,20 @@ penalty. Reject the reserved partner if the pair loses or support is
 incomplete. Both jitter runs improved without losing mapped precision or
 burst recall, but most remaining misses had a scored pair that lost.
 The same background underlies both runs. See `verification/local_partners.json`.
+
+## ADR-25 — Keep the current refinement budget and event cost
+
+On two jitters of the same Montague hybrid, longer fits and extra starting
+phases improved many individual scores. They also improved the alternatives
+to a collision. Across 457 contests, one switched to the clean pair and
+five switched away. Keep the 16-iteration production fit.
+
+Lowering the cost of every event also favors explanations with extra spikes.
+For 387 of 507 previously outscored events, no lower nonnegative cost could
+make a clean pair win against all the refitted alternatives. The other
+cost-sensitive cases need not share a winning cost. Keep the cost at 12.
+
+Next, test whether isolated spikes predict changes in the waveform on the
+other tetrode. Hold out the collisions and keep candidates and cost fixed.
+The replay measures score changes, not recall or biological identity. See
+`verification/collision_starts.json`.

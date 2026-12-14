@@ -1,0 +1,203 @@
+{
+  "benchmark_commit": "702c993658f70447d8e0ca9431e3a95cf976b8e4e89d0ca33397fe8a786e720a",
+  "base_commit": "7703ac1d1e8e6b553e7c7e830d7d68854841300d71e0be76a9797b28c600a2df",
+  "baseline": {
+    "file": "verification/local_partners.json",
+    "sha256": "50c836046d7b5405019112ed311834d31c9e8fe82470a1953774710b431380f2"
+  },
+  "scope": "DANDI 000115, Montague 60 s development hybrid only. Same background and injection schedule, two sub-sample jitters. See the baseline for acquisition, injection, mapping and the definition of a clean pair. No new cells, no production changes and no training.",
+  "protocol_sha256": "ab1bf3e1d274afce6a24690ed27726256ff5fc3dd8b8f0bfebd0efdee1df4e88",
+  "gate": "Require net clean-pair wins on each jitter before considering any production change. Independent precision gates still apply.",
+  "environment": "CPython 3.12.13, SciPy 1.17.0, NumPy 2.3.5, Torch 2.15.0+cpu. Single CPU thread OMP, MKL, OPENBLAS and NUMBA; PYTHONHASHSEED=0. CPython 3.12.13 .venv, PYTHONPATH=src:scripts:runs/ms5-stack:<isolated numba+llvmlite target>:runs/sorrel-051. systemd-run --user --pipe --wait --same-dir MemoryMax=5G MemorySwapMax=0.",
+  "source_sha256": {
+    "scripts/benchmark_ring.py": "b888de52b83ba67bee64323cf1c56a867c4e135d5847fe21c1e14eabb1509495",
+    "src/gensort/inference/refine.py": "eadd3b97d641c54d086bb2b3f056451da51ea85474fa0ac45f4056d83383d70d",
+    "src/gensort/inference/quadratic.py": "d8fb99b77c36992413a945d924c94c228e5d9855d0d70bd240b33961c1fb7307",
+    "src/gensort/inference/wideband.py": "4a561cb50297bd790593c491fef9e481db608ae7dc26e9ece7c428d641284ca6"
+  },
+  "commands": [
+    "for seed in 730217 730219; do .venv/bin/python scripts/benchmark_ring.py starts \"$seed\"; done",
+    "PYTHONPATH=tests:src:scripts:runs/sorrel-051 .venv/bin/python -m unittest -v test_refine test_quadratic test_wideband test_proposal_bank test_phy test_nwb_export test_readers test_session_readers",
+    "python3 scripts/task.py check"
+  ],
+  "method": {
+    "selection": "Before matching, take every component with a scored subset containing both origins of a nominated delayed pair. Freeze all subsets, including null and conditional proposals. Do not regenerate trials after a winner changes. No reference times enter fitting.",
+    "replay": "Rebuild the quadratic on the original voltage, support, innovation noise, templates and seeds. Require agreement with each nonempty trial to 1e-6 absolute and check the winning score. The event cost stays 12 and motion stays within one sample. SHA-256 fields hash the filtered voltage and the original production trains, not new predictions.",
+    "optimization": "Production: at most 16 L-BFGS-B iterations from the lowest initial loss of shifts 0, -0.5 and +0.5 sample. Longer: raise to 64, reusing already converged fits. Extra: run the two other starts plus both alternating signs of 0.75 sample in time order for multi-event trials. Keep the best finite incumbent. Unfinished counts unsuccessful optimizer exits; improved means more than 1e-6 over the preceding arm.",
+    "transitions": "One contest per injected collision with a scored clean pair. States: production/longer/extra, comparing minimum clean and nonclean scores, ties within 1e-6. A contest may account for one or two outscored events, or none. No reassignment of spatial children or timing matches.",
+    "attribution": "One count per previously outscored event. First count pair reversals at cost 12. For the rest subtract 12 per atom from every final score. Compare all clean lines against all rival lines over nonnegative costs below 12. Require a strict win by more than 1e-6. This is a per-contest bound, not a shared operating point.",
+    "categories": {
+      "extra_starts": "Only the extra starts reversed the contest at cost 12.",
+      "zero_cost_sufficient": "Best clean data fit wins over all rivals.",
+      "intermediate_cost_only": "A lower positive charge can win, but zero cannot.",
+      "beats_winner_data_only": "A clean fit beats the cost-12 rival on data alone, but no lower charge beats all rivals.",
+      "no_data_advantage": "No lower charge wins and no clean fit beats the cost-12 rival on data alone."
+    },
+    "diagnostics": "Rival atoms count all events in the best final nonclean alternative. Direct swaps compare the best penalized clean and nonclean fits with exactly the same outside picks and a single nominated compound in place of the local pair. Medians are event-weighted: clean minus rival penalized loss before and after refitting, then data loss of the final cost-12 rival minus best clean data loss. Zero categories omitted."
+  },
+  "runs": {
+    "730217": {
+      "attribution": {
+        "beats_winner_data_only": 92,
+        "extra_starts": 2,
+        "intermediate_cost_only": 52,
+        "no_data_advantage": 155,
+        "zero_cost_sufficient": 2
+      },
+      "cascade": {
+        "a": {
+          "hit": 93,
+          "missing_partner": 3,
+          "pair_not_tested": 3,
+          "pair_outscored": 150
+        },
+        "b": {
+          "hit": 87,
+          "other_spatial_child": 1,
+          "pair_not_tested": 4,
+          "pair_outscored": 153,
+          "suppressed": 4
+        }
+      },
+      "components": 875,
+      "contests": 240,
+      "direct_compound_swaps": {
+        "beats_winner_data_only": 92,
+        "extra_starts": 2,
+        "intermediate_cost_only": 52,
+        "no_data_advantage": 110,
+        "zero_cost_sufficient": 2
+      },
+      "mapping": {
+        "a": "0:0:3",
+        "b": "0:1:2:spatial:1"
+      },
+      "median_gap_before_after_and_data_gain": [
+        11.651509814663314,
+        11.621608175948495,
+        -0.3546124981837693
+      ],
+      "optimization": {
+        "extra_starts": 15164,
+        "improved_extra": 470,
+        "improved_longer": 2086,
+        "reproduced": 4229,
+        "unfinished_16": 2458,
+        "unfinished_64": 59,
+        "unfinished_extra": 243
+      },
+      "outscored_events": 303,
+      "rival_atoms": {
+        "1": 186,
+        "2": 51,
+        "3": 33,
+        "4": 17,
+        "5": 10,
+        "6": 4,
+        "8": 2
+      },
+      "seed": 730217,
+      "sha256": "e2994d3ad8dc6dacb273f2e0e74e7cfa3ddf5eda3196b5b2e816316ac0d3a908",
+      "transitions": {
+        "pair/pair/pair": 73,
+        "pair/pair/rival": 2,
+        "pair/rival/rival": 1,
+        "rival/rival/pair": 1,
+        "rival/rival/rival": 163
+      },
+      "voltage_sha256": "8a2442f9e1b675583aa913d07a7c077ac1e785d0a08763601d220ca10372a66e"
+    },
+    "730219": {
+      "attribution": {
+        "beats_winner_data_only": 46,
+        "intermediate_cost_only": 48,
+        "no_data_advantage": 94,
+        "zero_cost_sufficient": 16
+      },
+      "cascade": {
+        "a": {
+          "hit": 136,
+          "missing_partner": 12,
+          "pair_not_tested": 3,
+          "pair_outscored": 98
+        },
+        "b": {
+          "hit": 116,
+          "other_spatial_child": 2,
+          "pair_not_tested": 3,
+          "pair_outscored": 106,
+          "suppressed": 22
+        }
+      },
+      "components": 878,
+      "contests": 217,
+      "direct_compound_swaps": {
+        "beats_winner_data_only": 46,
+        "intermediate_cost_only": 48,
+        "no_data_advantage": 40,
+        "zero_cost_sufficient": 16
+      },
+      "mapping": {
+        "a": "0:0:3",
+        "b": "0:1:2:spatial:1"
+      },
+      "median_gap_before_after_and_data_gain": [
+        8.353602166041355,
+        8.792376628515285,
+        1.168866799602938
+      ],
+      "optimization": {
+        "extra_starts": 13550,
+        "improved_extra": 300,
+        "improved_longer": 1392,
+        "reproduced": 3935,
+        "unfinished_16": 1792,
+        "unfinished_64": 41,
+        "unfinished_extra": 189
+      },
+      "outscored_events": 204,
+      "rival_atoms": {
+        "1": 126,
+        "10": 1,
+        "2": 28,
+        "3": 23,
+        "4": 10,
+        "5": 6,
+        "6": 5,
+        "7": 2,
+        "8": 1,
+        "9": 2
+      },
+      "seed": 730219,
+      "sha256": "38692c01a7cf2626ea9f74f980f1f05481357e7e9af6761af8bc16b60bfaaae3",
+      "transitions": {
+        "pair/pair/pair": 102,
+        "pair/pair/rival": 2,
+        "rival/rival/rival": 113
+      },
+      "voltage_sha256": "253f5cb6d7f35554c6aafdf48505069c3585eff69aa7f89602be1ebaa5b1bdae"
+    }
+  },
+  "checks": {
+    "replay": "Both filtered voltages, train digests, mappings and per-origin cascades match the baseline exactly. All 8,164 nonempty trial scores reproduced within tolerance.",
+    "reports_sha256": {
+      "730217": "95985a80df7f8aa1447baa10a815330b48e1245dbb4de7e333688dc04c9ffaf8",
+      "730219": "980b49e6c8578e30e2c57fdff6530a1e3f81cdb2308bafd31d9060b53120b56b"
+    },
+    "sources_smoke": "The original sources report for the first 6 s at 730217 was byte-identical to base_commit.",
+    "sources_smoke_sha256": "12cd059933db32bed7b68e162ce3dc11509bdd379d22b14f8cb3196c33e0d1b7",
+    "focused_tests": 30,
+    "skips": 0,
+    "focused_log_sha256": "72338e816aa3d560ba761d04ea7fcf320cd1bc1d33cb7991082e550aa4082730",
+    "numerical": "Eight attribution paths, equal slopes, multiple clean lines, opposing-phase reversal and stale trace rejection passed. Feasibility agreed with exhaustive line intersections on 500 seeded cases."
+  },
+  "decision": {
+    "promote": false,
+    "ship": false,
+    "P6": "NO-GO",
+    "result": "Clean wins fell from 76 to 74 of 240 and from 104 to 102 of 217. One contest flipped toward the pair and five away. Keep 16 iterations and one optimization start.",
+    "cost": "Of 507 outscored events, 2 reversed with extra starts. For 118 others some lower charge could suffice within their own contest, including 18 at zero. No lower charge could rescue the remaining 387. Keep the cost at 12.",
+    "limitation": "Fixed subsets and bounded starts do not certify a global optimum. Changing the charge in production would also change search. These are not new recall estimates or independent biological replicates.",
+    "next": "Test time-varying cross-tetrode footprints estimated from isolated spikes. Hold out the collisions, keep subsets and charge fixed, and compare both wins and losses."
+  }
+}
