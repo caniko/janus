@@ -4,18 +4,21 @@ from collections import Counter, defaultdict
 from dataclasses import replace
 from hashlib import sha256
 import json
+import math
 import sys
 
 import numpy as np
+from scipy.optimize import minimize
 import torch
 
 from benchmark_cpu import comparator, lupin, scores
 from collision_audit import trains
 from gensort.inference.mechanics import deformation
 from gensort.inference.motion import fit_relative, spline, translation
+from gensort.inference.quadratic import compile_component
 from gensort.inference.transfer import _score_proposals, _select_seeds
 from gensort.inference.wideband import production, sort_ring, spike_band
-from gensort.objective import Noise
+from gensort.objective import HISTORY, Noise
 from real_qualification import dandi
 
 
@@ -61,13 +64,17 @@ def isolated(b):
     return out
 
 
-def _cascade(fit, peaks, ref, tags, mapping, rate):
+def _cascade(fit, peaks, ref, tags, mapping, rate, *, contests=None):
     """Partition misses on the two injected trains, after fixing the output mapping."""
     roots = {child:d['parent'] for r in fit.discoveries for d in r.diagnostics
              if d.get('kind')=='spatial_modes' for child in d['children']}
     parents = {k:roots.get(u,u) for k,u in mapping.items()}
     if set(parents)!=set(ref) or len(set(parents.values()))!=2:
         raise ValueError('loss attribution needs two mapped, distinct template origins')
+    if contests is not None:
+        units = {e.event_id:e.unit_id for e in fit.seeds}
+        compounds = {d['parent'] for r in fit.discoveries for d in r.diagnostics
+                     if d.get('kind')=='collision_pair' and set(d['primitives'])==set(parents.values())}
     times = defaultdict(list)
     centers = {}
     trace = {i:row for row in fit.refinement.trace for i in row['ids']}
@@ -106,6 +113,12 @@ def _cascade(fit, peaks, ref, tags, mapping, rate):
             ids = trial['ids']
             return (sum(lo<=centers[i]<=hi for i in ids)==2
                     and all(not keys.isdisjoint(ids) for keys in available.values()))
+        # All seeds in this short window share one component.
+        joint = all(available.values())
+        if joint:
+            row = next(trace[i] for keys in available.values() for i in keys)
+            mask = [clean(a) for a in row.get('alternatives',())]
+        missed = 0
         for k,t in targets.items():
             keys = available[k]
             if near('event',mapping[k],t,tol):
@@ -118,18 +131,34 @@ def _cascade(fit, peaks, ref, tags, mapping, rate):
                 row = trace[next(iter(keys))]
                 if not keys.isdisjoint(row.get('selected',())):
                     reason = 'outside_tolerance'
-                elif not all(available.values()):
+                elif not joint:
                     reason = 'missing_partner'
-                elif any(clean(a) for a in row.get('alternatives',())):
+                elif any(mask):
                     reason = 'pair_outscored'
+                    missed += 1
                 else:
                     reason = 'pair_not_tested'
             counts[k][reason] += 1
+        if contests is not None and joint and any(mask):
+            local = {i for i in row['ids'] if lo<=centers[i]<=hi}
+            compound = {i for i in local if units[i] in compounds}
+            contests.append((row,np.array(mask),missed,local,compound))
     return counts
 
 
 def _reserved(fit):
     return {i for row in fit.refinement.trace for i in row.get('reserved',())}
+
+
+def _primary_peaks(b,fit):
+    # Recreate the unpruned peaks without re-projecting post-fit spatial IDs.
+    origins = {u.unit_id for d in fit.discoveries for u in d.units}
+    bank = [(u,c) for u,c in zip(fit.units,fit.coefficients,strict=True) if u.unit_id in origins]
+    raw = _score_proposals(b,*zip(*bank),7.,'reference',fit.noise,None)
+    reserved = _reserved(fit)
+    if tuple(_select_seeds(b,raw))!=tuple(e for e in fit.seeds if e.event_id not in reserved):
+        raise RuntimeError('could not reproduce the pre-suppression bank')
+    return [(u.unit_id,t+b.start) for _,t,u,_,_ in raw]
 
 
 def sources(seed):
@@ -141,13 +170,7 @@ def sources(seed):
     reserved = _reserved(after)
     if before.seeds!=tuple(e for e in after.seeds if e.event_id not in reserved):
         raise RuntimeError('primary seed change')
-    # Recreate the unpruned peaks without re-projecting post-fit spatial IDs.
-    origins = {u.unit_id for d in before.discoveries for u in d.units}
-    bank = [(u,c) for u,c in zip(before.units,before.coefficients,strict=True) if u.unit_id in origins]
-    raw = _score_proposals(b,*zip(*bank),7.,'reference',before.noise,None)
-    if tuple(_select_seeds(b,raw))!=before.seeds:
-        raise RuntimeError('could not reproduce the pre-suppression bank')
-    peaks = [(u.unit_id,t+b.start) for _,t,u,_,_ in raw]
+    peaks = _primary_peaks(b,before)
     if voltage!=sha256(b.raw).hexdigest() or 'gensort.evaluation' in sys.modules:
         raise RuntimeError('input mutation or evaluator import during sorting')
     results = {}
@@ -164,6 +187,178 @@ def sources(seed):
               if a.get('proposal')=='local_pair']
     return dict(seed=seed,voltage_sha256=voltage,primary=len(before.seeds),reserved=len(reserved),
                 trials=len(trials),wins=sum(a['won'] for a in trials),results=results)
+
+
+_COST = 12.
+_EPS = 1e-6
+
+
+def _restart(evaluate, x, recorded, stats):
+    """Reproduce the production solve, then separate iteration budget from phase."""
+    bounds = [(t-1,t+1) if i%2==0 else (.25,4.) for i,t in enumerate(x)]
+    phases = [(evaluate(x)[0],x)]
+    for shift in (-.5,.5):
+        trial = x.copy()
+        trial[::2] += shift
+        phases.append((evaluate(trial)[0],trial))
+    phases.sort(key=lambda t:t[0])
+    if len(x)>2:
+        order = 2*np.argsort(x[::2],kind='stable')
+        for shift in (-.75,.75):
+            trial = x.copy()
+            trial[order[::2]] += shift
+            trial[order[1::2]] -= shift
+            phases.append((evaluate(trial)[0],trial))
+
+    def solve(phase,limit):
+        value,t = phase
+        r = minimize(evaluate,t,method='L-BFGS-B',jac=True,bounds=bounds,
+                     options={'maxiter':limit,'maxls':12,'ftol':1e-12})
+        if np.isfinite(r.fun) and r.fun<value:
+            value = float(r.fun)
+        return value,r.success
+
+    initial,done = solve(phases[0],16)
+    if not math.isclose(initial,recorded,rel_tol=0.,abs_tol=_EPS):
+        raise RuntimeError(f'production score mismatch: {initial} vs {recorded}')
+    stats['reproduced'] += 1
+    stats['unfinished_16'] += int(not done)
+    longer,done = (initial,done) if done else solve(phases[0],64)
+    stats['unfinished_64'] += int(not done)
+    longer = min(recorded,longer)
+    best = longer
+    for phase in phases[1:]:
+        value,done = solve(phase,64)
+        stats['extra_starts'] += 1
+        stats['unfinished_extra'] += int(not done)
+        best = min(best,value)
+    stats['improved_longer'] += int(longer<recorded-_EPS)
+    stats['improved_extra'] += int(best<longer-_EPS)
+    return recorded,longer,best
+
+
+def _replay(b,fit):
+    """No reference input. Freeze even the conditional proposals, not just the bank."""
+    pairs = [set(d['primitives']) for r in fit.discoveries for d in r.diagnostics
+             if d.get('kind')=='collision_pair']
+    seeds = {e.event_id:e for e in fit.seeds}
+    bank = {u.key:(u,c) for u,c in zip(fit.units,fit.coefficients,strict=True)}
+    radius = len(fit.coefficients[0])//2+3
+    y = torch.from_numpy(b.voltage())
+    cache,profiles = {},{}
+    stats = Counter()
+    for row in fit.refinement.trace:
+        alternatives = row.get('alternatives',())
+        if not any(pair.issubset(seeds[i].unit_id for i in a['ids'])
+                   for a in alternatives for pair in pairs):
+            continue
+        ids = row['ids']
+        group = [seeds[i] for i in ids]
+        # Reserved partners are at the end of the trace, not in time order.
+        start = min(e.sample_index for e in group)-radius-HISTORY
+        stop = max(e.sample_index for e in group)+radius+1+HISTORY
+        sl = slice(start-b.start,stop-b.start)
+        obj = fit.noise.condition(b.valid[sl])
+        target = next(obj.whiten(y[sl]))
+        compiled = compile_component(group,bank,cache,fit.noise,target,start,obj.normalization)
+        if compiled is None:
+            raise RuntimeError('component exceeds quadratic workspace')
+        index = {i:j for j,i in enumerate(ids)}
+        seed = np.array([[e.sample_index+e.fractional_offset-start,e.amplitude_rel] for e in group])
+        losses = []
+        for a in alternatives:
+            ix = [index[i] for i in a['ids']]
+            if ix:
+                losses.append(_restart(compiled(ix,_COST),seed[ix].ravel(),a['score'],stats))
+            else:
+                losses.append((a['score'],)*3)
+        costs = np.array(losses).T
+        if abs(costs[0].min()-row['after'])>_EPS:
+            raise RuntimeError('incumbent missing from trace')
+        profiles[ids[0]] = costs
+    return profiles,stats
+
+
+def _lower_cost(data, sizes, clean):
+    """Can any clean line beat every rival at a common charge in [0,12)?"""
+    for i in np.flatnonzero(clean):
+        # data[i] + c*sizes[i] + eps < data[j] + c*sizes[j]
+        diff = sizes[i]-sizes[~clean]
+        gap = data[~clean]-data[i]-_EPS
+        if np.any(gap[diff==0]<=0):
+            continue
+        low = np.max(gap[diff<0]/diff[diff<0],initial=0.)
+        high = np.min(gap[diff>0]/diff[diff>0],initial=_COST)
+        if low<high:
+            return True
+    return False
+
+
+def _outcomes(contests,profiles):
+    transitions,losses,rivals = Counter(),Counter(),Counter()
+    gaps = []
+    direct = Counter()
+    for row,clean,missed,local,compound in contests:
+        costs = profiles[row['ids'][0]]
+        margin = costs[:,clean].min(axis=1)-costs[:,~clean].min(axis=1)
+        states = ['pair' if m < -_EPS else 'rival' if m > _EPS else 'tie' for m in margin]
+        transitions['/'.join(states)] += 1
+        if not missed:
+            continue
+        final = costs[-1]
+        sizes = np.array([len(a['ids']) for a in row['alternatives']])
+        data = final-_COST*sizes
+        rival = np.where(clean,np.inf,final).argmin()
+        gain = data[rival]-data[clean].min()
+        gaps.extend([(margin[0],margin[2],gain)]*missed)
+        if states[0]=='pair':
+            raise RuntimeError('outscored pair has a winning score')
+        if states[0]=='tie':
+            reason = 'baseline_tie'
+        elif states[2]=='pair':
+            reason = 'longer' if states[1]=='pair' else 'extra_starts'
+        elif states[2]=='tie':
+            reason = 'final_tie'
+        elif data[clean].min()<data[~clean].min()-_EPS:
+            reason = 'zero_cost_sufficient'
+        elif _lower_cost(data,sizes,clean):
+            reason = 'intermediate_cost_only'
+        elif gain>_EPS:
+            reason = 'beats_winner_data_only'
+        else:
+            reason = 'no_data_advantage'
+        losses[reason] += missed
+        rivals[str(sizes[rival])] += missed
+        # Separate the cost of the second atom from changes in distant neighbors.
+        pair = np.where(clean,final,np.inf).argmin()
+        left = set(row['alternatives'][pair]['ids'])
+        right = set(row['alternatives'][rival]['ids'])
+        if left-local==right-local and len(right & local)==1 and right & compound:
+            direct[reason] += missed
+    return dict(contests=len(contests),transitions=transitions,outscored_events=sum(losses.values()),
+                attribution=losses,rival_atoms=rivals,direct_compound_swaps=direct,
+                median_gap_before_after_and_data_gain=np.median(gaps,axis=0).tolist() if gaps else [])
+
+
+def starts(seed):
+    """Diagnostic, not new predictions: re-fit every competitor before scoring."""
+    b,ref,tags = inject(dandi(),seed)
+    voltage = sha256(b.raw).hexdigest()
+    fit = production(b)
+    pred = trains(fit.refinement.events)
+    profiles,stats = _replay(b,fit)
+    peaks = _primary_peaks(b,fit)
+    if voltage!=sha256(b.raw).hexdigest() or 'gensort.evaluation' in sys.modules:
+        raise RuntimeError('input mutation or evaluator import during sorting')
+    mapping = scores(ref,pred,b.clock.rate_hz,tags)['mapping']
+    contests = []
+    cascade = _cascade(fit,peaks,ref,tags,mapping,b.clock.rate_hz,contests=contests)
+    result = _outcomes(contests,profiles)
+    if result['outscored_events']!=sum(c['pair_outscored'] for c in cascade.values()):
+        raise RuntimeError('incomplete replay coverage')
+    return dict(seed=seed,voltage_sha256=voltage,components=len(profiles),optimization=stats,
+                sha256=sha256(json.dumps(pred,sort_keys=True).encode()).hexdigest(),
+                mapping=mapping,cascade=cascade,**result)
 
 
 def ring(seed, *, pairs_only=False):
@@ -306,5 +501,5 @@ if __name__=='__main__':
     if action=='pairs':
         result = ring(int(args[0]),pairs_only=True)
     else:
-        result = {'ring':ring,'motion':motion,'sources':sources}[action](*map(int,args))
+        result = {'ring':ring,'motion':motion,'sources':sources,'starts':starts}[action](*map(int,args))
     print(json.dumps(result,sort_keys=True,allow_nan=False))
