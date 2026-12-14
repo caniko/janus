@@ -1,6 +1,6 @@
 {
-  "after": "6afed217fa25745120e3467c88d10dadea0c99d5eb7aa1ddd155c3f071c2ce3b",
-  "previous": {"file":"optional_admission_pre_reference_hybrid.json","sha256":"29b2df4d567c3f8af71f3bddbac1bf794e3759af62071e33ed607c2b4de0335a"},
+  "after": "0b63474accdbe687701c55f2447f2d9c8527c30646f1a87a3066fef962d565a0",
+  "previous": {"file":"optional_admission_pre_paired_rejection.json","sha256":"05d8ce295f381a8b4283509a6c10ed5cd1cd1dae7abb49126811f0521db65e7a"},
   "recommendation": "NO-GO",
   "review": {
     "scope": "Admission audit only. No training, partition freeze, P6-01 execution or gate change.",
@@ -23,9 +23,12 @@
     "paired_monitor": "Reject the augmented acquisition rule. Two simulated sensors measuring local pickup separated all 720 ambiguous spikes from the artifact-only clips. The primary matrix recovered 10514/10800 with no false events, but seven strata missed more than joint and seven more than whole-overlap screening. Moving the monitors upstream restored identical inputs and 324 false calls. A one-sample delay produced 594 false calls. No matched pickup-only trace was documented in the inspected recordings.",
     "reference_audit": "No qualifying local monitor documented in the inspected public recordings. DANDI 002092 records one shared reference. Direct subtraction raised late spike-band energy in 37/48 comparisons. In 32, the reference norm exceeded twice the target norm, forcing an increase regardless of correlation. Fitted gain and delay reduced late energy in 32/48, but voltage prediction cannot distinguish pickup from shared neural activity. No production change.",
     "reference_hybrid": "Reject blanket subtraction. On DANDI 002092 backgrounds, fitted subtraction matched 1800/5760 added pulses when the reference contained no injected signal, versus 1366 raw. An equal copy on the reference left 1127 matches. Of 721 lost matches, 713 were on contacts where subtraction had lowered held energy. Inverted reference-only pulses created 532 new coincidences with identical target voltage. Actual leakage remains unknown.",
+    "paired_rejection": "Do not use the other contacts' mean as a pickup-only measurement. On four paired English recordings, subtraction lowered RMS on all 100 contacts, but weakened normalized spike-locked voltage on 21 of 77 supported contacts. This does not measure WB01 leakage. In DANDI 002092 no directly measured laser onset fell inside the declared wideband intervals. Verify the source clock before aligning events.",
     "reconsider": "Require evidence that an independent measurement tracks the local disturbance during candidate spikes, with verified timing, gain and neural rejection. A shared reference name is not that evidence. Keep the vetoes and report misses. The teacher, grouped corpus and runtime requirements still apply."
   },
   "evidence": {
+    "paired_rejection": "7829019bcfcf00a10d040d27641c4560f3d9c322268cff4adab717ec62be6e5c",
+    "paired_rejection_v1": "b89822ee9a65caf4571fb2684c399d1839edd9bb80cbb2e8b7ee5cc0eb7c7dd0",
     "reference_hybrid": "d2a42ea87042735ed184793926e68b6ecfce5cbb57d624f4787ef4ae10bd372c",
     "reference_audit": "ee9670b2ade7391eed2e92680b6e119e4ef6c38e295d2c5b936f45ed627cc898",
     "reference_catalog": "c8d91614a82ffef8833d525000caa3bbaf679273c8252ab15913a91757fc0a25",

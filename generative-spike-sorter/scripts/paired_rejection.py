@@ -1,12 +1,12 @@
 """Evaluator only. Test whether a frozen contrast removes paired spike-locked voltage."""
+import argparse
 from hashlib import sha256
 import json
 from pathlib import Path
-import sys
 
 import numpy as np
 
-from paired_contrasts import HZ, PAD, blocks, measure, views
+from scripts.paired_contrasts import FRAMES, HZ, PAD, blocks, measure, views
 
 
 OFFSETS = np.arange(-15, 16)
@@ -60,19 +60,33 @@ def compare(waves, scales):
     return report
 
 
-def score(row, times):
+def _windows(times):
     if times.ndim != 1 or not np.isfinite(times).all() or np.any(np.diff(times) < 0):
         raise ValueError('invalid reference clock')
+    # An odd 30 kHz tick is an exact half-frame at 15 kHz. Subtracting the
+    # block origin in seconds first can move that tie one sample earlier.
+    sample = times * (2 * HZ)
+    rounded = np.rint(sample)
+    if np.any(abs(sample - rounded) > 1e-8):
+        raise ValueError('paired timestamps must be on the acquisition grid')
+    ticks = rounded.astype(np.int64)
+    margin = round(.4 * 2 * HZ)
+    for start in (FRAMES, 2 * FRAMES):
+        t = ticks - start
+        use = t[(t >= margin) & (t < FRAMES - margin)]
+        yield (use + 1) // 2, int(np.count_nonzero((t >= 0) & (t < FRAMES)))
+
+
+def score(row, times):
     delta = shifts()
     waves = {name: [] for name in ('raw', 'fit', 'delayed')}
     scales = {name: [] for name in waves}
     counts = []
     held = blocks(row['key'], row['sources'][1], 1, 2)
-    for j, (block, checks) in enumerate(zip(held, row['windows'], strict=True)):
-        t = times - block.clock.origin_s
-        use = t[(t >= .4) & (t < 29.6)]
-        counts.append([len(use), int(np.count_nonzero((t >= 0) & (t < 30)))])
-        centers = np.floor(use * HZ + .5).astype(int) - block.start - PAD
+    for j, (block, checks, window) in enumerate(zip(held, row['windows'], _windows(times), strict=True)):
+        use, count = window
+        counts.append([len(use), count])
+        centers = use - block.start - PAD
         for name, x in views(block.raw, row['taps']):
             if measure(x) != checks[name]:
                 raise ValueError('held contrast does not match voltage-only replay')
@@ -85,12 +99,18 @@ def score(row, times):
 
 
 if __name__ == '__main__':
-    first, second, seal, labels, label_digest = sys.argv[1:]
-    data = Path(first).read_bytes()
-    if data != Path(second).read_bytes() or sha256(data).hexdigest() != seal:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('first', type=Path)
+    parser.add_argument('second', type=Path)
+    parser.add_argument('seal', help='SHA-256 of both identical voltage forecasts')
+    parser.add_argument('labels', type=Path)
+    parser.add_argument('label_digest', help='SHA-256 of the paired train file')
+    args = parser.parse_args()
+    data = args.first.read_bytes()
+    if data != args.second.read_bytes() or sha256(data).hexdigest() != args.seal:
         raise ValueError('unsealed forecasts')
-    payload = Path(labels).read_bytes()
-    if sha256(payload).hexdigest() != label_digest:
+    payload = args.labels.read_bytes()
+    if sha256(payload).hexdigest() != args.label_digest:
         raise ValueError('label digest mismatch')
     reference = json.loads(payload)
     rows = list(map(json.loads, data.splitlines()))
@@ -98,7 +118,7 @@ if __name__ == '__main__':
         raise ValueError('missing or reordered sessions')
     for row in rows:
         item = reference[row['key']]
-        if item['seal'] != seal or item['sources'] != row['sources']:
+        if item['seal'] != args.seal or item['sources'] != row['sources']:
             raise ValueError('wrong recording or seal')
         out = score(row, np.asarray(item['seconds']))
         print(json.dumps(dict(key=row['key'], **out), sort_keys=True, allow_nan=False), flush=True)
