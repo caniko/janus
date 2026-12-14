@@ -13,7 +13,7 @@ from union_controls import cases
 from witness_controls import conditions
 
 
-SEEDS = (2106143, 2137157, 2168171, 2199187, 2230199)
+SEEDS = (2261213, 2292227, 2323241, 2354257, 2385271)
 
 
 def aliases(trials, guards):
@@ -76,6 +76,12 @@ def score(first, second):
         by_case = {trial[0]: row for trial, row in zip(trials, forecasts, strict=True)}
         if by_case['alias_pair'] != by_case['alias_only']:
             raise ValueError('different decisions on identical observations')
+        original = by_case['alias_only']['arms']
+        for variant in ('held_missing', 'proxy_missing'):
+            if by_case[variant]['arms']['raw'] != original['raw']:
+                raise ValueError('reference voltage changed the raw fit')
+        if by_case['held_missing']['arms']['always'] != original['always']:
+            raise ValueError('held contact affected the artifact-only screen')
         for (case, x, ref), row in zip(trials, forecasts, strict=True):
             if row['voltage'] != sha256(x).hexdigest():
                 raise ValueError('wrong recording')

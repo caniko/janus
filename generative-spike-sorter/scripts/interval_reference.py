@@ -103,6 +103,9 @@ def replay(path):
                 raise ValueError('need independent unit-noise reference contacts')
             noise = Noise(np.eye(8), np.zeros((8, 4)), cov)
             cal = block('training', train)
+            # Even an additive reference-energy constant affects the optimizer's
+            # relative stopping test. Fit only the two active coordinates.
+            active = Noise(noise.coordinates[::4], noise.phi[::4], cov[::4, ::4])
             marginal_noise = marginal(noise, cal.group_ids)
             frozen = calibrate(drive, initial)
             forecasts = []
@@ -110,7 +113,7 @@ def replay(path):
                 held = block('held', padded[2:-2])
                 centers, joint, union, budget = candidates(cal, held, units, coeff, noise, marginal_noise)
                 base = fit(held, units, coeff, noise, joint)
-                raw = base if joint == union else fit(held, units, coeff, noise, union)
+                raw = fit(held, units, coeff, active, union)
                 audit, arms = interval(padded, raw['final'], shapes)
                 # Frozen comparators only. Neither can replace a local veto.
                 rows = clean_rows(len(padded)-4, centers, len(coeff[0])//2+2)

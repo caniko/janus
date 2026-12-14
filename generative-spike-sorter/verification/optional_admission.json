@@ -1,6 +1,6 @@
 {
-  "after": "2afe793664d063886b3cb045cb71c97374e0367148faa155c3c001ff3edfc089",
-  "previous": {"file":"optional_admission_pre_witness_transfer.json","sha256":"48131c6cf7b779bd49a49aaa00d4683fdfd744ab7c16518134907531bdc7f73d"},
+  "after": "28d437858170df8abaf13a51993b931a5ffd71e9f5011f10ef0ed09e0476f475",
+  "previous": {"file":"optional_admission_pre_interval_reference.json","sha256":"918455c28e7bce86eb5e9d85a701f1412eb3e82ae21b7bbd3440b8cd6e1c3910"},
   "recommendation": "NO-GO",
   "review": {
     "scope": "Admission audit only. No training, partition freeze, P6-01 execution or gate change.",
@@ -18,9 +18,13 @@
     "local_pilot": "Reject pre-window recalibration. The monitor caught all 60 changes before the pulses but none of the 60 paired changes afterward. False events fell from 544 to zero for early changes but stayed at 544 for late changes. Misses exceeded joint proposals in 13 of 132 primary comparisons and whole-overlap abstention in one. Synthetic evidence only.",
     "bracket_pilot": "Reject calibration before and after the clip. Persistent changes triggered 60/60 alarms, but the bracket retained only 142/720 spikes. Changes that reverted before the second measurement produced 757 false spikes. The same observations can arise from a true simulated pair or a change in pickup alone. Extra acquisition: 35.2 ms per clip.",
     "witness_transfer": "Reject transfer estimates from outside candidate intervals as a standalone rule. The method abstained on all 660 primary clips. Continuous pickup gave 2080/2160 matches with zero false events. With changes confined to the artifacts, both estimates covered the transfer between artifacts in all 60 clips but never covered both at the artifacts. All 815 false spikes occurred within those changes.",
-    "reconsider": "Test for shared voltage within candidate intervals on an independent reference contact. Compare the no-pickup and artifact explanations and retain indistinguishable cases as unresolved. Keep both vetoes. Require fresh paired evaluation, grouped manifests and a stage profile before P6."
+    "interval_reference": "Reject the local pickup test. Removing reference coordinates from raw optimization fixed all 60 isolation checks. When transfer changed only during artifacts, false calls fell from 817 to 36 against the between-event comparator but matches fell from 625 to 265 of 720. Incomplete reference pickup caused 1428 false calls. The primary matrix failed independently of the new controls: 2511 misses vs 1485 for whole-overlap screening.",
+    "identifiability": "The two alias labels have identical voltage and pilot inputs in every pair. Each call matched as a spike under alias_pair is false under alias_only. Thus FP(alias_only) + FN(alias_pair) >= 720. Whole-overlap screening caps false calls at 205 and joint refinement caps misses at 134. The deficit is at least 381 even before requiring zero calls. Each of six strata fails this necessary condition. The local rule withheld all 720 and counted all as misses.",
+    "reconsider": "Do not tune against contradictory labels. A new measurement must distinguish the two explanations, or the operator must explicitly revise how unresolved cases enter the decision. Retain all vetoes and report misses. The teacher, grouped corpus and runtime requirements still apply."
   },
   "evidence": {
+    "interval_reference_v2": "f706aa1d9d75f3a33663bc3afef0ce34b8bf1c1e31b99734838e6865d344d39a",
+    "interval_reference": "298a6c0aa9efdb0d64bc65ec0b79d4756a3602b24bd2ee11ba40e087573e4b00",
     "witness_transfer": "a2446610a73ec1455cafa815a48505b27f0a6fe7d06b4ae3d89b7f05e64cd219",
     "bracket_pilot": "92f07e912d32ab7ca7224936276a8fd85387cfd4b7148e6af771cc2583a36a99",
     "local_pilot": "c69fe27381b767fcbe67e7c4435457e67234631d3bb88a0371a59da73ad42e12",
