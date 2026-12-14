@@ -57,9 +57,8 @@ def lupin(block):
 
 
 def overlap(block, updated, audit):
-    # Undoing a spatial partition is exact. A winning pair replacement
-    # changes event times and membership; refit the old arm in that case.
-    if audit['pair_wins']:
+    # Only a pure partition is reversible by pooling its children.
+    if audit['pair_wins'] or any(row.get('reassigned') for row in audit['spatial_modes']):
         return trains(sort_ring(block,innovation=True,sparse=True,neighborhood='overlap').refinement.events)
     parent = updated.copy()
     for row in audit['spatial_modes']:

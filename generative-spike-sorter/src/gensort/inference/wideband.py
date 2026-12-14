@@ -224,7 +224,8 @@ def sort_ring(block, *, innovation=False, neighborhood='local', sparse=False,
     Contrast and overlap use a common-median proposal view on multi-group
     recordings. Only overlap extends support. Shared-transient competition
     preserves the raw proposals but profiles a common voltage in all fits.
-    Spatial splits name provisional strata of the same parent waveform.
+    With spatial_split, name provisional strata of the same parent waveform.
+    Competition also tests replicated shape modes and contested identities.
     With compete=True, also test supported local pairs against extended atoms.
     With local_pairs=True, require independent peaks to restore a missing partner.
     With varying_cross=True, re-score a frozen beam with isolated-spike
@@ -255,7 +256,7 @@ def sort_ring(block, *, innovation=False, neighborhood='local', sparse=False,
         curves,used = cross_time.estimate(block,discoveries,units,coeff,pairs,result.events)
         result = cross_time.rescore(block,noise,units,coeff,seeds,result,pairs,curves,used)
     if spatial_split:
-        result = split_footprints(block, discoveries, units, coeff, result)
+        result = split_footprints(block, discoveries, units, coeff, result, waveform=compete)
     return Ring(tuple(discoveries),noise,n,tuple(units),tuple(coeff),tuple(seeds),result)
 
 
