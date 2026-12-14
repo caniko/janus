@@ -1,0 +1,554 @@
+{
+  "candidate": "93730e0d41e534bf1877c4d9b0a06e75acc8bcc535db2f5d0723d84eaa51b2dd",
+  "baseline": "5cfac5fdba237ada5ef6ea0cb756f9edaf6d485df4f7f7f5a99e6b700f5e033b",
+  "seals_sha256": "48cfcbe85e844cf5c7f114de047ae68c2fb8a36b877dbccebc6dd8e167e3383f",
+  "seal_commit": "3f82dcb169410a0c46eb8c6556a39578409cc165444b6cfca7b477114ad6228e",
+  "protocol_sha256": "d06b3c0dcec3cbb4600f069ebd10320e706edcbaabdfd1b9a8abf717c2ca4729",
+  "sealed": {
+    "kampff9": {
+      "reference_bytes": 524288,
+      "cells": {
+        "1": {
+          "peak_sd": 21.548261208503444,
+          "triggers": 233,
+          "reference_sha256": "e0a7ef84d3e10618a066e07eba6f5a0c654815873e8988641bc93ee7f50f6e49",
+          "identifiable": true,
+          "solvable": true,
+          "margin": -0.1855560666643077,
+          "within_three_points": false
+        }
+      },
+      "scores": {
+        "baseline_5cfac5f": {
+          "cells": {
+            "1": {
+              "mapping": "kampff9:1:0:waveform:1",
+              "reference": 233,
+              "mapped_events": 128,
+              "tp": 122,
+              "fn": 111,
+              "mapped_precision": 0.953125,
+              "recall": 0.5236051502145923,
+              "mapped_f1": 0.6759002770083102,
+              "median_us": 44.705134901839,
+              "any_train": 232,
+              "extra_over_mapped": 110
+            }
+          },
+          "trains": 90,
+          "events": 9431,
+          "ambiguous_events": 0,
+          "ambiguous_components": 0,
+          "components": 914,
+          "abstention_rate": 0.0,
+          "ambiguity_rate": 0.0,
+          "truncated": 688
+        },
+        "production": {
+          "cells": {
+            "1": {
+              "mapping": "kampff9:1:0:waveform:1:consensus",
+              "reference": 233,
+              "mapped_events": 246,
+              "tp": 191,
+              "fn": 42,
+              "mapped_precision": 0.7764227642276422,
+              "recall": 0.8197424892703863,
+              "mapped_f1": 0.7974947807933194,
+              "median_us": 36.533915735587165,
+              "any_train": 232,
+              "extra_over_mapped": 41
+            }
+          },
+          "trains": 92,
+          "events": 9431,
+          "ambiguous_events": 0,
+          "ambiguous_components": 0,
+          "components": 914,
+          "abstention_rate": 0.0,
+          "ambiguity_rate": 0.0,
+          "truncated": 688
+        },
+        "mountainsort5": {
+          "cells": {
+            "1": {
+              "mapping": "1",
+              "reference": 233,
+              "mapped_events": 212,
+              "tp": 204,
+              "fn": 29,
+              "mapped_precision": 0.9622641509433962,
+              "recall": 0.8755364806866953,
+              "mapped_f1": 0.9168539325842696,
+              "median_us": 33.333333333333336,
+              "any_train": 212,
+              "extra_over_mapped": 8
+            }
+          },
+          "trains": 12,
+          "events": 3666,
+          "ambiguous_events": null,
+          "ambiguous_components": null,
+          "components": null,
+          "abstention_rate": null,
+          "ambiguity_rate": null,
+          "truncated": null
+        },
+        "lupin": {
+          "cells": {
+            "1": {
+              "mapping": "33",
+              "reference": 233,
+              "mapped_events": 239,
+              "tp": 232,
+              "fn": 1,
+              "mapped_precision": 0.9707112970711297,
+              "recall": 0.9957081545064378,
+              "mapped_f1": 0.9830508474576272,
+              "median_us": 33.333333333333336,
+              "any_train": 232,
+              "extra_over_mapped": 0
+            }
+          },
+          "trains": 44,
+          "events": 8084,
+          "ambiguous_events": null,
+          "ambiguous_components": null,
+          "components": null,
+          "abstention_rate": null,
+          "ambiguity_rate": null,
+          "truncated": null
+        }
+      }
+    },
+    "kampff14": {
+      "reference_bytes": 524288,
+      "cells": {
+        "1": {
+          "peak_sd": 8.81413585432544,
+          "triggers": 102,
+          "reference_sha256": "c8bbae1f41b0c51c580a4035c00e60b98f2f083f7e3ef73add3af80db62d2619",
+          "identifiable": true,
+          "solvable": true,
+          "margin": -0.18252813720235816,
+          "within_three_points": false
+        }
+      },
+      "scores": {
+        "baseline_5cfac5f": {
+          "cells": {
+            "1": {
+              "mapping": "kampff14:4:2:spatial:1:waveform:0",
+              "reference": 102,
+              "mapped_events": 157,
+              "tp": 49,
+              "fn": 53,
+              "mapped_precision": 0.31210191082802546,
+              "recall": 0.4803921568627451,
+              "mapped_f1": 0.3783783783783784,
+              "median_us": 38.89366514437521,
+              "any_train": 99,
+              "extra_over_mapped": 50
+            }
+          },
+          "trains": 70,
+          "events": 4729,
+          "ambiguous_events": 0,
+          "ambiguous_components": 0,
+          "components": 1119,
+          "abstention_rate": 0.0,
+          "ambiguity_rate": 0.0,
+          "truncated": 859
+        },
+        "production": {
+          "cells": {
+            "1": {
+              "mapping": "kampff14:4:2:spatial:1:waveform:0",
+              "reference": 102,
+              "mapped_events": 157,
+              "tp": 49,
+              "fn": 53,
+              "mapped_precision": 0.31210191082802546,
+              "recall": 0.4803921568627451,
+              "mapped_f1": 0.3783783783783784,
+              "median_us": 38.89366514437521,
+              "any_train": 99,
+              "extra_over_mapped": 50
+            }
+          },
+          "trains": 70,
+          "events": 4729,
+          "ambiguous_events": 0,
+          "ambiguous_components": 0,
+          "components": 1119,
+          "abstention_rate": 0.0,
+          "ambiguity_rate": 0.0,
+          "truncated": 859
+        },
+        "mountainsort5": {
+          "cells": {
+            "1": {
+              "mapping": "8",
+              "reference": 102,
+              "mapped_events": 207,
+              "tp": 86,
+              "fn": 16,
+              "mapped_precision": 0.41545893719806765,
+              "recall": 0.8431372549019608,
+              "mapped_f1": 0.5566343042071198,
+              "median_us": 33.333333333333336,
+              "any_train": 89,
+              "extra_over_mapped": 3
+            }
+          },
+          "trains": 13,
+          "events": 1996,
+          "ambiguous_events": null,
+          "ambiguous_components": null,
+          "components": null,
+          "abstention_rate": null,
+          "ambiguity_rate": null,
+          "truncated": null
+        },
+        "lupin": {
+          "cells": {
+            "1": {
+              "mapping": "16",
+              "reference": 102,
+              "mapped_events": 251,
+              "tp": 99,
+              "fn": 3,
+              "mapped_precision": 0.3944223107569721,
+              "recall": 0.9705882352941176,
+              "mapped_f1": 0.5609065155807366,
+              "median_us": 33.333333333333336,
+              "any_train": 101,
+              "extra_over_mapped": 2
+            }
+          },
+          "trains": 32,
+          "events": 4084,
+          "ambiguous_events": null,
+          "ambiguous_components": null,
+          "components": null,
+          "abstention_rate": null,
+          "ambiguity_rate": null,
+          "truncated": null
+        }
+      }
+    },
+    "boyden509": {
+      "reference_bytes": 524288,
+      "cells": {
+        "1": {
+          "peak_sd": 8.59979048735754,
+          "triggers": 18,
+          "reference_sha256": "63a8688167c249613ba44a7c598835af000248a72419121b45a28e8e74538f86",
+          "identifiable": true,
+          "solvable": true,
+          "margin": -0.9476190476190476,
+          "within_three_points": false
+        }
+      },
+      "scores": {
+        "baseline_5cfac5f": {
+          "cells": {
+            "1": {
+              "mapping": "boyden509:1:0",
+              "reference": 18,
+              "mapped_events": 66,
+              "tp": 1,
+              "fn": 17,
+              "mapped_precision": 0.015151515151515152,
+              "recall": 0.05555555555555555,
+              "mapped_f1": 0.023809523809523808,
+              "median_us": 182.62212430515015,
+              "any_train": 1,
+              "extra_over_mapped": 0
+            }
+          },
+          "trains": 2,
+          "events": 67,
+          "ambiguous_events": 0,
+          "ambiguous_components": 0,
+          "components": 44,
+          "abstention_rate": 0.0,
+          "ambiguity_rate": 0.0,
+          "truncated": 6
+        },
+        "production": {
+          "cells": {
+            "1": {
+              "mapping": "boyden509:1:0",
+              "reference": 18,
+              "mapped_events": 66,
+              "tp": 1,
+              "fn": 17,
+              "mapped_precision": 0.015151515151515152,
+              "recall": 0.05555555555555555,
+              "mapped_f1": 0.023809523809523808,
+              "median_us": 182.62212430515015,
+              "any_train": 1,
+              "extra_over_mapped": 0
+            }
+          },
+          "trains": 2,
+          "events": 67,
+          "ambiguous_events": 0,
+          "ambiguous_components": 0,
+          "components": 44,
+          "abstention_rate": 0.0,
+          "ambiguity_rate": 0.0,
+          "truncated": 6
+        },
+        "mountainsort5": {
+          "cells": {
+            "1": {
+              "mapping": "1",
+              "reference": 18,
+              "mapped_events": 59,
+              "tp": 12,
+              "fn": 6,
+              "mapped_precision": 0.2033898305084746,
+              "recall": 0.6666666666666666,
+              "mapped_f1": 0.3116883116883117,
+              "median_us": 200.0,
+              "any_train": 12,
+              "extra_over_mapped": 0
+            }
+          },
+          "trains": 1,
+          "events": 59,
+          "ambiguous_events": null,
+          "ambiguous_components": null,
+          "components": null,
+          "abstention_rate": null,
+          "ambiguity_rate": null,
+          "truncated": null
+        },
+        "lupin": {
+          "cells": {
+            "1": {
+              "mapping": "17",
+              "reference": 18,
+              "mapped_events": 17,
+              "tp": 17,
+              "fn": 1,
+              "mapped_precision": 1.0,
+              "recall": 0.9444444444444444,
+              "mapped_f1": 0.9714285714285714,
+              "median_us": 33.333333333333336,
+              "any_train": 17,
+              "extra_over_mapped": 0
+            }
+          },
+          "trains": 10,
+          "events": 153,
+          "ambiguous_events": null,
+          "ambiguous_components": null,
+          "components": null,
+          "abstention_rate": null,
+          "ambiguity_rate": null,
+          "truncated": null
+        }
+      }
+    },
+    "boyden513": {
+      "reference_bytes": 524288,
+      "cells": {
+        "1": {
+          "peak_sd": 6.900120977827534,
+          "triggers": 116,
+          "reference_sha256": "f502296f220f622741283c13e3c84dda3ff1535f2985cf4fbbcb3caaf096b2f2",
+          "identifiable": false,
+          "solvable": false,
+          "margin": 0.09090909090909091,
+          "within_three_points": true
+        }
+      },
+      "scores": {
+        "baseline_5cfac5f": {
+          "cells": {
+            "1": {
+              "mapping": "boyden513:5:0",
+              "reference": 116,
+              "mapped_events": 82,
+              "tp": 45,
+              "fn": 71,
+              "mapped_precision": 0.5487804878048781,
+              "recall": 0.3879310344827586,
+              "mapped_f1": 0.45454545454545453,
+              "median_us": 30.55074509854118,
+              "any_train": 62,
+              "extra_over_mapped": 17
+            }
+          },
+          "trains": 33,
+          "events": 1348,
+          "ambiguous_events": 0,
+          "ambiguous_components": 0,
+          "components": 368,
+          "abstention_rate": 0.0,
+          "ambiguity_rate": 0.0,
+          "truncated": 289
+        },
+        "production": {
+          "cells": {
+            "1": {
+              "mapping": "boyden513:5:0",
+              "reference": 116,
+              "mapped_events": 82,
+              "tp": 45,
+              "fn": 71,
+              "mapped_precision": 0.5487804878048781,
+              "recall": 0.3879310344827586,
+              "mapped_f1": 0.45454545454545453,
+              "median_us": 30.55074509854118,
+              "any_train": 62,
+              "extra_over_mapped": 17
+            }
+          },
+          "trains": 34,
+          "events": 1348,
+          "ambiguous_events": 0,
+          "ambiguous_components": 0,
+          "components": 368,
+          "abstention_rate": 0.0,
+          "ambiguity_rate": 0.0,
+          "truncated": 289
+        },
+        "mountainsort5": {
+          "cells": {
+            "1": {
+              "mapping": "1",
+              "reference": 116,
+              "mapped_events": 512,
+              "tp": 25,
+              "fn": 91,
+              "mapped_precision": 0.048828125,
+              "recall": 0.21551724137931033,
+              "mapped_f1": 0.07961783439490445,
+              "median_us": 133.33333333333334,
+              "any_train": 25,
+              "extra_over_mapped": 0
+            }
+          },
+          "trains": 1,
+          "events": 512,
+          "ambiguous_events": null,
+          "ambiguous_components": null,
+          "components": null,
+          "abstention_rate": null,
+          "ambiguity_rate": null,
+          "truncated": null
+        },
+        "lupin": {
+          "cells": {
+            "1": {
+              "mapping": "17",
+              "reference": 116,
+              "mapped_events": 38,
+              "tp": 28,
+              "fn": 88,
+              "mapped_precision": 0.7368421052631579,
+              "recall": 0.2413793103448276,
+              "mapped_f1": 0.36363636363636365,
+              "median_us": 66.66666666666667,
+              "any_train": 40,
+              "extra_over_mapped": 12
+            }
+          },
+          "trains": 21,
+          "events": 1232,
+          "ambiguous_events": null,
+          "ambiguous_components": null,
+          "components": null,
+          "abstention_rate": null,
+          "ambiguity_rate": null,
+          "truncated": null
+        }
+      }
+    }
+  },
+  "gate": {
+    "pooled_f1": {
+      "baseline_5cfac5f": 0.4811529933481153,
+      "production": 0.5607843137254902,
+      "mountainsort5": 0.44825222755311855,
+      "lupin": 0.7416173570019724
+    },
+    "pooled_pass": false,
+    "catastrophic": [
+      [
+        "boyden509",
+        "1"
+      ]
+    ],
+    "checks": {
+      "noise": true,
+      "ring": true,
+      "regression": true,
+      "review": false
+    },
+    "all_pass": false,
+    "identifiable": 3,
+    "mean_f1": 0.3998942276604072,
+    "within_three_points": 0,
+    "identifiable_pass": false,
+    "ship": false
+  },
+  "protocol_commit": "e54288d3253dac22c716b6dda548dcdcd7e62c1455a82da3714f9f7bd65e4270",
+  "adr28": "7127290944e4c42ea6110bdd1c6944adacf377b6db0d66bc62a03c46f0b7676c",
+  "pooled": {
+    "baseline_5cfac5f": {
+      "reference": 469,
+      "mapped_events": 433,
+      "tp": 217,
+      "precision": 0.5011547344110855,
+      "recall": 0.4626865671641791,
+      "f1": 0.4811529933481153
+    },
+    "production": {
+      "reference": 469,
+      "mapped_events": 551,
+      "tp": 286,
+      "precision": 0.5190562613430127,
+      "recall": 0.6098081023454158,
+      "f1": 0.5607843137254902
+    },
+    "mountainsort5": {
+      "reference": 469,
+      "mapped_events": 990,
+      "tp": 327,
+      "precision": 0.3303030303030303,
+      "recall": 0.697228144989339,
+      "f1": 0.44825222755311855
+    },
+    "lupin": {
+      "reference": 469,
+      "mapped_events": 545,
+      "tp": 376,
+      "precision": 0.689908256880734,
+      "recall": 0.8017057569296375,
+      "f1": 0.7416173570019724
+    }
+  },
+  "commands": [
+    "scripts/paired_v4.py stage ROOT KEY",
+    "scripts/paired_v4.py predict ROOT KEY ARM REPLAY",
+    "scripts/paired_v4.py seal ROOT",
+    "scripts/paired_v4.py score ROOT"
+  ],
+  "environment": "CPython 3.12.13 .venv; PYTHONPATH=src:scripts:runs/ms5-stack:<v3 deps>:runs/sorrel-051; deterministic Torch CPU, OMP/MKL/OpenBLAS/Numba 1 thread, PYTHONHASHSEED=0. MemorySwapMax=0. HTTP Range stages: 2 workers/6 GiB total; predictions: up to 4 workers/20 GiB total. Seal and score: 7 GiB. Git archive for baseline, same hashed local support files as candidate. See sealed_paired_v4_protocol.json and sealed_paired_v4_seals.json.",
+  "review": {
+    "model": "antigravity/gemini-4-neon:high",
+    "base": "570a730bcfab952a41f683e91517670375e8f9b104a4c35b3e387a7a028c5113",
+    "verdict": "PASS \u2014 no findings.",
+    "scope": "Full final files for both production paths changed since 570a730, including 5cfac5f and the vote guard, plus tests and callers. Excludes disabled non-production followers experiment. Reviewer reported no direct Git diff access. Lead verified scope and deletions separately. Do not equate this with independent inspection of the literal patch.",
+    "files": {
+      "src/gensort/inference/footprint.py": "5d86619884e414da53103f48e706b1184cb043b0376a94a4644d53190c113d88",
+      "src/gensort/inference/wideband.py": "567cb08f882f7b527dfeb0147d3890d97f9ded16e823163fffcaf43eb0bcd10e"
+    }
+  },
+  "interpretation": "Do not ship. Cross-origin consolidation improved Kampff 9A, with lower precision, but missed the best comparator by 18.56 points. On Kampff c14, 99/102 reference events intersect fitted trains but only 49 map. On Boyden 509 only 1/18 intersects any train vs 17 for Lupin; no relabeling can close that gap. This catastrophic deficit also occurs at baseline. Boyden 513 remains in the pool, outside the identifiable tier. No post-score tuning or replacements. These sessions and siblings are now exposed."
+}
