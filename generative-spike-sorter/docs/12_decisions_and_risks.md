@@ -185,10 +185,18 @@ P6 remains **NO-GO**.
 **Pre-seal decision: frozen.** The opened panel and controls passed.
 Neon-4 High approved `40c915f..aa32ad1` (see `planning/state.json`).
 The audit separates 11 Boyden recordings from the excluded animals.
-The 11 Kampff recordings span six source sessions, but the records do
-not identify the rats. A balanced panel needs two Kampff rats proven
-distinct from each other and from all exclusions, including c14 and
-Pairs 3 and 9. Require explicit user approval before preregistration.
+The [eight-month age limit in the spe-1 methods](https://www.biorxiv.org/content/10.1101/370080v2.full#sec-12)
+rules out both older Kampff rats: even the latest excluded pair (Pair 9)
+predates the first candidate by 824 days.
+
+[Fiáth et al., Table 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC7819990/#Tab1)
+reports six rats for seven penetrations with the 50 µm probe. The
+[lab workbook](https://github.com/kampff-lab/sc.io/blob/0d110856ebbb2d20bf13c49c3b5d77bf622c9df4/Paired%20Recordings/Preprint%20Code/Data%20Summary.xlsx)
+places c12 in c14's session and c24, c26 and c45 in three other sessions.
+Those three recordings cover at least two rats other than c14's, but
+the paper does not say which penetrations shared a rat. Before choosing
+a pair, verify that the two recordings come from different rats and
+neither comes from c14's rat. Require user approval before preregistration.
 
 ## ADR-30 — Separate proposal support from spike ownership
 

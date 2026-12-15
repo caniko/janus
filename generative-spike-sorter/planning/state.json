@@ -49,7 +49,14 @@
       "pool_status": "blocked_frozen",
       "verified_boyden_mice": 4,
       "verified_kampff_animals": 0,
-      "basis": "Boyden: four manuscript mice outside the excluded mouse set; 915 and 1103 resolve to B and E. Kampff: six source sessions on four dates, no verified rat crosswalk. No additional exclusions."
+      "basis": "Boyden: four manuscript mice outside the excluded mouse set; 915 and 1103 resolve to B and E. Kampff: six source sessions on four dates, no verified rat crosswalk. No additional exclusions.",
+      "kampff_article_check": {
+        "age_source": "https://www.biorxiv.org/content/10.1101/370080v2.full#sec-12",
+        "age_bound": "Surgery: spe-1 rats were at most eight months old. The earliest candidate (2017-12-05) was recorded 824 days after the later spe-2 exclusion (Pair 9, 2015-09-03). Neither Pair 3 nor Pair 9 can recur.",
+        "count_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7819990/#Tab1",
+        "sessions_by_cell": {"c5": 3, "c8": 4, "c12": 5, "c24": 8, "c26": 9, "c32": 11, "c45": 15},
+        "limit": "Fiáth et al. report six rats for seven penetrations (50 µm probe). Join their file IDs to the audit workbook, columns A/D. c12 shares session 5 with excluded c14. At least two rats among c24, c26 and c45 differ from c14, but none of the three possible pairs is safe under all 21 assignments of the repeated rat. The shared date of c24 and c26 does not identify that rat."
+      }
     },
-    "next": "Keep v5 frozen. Verify two Kampff rats are distinct from each other and all exclusions, including c14 and both older pair experiments. Obtain explicit user sign-off before preregistration. No staging, prediction or reference access."
+    "next": "Keep v5 frozen. Obtain a lab or curator record proving two Kampff recordings are from different rats and neither is from c14's rat. Keep all exclusions. Obtain explicit user sign-off before preregistration. No staging, prediction or reference access."
   } }
