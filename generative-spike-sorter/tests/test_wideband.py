@@ -6,6 +6,33 @@ from gensort.contracts import Block,Clock
 
 @unittest.skipUnless(find_spec('torch') and find_spec('isosplit5'),'native CPU profile required')
 class Wideband(unittest.TestCase):
+    def test_broad_proposals_need_replicated_departure_from_shared_pulse(self):
+        from types import SimpleNamespace
+        from gensort.inference.proposal_bank import broad_candidates
+        from gensort.inference.transfer import _broad_match
+
+        ticks = np.arange(6000, 9000, 250)
+        rng = np.random.default_rng(413)
+        raw = rng.normal(size=(10000, 8))
+        raw[ticks] -= [24., 12., 13., 11., 9., 7., 8., 10.]
+        block = Block(Clock('s', 'adc', len(raw), 0., 15000.), 0, tuple('abcdefgh'),
+                      ('a',)*4+('b',)*4, raw, np.ones_like(raw, bool), (1.,)*8, (0.,)*8)
+        trials = [dict(sample_index=t, signed_z=-8., cluster=0, status='unassigned') for t in ticks]
+        core = SimpleNamespace(candidates=trials, diagnostics=[
+            dict(label=0, decision='unstable_or_null', gain=300., penalty=200.)])
+        groups = [core, SimpleNamespace(diagnostics=[])]
+        self.assertFalse(list(broad_candidates(block, groups, 15)))
+        # A second contact pattern in one time half is insufficient.
+        raw[ticks[:6]+3, 5:] += 16.
+        self.assertFalse(list(broad_candidates(block, groups, 15)))
+        raw[ticks[6:]+3, 5:] += 16.
+        (candidate,) = broad_candidates(block, groups, 15)
+        np.testing.assert_array_equal(candidate[-2], ticks)
+        wave = candidate[-1]
+        self.assertTrue(_broad_match(block, np.zeros(8), ticks[0], wave))
+        raw[3000-15:3000+16] = wave.mean(axis=1, keepdims=True)
+        self.assertFalse(_broad_match(block, np.zeros(8), 3000, wave))
+
     def test_spatial_modes_must_resolve_refractory_conflicts(self):
         from types import SimpleNamespace
         from gensort.inference.footprint import _partition

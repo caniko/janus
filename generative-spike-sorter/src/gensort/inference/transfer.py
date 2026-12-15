@@ -45,6 +45,24 @@ def matched_seeds(block, units, coefficients, *, min_snr=7., backend='reference'
     return _select_seeds(block,proposals)
 
 
+def _broad_match(block, center, t, wave):
+    """Reject common-mode matches without the learned differential footprint."""
+    # Use the central lobes; the flanks may include an adjacent spike.
+    mid = len(wave)//2
+    h = min(mid, max(1, round(.00033*block.clock.rate_hz)))
+    wave = wave[mid-h:mid+h+1]
+    voltage = block.raw[t-h:t+h+1]*block.gain_uv + block.offset_uv - center
+
+    def explains(x, template, fraction):
+        # Fraction of squared voltage explained by a positive scaled template.
+        dot = np.sum(x*template)
+        return dot > 0 and dot*dot >= fraction*np.sum(x*x)*np.sum(template*template)
+
+    return (explains(voltage, wave, .5)
+            and explains(voltage-np.median(voltage, axis=1, keepdims=True),
+                         wave-np.median(wave, axis=1, keepdims=True), 1/3))
+
+
 def _score_proposals(block, units, coefficients, min_snr, backend, noise, calibration):
     if (block.operator_id != 'measured_uv' or not block.valid.all() or block.clock.rate_hz is None
             or not np.isfinite(min_snr) or min_snr<=0):
@@ -70,6 +88,7 @@ def _score_proposals(block, units, coefficients, min_snr, backend, noise, calibr
                 or c.shape!=coefficients[0].shape or len(c)%2!=1 or not np.isfinite(c).all()):
             raise ValueError('project bank onto measured contacts and a common odd grid first')
         kernel = integer_kernel(unit,c)
+        broad = kernel[1:-1] if unit.template_version == 'broad-support-1' else None
         margin = len(kernel)//2+2+HISTORY
         if noise is not None:
             import torch
@@ -88,6 +107,8 @@ def _score_proposals(block, units, coefficients, min_snr, backend, noise, calibr
         peaks,_ = find_peaks(scores,height=max(.25*norm,min_snr*sigma),distance=3)
         for t in peaks:
             if margin<=t<len(y)-margin:
+                if broad is not None and not _broad_match(block, center, t, broad):
+                    continue
                 proposals.append((scores[t],int(t),unit,kernel,float(min(scores[t]/norm,4.))))
     return proposals
 

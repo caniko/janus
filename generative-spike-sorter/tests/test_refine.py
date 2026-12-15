@@ -93,6 +93,8 @@ class RefinementTests(unittest.TestCase):
         for backend in ('quadratic','autograd'):
             r = refine(*args,hypotheses=4,sparse=True,backend=backend)
             self.assertEqual([e.event_id for e in r.events],['0','1'])
+            singles = {a['ids'][0] for a in r.trace[0]['alternatives'] if len(a['ids']) == 1}
+            self.assertEqual(singles, {'0', '1'})
             self.assertLess(r.trace[0]['after'],baseline.trace[0]['after'])
             self.assertTrue(r.trace[0]['truncated'])
             self.assertAlmostEqual(r.events[0].amplitude_rel,.35,places=3)

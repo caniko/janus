@@ -62,7 +62,22 @@ def _sparse(group, bank, cache, noise, target, start, penalty, pairs):
     if not ranked:
         return
     ranked.sort(key=lambda row:row[:2])
-    yield (ranked[0][1],),False
+    # Give separated peaks first access to the four continuous singleton
+    # slots, then competing units at the same peak. All remaining primaries
+    # still receive a bounded marginal trial in the residual pass below.
+    singles = []
+    separation = len(bank[group[0].key][1])//6
+    for separated in (True, False):
+        for loss, i, *_ in ranked:
+            if singles and (-loss <= penalty or len(singles) == 4):
+                break
+            if separated:
+                if any(abs(_position(group[i])-_position(group[j])) <= separation for j in singles):
+                    continue
+            elif any(group[i].key == group[j].key for j in singles):
+                continue
+            singles.append(i)
+            yield (i,),False
     chosen = []
     for _,i,energy,kernel,window in ranked:
         dot = float(np.sum(window*kernel))
@@ -126,7 +141,7 @@ def refine(block, noise, units, coefficients, candidates, *, penalty=12., hypoth
     and tail are required; incomplete components are retained but not optimized.
     The quadratic backend uses the identical cubic and likelihood on complete
     components. The autograd oracle handles workspaces above the compile cap.
-    Sparse pursuit may add two subsets and one cross-group replacement.
+    Sparse pursuit may add four singletons, a greedy subset and one replacement.
     Reserved IDs may only replace their own winning compound in a joint
     pair. They never enter pursuit, the base beam or incomplete-support calls.
     Shared-transient competition requires noise fitted on full contrasts.

@@ -7,6 +7,74 @@ from .burst import history, proposals
 from .transfer import integer_kernel
 
 
+def broad_candidates(block, discoveries, half):
+    """Revisit gain-positive rejected clusters in measured, not CMR, voltage.
+
+    The contrast trigger is mandatory: a common excursion cannot open a
+    search. A broad pulse must also peak locally in the original view.
+    """
+    voltage = None
+    for group, result in zip(dict.fromkeys(block.group_ids), discoveries, strict=True):
+        labels = {d['label'] for d in result.diagnostics
+                  if d.get('decision') == 'unstable_or_null' and d['gain'] > d['penalty']}
+        if not labels:
+            continue
+        if voltage is None:
+            voltage = block.voltage()
+            voltage -= np.median(voltage, axis=0)
+            scale = np.median(abs(voltage), axis=0)/.67448975
+            if np.any(scale <= 0):
+                return
+        by_mode = {}
+        for trigger in result.candidates:
+            if trigger['status'] != 'unassigned' or trigger.get('cluster') not in labels:
+                continue
+            t = trigger['sample_index']-block.start
+            if not half <= t < len(voltage)-half:
+                continue
+            sign = np.sign(trigger['signed_z'])
+            z = sign*voltage[t]/scale
+            peak = int(z.argmax())
+            if block.group_ids[peak] != group or z[peak] < 5 or np.median(z) < 2:
+                continue
+            by_mode.setdefault((trigger['cluster'], int(sign)), []).append(t)
+        for (label, sign), times in sorted(by_mode.items()):
+            # A burst of threshold crossings may not vote multiple times.
+            clean = []
+            for t in sorted(times):
+                if not clean or t-clean[-1] > 2*half:
+                    clean.append(t)
+            if len(clean) < 8:
+                continue
+            ticks = np.asarray(clean)
+            snippets = voltage[ticks[:, None]+np.arange(-half, half+1)]/scale
+            gains = []
+            left, right = np.array_split(snippets, 2)
+            for train, test in ((left, right), (right, left)):
+                # Rank one permits an arbitrary shared pulse and contact
+                # loadings. Demand independent evidence for a second mode,
+                # not just a large non-uniform synchronous transient.
+                u, s, vh = np.linalg.svd(np.median(train, axis=0), full_matrices=False)
+                second = s[1]*np.outer(u[:, 1], vh[1])
+                both = second + s[0]*np.outer(u[:, 0], vh[0])
+                mean = test.mean(axis=0)
+
+                def gain(wave):
+                    return float(len(test)*np.sum((mean-.5*wave)*wave))
+
+                gains.append((gain(both), gain(second)))
+            # Gaussian voltage savings in marginal noise SD. Charge for
+            # time and channel parameters of each additional rank-one term.
+            charge = .5*(sum(snippets.shape[1:])-1)*np.log(len(ticks))
+            if any(full <= 2*charge or extra <= charge for full, extra in gains):
+                continue
+            u, s, vh = np.linalg.svd(np.median(snippets, axis=0), full_matrices=False)
+            wave = (u[:, :2]*s[:2]) @ vh[:2] * scale
+            result.diagnostics.append(dict(kind='broad_support', label=label, sign=sign,
+                                           support=len(ticks), held_gains=gains, charge=float(charge)))
+            yield result, group, label, sign, ticks, wave
+
+
 def _burst_trial(pair, trains, valid, rate, voltage, scale, half):
     """Compete separate means with one rank-one, history-scaled mean.
 

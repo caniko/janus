@@ -9,10 +9,10 @@ from . import cross_time
 from .explicit import background
 from .footprint import split_footprints
 from .transient import contrasts
-from .proposal_bank import collision_pairs, proposal_bank
+from .proposal_bank import broad_candidates, collision_pairs, proposal_bank
 from .refine import refine
 from .transfer import _score_proposals, integer_kernel, matched_seeds
-from ..contracts import Block,Clock
+from ..contracts import Block,Clock,Event,Unit
 from ..model import fit_coefficients, render
 from ..objective import fit_noise
 
@@ -124,6 +124,31 @@ def _representatives(block, discoveries, units, coeff):
     return [units[i] for i in indices],[coeff[i] for i in indices]
 
 
+def _broad_bank(block, discoveries, groups, units, coeff):
+    """Register full-probe proposals with their triggering group, before pursuit."""
+    half = len(coeff[0])//2 if coeff else int(np.ceil(.001*block.clock.rate_hz))
+    for r, group, label, sign, ticks, wave in broad_candidates(block, discoveries, half):
+        clock = block.clock
+        key = f'{clock.segment_id}:{group}:broad:{label}:{sign}'
+        norm = float(np.linalg.norm(wave))
+        unit = Unit(unit_id=key, template_version='broad-support-1',
+                    baseline_amplitude_uv=norm, baseline_status='estimated',
+                    reference_grid_id=f'measured_uv:{clock.rate_hz}Hz:lags={-half}:{half}:no_motion',
+                    calibration_record_id=f'{key}:{block.start}:{block.stop}:rank_two_l2',
+                    support_channel_ids=block.channel_ids, group_ids=groups)
+        shape = fit_coefficients(wave/norm)
+        units.append(unit)
+        coeff.append(shape)
+        r.units.append(unit)
+        r.coefficients.append(shape)
+        for tick in ticks:
+            t = int(tick)+block.start
+            r.events.append(Event(unit_id=key, template_version=unit.template_version,
+                                  event_id=f'{key}:{t}', segment_id=clock.segment_id,
+                                  clock_id=clock.clock_id, sample_index=t, fractional_offset=0.,
+                                  time_seconds=clock.seconds(t), amplitude_rel=1., status='provisional'))
+
+
 def _ring_bank(block, neighborhood):
     """Fit the dictionary and joint noise without matching or refinement."""
     units,coeff,discoveries = [],[],[]
@@ -165,6 +190,7 @@ def _ring_bank(block, neighborhood):
             units.append(replace(unit,support_channel_ids=block.channel_ids,group_ids=groups))
             coeff.append(full)
     if neighborhood=='overlap':
+        _broad_bank(block, discoveries, groups, units, coeff)
         units,coeff = _representatives(block,discoveries,units,coeff)
     noise,n = fit_noise(block.voltage(),block.valid,clean)
     return discoveries,noise,n,units,coeff
