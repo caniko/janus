@@ -153,3 +153,88 @@ class ContestedFootprints(unittest.TestCase):
         self.assertEqual(sum(e.unit_id == target for e in after.events), 32)
         self.assertEqual(after.events[1].unit_id, 'c')
         self.assertEqual(after.events[-1].unit_id, 'b')
+
+
+@unittest.skipUnless(find_spec('torch'), 'requires torch')
+class EventCompetition(unittest.TestCase):
+    def setUp(self):
+        clock = Clock('s', 'adc', 12000, 0., 15000.)
+        self.y = np.zeros((12000, 6))
+        self.block = Block(clock, 0, tuple('abcdef'), tuple('xxyyzz'), self.y,
+                           np.ones_like(self.y, bool), (1.,)*6, (0.,)*6)
+        self.bank = [Unit(unit_id=k, template_version='cross-support-1',
+                          baseline_amplitude_uv=20., reference_grid_id='r', baseline_status='estimated',
+                          calibration_record_id=k, support_channel_ids=self.block.channel_ids,
+                          group_ids=('x','y','z')) for k in 'abc']
+
+    def event(self, k, tick):
+        return Event(unit_id=k, template_version='cross-support-1', event_id=f'{k}:{tick}',
+                     segment_id='s', clock_id='adc', sample_index=tick, fractional_offset=0.,
+                     time_seconds=self.block.clock.seconds(tick), amplitude_rel=1., status='provisional')
+
+    def compete(self, events, bank):
+        from gensort.inference.footprint import split_footprints
+        from gensort.inference.refine import Refinement
+        from gensort.inference.wideband import residual
+
+        units = list(bank)
+        coeff = [np.eye(11, 6, 'abc'.index(u.unit_id)-5) for u in units]
+        discoveries = [SimpleNamespace(units=[u], diagnostics=[]) for u in units]
+        ids = [e.event_id for e in events]
+        before = Refinement(tuple(events), (), (dict(ids=ids, selected=ids),))
+        after = split_footprints(self.block, discoveries, units, coeff, before, waveform=True)
+        self.assertEqual(len(units), len({u.key for u in units}))
+        def voltage(r):
+            return residual(self.block, SimpleNamespace(units=units, coefficients=coeff, refinement=r))
+        retained = tuple(e for e in events if e not in after.rejected)
+        np.testing.assert_array_equal(voltage(replace(before, events=retained)), voltage(after))
+        return after
+
+    def test_attenuated_sibling_events_reunite_but_orthogonal_neighbor_does_not(self):
+        from gensort.inference.footprint import _cross_origin
+
+        events = [self.event('a', t) for t in range(100, 9700, 100)]
+        labels = ['a:waveform:0', 'a:waveform:1', 'a:waveform:2']
+        assignments = {}
+        for i, e in enumerate(events):
+            self.y[e.sample_index, int(i%3 == 2)] = -8. if i%3 == 1 else -20.
+            assignments[e.event_id] = replace(e, unit_id=labels[i%3])
+        origins = dict.fromkeys(['a', *labels], 0)
+        owners = {k: SimpleNamespace(diagnostics=[]) for k in origins}
+        versions = {self.bank[0].key: (self.bank[0], np.eye(11, 6))}
+        _cross_origin(self.block, events, origins, owners, assignments, versions, [])
+        result = [assignments[e.event_id].unit_id for e in events]
+        self.assertEqual(set(result[::3]), {result[0]})
+        self.assertEqual(set(result[1::3]), {result[0]})
+        self.assertEqual(set(result[2::3]), {labels[2]})
+        self.assertNotEqual(result[0], labels[2])
+
+    def test_competing_anchors_follow_the_flank_not_group_order(self):
+        # Both templates peak at the same contact. Every origin wins both.
+        events = []
+        for i, t in enumerate(range(100, 9700, 100)):
+            self.y[t, 0] = -20.
+            self.y[t+(3 if i%2 else -3), 0] = 18.
+            events.append(self.event('abc'[i%3], t))
+        for bank in (self.bank, self.bank[::-1]):
+            result = [e.unit_id for e in self.compete(events, bank).events]
+            self.assertEqual(len(result), len(events))
+            self.assertEqual(set(result[::2]), {result[0]})
+            self.assertEqual(set(result[1::2]), {result[1]})
+            self.assertNotEqual(result[0], result[1])
+
+    def test_duplicate_loses_but_attenuated_second_spike_pays_for_itself(self):
+        events = []
+        for i, t in enumerate(range(100, 2100, 100)):
+            self.y[t, i%2] = -20.
+            events.append(self.event('ab'[i%2], t))
+        for t in (2200, 2400):
+            self.y[t, 0] = -20.
+            events.extend((self.event('a', t), self.event('b', t+2)))
+        # The stronger pulse accounts for > 80% of *both* windows.
+        self.y[2402, 1] = -7.
+        after = self.compete(events, self.bank[:2])
+        self.assertEqual(after.rejected, (events[-3],))
+        self.assertEqual(after.events[-3:], (events[-4], *events[-2:]))
+        self.assertEqual(after.trace[0]['duplicates'], {'b:2202': 'a:2200'})
+        self.assertEqual(after.trace[0]['selected'], [e.event_id for e in after.events])

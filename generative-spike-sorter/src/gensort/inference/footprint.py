@@ -1,5 +1,5 @@
-"""Provisional waveform strata of a fitted train, not a new waveform fit."""
-from collections import defaultdict
+"""Cross-fitted identity and duplicate decisions on fitted spike trains."""
+from collections import Counter, defaultdict
 from dataclasses import replace
 
 import numpy as np
@@ -221,107 +221,307 @@ def _resolve_rivals(block, result, targets, assignments, versions, children):
                 continue
             proposals.append((-score, i, key, seed.event_id, audit))
 
-    # Resolve competing claims once against frozen prototypes, strongest first.
-    claimed = set()
-    occupied = defaultdict(list)
+    # Compete per event first. Choose a compatible set jointly, so a strong
+    # central proposal cannot preempt two better-supported flanking events.
+    by_target = defaultdict(dict)
+    scores = {}
     for neg_score, i, key, seed_id, audit in sorted(proposals, key=lambda p:p[:4]):
-        if i in claimed or any(abs(times[i]-t) <= refractory for t in occupied[key]):
+        if i not in scores:
+            scores[i] = -neg_score
+            by_target[key][i] = seed_id, audit
+    for key, candidates in by_target.items():
+        indices = np.array(sorted(candidates))
+        for i in _compatible(times, indices, scores, refractory):
+            seed_id, audit = candidates[i]
+            winner = result.events[i]
+            assignments[winner.event_id] = _relabel(winner, key, versions, children)
+            audit.setdefault('reassigned', []).append(dict(event=winner.event_id, seed=seed_id,
+                origin=winner.unit_id, target=key, min_cosine=scores[i]))
+
+
+def _compatible(times, indices, weight, refractory):
+    """Maximum total evidence subject to the refractory interval (interval DP)."""
+    t = times[indices]
+    prev = np.searchsorted(t, t-refractory)
+    best = np.zeros(len(t)+1)
+    take = np.zeros(len(t), bool)
+    for j, i in enumerate(indices):
+        trial = best[prev[j]] + weight[i]
+        take[j] = trial > best[j]
+        best[j+1] = max(best[j], trial)
+    chosen = []
+    j = len(t)
+    while j:
+        j -= 1
+        if take[j]:
+            chosen.append(indices[j])
+            j = prev[j]
+    return np.asarray(chosen[::-1], dtype=int)
+
+
+def _modes(x, train):
+    """At most two independently recurring directions at one signed peak."""
+    split = to_tree(linkage(x[train], method='ward'))
+    parts = [train[child.pre_order()] for child in (split.left, split.right)]
+    if min(map(len, parts)) >= 8:
+        a, b = (x[ix].mean(axis=0) for ix in parts)
+        if a @ b < .85*np.linalg.norm(a)*np.linalg.norm(b):
+            return parts
+    return [train]
+
+
+def _templates(x, support):
+    """Match independently learned modes across nonoverlapping time folds."""
+    a, b = (_modes(x, part) for part in support)
+    if len(a) == len(b) == 2:
+        def means(parts):
+            m = np.stack([x[ix].mean(axis=0) for ix in parts])
+            return m / np.linalg.norm(m, axis=1, keepdims=True)
+        similarity = means(a) @ means(b).T
+        if similarity.trace() < similarity[::-1].trace():
+            b.reverse()
+            similarity = similarity[:, ::-1]
+        if np.min(similarity.diagonal()) >= .9:
+            return list(zip(a, b, strict=True))
+    return [support]
+
+
+def _align(windows, times, radius):
+    """Interpolate the signed extremum without moving the fitted clock."""
+    n, _, channels = windows.shape
+    row = np.arange(n)
+    core = windows[:, radius+1:-radius-1]
+    sample, contact = np.divmod(abs(core).reshape(n, -1).argmax(axis=1), channels)
+    peak = sample+radius+1
+    center = windows[row, peak, contact]
+    site = np.sign(center)*(contact+1)
+    left = windows[row, peak-1, contact]
+    right = windows[row, peak+1, contact]
+    curve = left+right-2*center
+    shift = np.divide(.5*(left-right), curve, out=np.zeros(n), where=curve != 0).clip(-.5, .5)
+    lag = peak-(windows.shape[1]//2)+shift+np.rint(times)-times
+    grid = np.arange(-radius, radius+1)
+    j = peak[:, None]+grid
+    wave = windows[row[:, None], j]
+    neighbor = windows[row[:, None], j+np.sign(shift).astype(int)[:, None]]
+    wave += abs(shift)[:, None, None]*(neighbor-wave)
+    power = np.square(wave).sum(axis=2)
+    energy = power.sum(axis=1)
+    centroid = np.divide(power @ grid, energy, out=np.zeros(n), where=energy > 0)
+    front = np.square(np.diff(wave, axis=1)).sum(axis=2).argmax(axis=1)-radius+1
+    wave -= np.median(wave, axis=2, keepdims=True)
+    x = wave.reshape(n, -1)
+    lengths = np.linalg.norm(x, axis=1)
+    np.divide(x, lengths[:, None], out=x, where=lengths[:, None] > 0)
+    return site, lag, centroid, front, lengths, x
+
+
+def _ownership(block, times, radius, refractory):
+    """Compete at the dominant signed contact, not at a proposal's group.
+
+    All origins share a dictionary at each physical peak. Train only on
+    windows disjoint from the other fold, including the interpolation halo.
+    """
+    n = len(times)
+    pad = 2*radius+1
+    ticks = np.rint(times).astype(int)
+    site, lag, centroid, front, lengths = np.empty((5, n))
+    x = np.empty((n, (2*radius+1)*len(block.channel_ids)))
+    for start in range(0, n, 512):
+        part = slice(start, start+512)
+        grid = ticks[part, None]+np.arange(-pad, pad+1)
+        windows = block.raw[grid]*block.gain_uv+block.offset_uv
+        site[part], lag[part], centroid[part], front[part], lengths[part], x[part] = (
+            _align(windows, times[part], radius))
+    proximity = 1/(1+abs(lag))
+    weight = np.empty(n)
+    for channel in np.unique(site):
+        ix = np.flatnonzero((site == channel) & (lengths > 0))
+        if len(ix) < 24:
             continue
-        claimed.add(i)
-        occupied[key].append(times[i])
-        winner = result.events[i]
-        assignments[winner.event_id] = _relabel(winner, key, versions, children)
-        audit.setdefault('reassigned', []).append(dict(event=winner.event_id, seed=seed_id,
-            origin=winner.unit_id, target=key, min_cosine=-neg_score))
+        clean = _compatible(times, ix, proximity, refractory)
+        if len(clean) < 24:
+            continue
+        split = times[clean[len(clean)//2]]
+        margin = 2*pad+1
+        support = [clean[times[clean] < split-margin], clean[times[clean] >= split+margin]]
+        if min(map(len, support)) < 8:
+            continue
+        # Bound quadratic clustering work on long recordings.
+        support = [s[np.linspace(0, len(s)-1, 512, dtype=int)] if len(s)>512 else s for s in support]
+        modes = _templates(x, support)
+        gains = np.zeros((len(ix), len(modes)))
+        offsets = np.zeros_like(gains)
+        for mode, pair in enumerate(modes):
+            means = np.stack([x[train].mean(axis=0) for train in pair])
+            strength = np.linalg.norm(means, axis=1)
+            if not strength.all() or means[0] @ means[1] < .9*strength.prod():
+                continue
+            for fold, train in enumerate(pair):
+                held = (times[ix] >= split) if fold == 0 else (times[ix] < split)
+                test = ix[held]
+                # Reduction in residual energy relative to the no-spike
+                # explanation, with bounded gain on the training scale.
+                scale = np.median(lengths[train])/lengths[test]
+                cosine = x[test] @ means[fold]/strength[fold]
+                gain = np.clip(cosine/scale, .25, 4.)*scale
+                gains[held, mode] = gain*(2*cosine-gain)
+                # For propagating pulses the largest contact can peak well
+                # after onset. Prefer the fitted winner near the common front.
+                offset = np.median(centroid[train])
+                if offset < -.5:
+                    offset = np.median(front[train])
+                offsets[held, mode] = abs(lag[test]+offset)
+        best = gains.argmax(axis=1)
+        for mode in range(len(modes)):
+            eligible = (best == mode) & (gains[:, mode] >= .36)
+            weight[ix] = gains[:, mode]/(1+offsets[:, mode])
+            chosen = _compatible(times, ix[eligible], weight, refractory)
+            if len(chosen) >= 24:
+                yield int(channel), mode, chosen, gains[np.searchsorted(ix, chosen), mode], lengths[chosen]
+
+
+def _supported(block, centers, left, right):
+    """Whole windows only, including interpolation samples."""
+    valid = (centers >= left) & (centers < len(block.raw)-right)
+    if not block.valid.all():
+        bad = np.flatnonzero(~block.valid.all(axis=1))
+        valid &= np.searchsorted(bad, centers-left) == np.searchsorted(bad, centers+right+1)
+    return valid
 
 
 def _cross_origin(block, events, origins, owners, assignments, versions, children):
-    """Find replicated directions among winners from independent proposal groups.
-
-    Compare at nearby lags, but never move a fitted time or combine voltages.
-    A claim needs eight distinct wins from each of two *other* groups.
-    A previous cross-group reassignment cannot vote for either origin.
-    """
+    """A cross-group reassignment cannot vote for either origin."""
     rate = block.clock.rate_hz
-    radius = max(1, round(.00033*rate))
-    lag = max(1, round(.00027*rate))
+    radius = max(1, round(.0004*rate))
+    pad = 2*radius+1
     times = np.array([e.sample_index-block.start+e.fractional_offset for e in events])
-    labels = [assignments.get(e.event_id, e).unit_id for e in events]
-    trains = defaultdict(list)
-    valid = np.flatnonzero((times >= radius+lag) & (times < len(block.raw)-radius-lag-1))
-    for i in valid:
-        trains[labels[i]].append(i)
-    anchors = []
-    for key, ix in trains.items():
-        if len(ix) < 16:
-            continue
-        x = _windows(block, times[ix], radius).reshape(len(ix), -1)
-        norms = np.linalg.norm(x, axis=1, keepdims=True)
-        np.divide(x, norms, out=x, where=norms > 0)
-        means = np.stack([half.mean(axis=0) for half in np.array_split(x, 2)])
-        strength = np.linalg.norm(means, axis=1)
-        if strength.min() < .85:
-            continue
-        means /= strength[:, None]
-        if means[0] @ means[1] >= .95:
-            anchors.append((-strength.min(), key, means))
-    if not anchors:
+    ticks = np.rint(times).astype(int)
+    valid = np.flatnonzero(_supported(block, ticks, pad, pad))
+    if len(valid) < 24:
         return
-
-    # Bound the sliding windows and score matrix, retaining only strong claims.
-    anchors.sort(key=lambda row: row[:2])
-    bank = np.concatenate([a[2] for a in anchors]).T
-    claims = defaultdict(list)
-    for start in range(0, len(valid), 512):
-        ix = valid[start:start+512]
-        windows = _windows(block, times[ix], radius+lag)
-        best = np.zeros((len(ix), len(anchors)))
-        for offset in range(2*lag+1):
-            x = windows[:, offset:offset+2*radius+1].reshape(len(ix), -1)
-            norm = np.linalg.norm(x, axis=1, keepdims=True)
-            scores = (x @ bank).reshape(len(ix), -1, 2).min(axis=2)
-            np.divide(scores, norm, out=scores, where=norm > 0)
-            np.maximum(best, scores, out=best)
-        for i, j in zip(*np.nonzero(best >= .80)):
-            claims[j].append((-best[i, j], ix[i]))
-
-    claimed = np.zeros(len(events), bool)
-    refractory = .001*rate
-    for j, (_, anchor, _) in enumerate(anchors):
-        if len(claims[j]) < 24:
-            continue
-        taken = claimed.copy()
-        chosen = []
-        for neg_score, i in sorted(claims[j]):
-            if not taken[i]:
-                chosen.append((i, -float(neg_score)))
-                left = np.searchsorted(times, times[i]-refractory)
-                right = np.searchsorted(times, times[i]+refractory, side='right')
-                taken[left:right] = True
-        group = origins[anchor]
-        counts = defaultdict(int)
-        own = 0
-        for i, _ in chosen:
+    labels = [assignments.get(e.event_id, e).unit_id for e in events]
+    for site, mode, winners, gains, norms in _ownership(block, times[valid], radius, .001*rate):
+        chosen = valid[winners]
+        counts, independent = Counter(), Counter()
+        strata = defaultdict(lambda: defaultdict(list))
+        for i, norm in zip(chosen, norms, strict=True):
             origin = origins[events[i].unit_id]
             if origin == origins[labels[i]]:
                 counts[origin] += 1
-                own += labels[i] == anchor
-        if own < 8 or sum(n >= 8 for g, n in counts.items() if g != group) < 2:
+                independent[labels[i]] += 1
+                strata[events[i].unit_id][labels[i]].append(norm)
+        cross = sum(n >= 8 for n in counts.values()) >= 3
+        siblings = set()
+        for parent, modes in strata.items():
+            strong = {k: np.median(v) for k, v in modes.items() if len(v) >= 8}
+            spatial = {k.removeprefix(parent).split(':waveform:')[0] for k in strong}
+            if len(spatial) >= 2 or (len(strong) >= 2 and max(strong.values()) >= 2*min(strong.values())):
+                siblings.add(parent)
+        # Without independent cross-group support, a sibling decision has
+        # no authority over a second parent at the same signed peak.
+        for parent in ([None] if cross else sorted(siblings)):
+            candidates = independent if cross else strata[parent]
+            anchor = min(candidates, key=lambda k: (-independent[k], k))
+            target = f'{anchor}:peak:{site}:{mode}:consensus'
+            moves = []
+            for i, score in zip(chosen, gains, strict=True):
+                e = events[i]
+                if not cross and e.unit_id != parent:
+                    continue
+                assignments[e.event_id] = _relabel(e, target, versions, children)
+                moves.append(dict(event=e.event_id, origin=e.unit_id, previous=labels[i],
+                                  target=target, explained=float(score)))
+            owners[anchor].diagnostics.append(dict(kind='spatial_modes', parent=anchor,
+                children=[target], identity='unresolved', reassigned=moves))
+
+
+def _pair_loss(voltage, first, second):
+    """Compare two single spikes with their bounded positive superposition."""
+    y = voltage.ravel()
+    bank = np.stack((first.ravel(), second.ravel()))
+    gram = bank @ bank.T
+    dots = bank @ y
+    energy = gram.diagonal()
+    if not energy.all():
+        return None
+    amp = np.clip(dots/energy, .25, 4.)
+    saved = amp*(2*dots-amp*energy)
+    if np.isclose(saved[0], saved[1], rtol=1e-10, atol=0):
+        return None  # Neither source owns a tie.
+    # Box-constrained least squares in two dimensions: either the
+    # unconstrained solution or a stationary point on one of four edges.
+    trial = np.linalg.lstsq(bank.T, y, rcond=None)[0]
+    if np.all((trial >= .25) & (trial <= 4.)):
+        joint = float(trial @ dots)
+    else:
+        joint = -np.inf
+        for i in range(2):
+            for bound in (.25, 4.):
+                trial[i] = bound
+                trial[1-i] = np.clip((dots[1-i]-bound*gram[0, 1])/energy[1-i], .25, 4.)
+                joint = max(joint, float(trial @ (2*dots-gram @ trial)))
+    best = int(saved.argmax())
+    return best, float(saved[best]), float(joint-saved[best])
+
+
+def _duplicates(block, events, origins, assignments):
+    """Use only other, isolated voltage windows to judge an overlapping pair."""
+    rate = block.clock.rate_hz
+    times = np.array([e.sample_index-block.start+e.fractional_offset for e in events])
+    radius = max(1, round(.0004*rate))
+    tolerance = .0003*rate
+    halo = int(np.ceil(tolerance))+1
+    width = radius+halo
+    gap = np.diff(times)
+    clear = gap > 2*width+2
+    valid = _supported(block, np.floor(times).astype(int), width, width+1)
+    alone = valid & np.r_[True, clear] & np.r_[clear, True]
+    labels = [assignments.get(e.event_id, e).unit_id for e in events]
+    trains = defaultdict(list)
+    for i in np.flatnonzero(alone):
+        trains[labels[i]].append(times[i])
+    templates = {}
+    rejected = {}
+    pairs = (gap <= tolerance) & np.r_[True, clear[:-1]] & np.r_[clear[1:], True]
+    for i in np.flatnonzero(pairs & valid[:-1] & valid[1:]):
+        a, b = labels[i:i+2]
+        if (origins[events[i].unit_id] == origins[events[i+1].unit_id]
+                or min(len(trains[a]), len(trains[b])) < 8):
             continue
-        target = f'{anchor}:consensus'
-        moves = []
-        for i, score in chosen:
-            claimed[i] = True
-            e = events[i]
-            assignments[e.event_id] = _relabel(e, target, versions, children)
-            moves.append(dict(event=e.event_id, origin=e.unit_id, previous=labels[i],
-                              target=target, min_cosine=score))
-        owners[anchor].diagnostics.append(dict(kind='spatial_modes', parent=anchor,
-            children=[target], identity='unresolved', reassigned=moves))
+        for key in (a, b):
+            if key not in templates:
+                train = np.asarray(trains[key])
+                if len(train) > 512:
+                    train = train[np.linspace(0, len(train)-1, 512, dtype=int)]
+                waves = _windows(block, train, width)
+                template = np.median(waves, axis=0)
+                noise = np.median(abs(waves-template))/.67448975
+                templates[key] = template, noise
+        first, sa = templates[a]
+        second, sb = templates[b]
+        # Evaluate both sources on the first event's continuous clock.
+        delay = times[i+1]-times[i]
+        j = int(np.ceil(delay))
+        left = halo-j
+        right = left+2*radius+1
+        shifted = second[left:right]+(j-delay)*(second[left+1:right+1]-second[left:right])
+        voltage = _windows(block, times[i:i+1], radius)[0]
+        trial = _pair_loss(voltage, first[halo:-halo], shifted)
+        if trial is None:
+            continue
+        winner, saved, extra = trial
+        # Abstain if neither single is explanatory. Retain two events
+        # whenever the extra gain pays the same 12-nat charge as refinement.
+        if saved < .8*np.sum(voltage**2) or extra > 24*min(sa, sb)**2:
+            continue
+        loser = events[i+1-winner]
+        rejected[loser.event_id] = events[i+winner].event_id
+    return rejected
 
 
 def split_footprints(block, discoveries, units, coefficients, result, *, waveform=False):
-    """Preserve seed IDs, parent bank and fitted voltage; stratify only replicated cross-support."""
+    """Keep the original calibration on relabeling; account for duplicate rejections."""
     by_unit = defaultdict(list)
     for event in result.events:
         by_unit[event.unit_id].append(event)
@@ -401,11 +601,25 @@ def split_footprints(block, discoveries, units, coefficients, result, *, wavefor
             assignments[event.event_id] = replace(event, unit_id=ids[label])
     if targets:
         _resolve_rivals(block, result, targets, assignments, versions, children)
-    if waveform and len(discoveries) >= 3 and result.events:
+    duplicates = {}
+    if waveform and len(discoveries) >= 2 and result.events:
         _cross_origin(block, result.events, origins, owners, assignments, versions, children)
-    if not children:
+        if len(result.events) > 1:
+            duplicates = _duplicates(block, result.events, origins, assignments)
+    if not children and not duplicates:
         return result
     for unit, c in children:
         units.append(unit)
         coefficients.append(c)
-    return replace(result, events=tuple(assignments.get(e.event_id, e) for e in result.events))
+    kept = tuple(assignments.get(e.event_id, e) for e in result.events if e.event_id not in duplicates)
+    if not duplicates:
+        return replace(result, events=kept)
+    trace = []
+    for row in result.trace:
+        removed = {key: duplicates[key] for key in row['ids'] if key in duplicates}
+        if removed:
+            row = dict(row, duplicates=removed, before_ownership=row.get('selected', row['ids']),
+                       selected=[k for k in row.get('selected', row['ids']) if k not in removed])
+        trace.append(row)
+    rejected = result.rejected+tuple(e for e in result.events if e.event_id in duplicates)
+    return replace(result, events=kept, rejected=rejected, trace=tuple(trace))
