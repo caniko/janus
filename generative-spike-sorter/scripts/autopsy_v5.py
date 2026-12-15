@@ -396,10 +396,7 @@ PATH = ['event_id', 'quartet', 'discovery_parent', 'parent_discovery_within_3_ti
 SIMILARITY = ['tp_cosine', 'tp_norm_ratio', 'tp_lag', 'sta_cosine', 'sta_norm_ratio', 'sta_lag']
 
 
-def analyze(key):
-    block, xyz = voltage(key)
-    fit, trace = replay(block)
-    alternatives = probes(block, fit)
+def score_opened(key, block, fit, alternatives, *, forensic=None):
     frozen_trains = frozen(key, block, fit)
     # First reference access. Neither fit nor probe takes labels, truth or cell metrics.
     ref = reference(key)
@@ -414,19 +411,28 @@ def analyze(key):
     snr = old.paired_v4.snr(block, {'1': ref})['1']
     best = max(F(scores[a]['f1']) for a in ARMS[1:])
     tier = best >= F(1, 2) or snr['peak_sd'] >= 8
-    for arm in ('production', *PROBES):
+    for arm in ('production', *alternatives):
         margin = F(scores[arm]['f1'])-best
         scores[arm].update(margin=str(margin), within_three=margin >= -F(3, 100),
                            catastrophe=best >= F(1, 2) and margin <= -F(1, 5))
-    details = describe(block, xyz, fit, trace, ref, frozen_trains['production'],
-                       key in RETIRED['sealed'] or key == 'm139')
-    return dict(**snr, identifiable=tier, best=str(best), scores=scores, kiasort='PENDING_ISSUE',
-                geometry=geometry(xyz), attribution=details)
+    cell = dict(**snr, identifiable=tier, best=str(best), scores=scores, kiasort='PENDING_ISSUE')
+    if forensic is not None:
+        xyz, trace = forensic
+        cell['geometry'] = geometry(xyz)
+        cell['attribution'] = describe(block, xyz, fit, trace, ref, frozen_trains['production'],
+                                       key in RETIRED['sealed'] or key == 'm139')
+    return cell
 
 
-def control(block, fit, ref, tags):
+def analyze(key):
+    block, xyz = voltage(key)
+    fit, trace = replay(block)
+    return score_opened(key, block, fit, probes(block, fit), forensic=(xyz, trace))
+
+
+def control(block, fit, ref, tags, run=probes):
     baseline = old.trains(fit.refinement.events)
-    alternatives = probes(block, fit)
+    alternatives = run(block, fit)
 
     def evaluate(series):
         if tags is None:
@@ -454,26 +460,26 @@ def control(block, fit, ref, tags):
     return record
 
 
-def controls():
+def controls(run=probes):
     identity, hybrids, noise, ring = {}, {}, {}, {}
 
     def silence(key, block):
         fit = wb.production(block)
         noise[key] = dict(production=len(fit.refinement.events),
-                          **{arm: sum(map(len, p['series'].values())) for arm, p in probes(block, fit).items()})
+                          **{arm: sum(map(len, p['series'].values())) for arm, p in run(block, fit).items()})
 
     for key, block, wide in old.identity.cases():
         if not wide:
             seed, case = key.split(':')
-            identity[key] = control(block, old.explicit.fit(block), old.identity.fixture(int(seed), case)[1], None)
+            identity[key] = control(block, old.explicit.fit(block), old.identity.fixture(int(seed), case)[1], None, run)
             if case == 'noise':
                 silence(key, block)
     for key, block, ref, tags in old.identity.injections():
-        identity[key] = control(block, wb.sort_ring(block), ref, tags)
-        hybrids[key] = control(block, wb.production(block), ref, tags)
+        identity[key] = control(block, wb.sort_ring(block), ref, tags, run)
+        hybrids[key] = control(block, wb.production(block), ref, tags, run)
     for seed in (730217, 730219):
         block, ref, tags = old.benchmark_ring.inject(old.benchmark_ring.dandi(), seed)
-        ring[str(seed)] = control(block, wb.production(block), ref, tags)
+        ring[str(seed)] = control(block, wb.production(block), ref, tags, run)
     for name in ('common', 'white', 'transient'):
         for seed in (0, 80917):
             silence(f'{name}:{seed}', old.neighborhood_audit.fixture(name, seed)[0])
@@ -481,11 +487,11 @@ def controls():
     return dict(identity=identity, hybrids=hybrids, noise=noise, montague=ring)
 
 
-def aggregate(cells):
+def aggregate(cells, probe_names=PROBES):
     tier = [k for k, c in cells.items() if c['identifiable']]
     old.check((len(cells), len(tier)), (16, 11), 'panel')
     summary = {}
-    for arm in (*ARMS, *PROBES):
+    for arm in (*ARMS, *probe_names):
         out = summary[arm] = {}
         for name, keys in [('all', cells), ('identifiable', tier)]:
             rows = [cells[k]['scores'][arm] for k in keys]
@@ -500,7 +506,7 @@ def aggregate(cells):
     def best(group, metric):
         return max(F(summary[a][group]['primary'][metric]) for a in ARMS[1:])
     floor = max(F(3, 4), best('identifiable', 'mean')+F(1, 20))
-    for arm in ('production', *PROBES):
+    for arm in ('production', *probe_names):
         close = [k for k in tier if cells[k]['scores'][arm]['within_three']]
         catastrophes = [k for k in cells if cells[k]['scores'][arm]['catastrophe']]
         pooled = all(F(summary[arm][g]['primary']['pooled']) > best(g, 'pooled') for g in ('all', 'identifiable'))
