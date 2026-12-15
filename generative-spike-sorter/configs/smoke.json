@@ -1,0 +1,8 @@
+{
+  "max_events": 64,
+  "min_gain": 40.0,
+  "refractory_ms": 0.6,
+  "refinement_sweeps": 3,
+  "min_valid_fraction": 0.85,
+  "fractional_tolerance": 1e-8
+}
