@@ -1,0 +1,212 @@
+{
+  "dataset": "DANDI 000618 draft. Archive digests from DANDI; verify ETag and requested byte ranges, not whole files.",
+  "lock_commit": "0b72e44b77cc1d8c9907864de3a5f15d1b35fb9224aeb0be22e017525c5f38d2",
+  "selection": "Path B: four Boyden mice only. See unopened_pool_audit_v5.json provenance.boyden.match_audit.fixed_array_join and ranking.panel. B/E uniquely identified; only the June pair can share the fixed array of neurons 7/11 (F), leaving May 31 for neuron 3 (C). Prior Boyden exclusions are confined to A/D/G. No rat inference, no replacement or signal screening.",
+  "cases": {
+    "boyden915": {
+      "mouse": "B",
+      "asset_id": "5d48dc45-2dc4-422c-a291-32ed9a3787d5",
+      "path": "sub-paired-boyden/sub-paired-boyden_ses-paired-boyden32c-915-8-1_ecephys.nwb",
+      "session": "paired_boyden32c/915_8_1",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/a83/6b7/a836b78f-e323-40b7-ad57-bc05041a23df",
+      "size": 762410576,
+      "etag": "b80137045384776c93738bfbe2bce9db-12",
+      "archive_sha256": "f15b8ff5ea82b17b195836ac857f57ad513cc775adc4f3a20b2416b043b5f567",
+      "rate": 30000,
+      "start": 0,
+      "shape": [
+        11909120,
+        32
+      ],
+      "dtype": "int16",
+      "unit": "volts",
+      "conversion": 1,
+      "offset": 0
+    },
+    "boyden1103": {
+      "mouse": "E",
+      "asset_id": "59970834-bd6d-4ca7-aa2e-7a93995db371",
+      "path": "sub-paired-boyden/sub-paired-boyden_ses-paired-boyden32c-1103-1-1_ecephys.nwb",
+      "session": "paired_boyden32c/1103_1_1",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/02c/8ff/02c8ff72-8f8f-4a59-9196-f8ca61bd233c",
+      "size": 743479224,
+      "etag": "218847ccc682686a5d3d7cba287be4f2-12",
+      "archive_sha256": "619bb28ffe652fd32ed2a749df1a0496ced99337ee081c5df56be8bb8f258f4d",
+      "rate": 30000,
+      "start": 0,
+      "shape": [
+        11613440,
+        32
+      ],
+      "dtype": "int16",
+      "unit": "volts",
+      "conversion": 1,
+      "offset": 0
+    },
+    "boyden531": {
+      "mouse": "C",
+      "asset_id": "0d57fb46-1d10-4ad4-9e8c-5aebcb8ac3f7",
+      "path": "sub-paired-boyden/sub-paired-boyden_ses-paired-boyden32c-531-2-1_ecephys.nwb",
+      "session": "paired_boyden32c/531_2_1",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/4fb/81a/4fb81aec-cc64-4339-813e-5d915ad9adfe",
+      "size": 1159947352,
+      "etag": "e3d72514709764a443aa5c012252d7a7-18",
+      "archive_sha256": "4075ca8fadf5d623dfde521ccafcac9efc9fc2a46d8f77d91f4ec070542fc14a",
+      "rate": 30000,
+      "start": 0,
+      "shape": [
+        18120810,
+        32
+      ],
+      "dtype": "int16",
+      "unit": "volts",
+      "conversion": 1,
+      "offset": 0
+    },
+    "boyden624": {
+      "mouse": "F",
+      "asset_id": "4f9b4608-1915-423e-b8e9-425725600d6f",
+      "path": "sub-paired-boyden/sub-paired-boyden_ses-paired-boyden32c-624-2-1_ecephys.nwb",
+      "session": "paired_boyden32c/624_2_1",
+      "url": "https://dandiarchive.s3.amazonaws.com/blobs/400/173/4001733b-d6a9-4b40-9cd2-91b78aa4510d",
+      "size": 925007456,
+      "etag": "ccae3bcf57c0fa2674af7e6732f8ef8a-14",
+      "archive_sha256": "6f78ce107c270133bb2bce0bb9a6a09844e803ca6da189ecfc8c3f7484a83096",
+      "rate": 30000,
+      "start": 0,
+      "shape": [
+        14449722,
+        32
+      ],
+      "dtype": "int16",
+      "unit": "volts",
+      "conversion": 1,
+      "offset": 0
+    }
+  },
+  "excluded": [
+    "m26",
+    "m57",
+    "m14",
+    "m113",
+    "m108",
+    "m139",
+    "m15",
+    "m52",
+    "Boyden 419",
+    "Kampff 2014-11-25 Pair 3-0",
+    "Kampff 2015-09-03 Pair 9 (0A and 0B)",
+    "Kampff c14",
+    "Boyden 509",
+    "Boyden 513",
+    "Boyden 915_10_1",
+    "Boyden 915_17_1",
+    "Boyden 915_18_1",
+    "Boyden 531_2_2",
+    "Boyden 624_2_2",
+    "Boyden 624_5_1",
+    "Boyden 624_5_2"
+  ],
+  "candidate": "aa32ad19b6814eeaa471367275f590e35533090ceff750841b452d8eb9dec9c0",
+  "review": {
+    "model": "antigravity/gemini-4-neon:high",
+    "range": "40c915f..aa32ad1",
+    "verdict": "VERDICT: APPROVE",
+    "patch_sha256": "c173c209f76cd65f0a2cf6248a1a8db7d80471593f270e15bce9a90abc0ff391",
+    "ledger_sha256": "a38767f9d1d1af1bb5ffd680c8f18a9f84d43172d3f57f943aa1f73403bbc786"
+  },
+  "runner_sha256": "920a039a81e893f02b533ff08fc793baf1b82c681381030b8ae9fdd9e5478246",
+  "evidence_sha256": {
+    "verification/unopened_pool_audit_v5.json": "2bcedc5e40b1de1f7f434655bd48da26b347599b07b168eb22df32da141d10df",
+    "verification/kiasort_public_audit.json": "a1c9955a1d512c18172601bb4c0bdee15df565bf88a28f676d770913c5d32d1b",
+    "verification/pre_seal_v5_dev.json": "ae18f992e1fc9cb08e26edce39c997d4221649fb7e222a2d689f4531538f8e86",
+    "verification/production_precision_v5_preseal.json": "61103b0ba9cdff321a95e44c25d502c5132aba0c96f6d22bd175b831546a076b",
+    "scripts/paired_v3.py": "d335505ad399821e5b46d1b5a3b1638a4773940716d96d471404f16afa3c6b5d",
+    "scripts/paired_v4.py": "709b6d3c203089b2c865af30cb294fa3c5ab607def1d445bb42746c194d369fa",
+    "scripts/benchmark_cpu.py": "e16263b0a4645eefaa3d2d4c76b5dfc2bcada0c235bfabc1d4a90fe73eda3bf1",
+    "scripts/frozen_comparison.py": "abbe9d1374fc3e7e50ad7d76b3ac0d083e7ba8b0e545e907882c9c5feeaa4611",
+    "scripts/dandi_supplement.py": "3feb58ac7a9f0c4a8cdd1ca4ec5cde51c18e6d37cb69d83dbf7e581d0d5f5538",
+    "scripts/candidate_trace.py": "00e28ef8cb8a7390f7aef2ea5a94f215f0acb20f95cdeda68891f1b03117abd1",
+    "scripts/autopsy_v4.py": "c68f5c981d0cd9e6a7a443c744c1559ad49a7ead97235a01c99140e0c77eb733",
+    "scripts/collision_audit.py": "70f5d410220a809e80d9435c5eaa3dd7042427b8d095c5f93a60f86c499b5833",
+    "scripts/bio_diagnosis.py": "43077f28f4b230d03ffe16c7da1dadd245e46a5132324a6c29e089599e40bab8",
+    "scripts/profile_solver.py": "cb353e53d48282b8ae920b27ff5b867b5ff06f424581aed758fe5e56b85ab060"
+  },
+  "support_sha256": {
+    "src/gensort/__init__.py": "7aea038d4cdc974e99f8c9a83f6157e9fba1790c1418b9a1f92a38dcb4213ac3",
+    "src/gensort/core.py": "ccabfb3bf385b37e74d8fe78a0280905ccfe8ab834686bb72f9446025e3927fd",
+    "src/gensort/evaluation.py": "8444755572f9bb14e8bf1df9d84ba41a5185a41fc97f6a25ff72f3c80c803694"
+  },
+  "environment": {
+    "python": "CPython 3.12.13 .venv",
+    "threads": {
+      "torch": 1,
+      "OMP_NUM_THREADS": 1,
+      "MKL_NUM_THREADS": 1,
+      "OPENBLAS_NUM_THREADS": 1,
+      "BLIS_NUM_THREADS": 1,
+      "NUMEXPR_NUM_THREADS": 1,
+      "VECLIB_MAXIMUM_THREADS": 1
+    },
+    "deterministic_algorithms": true,
+    "PYTHONHASHSEED": 0,
+    "MemoryMax": "11 GiB per unit",
+    "MemorySwapMax": 0
+  },
+  "versions": {
+    "isosplit5": "0.2.3",
+    "llvmlite": "0.50.0",
+    "mountainsort5": "0.5.10",
+    "numba": "0.68.1",
+    "numpy": "2.3.5",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.0",
+    "spikeinterface": "0.106.0",
+    "torch": "2.15.0+cpu",
+    "kilosort": "4.1.7",
+    "faiss-cpu": "1.16.1"
+  },
+  "arms": [
+    "production",
+    "lupin",
+    "mountainsort5",
+    "kilosort4"
+  ],
+  "options": {
+    "production": {
+      "shared_transient": false
+    },
+    "mountainsort5": {
+      "scheme": "1",
+      "filter": false,
+      "whiten": true,
+      "whitening_seed": 113,
+      "progress_bar": false,
+      "n_jobs": 1
+    },
+    "lupin": {
+      "seed": 113,
+      "job_kwargs": {
+        "n_jobs": 1
+      },
+      "n_peaks_per_channel": 20000
+    },
+    "kilosort4": {
+      "settings": {
+        "n_chan_bin": 32,
+        "fs": 30000,
+        "nblocks": 0,
+        "templates_from_data": false
+      },
+      "templates_sha256": "cae1c96f8f4150be0a39627515750b70c4bc3548177cf487ae3c013f1ca6abd8",
+      "seed_internal": 1,
+      "device": "cpu"
+    }
+  },
+  "acquisition": "Only ElectricalSeries data[:900000] in file order, session, clock and channel metadata. No evaluation imports in stage. SHA-256 of C-order raw int16 and spike-band bytes. First three arms use v4 spike_band, logical channel order and [150,449850) ticks at 15 kHz. Kilosort4 uses the same native 30 kHz int16 samples and NWB x/y; divide deduplicated times by 2 without rounding, crop to that same interval, retain all clusters.",
+  "barrier": "Two independent single-threaded CPU processes per arm and session. Commit protocol before voltage, all 16 byte-identical replay seals before any reference read. No adaptation, substitution, shifts or union credit.",
+  "metric": "One patch per session. Float64 seconds times 15000; crop [150,449850). Maximum one-to-one hits within 3 ticks inclusive (0.2 ms), lexicographic train tie; no positive hits means unmapped. F1 = 2 TP/(reference + mapped calls), zero for unmapped nonempty cells. Empty references reported and excluded. 7.5 ticks (0.5 ms) same mapping and any-train ceilings diagnostic only. Pool counts before ratios. Exact Fraction gates.",
+  "adr29": "Opened: all 12 and identifiable pooled F1 strictly above MS5 and Lupin; identifiable mean >= 3/4, no catastrophes. 11 noise zero, Montague 730217/730219 each F1 >= 89/100 and burst >= 97/100; 34 identity, 8 hybrid, 14 neighborhood, 300 transient parity. >=162 tests, zero skips. Solver review and controls pinned above.",
+  "adr28": "Sealed: production pooled F1 >= each comparator on all nonempty cells. A deficit >= 1/5 where best comparator >= 1/2 is catastrophic; require zero. Identifiable if best >= 1/2 or STA peak >= 8 SD (v4 interpolated +/-8 ticks, per-channel median absolute voltage / 0.67448975). Nonempty tier; mean >= 7/10; production >= best minus 3/100 on >= 2/3. Report identifiable pooled separately.",
+  "adr31": "Best means maximum of live Lupin, MountainSort5 and Kilosort4. Track A requires wins over published KIASORT and seeded Lupin under published and 0.2 ms metrics. Authorized data stop permits blind Track B only. No two-track ship without both passes."
+}
