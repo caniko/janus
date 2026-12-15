@@ -123,8 +123,8 @@ def baseline(key, b, fit, v3, v4):
     return data, previous
 
 
-def assign(ref, ticks, tol, retain=()):
-    """Maximum hits, then retain primary references, then minimum absolute lag.
+def assign(ref, ticks, tol, retain=(), *, preferred=None):
+    """Maximum hits, then preferred columns or retained rows, then minimum lag.
 
     Remove all infeasible columns first. Kampff contains overlapping reference
     windows; a vector of independent nearest-neighbor hits can double count.
@@ -134,8 +134,11 @@ def assign(ref, ticks, tol, retain=()):
     ix = np.unique(np.concatenate([np.arange(i, j) for i, j in zip(a, b)]))
     cost = abs(ref[:, None]-t[ix])/tol
     reward = len(ref)+1
-    weight = np.where(np.isin(np.arange(len(ref)), list(retain)), reward, 0)
-    mat = np.where(cost <= 1, cost-reward**2-weight[:, None], 0.)
+    if preferred is not None:
+        weight = reward*preferred[ix]
+    else:
+        weight = reward*np.isin(np.arange(len(ref)), list(retain))[:, None]
+    mat = np.where(cost <= 1, cost-reward**2-weight, 0.)
     rows, cols = linear_sum_assignment(mat)
     pairs = {int(i): int(ix[j]) for i, j in zip(rows, cols) if mat[i, j] < 0}
     check(len(pairs), coverage_count(ref, t, tol), 'union cardinality')
@@ -156,8 +159,14 @@ def score(ref, series):
     if not mapped:
         key = None
     n, m, tp = len(ref), len(series.get(key, ())), len(mapped)
-    t = sorted(x for train in series.values() for x in train)
-    strict = assign(ref, t, 3., mapped)
+    # Augmenting a maximum single-train matching can change which references
+    # it covers. Preserve its matched columns' count, not the original rows.
+    ordered = sorted((x, k) for k, train in series.items() for x in train)
+    t = [x for x, _ in ordered]
+    preferred = np.array([k == key for _, k in ordered], dtype=bool)
+    strict = assign(ref, t, 3., preferred=preferred)
+    mapped = {i for i, j in strict.items() if preferred[j]}
+    check(len(mapped), tp, 'mapped union hits')
     wide = assign(ref, t, 7.5, strict)
     row = dict(mapping=key, reference=n, mapped_events=m, tp=tp, precision=tp/m if m else None,
                recall=tp/n, f1=2*tp/(n+m), events=len(t), trains=len(series), sha256=digest(series))
@@ -171,7 +180,7 @@ def score(ref, series):
         row['matching_trains_'+suffix] = sum(bool(h) for h in by_train.values())
         row['multi_train_coincidences_'+suffix] = sum(v > 1 for v in counts.values())
     row['gaps'] = dict(detection=n-len(strict), timing=len(wide)-len(strict), fragmentation=len(strict)-tp)
-    return row, set(mapped), strict, wide
+    return row, mapped, strict, wide
 
 
 def verify_counts(key, rows):
@@ -719,10 +728,13 @@ def cross_audit(b, fit, previous, target):
 
 
 def fragmentation(b, fit, previous, ref, result):
-    row, mapped, strict, _ = result
+    row, _, strict, _ = result
     events = fit.refinement.events
     ticks = np.array([e.sample_index+e.fractional_offset for e in events])
     target = row['mapping']
+    # Match score's column order even for identical fitted times.
+    order = sorted(range(len(events)), key=lambda j: (ticks[j], events[j].unit_id))
+    strict = {i: order[j] for i, j in strict.items()}
     anchor = target.removesuffix(':consensus')
     audit, details = cross_audit(b, fit, previous, anchor)
     group = {u.unit_id: j for j, r in enumerate(fit.discoveries) for u in r.units}
@@ -734,10 +746,11 @@ def fragmentation(b, fit, previous, ref, result):
     waves = mean_waves(b, series)
     children = {}
     rows = []
-    for i in sorted(strict.keys()-mapped):
+    for i in [i for i in sorted(strict) if events[strict[i]].unit_id != target]:
         j = strict[i]
         e = events[j]
         key = e.unit_id
+        assert key != target
         if key not in children:
             sim = similarity(waves[target], waves[key], b.clock.rate_hz)
             children[key] = dict(**sim, events=len(series[key]), ccg=ccg(series[target], series[key], b.clock.rate_hz),

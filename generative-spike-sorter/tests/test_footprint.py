@@ -76,6 +76,42 @@ class ContestedFootprints(unittest.TestCase):
                 self.assertEqual(set(ids.values()), {'a'})
                 self.assertEqual(strong.unit_id, 'b')
 
+    def test_reassigned_winner_cannot_supply_eighth_vote_for_either_group(self):
+        from gensort.inference.footprint import _cross_origin, _directions, _resolve_rivals
+        from gensort.inference.refine import Refinement
+
+        clock = Clock('s', 'adc', 5000, 0., 15000.)
+        y = np.zeros((5000, 4))
+        block = Block(clock, 0, tuple('abcd'), tuple('abcd'), y,
+                      np.ones_like(y, bool), (1.,)*4, (0.,)*4)
+        origins = {k: i for i, k in enumerate('abcd')}
+        units = [Unit(unit_id=k, template_version='cross-support-1', baseline_amplitude_uv=20.,
+                      reference_grid_id='r', baseline_status='estimated', calibration_record_id=k,
+                      support_channel_ids=block.channel_ids, group_ids=block.group_ids) for k in origins]
+        events = []
+        for i, k in enumerate('a'*16 + 'c'*8 + 'b'*8):
+            t = 100*(i+1)
+            y[t, 0] = -20.
+            events.append(Event(unit_id=k, template_version='cross-support-1', event_id=str(i),
+                                segment_id='s', clock_id='adc', sample_index=t, fractional_offset=0.,
+                                time_seconds=clock.seconds(t), amplitude_rel=1., status='provisional'))
+        means = _directions(block, np.array([100, 200]))
+        for source, target in [('b', None), ('b', 'd'), ('d', 'b')]:
+            with self.subTest(source=source, target=target):
+                last = replace(events[-1], unit_id=source)
+                winners = (*events[:-1], last)
+                owners = {k: SimpleNamespace(diagnostics=[]) for k in origins}
+                versions = {u.key: (u, np.zeros((11, 4))) for u in units}
+                assignments, children = {}, []
+                if target:
+                    seed = replace(last, event_id='rival', unit_id=target)
+                    targets = {target: [(target, means, np.array([100]), {})]}
+                    _resolve_rivals(block, Refinement(winners, (seed,), ()), targets,
+                                    assignments, versions, children)
+                    self.assertEqual(assignments[last.event_id].unit_id, target)
+                _cross_origin(block, winners, origins, owners, assignments, versions, children)
+                self.assertEqual(bool(owners['a'].diagnostics), target is None)
+
     def test_fragmented_winners_require_two_independent_groups(self):
         from gensort.inference.footprint import split_footprints
         from gensort.inference.refine import Refinement
