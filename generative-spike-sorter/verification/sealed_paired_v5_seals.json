@@ -1,0 +1,175 @@
+{
+  "protocol_sha256": "6f5b7b88780baf189e891cf5fd84e2b089c8639b2a8b16019fd3d2f9e32a10ee",
+  "candidate": "aa32ad19b6814eeaa471367275f590e35533090ceff750841b452d8eb9dec9c0",
+  "versions": {
+    "isosplit5": "0.2.3",
+    "llvmlite": "0.50.0",
+    "mountainsort5": "0.5.10",
+    "numba": "0.68.1",
+    "numpy": "2.3.5",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.0",
+    "spikeinterface": "0.106.0",
+    "torch": "2.15.0+cpu",
+    "kilosort": "4.1.7",
+    "faiss-cpu": "1.16.1"
+  },
+  "sessions": {
+    "boyden915": {
+      "input": {
+        "key": "boyden915",
+        "session": "paired_boyden32c/915_8_1",
+        "bytes": 57627288,
+        "raw": "45d4247d34675daf508660daebc302dcf84eafec48aaefd26b683eabf5bdbc9a",
+        "source_sha256": "45d4247d34675daf508660daebc302dcf84eafec48aaefd26b683eabf5bdbc9a",
+        "voltage_sha256": "b8b8000975b018dfc73d4f1f69b0aa17ed3d47220cc06a238c366fc7da71984f",
+        "xyz_sha256": "7a9c3d46c8843ece256ad35c34636016359b56e2dc6039647bd3aadcf102c1c6",
+        "finite_xyz": [
+          32,
+          32,
+          32
+        ],
+        "voltage": "b8b8000975b018dfc73d4f1f69b0aa17ed3d47220cc06a238c366fc7da71984f"
+      },
+      "arms": {
+        "production": {
+          "sha256": "20d1726061c17e6bf99864b0cf3c26001463c2683a67c1e3bc178d3251ef743e",
+          "bytes": 73591,
+          "replays": 2
+        },
+        "lupin": {
+          "sha256": "88c906ed7748ff463bacc3ba113b0b44d77d0387506daf665ca5f28d609ac1e7",
+          "bytes": 25608,
+          "replays": 2
+        },
+        "mountainsort5": {
+          "sha256": "7bc09f110b71f1b4147d295c12e941b1a669c5dfa041c7fa3c8032a45245bff6",
+          "bytes": 12867,
+          "replays": 2
+        },
+        "kilosort4": {
+          "sha256": "905924de13e5789d0b96f253b1edee1ebd0411291ad313a13664b6291b69e97b",
+          "bytes": 42833,
+          "replays": 2
+        }
+      }
+    },
+    "boyden1103": {
+      "input": {
+        "key": "boyden1103",
+        "session": "paired_boyden32c/1103_1_1",
+        "bytes": 57627288,
+        "raw": "06fff809bb0f8262bcc4a73265037d241e8042904837fa79c95a46dd369fbaca",
+        "source_sha256": "06fff809bb0f8262bcc4a73265037d241e8042904837fa79c95a46dd369fbaca",
+        "voltage_sha256": "4b999dd8b3e595358961700ba4c780a204a6e495f889c335e5675cb8e85505a0",
+        "xyz_sha256": "f19ba7a874296138d6b5946e24d3cfea61b0b0b5efea2fe7bb48bb5488bc0cea",
+        "finite_xyz": [
+          32,
+          32,
+          32
+        ],
+        "voltage": "4b999dd8b3e595358961700ba4c780a204a6e495f889c335e5675cb8e85505a0"
+      },
+      "arms": {
+        "production": {
+          "sha256": "2643c8d3f8a70de81b02375f02ffca64de306f4060640a43ebd4d46a3a907c8d",
+          "bytes": 11564,
+          "replays": 2
+        },
+        "lupin": {
+          "sha256": "66786f3a3d73e81b766ce68d2a8dbde48857f2f0af797f47e35104049c92eef2",
+          "bytes": 8278,
+          "replays": 2
+        },
+        "mountainsort5": {
+          "sha256": "7f367ad0860db2e56cede47fe02e4d51b9c4d8947e48538c0577beecadcaa3bb",
+          "bytes": 4174,
+          "replays": 2
+        },
+        "kilosort4": {
+          "sha256": "b452babbfb835d917932500154c26e21f7900209067cde6cf68bf13a5771f406",
+          "bytes": 44156,
+          "replays": 2
+        }
+      }
+    },
+    "boyden531": {
+      "input": {
+        "key": "boyden531",
+        "session": "paired_boyden32c/531_2_1",
+        "bytes": 57627288,
+        "raw": "342963c16408bdc6021c04273b970efa15b3d6ef5b9b5e6a0ea28d9af56e5d77",
+        "source_sha256": "342963c16408bdc6021c04273b970efa15b3d6ef5b9b5e6a0ea28d9af56e5d77",
+        "voltage_sha256": "434eb3b3781b8aac50f9ce385f2d128719e9c2f54c59c65118dd4c816b287373",
+        "xyz_sha256": "21fc6ba7eb2bb2e43b3b5d72c424d314e87552d141a1e7cffbfe2df75144fc39",
+        "finite_xyz": [
+          32,
+          32,
+          32
+        ],
+        "voltage": "434eb3b3781b8aac50f9ce385f2d128719e9c2f54c59c65118dd4c816b287373"
+      },
+      "arms": {
+        "production": {
+          "sha256": "351aaa7fb3427b23657e44e867e9623fb442da984d624f9de7887bce2a2e42a2",
+          "bytes": 8806,
+          "replays": 2
+        },
+        "lupin": {
+          "sha256": "4b0a6177fbba84097555dfa86b3eed6981c640b6d961439523116a41c7764eb1",
+          "bytes": 3997,
+          "replays": 2
+        },
+        "mountainsort5": {
+          "sha256": "c7664e31bba5afc0c7ee8002d6ce9fdbed60166507d0cc3c78975deadce071d4",
+          "bytes": 2396,
+          "replays": 2
+        },
+        "kilosort4": {
+          "sha256": "ee26941c6e3230d94e1cb8f6091d055d567904a47056e88a27d4f656678c1037",
+          "bytes": 7112,
+          "replays": 2
+        }
+      }
+    },
+    "boyden624": {
+      "input": {
+        "key": "boyden624",
+        "session": "paired_boyden32c/624_2_1",
+        "bytes": 57627288,
+        "raw": "a58a49b23ccc81d4391cb98dcf5f1a61894f841d3e14158394c4aadc2343422a",
+        "source_sha256": "a58a49b23ccc81d4391cb98dcf5f1a61894f841d3e14158394c4aadc2343422a",
+        "voltage_sha256": "47e64edf007184bc204ac5d491f9ffda085f0b07b32dadb8abc3c27af2304931",
+        "xyz_sha256": "47b917ceef81b8ca80e4183f2f7e5b778d9802da48f7908bc0ac6953c13031dd",
+        "finite_xyz": [
+          32,
+          32,
+          32
+        ],
+        "voltage": "47e64edf007184bc204ac5d491f9ffda085f0b07b32dadb8abc3c27af2304931"
+      },
+      "arms": {
+        "production": {
+          "sha256": "5baed995ab214f3d472876951bbceda8f836ad950145ab63d54e227595e875c8",
+          "bytes": 76095,
+          "replays": 2
+        },
+        "lupin": {
+          "sha256": "f82f2f2c7d2797829e71846399608b0427f9f6d5bb1072e42b3c7e3bb58f1ac7",
+          "bytes": 21624,
+          "replays": 2
+        },
+        "mountainsort5": {
+          "sha256": "260b240cdb0079537b26b3f8b48068e5d459b0e4e60b91f799f32de964199c07",
+          "bytes": 10446,
+          "replays": 2
+        },
+        "kilosort4": {
+          "sha256": "c3c03429eb97d75ab56b5c0620a572ddd6ea5b5057978bad09ef8fa29599e9dd",
+          "bytes": 41829,
+          "replays": 2
+        }
+      }
+    }
+  }
+}
