@@ -240,3 +240,70 @@ can form that pair, leaving May 31 for neuron 3. This separates F from C
 without treating dates as animal IDs. Lock one session each from B, E,
 C and F in `verification/unopened_pool_audit_v5.json`, with no replacements.
 The seal cannot establish performance in rats or across collections.
+
+## ADR-32 — Require one biological comparison and a margin before v6
+
+**Do not ship. Sealed v6 stays frozen.** V5 failed both tiers. Add Boyden
+915_8_1, 1103_1_1, 531_2_1 and 624_2_1 to ADR-29's 12 opened recordings.
+All 16 are development evidence, never another blind test. Permanently
+exclude the four families, including all windows and the unscored siblings
+915_10_1, 915_17_1, 915_18_1, 531_2_2, 624_2_2, 624_5_1 and 624_5_2.
+Keep every earlier exclusion. No sibling is opened by this decision.
+
+**One benchmark replaces both ADR-31 tracks.** Compare Production to
+official [KIASORT](https://github.com/banaiek/KIASORT), live seeded Lupin,
+MountainSort5 and Kilosort4 on the same 30 s recordings. Keep
+`verification/kiasort_public_audit.json` permanently: the 385-channel
+simulations exceed host RAM and lack a verified recording-to-score join,
+matching rule and exported trains. Neither a plot nor Kilosort4 substitutes
+for KIASORT.
+
+Run `scripts/kiasort_handoff` on a separate MATLAB PC or with a contributor
+through [benchmark request #1](https://github.com/caniko/janus/issues/1).
+Require a clean pinned official revision, default algorithm parameters,
+fixed seed, source and electrode SHA-256 checks, environment receipts and
+zero reference access. Pin `5df7aa089a72d5d83049d316ee6ddaca516893e9`
+requests 300 one-second chunks. On 30 s its sample extractor calls
+`randi(-26999)`. The 30-chunk diagnostic **cannot qualify**. Register an
+official short-input resolution before accepting scores. Ingest the 16
+opened recordings here first. Later stage only anonymous voltage and
+geometry for v6. Verify and commit every arm's matching prediction pair
+before opening any v6 reference. No v1.0 until the issue is resolved,
+both panels have verified official outputs and Production beats all four
+comparators on both panels.
+
+**Opened exit bar.** Use one deterministic CPU thread per run, two
+byte-identical prediction replays and exact `Fraction` comparisons. On
+the 15 kHz [150, 449850) clock maximize one-to-one hits within 3 ticks
+(0.2 ms). Report 7.5 ticks (0.5 ms) on the same mapping for diagnosis
+only. No shifts, unions or replacements. Keep the 11 identifiable cells
+(ADR-28 peak >= 8 SD or best comparator F1 >= 1/2) and the other five
+(m14, m139, m52, Boyden 513 and 624) in the full pool. Include KIASORT
+in every comparator maximum once verified. Never drop an opened cell.
+
+1. Pool counts before computing F1. Strictly beat each comparator on
+   all 16 and independently on the identifiable 11. The current maxima
+   are Lupin's 592/1489 and 119/178 respectively.
+2. Require identifiable unweighted mean F1 >= 3/4 **and** >= the highest
+   comparator mean + 1/20. Lupin's exact 11-cell mean is
+   1148499295896347/1655438862300300. Adding 1/20 gives
+   615635619505681/827719431150150, below 3/4. The current floor is 3/4,
+   not the rounded Lupin mean plus five points.
+3. On at least 2/3 (8 of 11), reach best per-cell F1 minus 3/100.
+   Across all 16 permit zero catastrophes: best >= 1/2 and deficit
+   >= 1/5, including equality.
+4. Require >= 162 passing tests with zero skips, no calls on 11/11 noise
+   controls, Montague 730217 and 730219 each F1 >= 89/100 and burst
+   recall >= 97/100, 34/34 identity, 8/8 hybrid, 14/14 neighborhood and
+   300/300 shared transient parity. Require Gemini 4 Neon (high) on the
+   literal candidate diff with `VERDICT: APPROVE`.
+
+Passing allows a new preregistration, not release. Require approval and
+at least four verified independent sessions. Keep ADR-28's blind protocol
+and apply the stricter pooled, mean, win-rate and catastrophe rules above
+to the new panel with its own denominators. No staging until then.
+`verification/unopened_pool_audit_v6.json` records no eligible panel.
+Keep ADR-29's closed experiments off, including standalone spatial whitening
+thresholds, blind whole-train cosine merges and size-based duplicate deletion.
+No local MATLAB installation or unofficial KIASORT. P6 remains NO-GO
+unless initialization exceeds half the measured wall time.

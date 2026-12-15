@@ -1,0 +1,130 @@
+"""Verify official exports. Sealed mode stages predictions only; it cannot score."""
+import argparse
+from hashlib import sha256
+import json
+import math
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+OPENED = Path(__file__).with_name('opened_16_manifest.json')
+PIN = '5df7aa089a72d5d83049d316ee6ddaca516893e9'
+QUALIFICATION = ROOT.parent / '.work/qualification'
+# Local-only bindings, never sent to MATLAB. Hash contiguous 15 kHz tick arrays.
+REFERENCES = {
+    'm108': ('2026-12-14-bio-v3', '44f401c5acab6f5e923ec2b0a62a3e8b75a237cbd3f07c118fa94a7c68af4864'),
+    'm57': ('2026-12-14-bio-v3', 'e88b434e509a9a1362d315efe3d3c4424607ca07add252edf4933f2c005a7dff'),
+    'm14': ('2026-12-14-bio-v3', 'edc2112b836e6d1402d098f1fe21dfae23ab831635a062a96be33922f14c99c9'),
+    'm113': ('2026-12-14-bio-v3', '178feeea25828ee7e1817340305de37ea4509275993c41a7c144e75a10663ff0'),
+    'm139': ('2026-12-14-bio-v3', '01d5f62ec8edc128802be63b5ae84730321bc4a64ec7001f6892cbd94de0d727'),
+    'm15': ('2026-12-14-recall-v4', '6cababd86f940c972c8a1f44d18e6ab46c8bd831853a16540513dd18884ddec5'),
+    'm52': ('2026-12-14-recall-v4', '973d4cd3996570a39f06ee3c81c00fbb8b21997c2fae8e2b38033805c3cfeba1'),
+    'boyden419': ('2026-12-14-recall-v4', '353f1938987b25312facadd5f0de31430b91172d54ed6974307785388cae9c14'),
+    'kampff9': ('2026-12-15-autopsy-v4', 'e0a7ef84d3e10618a066e07eba6f5a0c654815873e8988641bc93ee7f50f6e49'),
+    'kampff14': ('2026-12-15-autopsy-v4', 'c8bbae1f41b0c51c580a4035c00e60b98f2f083f7e3ef73add3af80db62d2619'),
+    'boyden509': ('2026-12-15-autopsy-v4', '63a8688167c249613ba44a7c598835af000248a72419121b45a28e8e74538f86'),
+    'boyden513': ('2026-12-15-autopsy-v4', 'f502296f220f622741283c13e3c84dda3ff1535f2985cf4fbbcb3caaf096b2f2'),
+    'boyden915': ('2026-12-15-janus-v6', 'bf8d5911e2da4c7a118ba73a26bb63244aa312ef22b5f01681aa5ad4addffacf'),
+    'boyden1103': ('2026-12-15-janus-v6', '0551089abbdf6b1a58f522717507463fe1d4d3ff5e5a8563caac30dac3cd2f04'),
+    'boyden531': ('2026-12-15-janus-v6', '8e52cfd0459a6be711317f29b584465d37d19e6e81e924b534f405cafa35c9d2'),
+    'boyden624': ('2026-12-15-janus-v6', '183321c43417db8cd694f98cdc4542b9e57e7237080d8355f9a4ddd221d62bf9'),
+}
+
+
+def reference(key, root=QUALIFICATION):
+    import numpy as np
+    folder, digest = REFERENCES[key]
+    ticks = np.load(root / folder / f'{key}-opened.npy', allow_pickle=False)
+    if sha256(ticks).hexdigest() != digest:
+        raise ValueError(f'{key}: changed reference')
+    return ticks
+
+
+def unique(pairs):
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise ValueError('duplicate JSON field')
+    return result
+
+
+def indexed(path):
+    rows = json.loads(path.read_bytes(), object_pairs_hook=unique)
+    if not isinstance(rows, list) or not rows:
+        raise ValueError('expected nonempty JSON array')
+    return unique([(row['key'], row) for row in rows])
+
+
+def verify(row, asset):
+    key = asset['key']
+    overrides = dict(numChannels=asset['channels'], samplingFrequency=30000, dataType='int16',
+                     useGPU=False, parallelProcessing=False, umapSeed=0)
+    if (row['key'] != key or row['source_sha256'] != asset['source_sha256']
+            or row['xyz_sha256'] != asset['xyz_sha256'] or asset['slice'] != [0, 900000]
+            or row['sample_rate_hz'] != 30000 or asset['sample_rate_hz'] != 30000
+            or row['kiasort_commit'] != PIN or row['kiasort_git_sha'] != PIN
+            or row['profile'] != 'defaults' or row['overrides'] != overrides
+            or row['reference_access'] is not False or not math.isfinite(row['wall_seconds'])
+            or row['wall_seconds'] <= 0 or any(not isinstance(row[k], str) or not row[k].strip()
+                for k in ('matlab_version', 'umap_version', 'python_version'))):
+        raise ValueError(f'{key}: nonqualifying receipt')
+    trains = {}
+    for unit, samples in row['trains'].items():
+        if (not unit or not isinstance(samples, list)
+                or any(type(t) is not int or not 0 <= t < 900000 for t in samples)
+                or any(a >= b for a, b in zip(samples, samples[1:]))):
+            raise ValueError(f'{key}/{unit}: expected strictly increasing zero-based samples')
+        ticks = [t/2 for t in samples if 300 <= t < 899700]
+        if ticks:
+            trains[unit] = ticks
+    return trains
+
+
+def ingest(args):
+    opened = indexed(OPENED)
+    if args.mode == 'sealed':
+        if not args.manifest or not args.out:
+            raise ValueError('sealed mode requires separate --manifest and new --out')
+        assets = indexed(args.manifest)
+        seen = {a['source_sha256'] for a in opened.values()}
+        if opened.keys() & assets.keys() or any(a['source_sha256'] in seen for a in assets.values()):
+            raise ValueError('opened asset in sealed manifest')
+    else:
+        if args.manifest or opened.keys() != REFERENCES.keys():
+            raise ValueError('opened mode requires the fixed 16-recording manifest')
+        assets = opened
+    rows = indexed(args.archive)
+    if rows.keys() != assets.keys():
+        raise ValueError('missing or extra recordings')
+    predictions = {k: verify(rows[k], a) for k, a in assets.items()}
+    digest = sha256(json.dumps({k: r['trains'] for k, r in rows.items()}, sort_keys=True).encode()).hexdigest()
+    result = dict(mode=args.mode, kiasort_commit=PIN, trains_sha256=digest,
+                  archive_sha256=sha256(args.archive.read_bytes()).hexdigest(),
+                  manifest_sha256=sha256((args.manifest or OPENED).read_bytes()).hexdigest(),
+                  receipts={k: {n: v for n, v in r.items() if n != 'trains'} for k, r in rows.items()})
+    if args.mode == 'sealed':
+        result['ticks_15khz'] = predictions
+    else:
+        sys.path.insert(0, str(ROOT / 'scripts'))
+        sys.path.insert(0, str(ROOT / 'src'))
+        from paired_v5 import metrics  # autopsy_v4.score, including same-map 0.5 ms
+        result['scores'] = {k: metrics(reference(k), ts) for k, ts in predictions.items()}
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('archive', type=Path)
+    parser.add_argument('--mode', choices=['opened', 'sealed'], default='opened')
+    parser.add_argument('--manifest', type=Path)
+    parser.add_argument('--out', type=Path)
+    args = parser.parse_args()
+    result = ingest(args)
+    path = args.out or ROOT / 'verification/opened_kiasort_v6.json'
+    with path.open('x', encoding='utf-8') as out:
+        json.dump(result, out, sort_keys=True, indent=2, allow_nan=False)
+        out.write('\n')
+    print(path, result['trains_sha256'])
+
+
+if __name__ == '__main__':
+    main()

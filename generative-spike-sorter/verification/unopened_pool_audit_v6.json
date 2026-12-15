@@ -1,0 +1,6443 @@
+{
+  "as_of": "2026-12-15",
+  "decision": "FROZEN",
+  "minimum_independent_sessions": 4,
+  "verified_eligible": 0,
+  "viable": false,
+  "scope": "Anonymous catalog, papers, HEAD, acquisition names/types, voltage shape and rate attributes only. No candidate archive bodies, signals, timestamps, /units or reference files. No ranking by signal or outcomes. Verified means a named, accessible recording with a documented disjoint animal or preparation, not a population estimate. Unknown is not evidence that animals are shared.",
+  "dandi_000618": {
+    "source": "verification/unopened_pool_audit_v5.json",
+    "verified_eligible": 0,
+    "retired": [
+      "m26",
+      "m57",
+      "m14",
+      "m113",
+      "m108",
+      "m139",
+      "m15",
+      "m52",
+      "Boyden 419",
+      "Kampff 2014-11-25 Pair 3-0",
+      "Kampff 2015-09-03 Pair 9 (0A and 0B)",
+      "Kampff c14",
+      "Boyden 509",
+      "Boyden 513",
+      "Boyden 915_10_1",
+      "Boyden 915_17_1",
+      "Boyden 915_18_1",
+      "Boyden 531_2_2",
+      "Boyden 624_2_2",
+      "Boyden 624_5_1",
+      "Boyden 624_5_2",
+      "Boyden 915_8_1",
+      "Boyden 1103_1_1",
+      "Boyden 531_2_1",
+      "Boyden 624_2_1"
+    ],
+    "kampff": [
+      {
+        "path": "sub-paired-kampff/sub-paired-kampff_ses-paired-kampff-c16_ecephys.nwb",
+        "asset_id": "81eac257-7360-49ba-a61b-37309afda9ed",
+        "session": "paired_kampff/c16",
+        "recording_date": "2017-12-05",
+        "source_group": "Neuropixels session 6",
+        "channels": 32,
+        "hz": 30000.0,
+        "duration_s": 675.0283,
+        "classification": "disjoint_session_unknown_animal"
+      },
+      {
+        "path": "sub-paired-kampff/sub-paired-kampff_ses-paired-kampff-c19_ecephys.nwb",
+        "asset_id": "b5a4d83d-51d9-40f6-a142-a2d38a678d76",
+        "session": "paired_kampff/c19",
+        "recording_date": "2017-12-05",
+        "source_group": "Neuropixels session 7",
+        "channels": 32,
+        "hz": 30000.0,
+        "duration_s": 810.0342666666667,
+        "classification": "disjoint_session_unknown_animal"
+      },
+      {
+        "path": "sub-paired-kampff/sub-paired-kampff_ses-paired-kampff-c21_ecephys.nwb",
+        "asset_id": "8f90fdf9-51e1-406a-80a2-0f305691977e",
+        "session": "paired_kampff/c21",
+        "recording_date": "2017-12-07",
+        "source_group": "Neuropixels session 8",
+        "channels": 32,
+        "hz": 30000.0,
+        "duration_s": 1080.0454,
+        "classification": "disjoint_session_unknown_animal"
+      },
+      {
+        "path": "sub-paired-kampff/sub-paired-kampff_ses-paired-kampff-c24_ecephys.nwb",
+        "asset_id": "5d8ccea6-c1e6-4d91-84b3-7cbeeb957aba",
+        "session": "paired_kampff/c24",
+        "recording_date": "2017-12-07",
+        "source_group": "Neuropixels session 8",
+        "channels": 32,
+        "hz": 30000.0,
+        "duration_s": 810.0341,
+        "classification": "disjoint_session_unknown_animal"
+      },
+      {
+        "path": "sub-paired-kampff/sub-paired-kampff_ses-paired-kampff-c26_ecephys.nwb",
+        "asset_id": "8f1f9cc7-4a1c-4f1b-8d30-027783a96716",
+        "session": "paired_kampff/c26",
+        "recording_date": "2017-12-07",
+        "source_group": "Neuropixels session 9",
+        "channels": 32,
+        "hz": 30000.0,
+        "duration_s": 1215.0512666666666,
+        "classification": "disjoint_session_unknown_animal"
+      },
+      {
+        "path": "sub-paired-kampff/sub-paired-kampff_ses-paired-kampff-c27_ecephys.nwb",
+        "asset_id": "52313fac-be52-4add-b0e3-5d83c2207540",
+        "session": "paired_kampff/c27",
+        "recording_date": "2017-12-07",
+        "source_group": "Neuropixels session 9",
+        "channels": 32,
+        "hz": 30000.0,
+        "duration_s": 810.0342,
+        "classification": "disjoint_session_unknown_animal"
+      },
+      {
+        "path": "sub-paired-kampff/sub-paired-kampff_ses-paired-kampff-c28_ecephys.nwb",
+        "asset_id": "8ffb377a-1a01-45ec-b366-6cba6b36cd83",
+        "session": "paired_kampff/c28",
+        "recording_date": "2017-12-07",
+        "source_group": "Neuropixels session 9",
+        "channels": 32,
+        "hz": 30000.0,
+        "duration_s": 810.0343333333333,
+        "classification": "disjoint_session_unknown_animal"
+      },
+      {
+        "path": "sub-paired-kampff/sub-paired-kampff_ses-paired-kampff-c42_ecephys.nwb",
+        "asset_id": "d02804c0-7e07-4ac8-908d-0118d34365b1",
+        "session": "paired_kampff/c42",
+        "recording_date": "2018-01-30",
+        "source_group": "Neuropixels session 14",
+        "channels": 32,
+        "hz": 30000.0,
+        "duration_s": 810.0343,
+        "classification": "disjoint_session_unknown_animal"
+      },
+      {
+        "path": "sub-paired-kampff/sub-paired-kampff_ses-paired-kampff-c44_ecephys.nwb",
+        "asset_id": "8958d0b6-c478-47b5-a37a-74a207257f8b",
+        "session": "paired_kampff/c44",
+        "recording_date": "2018-02-01",
+        "source_group": "Neuropixels session 15",
+        "channels": 32,
+        "hz": 30000.0,
+        "duration_s": 540.0229666666667,
+        "classification": "disjoint_session_unknown_animal"
+      },
+      {
+        "path": "sub-paired-kampff/sub-paired-kampff_ses-paired-kampff-c45_ecephys.nwb",
+        "asset_id": "e3c5e994-4dac-43f8-bedf-6ddff4cbd3f6",
+        "session": "paired_kampff/c45",
+        "recording_date": "2018-02-01",
+        "source_group": "Neuropixels session 15",
+        "channels": 32,
+        "hz": 30000.0,
+        "duration_s": 810.0344333333334,
+        "classification": "disjoint_session_unknown_animal"
+      },
+      {
+        "path": "sub-paired-kampff/sub-paired-kampff_ses-paired-kampff-c46_ecephys.nwb",
+        "asset_id": "0d227acb-f240-4009-b2b3-cf1d57a714e4",
+        "session": "paired_kampff/c46",
+        "recording_date": "2018-02-01",
+        "source_group": "Neuropixels session 15",
+        "channels": 32,
+        "hz": 30000.0,
+        "duration_s": 810.0344,
+        "classification": "disjoint_session_unknown_animal"
+      }
+    ],
+    "reason": "All Boyden and English animal families retired. No HC1 or MEA64C in this export. The 11 spe-1 assets are not 11 verified animals. No new rat join; keep locked.",
+    "kampff_provenance": {
+      "age_source": "https://www.biorxiv.org/content/10.1101/370080v2.full#sec-12",
+      "age_bound": "Surgery: spe-1 rats were at most eight months old. The earliest candidate (2017-12-05) was recorded 824 days after the later spe-2 exclusion (Pair 9, 2015-09-03). Neither Pair 3 nor Pair 9 can recur.",
+      "count_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7819990/#Tab1",
+      "sessions_by_cell": {
+        "c5": 3,
+        "c8": 4,
+        "c12": 5,
+        "c24": 8,
+        "c26": 9,
+        "c32": 11,
+        "c45": 15
+      },
+      "limit": "Fi\u00e1th et al. report six rats for seven penetrations (50 \u00b5m probe). Join their file IDs to the audit workbook, columns A/D. c12 shares session 5 with excluded c14. At least two rats among c24, c26 and c45 differ from c14, but none of the three possible pairs is safe under all 21 assignments of the repeated rat. The shared date of c24 and c26 does not identify that rat."
+    }
+  },
+  "spikeforest": {
+    "revision": "2d49fbac713c98e258b8bba7da76b19feaf75cac",
+    "manifest_urls": [
+      "https://raw.githubusercontent.com/flatironinstitute/spikeforest_recordings/2d49fbac713c98e258b8bba7da76b19feaf75cac/recordings/PAIRED_CRCNS_HC1/paired_crcns/paired_crcns.json",
+      "https://raw.githubusercontent.com/flatironinstitute/spikeforest_recordings/2d49fbac713c98e258b8bba7da76b19feaf75cac/recordings/PAIRED_MEA64C_YGER/paired_mea64c/paired_mea64c.json"
+    ],
+    "method": "Join by name to recording JSON only, never firings. Verified every samplerate and geometry length. Coordinates in descriptor order; not independent hardware verification. sha1:// references identify objects, not anonymous HTTP downloads. Kachery Cloud documents client registration: https://github.com/flatironinstitute/kachery-cloud#readme",
+    "PAIRED_CRCNS_HC1": {
+      "recordings": 93,
+      "ge4": 93,
+      "ge8": 19,
+      "channels": {
+        "4": 7,
+        "5": 45,
+        "6": 22,
+        "8": 7,
+        "12": 12
+      },
+      "rates_hz": {
+        "20000.0": 52,
+        "10000.0": 41
+      },
+      "seconds_range": [
+        114.77395,
+        1027.4796
+      ],
+      "verified_independent": 0,
+      "cell_folder_prefixes": 34,
+      "anonymous_verified": 0,
+      "access": "CRCNS requires login. Lab dataset page links back to CRCNS; no anonymous per-segment mirror verified. Original files interleave extracellular, membrane voltage and injected current; do not stage whole files.",
+      "provenance": "CA1 rat tetrodes or silicon probes (two shanks of six). Folder identifies one cell experiment, not a rat. Multiple segments per cell; no rat-to-folder join. Descriptor counts supersede study-level shorthand. 10 kHz is below the current spike-band minimum.",
+      "sources": [
+        "https://crcns.org/data-sets/hc/hc-1/about",
+        "https://crcns.org/files/data/hc-1/crcns-hc1-data-description.pdf",
+        "https://buzsakilab.com/wp/datasets/"
+      ],
+      "records": [
+        {
+          "name": "d11221_d11221.001",
+          "channels": 4,
+          "rate_hz": 20000.0,
+          "seconds": 364.17205,
+          "geometry": "66c52285168e",
+          "raw_mda_uri": "sha1://26f9d84a60491a1e9fe8a096d11a00ace667d427/raw.mda?manifest=c1df549b73cc4b347bcc9c7e73f3c2a0f38189eb",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d11221_d11221.002",
+          "channels": 4,
+          "rate_hz": 20000.0,
+          "seconds": 375.0,
+          "geometry": "66c52285168e",
+          "raw_mda_uri": "sha1://01c6a9bbeac9d6513a25fb669d98f600994f2e6b/raw.mda?manifest=fcbf752017fdb2e26d90e2c70c14e587c1191b2c",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d11222_d11222.001",
+          "channels": 4,
+          "rate_hz": 20000.0,
+          "seconds": 750.0,
+          "geometry": "66c52285168e",
+          "raw_mda_uri": "sha1://423419880b9fb95d97fd996d42780a209baf5af7/raw.mda?manifest=28ea6aa6e8fbc2a56ab5857455765c7baecbc465",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d11222_d11222.002",
+          "channels": 4,
+          "rate_hz": 20000.0,
+          "seconds": 396.924,
+          "geometry": "66c52285168e",
+          "raw_mda_uri": "sha1://125ac8f3fa880d6fa26e597a6a32a31d51fe4701/raw.mda?manifest=509abc898c16d7074d91285c418390e3751a8d7f",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d11222_d1122202",
+          "channels": 6,
+          "rate_hz": 10000.0,
+          "seconds": 442.3571,
+          "geometry": "427e0c2d9516",
+          "raw_mda_uri": "sha1://4501d2e6fb08ba352e1458e7949cc54206d5c98d/raw.mda?manifest=e7507e6202c7c1609c99dbe29eca78cd73a5a711",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d11222_d1122203",
+          "channels": 6,
+          "rate_hz": 10000.0,
+          "seconds": 487.3641,
+          "geometry": "427e0c2d9516",
+          "raw_mda_uri": "sha1://1805ff785bda5bf790f267f0850ab236c7515366/raw.mda?manifest=8d46c6a9824ecf0e052466a8524a6070d4161afc",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d11222_d1122204",
+          "channels": 6,
+          "rate_hz": 10000.0,
+          "seconds": 468.3239,
+          "geometry": "427e0c2d9516",
+          "raw_mda_uri": "sha1://8cfe554bc8d2664456d3ad0f13b10eb8fbc351f4/raw.mda?manifest=29b925b9cce297f927c074d1e5f904896783de6e",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d11222_d1122205",
+          "channels": 6,
+          "rate_hz": 10000.0,
+          "seconds": 487.424,
+          "geometry": "427e0c2d9516",
+          "raw_mda_uri": "sha1://65f15d77b0a5abf9e0271a019946299eebe42042/raw.mda?manifest=2e00e4cff5145cb4d1b3aea0e161de8f098fd9dd",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d11222_d1122206",
+          "channels": 6,
+          "rate_hz": 10000.0,
+          "seconds": 467.7401,
+          "geometry": "427e0c2d9516",
+          "raw_mda_uri": "sha1://037e4166ae27e0e4225f68f8e9a41c323f0064ef/raw.mda?manifest=d3297e14e69b4ddfac67c39fca5531b562bdba8e",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d11222_d1122207",
+          "channels": 6,
+          "rate_hz": 10000.0,
+          "seconds": 487.424,
+          "geometry": "427e0c2d9516",
+          "raw_mda_uri": "sha1://4583d586aeb417ff88733ffa7b0fe592f136a3b1/raw.mda?manifest=c0b694ed940ce998bac0dde6c6ed785e67d6f41d",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d11222_d1122210",
+          "channels": 6,
+          "rate_hz": 10000.0,
+          "seconds": 487.424,
+          "geometry": "427e0c2d9516",
+          "raw_mda_uri": "sha1://7a6024f5596d94ef432d3ba323e4d11c66dbc85d/raw.mda?manifest=4167cac5417ba1da04f3137b9f232af478f84a71",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d11222_d1122212",
+          "channels": 6,
+          "rate_hz": 10000.0,
+          "seconds": 487.424,
+          "geometry": "427e0c2d9516",
+          "raw_mda_uri": "sha1://e64dab381b343f11ac77f04fa91713bd46eebe5d/raw.mda?manifest=d9cb4c0d45d3bd2a809798b43fef0f9e8fb24dd2",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d11222_d1122213",
+          "channels": 6,
+          "rate_hz": 10000.0,
+          "seconds": 487.424,
+          "geometry": "427e0c2d9516",
+          "raw_mda_uri": "sha1://05c179892c879db78a04ee11bbac573b6b1821e6/raw.mda?manifest=96a11b0ed0ba560a078bcdbbcdbcc59b52b683f6",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d12821_d12821.001",
+          "channels": 4,
+          "rate_hz": 20000.0,
+          "seconds": 378.265,
+          "geometry": "66c52285168e",
+          "raw_mda_uri": "sha1://b30b2934b841ffb55571c0560b1b94e8c8e415e2/raw.mda?manifest=95cf8f3fd5f5aff6c2a4ebc33ecdae0333c645b4",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d12821_d1282101",
+          "channels": 5,
+          "rate_hz": 10000.0,
+          "seconds": 240.0256,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://ad3114b1a64dcc5b0c4a160632cd5feb1d332283/raw.mda?manifest=82b2ccdcfb91ae813463387b1b51eb4d22c476b8",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d12821_d1282103",
+          "channels": 5,
+          "rate_hz": 10000.0,
+          "seconds": 215.4549,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://14e88bf30925de9d6e664d4d9960d2078e054c3f/raw.mda?manifest=c65fc92042c08ed3162b46f1a0ae69903394640a",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d12821_d1282105",
+          "channels": 5,
+          "rate_hz": 10000.0,
+          "seconds": 240.0256,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://24ca4bb9a3f139e7b759908b8273d6b8f387280a/raw.mda?manifest=53d56b5df27311cfbc1d4aae45978079b501898e",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d13521_d1352102",
+          "channels": 5,
+          "rate_hz": 20000.0,
+          "seconds": 229.90405,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://7142fbac44e9bdc11784029acf410378176526eb/raw.mda?manifest=dbf46e2a6805df45ae5542843089fba03a074d94",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d13522_d1352201",
+          "channels": 5,
+          "rate_hz": 20000.0,
+          "seconds": 240.0255,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://ba72824dee33d6f174822dd09d1c8fbe70046853/raw.mda?manifest=bebaaf3e5e36a4a6f324e55195eac7c70dfd04f6",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d13522_d1352202",
+          "channels": 5,
+          "rate_hz": 20000.0,
+          "seconds": 231.067,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://ba99500fb66790cdaa9e177d80f9a43acaae937d/raw.mda?manifest=6b1ce57b808752a98c30a776ce39e03eff7348da",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d13522_d1352203",
+          "channels": 5,
+          "rate_hz": 20000.0,
+          "seconds": 240.0255,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://64b94a2b4b438623140d78a542a948295a09f8d4/raw.mda?manifest=ffa18e0124c0ed48a985c803d0c8b5d6e51fee63",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d13522_d1352206",
+          "channels": 5,
+          "rate_hz": 20000.0,
+          "seconds": 240.0255,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://2376cbb82deb98fb1e4f5ece1a6ec855c803ad0f/raw.mda?manifest=b8f135a03c7b13f3d73967eb73973007e61b9935",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d13522_d1352211",
+          "channels": 5,
+          "rate_hz": 20000.0,
+          "seconds": 240.0255,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://50e66a016843ab50cc90b24c2d7d8f84f2545a33/raw.mda?manifest=41b38041f248ffacb073cdbb013e12f84d27eed9",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d13522_d1352212",
+          "channels": 5,
+          "rate_hz": 20000.0,
+          "seconds": 240.0255,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://78f026969e490e899fb490f8d28846d402d5a3b0/raw.mda?manifest=0d898d32f779fa44754c4e1a0ebc8b55b0f1886d",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d13522_d1352213",
+          "channels": 5,
+          "rate_hz": 20000.0,
+          "seconds": 233.82755,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://eb7acfd02960ab750cacb7f14ec367398884ccb5/raw.mda?manifest=a6bd9998752840f816df4e54cda2751591f988db",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d13711_d1371101",
+          "channels": 5,
+          "rate_hz": 20000.0,
+          "seconds": 233.82935,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://fd9ca0727706d0dce95cbc601efd2e8e13a327cf/raw.mda?manifest=df598c560fef24884c7c57ecd38808fccf2485d4",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d13711_d1371103",
+          "channels": 5,
+          "rate_hz": 20000.0,
+          "seconds": 240.0255,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://b390093bd5be3aee9db190fbe02228a7bfd63e7d/raw.mda?manifest=cea44b431ca088cac3bf7b02d55ab5a6a156070f",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d13711_d1371104",
+          "channels": 5,
+          "rate_hz": 20000.0,
+          "seconds": 198.60335,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://710a636c1c07db5d7da0777c91d3292b7fc4845b/raw.mda?manifest=67ecce39773580b278d7a5bb1cdc5ae53a868398",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d13711_d1371105",
+          "channels": 5,
+          "rate_hz": 10000.0,
+          "seconds": 240.0256,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://c4fcc76e8ad62ea969f4cd730584dca27e18b158/raw.mda?manifest=95f15c441c8af5156fedc2350215823e6b976fe1",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d13921_d1392102",
+          "channels": 5,
+          "rate_hz": 10000.0,
+          "seconds": 206.8494,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://105c3554c4e28a855dfdad8256e0308ae0f78801/raw.mda?manifest=27a869cdfe6a12f9893f5381d67b7362049ab5a8",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d14531_d1453101",
+          "channels": 5,
+          "rate_hz": 10000.0,
+          "seconds": 223.1578,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://3433cd64133610ad703a7e8f7c7549e302367b68/raw.mda?manifest=6ac207ce41e5a51d0851860102a9ab6b41bead2b",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d14531_d1453103",
+          "channels": 5,
+          "rate_hz": 10000.0,
+          "seconds": 240.0256,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://1d36902ff534d4266dc6786a1f20671b74abdbfd/raw.mda?manifest=264cbc4d8a4f761a60c6c46b4fe757daa2f16cf3",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d14531_d1453104",
+          "channels": 5,
+          "rate_hz": 10000.0,
+          "seconds": 240.0256,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://2248f7c09eb2690dfdcb7ed69dc1c2fa3f967f9c/raw.mda?manifest=df2ffadbb365ef7df462141ac93af933f552a205",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d14921_d1492105",
+          "channels": 5,
+          "rate_hz": 10000.0,
+          "seconds": 227.3955,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://9d669272531741074925d76f3512961b4fff9767/raw.mda?manifest=e4371b38dda3c1872bc5287ec4d867a5a0308fea",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d15121_d1512101",
+          "channels": 5,
+          "rate_hz": 10000.0,
+          "seconds": 122.1567,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://89953bd25ebe6520acd3c6f11536f2c142c2a5af/raw.mda?manifest=9b0ac427d15d2e68ed4fe5ba8e840476d1da9a2c",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d15121_d1512102",
+          "channels": 5,
+          "rate_hz": 10000.0,
+          "seconds": 227.3567,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://b4d6035f21949e1e14b601d9ada4da45c151f8fd/raw.mda?manifest=e5471aeb010070a3be775a7d7711a6c153430982",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d15121_d1512103",
+          "channels": 5,
+          "rate_hz": 10000.0,
+          "seconds": 240.0256,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://9141c4be27234cae5d6679b55e0e893b929da401/raw.mda?manifest=395b76f48abecd41faae18e659f6a09f08e25913",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d15711_d15711.001",
+          "channels": 12,
+          "rate_hz": 20000.0,
+          "seconds": 750.0,
+          "geometry": "ea435e13ba24",
+          "raw_mda_uri": "sha1://6ca441bf8377804a37d6af086e93172820b287d8/raw.mda?manifest=b8b42b5f9ddb320313e6db0b70f9eb5de5f28039",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d15712_d15712.001",
+          "channels": 12,
+          "rate_hz": 20000.0,
+          "seconds": 750.0,
+          "geometry": "ea435e13ba24",
+          "raw_mda_uri": "sha1://24643544ea28619c47ca1f3612032de2d31a3af8/raw.mda?manifest=55324096eb049e7433c129644a8f16b21f6a8a5e",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d15712_d15712.002",
+          "channels": 12,
+          "rate_hz": 20000.0,
+          "seconds": 750.0,
+          "geometry": "ea435e13ba24",
+          "raw_mda_uri": "sha1://5d93626e8c74fc0eb89bef58cc366d307dfe4591/raw.mda?manifest=1442771cdbb9f76bdfd9a4f17a0df5f1b8da1e4e",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d15712_d15712.003",
+          "channels": 12,
+          "rate_hz": 20000.0,
+          "seconds": 750.0,
+          "geometry": "ea435e13ba24",
+          "raw_mda_uri": "sha1://7bcfec57b63934366db91f5bd2ff1bacb99dd236/raw.mda?manifest=764b93741bd744177a2082c129b76a18a19c7508",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d16311_d16311.001",
+          "channels": 12,
+          "rate_hz": 20000.0,
+          "seconds": 750.0,
+          "geometry": "ea435e13ba24",
+          "raw_mda_uri": "sha1://0ed7a8941324ab3af33a9742fa1fc9266e96a350/raw.mda?manifest=3adc88541ebab5aab4c1711b496eb8f1723722b8",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d16311_d16311.002",
+          "channels": 12,
+          "rate_hz": 20000.0,
+          "seconds": 750.0,
+          "geometry": "769e9e7fbccc",
+          "raw_mda_uri": "sha1://f2650603a917f88660efa9ff89984d4b372aed69/raw.mda?manifest=eb38e47c8ed3a2eae6e9fdeaf9280e5c8cd534bc",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d16613_d16613.001",
+          "channels": 12,
+          "rate_hz": 20000.0,
+          "seconds": 750.0,
+          "geometry": "769e9e7fbccc",
+          "raw_mda_uri": "sha1://c8be574e74f08a1f700543cba487756fc9d1dd79/raw.mda?manifest=f9ffc6aab856d6c386f81cad9aa740b72fae3d55",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d17012_d17012.001",
+          "channels": 12,
+          "rate_hz": 20000.0,
+          "seconds": 750.0,
+          "geometry": "ea435e13ba24",
+          "raw_mda_uri": "sha1://aebbdde13c8a2d3f8affd22437d3890aa2dd768c/raw.mda?manifest=b7d606ee8e30d853fb34ed6fb009c096ef1c1619",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d17013_d17013.002",
+          "channels": 12,
+          "rate_hz": 20000.0,
+          "seconds": 750.0,
+          "geometry": "769e9e7fbccc",
+          "raw_mda_uri": "sha1://fa7f019d468717eb6d1623991f80ef74d7fa638d/raw.mda?manifest=abc48d9053ec50f2222d00ac9faa707c80af60ba",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d17013_d17013.003",
+          "channels": 12,
+          "rate_hz": 20000.0,
+          "seconds": 750.0,
+          "geometry": "769e9e7fbccc",
+          "raw_mda_uri": "sha1://caf7f86b272eab28ab020d7cf57fc68f0a0fd8b1/raw.mda?manifest=d5739ed5f7edbf8f0aa1069dff4487e7ecb7b893",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d17111_d17111.001",
+          "channels": 12,
+          "rate_hz": 20000.0,
+          "seconds": 544.27255,
+          "geometry": "769e9e7fbccc",
+          "raw_mda_uri": "sha1://a366d02c659be0bcd597aca0e3935677c3ac989d/raw.mda?manifest=6cb691a2acd7d126a0ec3baa095ec51908d227eb",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d17111_d17111.003",
+          "channels": 12,
+          "rate_hz": 20000.0,
+          "seconds": 596.18505,
+          "geometry": "769e9e7fbccc",
+          "raw_mda_uri": "sha1://6207737a80128eace2c08bf005b0208153e6387f/raw.mda?manifest=4ec24bca4b17455959c080d91c38a652bce8dee5",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d17212_d17212.001",
+          "channels": 6,
+          "rate_hz": 20000.0,
+          "seconds": 736.60105,
+          "geometry": "427e0c2d9516",
+          "raw_mda_uri": "sha1://ff5f7bede5a572e90bd8eaafeca3f19fc8c3bef1/raw.mda?manifest=5d64f7f771110eb5df6c5f876e0cda3cf115412f",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d17212_d17212.002",
+          "channels": 6,
+          "rate_hz": 20000.0,
+          "seconds": 750.0,
+          "geometry": "427e0c2d9516",
+          "raw_mda_uri": "sha1://e957bf7e44af4b8f482d2429b4d740dd09b51b5a/raw.mda?manifest=98130c29e5b9435b8a4964778202b3de67da7698",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d18011_d18011.001",
+          "channels": 6,
+          "rate_hz": 20000.0,
+          "seconds": 750.0,
+          "geometry": "427e0c2d9516",
+          "raw_mda_uri": "sha1://7ce09aa7050314bee6b7464763f05a9f34bc3052/raw.mda?manifest=b60bc2ed29c0fc28ec76c3ef7b81370bd8e36521",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d18011_d18011.002",
+          "channels": 6,
+          "rate_hz": 20000.0,
+          "seconds": 750.0,
+          "geometry": "427e0c2d9516",
+          "raw_mda_uri": "sha1://0d7d2a541a433038498d807f4e911e22eac1e4f8/raw.mda?manifest=79e25f8e643757880f494e818de6b3aebfb74077",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d18011_d18011.004",
+          "channels": 6,
+          "rate_hz": 20000.0,
+          "seconds": 746.1229,
+          "geometry": "427e0c2d9516",
+          "raw_mda_uri": "sha1://2e98aaee9f69a9e3e5bc1820f0503634cfd77bdc/raw.mda?manifest=fd1cb780991144c136a6fbc0584e63efeeefa91d",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d18011_d18011.005",
+          "channels": 6,
+          "rate_hz": 20000.0,
+          "seconds": 750.0,
+          "geometry": "427e0c2d9516",
+          "raw_mda_uri": "sha1://8caf54a8cd24aee085a07eca93721583fbb981e5/raw.mda?manifest=e607df281bee24504e5f29679016d6a2eadb1ef8",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d18021_d18021.001",
+          "channels": 6,
+          "rate_hz": 20000.0,
+          "seconds": 750.0,
+          "geometry": "427e0c2d9516",
+          "raw_mda_uri": "sha1://b5bb9ec9613421826bc1c6ee71643ad3253463d1/raw.mda?manifest=8fcded446b79d246ddbb7e58d238be2f90173c24",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d18021_d18021.003",
+          "channels": 6,
+          "rate_hz": 20000.0,
+          "seconds": 750.0,
+          "geometry": "427e0c2d9516",
+          "raw_mda_uri": "sha1://2dccbc214335f8137c04cd6da0ab3e760b54dc98/raw.mda?manifest=111d545e3c5ad4b9e1a341bbdb93f8a34ca16cdd",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d18021_d18021.004",
+          "channels": 6,
+          "rate_hz": 20000.0,
+          "seconds": 750.0,
+          "geometry": "427e0c2d9516",
+          "raw_mda_uri": "sha1://99ea777bc7a4b9042ecba130a1dd540d1b4f8a12/raw.mda?manifest=198c5510dc4da6f5f3cb56fdd9d7944110ae90df",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d18711_d18711.001",
+          "channels": 6,
+          "rate_hz": 20000.0,
+          "seconds": 739.4069,
+          "geometry": "427e0c2d9516",
+          "raw_mda_uri": "sha1://194c139fbb16ee7cad461009a7668c4acca11ae6/raw.mda?manifest=125432d32a65792367594bcbed267c499d474364",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d18712_d18712.001",
+          "channels": 6,
+          "rate_hz": 20000.0,
+          "seconds": 649.30505,
+          "geometry": "427e0c2d9516",
+          "raw_mda_uri": "sha1://79170ca9c4c9e6c575e849c4ee0d9de28daa990f/raw.mda?manifest=019c8b8ed03d3ecfad786a52b1545812e65ee0aa",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d18811_d18811.001",
+          "channels": 6,
+          "rate_hz": 20000.0,
+          "seconds": 750.0,
+          "geometry": "427e0c2d9516",
+          "raw_mda_uri": "sha1://2c40c2ed279a809d52ae6334ddcbdc0c9c7c3aa0/raw.mda?manifest=3706251484b0af1a7bb6d45c412c661f61d3ec71",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d18911_d18911.001",
+          "channels": 6,
+          "rate_hz": 20000.0,
+          "seconds": 750.0,
+          "geometry": "427e0c2d9516",
+          "raw_mda_uri": "sha1://5f12e25a55d4a64dcd707bc918578c53fdc76ed5/raw.mda?manifest=925b91f7e116379d40f602f3d6319252752260c3",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d5331_d533101",
+          "channels": 5,
+          "rate_hz": 10000.0,
+          "seconds": 211.3744,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://6f2000884d4895805bd10ab7bd6e61f34e3bc262/raw.mda?manifest=6d72ef918a931a4051f17b96cb6ab86c40fd628d",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d5611_d561103",
+          "channels": 5,
+          "rate_hz": 10000.0,
+          "seconds": 239.8032,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://b0fba26b9c7c8bf369b9c40987a57490f3c6bb10/raw.mda?manifest=679975332a375e26572cb08708c7a6d24df217e2",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d5611_d561104",
+          "channels": 5,
+          "rate_hz": 10000.0,
+          "seconds": 221.361,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://cbd59b97184ccbff84eb3152959b4fa38630cc65/raw.mda?manifest=e3c8eaf1efe9824d1033900bceba7c58eddd6cd9",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d6111_d611107",
+          "channels": 5,
+          "rate_hz": 20000.0,
+          "seconds": 240.0255,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://2440b766c448ac2042a630088c97fdef9b6cb110/raw.mda?manifest=4741929857b1f51a4dced11f6e7be15ee34b902e",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d6111_d611108",
+          "channels": 5,
+          "rate_hz": 20000.0,
+          "seconds": 219.5866,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://6b60e4292e174e2e174a677a9689718c8bddaf3f/raw.mda?manifest=fa796fd1e7b908071113ec7f71ac5f7f685fd877",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d6811_d681101",
+          "channels": 5,
+          "rate_hz": 10000.0,
+          "seconds": 240.0256,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://a6105b8763bfb8a031b15dc37c94d691d0b33c20/raw.mda?manifest=43d3a48a71c170d40835abc89e16bf0bdc1dbb3f",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d6811_d681102",
+          "channels": 5,
+          "rate_hz": 10000.0,
+          "seconds": 222.491,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://8f89d529acf3b67da13198fae0e10f0c807f3b20/raw.mda?manifest=81b444bec5ee18126af569d1df5eb13559de3954",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d6811_d681103",
+          "channels": 5,
+          "rate_hz": 10000.0,
+          "seconds": 240.0256,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://8a1b49c07c77fb7d1a3aa124964375e2f087aa3d/raw.mda?manifest=e5654827b532d189b10289793ee89deecde9a26c",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d6811_d681104",
+          "channels": 5,
+          "rate_hz": 10000.0,
+          "seconds": 240.0256,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://3c4d21b10eedc7e867bccf3ad8ac24cedc705bd8/raw.mda?manifest=9e2df59c8fc9238b123159e2512559c21e6c28a3",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d6811_d681105",
+          "channels": 5,
+          "rate_hz": 10000.0,
+          "seconds": 240.0256,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://0cd9a6d7ba1eb76bd12a98f96d8c3131cbe2cbd4/raw.mda?manifest=838529f444d0681cb2a70a0187db963c223cf387",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d6811_d681106",
+          "channels": 5,
+          "rate_hz": 10000.0,
+          "seconds": 222.316,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://b2a11bbb135e27558a2858516e0a85ab5b396168/raw.mda?manifest=932b725a5080749d28e33dd762def940ec1b3cd5",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d6811_d681108",
+          "channels": 5,
+          "rate_hz": 10000.0,
+          "seconds": 240.0256,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://a8745b5c4834f02f866109441fd2f901a54cb849/raw.mda?manifest=4278f3389d0fb78dd621e6681d61047fb05b0548",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d7111_d711101",
+          "channels": 5,
+          "rate_hz": 10000.0,
+          "seconds": 240.0256,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://0c5ac708b322f4ae66157390d16a30364b2ad468/raw.mda?manifest=c052a93bff4c055af768b3c7a9e480fe9970987c",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d7111_d711102",
+          "channels": 5,
+          "rate_hz": 10000.0,
+          "seconds": 240.0256,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://74beb36489c0de175adb1d2ca6f445b459ba2cdc/raw.mda?manifest=a4f1655f17c750811142fd442673b83fa36431c2",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d7111_d711105",
+          "channels": 5,
+          "rate_hz": 10000.0,
+          "seconds": 240.0256,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://11c6473b2331bb35ab570ce77aab356530d98050/raw.mda?manifest=753209774bb163174568305516fb34bd2b834b0f",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d7111_d711107",
+          "channels": 5,
+          "rate_hz": 10000.0,
+          "seconds": 240.0256,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://863b0c3b9639f1fff67daeffa7f07f91dbcd58f0/raw.mda?manifest=ac00a7f07c183edbc54b613460aafdf0f1b30159",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d7211_d721101",
+          "channels": 5,
+          "rate_hz": 10000.0,
+          "seconds": 218.405,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://a35cb684af7a3e04eadcce3d302308ff40314765/raw.mda?manifest=4f617340f5be45663fbf3f7a1f7774e238365c67",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d7212_d721205",
+          "channels": 5,
+          "rate_hz": 10000.0,
+          "seconds": 221.669,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://7a27aeeb66c1d501231d617cf03162b7b7515443/raw.mda?manifest=c48dde874df69f7002e7df4e40b5505f861bec26",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d7212_d721206",
+          "channels": 5,
+          "rate_hz": 10000.0,
+          "seconds": 240.0256,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://af0eef3a229d061bd2862b211a4ab2f3380fe1f3/raw.mda?manifest=0700add0a58acecdb143e6dab101ae2efda281a0",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d7212_d721207",
+          "channels": 5,
+          "rate_hz": 10000.0,
+          "seconds": 240.0256,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://d2c5d59d8bd91efddf38474455d37e28a48e228d/raw.mda?manifest=7bdfa3e96140ef73d3ed282a2d1e441179f761b0",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d7212_d721208",
+          "channels": 5,
+          "rate_hz": 10000.0,
+          "seconds": 237.7943,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://741fc2e3078c13dae683e5f867918aac8c081884/raw.mda?manifest=338e04555dfa138833a94d1e722d35ae050c4be0",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d7212_d721209",
+          "channels": 5,
+          "rate_hz": 10000.0,
+          "seconds": 235.6367,
+          "geometry": "fe558a306c5e",
+          "raw_mda_uri": "sha1://b597b5ca64d8cb6b9e53c566b4f2449695f10c97/raw.mda?manifest=5346376070d061875f587e6fa8732a38a62f146d",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d8131_d081fre.001",
+          "channels": 8,
+          "rate_hz": 20000.0,
+          "seconds": 1027.4796,
+          "geometry": "1ae8f4b7bd67",
+          "raw_mda_uri": "sha1://e10c16baac5a279171620cb0966060795f52dd0d/raw.mda?manifest=14b2c7ee9769d46ec459f536619b7e6100ba1aed",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d8131_d813101",
+          "channels": 4,
+          "rate_hz": 20000.0,
+          "seconds": 235.93335,
+          "geometry": "66c52285168e",
+          "raw_mda_uri": "sha1://14c808ecb23e6b54ea0bfabd7f87df3d3933f89a/raw.mda?manifest=10239fd5f8499e99d66a497fbd3c2c43ef8619cd",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d8131_d813102",
+          "channels": 4,
+          "rate_hz": 20000.0,
+          "seconds": 234.36415,
+          "geometry": "66c52285168e",
+          "raw_mda_uri": "sha1://7cb58e5e4395aac8ee3d79fdf5d1077d6c6c759f/raw.mda?manifest=57a6509d6357a34a924a3eab4a5bca80dff72f1d",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d8211_d082free.001",
+          "channels": 8,
+          "rate_hz": 20000.0,
+          "seconds": 626.99005,
+          "geometry": "1ae8f4b7bd67",
+          "raw_mda_uri": "sha1://4c3f100feb01d9f19b6ce5118425ba3a0e447758/raw.mda?manifest=3d9a79acc44c52403aa1242dce9de0d3a0ff9688",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d8211_d821101",
+          "channels": 8,
+          "rate_hz": 20000.0,
+          "seconds": 114.77395,
+          "geometry": "1ae8f4b7bd67",
+          "raw_mda_uri": "sha1://68f5c1d5f3b475253666bc4c45aeeab71e1af51b/raw.mda?manifest=f23e3f17b8db688c7e658ecedf18a7705520fa9d",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d8321_d083dm.005",
+          "channels": 8,
+          "rate_hz": 20000.0,
+          "seconds": 600.0,
+          "geometry": "1ae8f4b7bd67",
+          "raw_mda_uri": "sha1://a0d83efb41899ac15dd15f8fe73f26559df57918/raw.mda?manifest=3fcb766f14012446f7ce3d4aa99a887ab4d94067",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d8321_d083dm.006",
+          "channels": 8,
+          "rate_hz": 20000.0,
+          "seconds": 600.0,
+          "geometry": "1ae8f4b7bd67",
+          "raw_mda_uri": "sha1://0ecb062a77300be971f12ad0eea96e1240599055/raw.mda?manifest=1d4f425ef2522ff4864189fcec9f4b188af655a6",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d8321_d083dm.007",
+          "channels": 8,
+          "rate_hz": 20000.0,
+          "seconds": 490.89055,
+          "geometry": "1ae8f4b7bd67",
+          "raw_mda_uri": "sha1://392a3789c2945faffedd0ec7d1b98910d765fe48/raw.mda?manifest=de333a2dd6a467a3777270f79f62c54a593c74e2",
+          "animal_id": null,
+          "preparation_id": null
+        },
+        {
+          "name": "d8321_d083dm.008",
+          "channels": 8,
+          "rate_hz": 20000.0,
+          "seconds": 542.86505,
+          "geometry": "1ae8f4b7bd67",
+          "raw_mda_uri": "sha1://7675c7c00faeee7b267c55e1bb43608c120e1491/raw.mda?manifest=164bb393b9d32585d1351c9fdbe661b83edf059b",
+          "animal_id": null,
+          "preparation_id": null
+        }
+      ]
+    },
+    "PAIRED_MEA64C_YGER": {
+      "recordings": 18,
+      "ge4": 18,
+      "ge8": 18,
+      "channels": {
+        "64": 18
+      },
+      "rates_hz": {
+        "20000.0": 18
+      },
+      "seconds_range": [
+        180.0,
+        300.0
+      ],
+      "verified_independent": 0,
+      "date_prefixes": 14,
+      "anonymous_original_archives": 19,
+      "anonymous_matched_originals": 18,
+      "anonymous_64ch_verified": 0,
+      "access": "Anonymous HEAD 200 and Content-Length matched all 19 Zenodo entries. Originals are NOT the SpikeForest 64-channel files. Compressed archives also contain references: do not download for blind staging. Require separate voltage-only export.",
+      "provenance": "Mouse rd1 ex vivo loose patch. Fig 2A: 16 neurons over 14 intact retinas, not a file map for these 18. Dates and patch IDs do not identify retina or animal. Zenodo 20160426_patch2 is outside this manifest. 16x16, 30 um pitch, 252 extracellular and four other contacts. SpikeForest 8x8 subset.",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5897014/",
+        "https://zenodo.org/api/records/1205233"
+      ],
+      "archives": [
+        {
+          "name": "20160415_patch2",
+          "url": "https://zenodo.org/api/records/1205233/files/20160415_patch2.tar.gz/content",
+          "size": 1969550083,
+          "checksum": "md5:196d2a1afb2e55488bda0cc9baf47883",
+          "head": 200,
+          "spikeforest_match": true
+        },
+        {
+          "name": "20160426_patch2",
+          "url": "https://zenodo.org/api/records/1205233/files/20160426_patch2.tar.gz/content",
+          "size": 1493049837,
+          "checksum": "md5:06f5fe2ad6c9d02bc9a08c2a29723b98",
+          "head": 200,
+          "spikeforest_match": false
+        },
+        {
+          "name": "20160426_patch3",
+          "url": "https://zenodo.org/api/records/1205233/files/20160426_patch3.tar.gz/content",
+          "size": 1329199864,
+          "checksum": "md5:dfb6045c114b459b63373324963c82ba",
+          "head": 200,
+          "spikeforest_match": true
+        },
+        {
+          "name": "20170621_patch1",
+          "url": "https://zenodo.org/api/records/1205233/files/20170621_patch1.tar.gz/content",
+          "size": 1929506495,
+          "checksum": "md5:c4a1073d2a2f3445bdb9adc1916e2f5a",
+          "head": 200,
+          "spikeforest_match": true
+        },
+        {
+          "name": "20170622_patch1",
+          "url": "https://zenodo.org/api/records/1205233/files/20170622_patch1.tar.gz/content",
+          "size": 1833647266,
+          "checksum": "md5:ecf4367f385d5b376a3cac8925af6489",
+          "head": 200,
+          "spikeforest_match": true
+        },
+        {
+          "name": "20170622_patch2",
+          "url": "https://zenodo.org/api/records/1205233/files/20170622_patch2.tar.gz/content",
+          "size": 1852222519,
+          "checksum": "md5:ab2c5267aef675b7b988021eeaf28fb3",
+          "head": 200,
+          "spikeforest_match": true
+        },
+        {
+          "name": "20170623_patch1",
+          "url": "https://zenodo.org/api/records/1205233/files/20170623_patch1.tar.gz/content",
+          "size": 1931805232,
+          "checksum": "md5:efe9026921a731cabde2befccc858f61",
+          "head": 200,
+          "spikeforest_match": true
+        },
+        {
+          "name": "20170627_patch1",
+          "url": "https://zenodo.org/api/records/1205233/files/20170627_patch1.tar.gz/content",
+          "size": 1947159921,
+          "checksum": "md5:7919caafb6eea4e7c37b2e6680329b10",
+          "head": 200,
+          "spikeforest_match": true
+        },
+        {
+          "name": "20170629_patch2",
+          "url": "https://zenodo.org/api/records/1205233/files/20170629_patch2.tar.gz/content",
+          "size": 1883551126,
+          "checksum": "md5:48580bb2849335a4d767b00e7901ed9a",
+          "head": 200,
+          "spikeforest_match": true
+        },
+        {
+          "name": "20170629_patch3",
+          "url": "https://zenodo.org/api/records/1205233/files/20170629_patch3.tar.gz/content",
+          "size": 1883429901,
+          "checksum": "md5:6409f3f2c7b802fb70f4009e1ac49701",
+          "head": 200,
+          "spikeforest_match": true
+        },
+        {
+          "name": "20170630_patch1",
+          "url": "https://zenodo.org/api/records/1205233/files/20170630_patch1.tar.gz/content",
+          "size": 1893341792,
+          "checksum": "md5:0432815b86e613339f7b70d7ccf1c727",
+          "head": 200,
+          "spikeforest_match": true
+        },
+        {
+          "name": "20170706_patch1",
+          "url": "https://zenodo.org/api/records/1205233/files/20170706_patch1.tar.gz/content",
+          "size": 1981224910,
+          "checksum": "md5:550bf521cce4f5020c935422d8dd42fe",
+          "head": 200,
+          "spikeforest_match": true
+        },
+        {
+          "name": "20170706_patch2",
+          "url": "https://zenodo.org/api/records/1205233/files/20170706_patch2.tar.gz/content",
+          "size": 2041100827,
+          "checksum": "md5:0a34eac1b81dbdb1644ad9a432595d38",
+          "head": 200,
+          "spikeforest_match": true
+        },
+        {
+          "name": "20170706_patch3",
+          "url": "https://zenodo.org/api/records/1205233/files/20170706_patch3.tar.gz/content",
+          "size": 2036325050,
+          "checksum": "md5:ac9f6ed96e897e2be3b798dc09d772c6",
+          "head": 200,
+          "spikeforest_match": true
+        },
+        {
+          "name": "20170713_patch1",
+          "url": "https://zenodo.org/api/records/1205233/files/20170713_patch1.tar.gz/content",
+          "size": 2007621163,
+          "checksum": "md5:70838dcf458498ca6f29b74a92352928",
+          "head": 200,
+          "spikeforest_match": true
+        },
+        {
+          "name": "20170725_patch1",
+          "url": "https://zenodo.org/api/records/1205233/files/20170725_patch1.tar.gz/content",
+          "size": 1908524733,
+          "checksum": "md5:1bc59535d4edfd9427e6fd6d69164fd0",
+          "head": 200,
+          "spikeforest_match": true
+        },
+        {
+          "name": "20170726_patch1",
+          "url": "https://zenodo.org/api/records/1205233/files/20170726_patch1.tar.gz/content",
+          "size": 1896534323,
+          "checksum": "md5:f97ae5e7f528c67f15914e15d0d2ceaa",
+          "head": 200,
+          "spikeforest_match": true
+        },
+        {
+          "name": "20170728_patch2",
+          "url": "https://zenodo.org/api/records/1205233/files/20170728_patch2.tar.gz/content",
+          "size": 1934697089,
+          "checksum": "md5:1639defeeccf5ea82c156dac7d8413e3",
+          "head": 200,
+          "spikeforest_match": true
+        },
+        {
+          "name": "20170803_patch1",
+          "url": "https://zenodo.org/api/records/1205233/files/20170803_patch1.tar.gz/content",
+          "size": 1973904781,
+          "checksum": "md5:6ec775991a39b4d687cf239b1e503fd5",
+          "head": 200,
+          "spikeforest_match": true
+        }
+      ],
+      "records": [
+        {
+          "name": "20160415_patch2",
+          "channels": 64,
+          "rate_hz": 20000.0,
+          "seconds": 300.0,
+          "geometry": "20d52277562d",
+          "raw_mda_uri": "sha1://5333a990ec0dfc6d499d781feff55cab1b4c2913/raw.mda?manifest=b80ced49841738bb7a0a901066c70ed1f1a1494b",
+          "animal_id": null,
+          "preparation_id": null,
+          "original_252ch_archive": "https://zenodo.org/api/records/1205233/files/20160415_patch2.tar.gz/content"
+        },
+        {
+          "name": "20160426_patch3",
+          "channels": 64,
+          "rate_hz": 20000.0,
+          "seconds": 180.0,
+          "geometry": "a3d28fb23923",
+          "raw_mda_uri": "sha1://cd07e383d1a07ea568283ecb4543d74af9cf218c/raw.mda?manifest=d0b5e9db8e2ff82f7e7306d9276a8ee4922daacd",
+          "animal_id": null,
+          "preparation_id": null,
+          "original_252ch_archive": "https://zenodo.org/api/records/1205233/files/20160426_patch3.tar.gz/content"
+        },
+        {
+          "name": "20170621_patch1",
+          "channels": 64,
+          "rate_hz": 20000.0,
+          "seconds": 300.0,
+          "geometry": "1f723894a44c",
+          "raw_mda_uri": "sha1://c076e2b9694df3af7c95cc4106f609b7eb7e901b/raw.mda?manifest=bf9c6ff850ec3039f24677084ca2b6bb4966809a",
+          "animal_id": null,
+          "preparation_id": null,
+          "original_252ch_archive": "https://zenodo.org/api/records/1205233/files/20170621_patch1.tar.gz/content"
+        },
+        {
+          "name": "20170622_patch1",
+          "channels": 64,
+          "rate_hz": 20000.0,
+          "seconds": 300.0,
+          "geometry": "01904955f4ef",
+          "raw_mda_uri": "sha1://2d4f89d0a4d098d747d233bd5d3e19abfeeb456d/raw.mda?manifest=5be6dddd866eb720a4a940df2851c1b1357833a9",
+          "animal_id": null,
+          "preparation_id": null,
+          "original_252ch_archive": "https://zenodo.org/api/records/1205233/files/20170622_patch1.tar.gz/content"
+        },
+        {
+          "name": "20170622_patch2",
+          "channels": 64,
+          "rate_hz": 20000.0,
+          "seconds": 300.0,
+          "geometry": "cf7d747d6fdf",
+          "raw_mda_uri": "sha1://8cf175ddeccafebef4a1244521d4ae16386cb495/raw.mda?manifest=99a0bf8c52c9eb754c445953038f100b564109ee",
+          "animal_id": null,
+          "preparation_id": null,
+          "original_252ch_archive": "https://zenodo.org/api/records/1205233/files/20170622_patch2.tar.gz/content"
+        },
+        {
+          "name": "20170623_patch1",
+          "channels": 64,
+          "rate_hz": 20000.0,
+          "seconds": 300.0,
+          "geometry": "33fb719a5321",
+          "raw_mda_uri": "sha1://4a884b513a7819e735398ed9f56e4bab30dc0718/raw.mda?manifest=c5b3bbbbece90f8c87836898905c382230c6935c",
+          "animal_id": null,
+          "preparation_id": null,
+          "original_252ch_archive": "https://zenodo.org/api/records/1205233/files/20170623_patch1.tar.gz/content"
+        },
+        {
+          "name": "20170627_patch1",
+          "channels": 64,
+          "rate_hz": 20000.0,
+          "seconds": 300.0,
+          "geometry": "4ddbea3482fe",
+          "raw_mda_uri": "sha1://041f93c13423dcbfd85753950e2d885467b7484e/raw.mda?manifest=ff18507609a20d2673d615c0ed0bed2bdaffcad1",
+          "animal_id": null,
+          "preparation_id": null,
+          "original_252ch_archive": "https://zenodo.org/api/records/1205233/files/20170627_patch1.tar.gz/content"
+        },
+        {
+          "name": "20170629_patch2",
+          "channels": 64,
+          "rate_hz": 20000.0,
+          "seconds": 300.0,
+          "geometry": "15359dd2534f",
+          "raw_mda_uri": "sha1://c0b6ac1ff28ab39bf1e6dc7158d6b4ff085eb8c0/raw.mda?manifest=21209bc84fc1190ab0411099d9154ea549ef313b",
+          "animal_id": null,
+          "preparation_id": null,
+          "original_252ch_archive": "https://zenodo.org/api/records/1205233/files/20170629_patch2.tar.gz/content"
+        },
+        {
+          "name": "20170629_patch3",
+          "channels": 64,
+          "rate_hz": 20000.0,
+          "seconds": 300.0,
+          "geometry": "fb596716df8f",
+          "raw_mda_uri": "sha1://62220e7348775ab7a953d7c8767fe25423a550d6/raw.mda?manifest=c7cf68cc74be38278160df2458a8f4c2783db09c",
+          "animal_id": null,
+          "preparation_id": null,
+          "original_252ch_archive": "https://zenodo.org/api/records/1205233/files/20170629_patch3.tar.gz/content"
+        },
+        {
+          "name": "20170630_patch1",
+          "channels": 64,
+          "rate_hz": 20000.0,
+          "seconds": 300.0,
+          "geometry": "047ae7ee0222",
+          "raw_mda_uri": "sha1://d56bcc48570d842c4918702ac89ad00d12fce7bf/raw.mda?manifest=7cf0ae3492596eed139464e43742035a647c6aec",
+          "animal_id": null,
+          "preparation_id": null,
+          "original_252ch_archive": "https://zenodo.org/api/records/1205233/files/20170630_patch1.tar.gz/content"
+        },
+        {
+          "name": "20170706_patch1",
+          "channels": 64,
+          "rate_hz": 20000.0,
+          "seconds": 300.0,
+          "geometry": "9555dc46da20",
+          "raw_mda_uri": "sha1://6d3afa6c9b5d4c887d0b81e94a20bb62db782da9/raw.mda?manifest=39417f33e33bd001cbc697b3cf10d55d3630d201",
+          "animal_id": null,
+          "preparation_id": null,
+          "original_252ch_archive": "https://zenodo.org/api/records/1205233/files/20170706_patch1.tar.gz/content"
+        },
+        {
+          "name": "20170706_patch2",
+          "channels": 64,
+          "rate_hz": 20000.0,
+          "seconds": 300.0,
+          "geometry": "150f1fc405ee",
+          "raw_mda_uri": "sha1://19d65e534b46b833a4279b38575dc9b57c3bfc9e/raw.mda?manifest=c9bbf34f253e321eac894d7af38e7df1f38c6a19",
+          "animal_id": null,
+          "preparation_id": null,
+          "original_252ch_archive": "https://zenodo.org/api/records/1205233/files/20170706_patch2.tar.gz/content"
+        },
+        {
+          "name": "20170706_patch3",
+          "channels": 64,
+          "rate_hz": 20000.0,
+          "seconds": 300.0,
+          "geometry": "fabaea06b9d5",
+          "raw_mda_uri": "sha1://77f34a21a772321a10035c4c41248d74e94db651/raw.mda?manifest=694ea10ccb06b667820c02dec2cc9f5cab0e54b7",
+          "animal_id": null,
+          "preparation_id": null,
+          "original_252ch_archive": "https://zenodo.org/api/records/1205233/files/20170706_patch3.tar.gz/content"
+        },
+        {
+          "name": "20170713_patch1",
+          "channels": 64,
+          "rate_hz": 20000.0,
+          "seconds": 300.0,
+          "geometry": "389146f2d744",
+          "raw_mda_uri": "sha1://dbaee170c9997828ca44f30e3fa59b4a81cca854/raw.mda?manifest=8e42cb28f811f64ecfea50249f8dbd57fcf417fc",
+          "animal_id": null,
+          "preparation_id": null,
+          "original_252ch_archive": "https://zenodo.org/api/records/1205233/files/20170713_patch1.tar.gz/content"
+        },
+        {
+          "name": "20170725_patch1",
+          "channels": 64,
+          "rate_hz": 20000.0,
+          "seconds": 300.0,
+          "geometry": "37437d09d561",
+          "raw_mda_uri": "sha1://06dae7e979efc59b95f08e8c8bbb54cef66dc9db/raw.mda?manifest=308935e687b53ac203cf504c7d71b2bd10f18b8c",
+          "animal_id": null,
+          "preparation_id": null,
+          "original_252ch_archive": "https://zenodo.org/api/records/1205233/files/20170725_patch1.tar.gz/content"
+        },
+        {
+          "name": "20170726_patch1",
+          "channels": 64,
+          "rate_hz": 20000.0,
+          "seconds": 300.0,
+          "geometry": "4e79e147c799",
+          "raw_mda_uri": "sha1://ef2af7cbb8b08a7d37bee8ff4701b930ea076b13/raw.mda?manifest=7af8c16f435a4dd11382a39b97c7c58efd0298ec",
+          "animal_id": null,
+          "preparation_id": null,
+          "original_252ch_archive": "https://zenodo.org/api/records/1205233/files/20170726_patch1.tar.gz/content"
+        },
+        {
+          "name": "20170728_patch2",
+          "channels": 64,
+          "rate_hz": 20000.0,
+          "seconds": 300.0,
+          "geometry": "9ee8c379c773",
+          "raw_mda_uri": "sha1://c65e54de9adba4d12edb2044b5c5dbc99e72af18/raw.mda?manifest=56355b630f7e91256e56530080106641100eed36",
+          "animal_id": null,
+          "preparation_id": null,
+          "original_252ch_archive": "https://zenodo.org/api/records/1205233/files/20170728_patch2.tar.gz/content"
+        },
+        {
+          "name": "20170803_patch1",
+          "channels": 64,
+          "rate_hz": 20000.0,
+          "seconds": 300.0,
+          "geometry": "1f723894a44c",
+          "raw_mda_uri": "sha1://cc9896418fb4d09c59d84b1784fba50ab4fa21df/raw.mda?manifest=8e383718a8b526790807e74ce01f7f5f6b5fad2f",
+          "animal_id": null,
+          "preparation_id": null,
+          "original_252ch_archive": "https://zenodo.org/api/records/1205233/files/20170803_patch1.tar.gz/content"
+        }
+      ]
+    },
+    "geometries": {
+      "66c52285168e": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          25.0
+        ],
+        [
+          0.0,
+          50.0
+        ],
+        [
+          0.0,
+          75.0
+        ]
+      ],
+      "427e0c2d9516": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          25.0
+        ],
+        [
+          0.0,
+          50.0
+        ],
+        [
+          0.0,
+          75.0
+        ],
+        [
+          0.0,
+          100.0
+        ],
+        [
+          0.0,
+          125.0
+        ]
+      ],
+      "fe558a306c5e": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          25.0
+        ],
+        [
+          0.0,
+          50.0
+        ],
+        [
+          0.0,
+          75.0
+        ],
+        [
+          0.0,
+          100.0
+        ]
+      ],
+      "ea435e13ba24": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          25.0
+        ],
+        [
+          0.0,
+          50.0
+        ],
+        [
+          0.0,
+          75.0
+        ],
+        [
+          0.0,
+          100.0
+        ],
+        [
+          0.0,
+          125.0
+        ],
+        [
+          0.0,
+          150.0
+        ],
+        [
+          0.0,
+          175.0
+        ],
+        [
+          0.0,
+          200.0
+        ],
+        [
+          0.0,
+          225.0
+        ],
+        [
+          0.0,
+          250.0
+        ],
+        [
+          0.0,
+          275.0
+        ]
+      ],
+      "769e9e7fbccc": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          25.0
+        ],
+        [
+          0.0,
+          50.0
+        ],
+        [
+          0.0,
+          75.0
+        ],
+        [
+          0.0,
+          100.0
+        ],
+        [
+          0.0,
+          125.0
+        ],
+        [
+          250.0,
+          150.0
+        ],
+        [
+          250.0,
+          175.0
+        ],
+        [
+          250.0,
+          200.0
+        ],
+        [
+          250.0,
+          225.0
+        ],
+        [
+          250.0,
+          250.0
+        ],
+        [
+          250.0,
+          275.0
+        ]
+      ],
+      "1ae8f4b7bd67": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          25.0
+        ],
+        [
+          0.0,
+          50.0
+        ],
+        [
+          0.0,
+          75.0
+        ],
+        [
+          0.0,
+          100.0
+        ],
+        [
+          0.0,
+          125.0
+        ],
+        [
+          0.0,
+          150.0
+        ],
+        [
+          0.0,
+          175.0
+        ]
+      ],
+      "20d52277562d": [
+        [
+          450.0,
+          330.0
+        ],
+        [
+          300.0,
+          270.0
+        ],
+        [
+          390.0,
+          270.0
+        ],
+        [
+          420.0,
+          300.0
+        ],
+        [
+          300.0,
+          240.0
+        ],
+        [
+          360.0,
+          240.0
+        ],
+        [
+          330.0,
+          210.0
+        ],
+        [
+          450.0,
+          210.0
+        ],
+        [
+          360.0,
+          180.0
+        ],
+        [
+          360.0,
+          360.0
+        ],
+        [
+          390.0,
+          390.0
+        ],
+        [
+          450.0,
+          360.0
+        ],
+        [
+          300.0,
+          300.0
+        ],
+        [
+          390.0,
+          300.0
+        ],
+        [
+          420.0,
+          330.0
+        ],
+        [
+          330.0,
+          240.0
+        ],
+        [
+          360.0,
+          270.0
+        ],
+        [
+          300.0,
+          210.0
+        ],
+        [
+          450.0,
+          240.0
+        ],
+        [
+          390.0,
+          180.0
+        ],
+        [
+          360.0,
+          210.0
+        ],
+        [
+          300.0,
+          180.0
+        ],
+        [
+          270.0,
+          360.0
+        ],
+        [
+          240.0,
+          330.0
+        ],
+        [
+          270.0,
+          270.0
+        ],
+        [
+          450.0,
+          390.0
+        ],
+        [
+          390.0,
+          330.0
+        ],
+        [
+          420.0,
+          360.0
+        ],
+        [
+          330.0,
+          270.0
+        ],
+        [
+          360.0,
+          300.0
+        ],
+        [
+          420.0,
+          240.0
+        ],
+        [
+          450.0,
+          270.0
+        ],
+        [
+          390.0,
+          210.0
+        ],
+        [
+          270.0,
+          210.0
+        ],
+        [
+          420.0,
+          180.0
+        ],
+        [
+          420.0,
+          390.0
+        ],
+        [
+          420.0,
+          420.0
+        ],
+        [
+          360.0,
+          330.0
+        ],
+        [
+          390.0,
+          360.0
+        ],
+        [
+          450.0,
+          300.0
+        ],
+        [
+          330.0,
+          300.0
+        ],
+        [
+          390.0,
+          240.0
+        ],
+        [
+          420.0,
+          270.0
+        ],
+        [
+          420.0,
+          210.0
+        ],
+        [
+          270.0,
+          240.0
+        ],
+        [
+          330.0,
+          180.0
+        ],
+        [
+          240.0,
+          240.0
+        ],
+        [
+          240.0,
+          360.0
+        ],
+        [
+          240.0,
+          300.0
+        ],
+        [
+          240.0,
+          270.0
+        ],
+        [
+          390.0,
+          420.0
+        ],
+        [
+          360.0,
+          390.0
+        ],
+        [
+          330.0,
+          330.0
+        ],
+        [
+          330.0,
+          360.0
+        ],
+        [
+          300.0,
+          330.0
+        ],
+        [
+          300.0,
+          390.0
+        ],
+        [
+          330.0,
+          420.0
+        ],
+        [
+          360.0,
+          420.0
+        ],
+        [
+          330.0,
+          390.0
+        ],
+        [
+          270.0,
+          300.0
+        ],
+        [
+          300.0,
+          360.0
+        ],
+        [
+          270.0,
+          330.0
+        ],
+        [
+          270.0,
+          390.0
+        ],
+        [
+          300.0,
+          420.0
+        ]
+      ],
+      "a3d28fb23923": [
+        [
+          300.0,
+          270.0
+        ],
+        [
+          300.0,
+          240.0
+        ],
+        [
+          330.0,
+          210.0
+        ],
+        [
+          270.0,
+          150.0
+        ],
+        [
+          240.0,
+          210.0
+        ],
+        [
+          240.0,
+          90.0
+        ],
+        [
+          240.0,
+          150.0
+        ],
+        [
+          180.0,
+          90.0
+        ],
+        [
+          210.0,
+          120.0
+        ],
+        [
+          300.0,
+          300.0
+        ],
+        [
+          330.0,
+          240.0
+        ],
+        [
+          300.0,
+          210.0
+        ],
+        [
+          270.0,
+          180.0
+        ],
+        [
+          300.0,
+          180.0
+        ],
+        [
+          300.0,
+          150.0
+        ],
+        [
+          240.0,
+          120.0
+        ],
+        [
+          270.0,
+          90.0
+        ],
+        [
+          210.0,
+          150.0
+        ],
+        [
+          210.0,
+          90.0
+        ],
+        [
+          240.0,
+          330.0
+        ],
+        [
+          270.0,
+          270.0
+        ],
+        [
+          330.0,
+          270.0
+        ],
+        [
+          270.0,
+          210.0
+        ],
+        [
+          330.0,
+          150.0
+        ],
+        [
+          270.0,
+          120.0
+        ],
+        [
+          210.0,
+          180.0
+        ],
+        [
+          150.0,
+          120.0
+        ],
+        [
+          270.0,
+          240.0
+        ],
+        [
+          330.0,
+          180.0
+        ],
+        [
+          300.0,
+          120.0
+        ],
+        [
+          240.0,
+          180.0
+        ],
+        [
+          180.0,
+          120.0
+        ],
+        [
+          240.0,
+          240.0
+        ],
+        [
+          210.0,
+          210.0
+        ],
+        [
+          150.0,
+          180.0
+        ],
+        [
+          150.0,
+          210.0
+        ],
+        [
+          90.0,
+          210.0
+        ],
+        [
+          120.0,
+          240.0
+        ],
+        [
+          210.0,
+          270.0
+        ],
+        [
+          240.0,
+          300.0
+        ],
+        [
+          210.0,
+          330.0
+        ],
+        [
+          180.0,
+          180.0
+        ],
+        [
+          180.0,
+          150.0
+        ],
+        [
+          150.0,
+          150.0
+        ],
+        [
+          120.0,
+          210.0
+        ],
+        [
+          90.0,
+          180.0
+        ],
+        [
+          150.0,
+          240.0
+        ],
+        [
+          90.0,
+          240.0
+        ],
+        [
+          180.0,
+          270.0
+        ],
+        [
+          150.0,
+          270.0
+        ],
+        [
+          150.0,
+          300.0
+        ],
+        [
+          210.0,
+          300.0
+        ],
+        [
+          240.0,
+          270.0
+        ],
+        [
+          180.0,
+          330.0
+        ],
+        [
+          120.0,
+          180.0
+        ],
+        [
+          180.0,
+          240.0
+        ],
+        [
+          120.0,
+          300.0
+        ],
+        [
+          210.0,
+          240.0
+        ],
+        [
+          120.0,
+          150.0
+        ],
+        [
+          180.0,
+          210.0
+        ],
+        [
+          120.0,
+          270.0
+        ],
+        [
+          180.0,
+          300.0
+        ],
+        [
+          270.0,
+          300.0
+        ],
+        [
+          120.0,
+          120.0
+        ]
+      ],
+      "1f723894a44c": [
+        [
+          450.0,
+          330.0
+        ],
+        [
+          300.0,
+          270.0
+        ],
+        [
+          390.0,
+          270.0
+        ],
+        [
+          420.0,
+          300.0
+        ],
+        [
+          300.0,
+          240.0
+        ],
+        [
+          360.0,
+          240.0
+        ],
+        [
+          330.0,
+          210.0
+        ],
+        [
+          360.0,
+          180.0
+        ],
+        [
+          240.0,
+          210.0
+        ],
+        [
+          360.0,
+          360.0
+        ],
+        [
+          390.0,
+          390.0
+        ],
+        [
+          450.0,
+          360.0
+        ],
+        [
+          300.0,
+          300.0
+        ],
+        [
+          390.0,
+          300.0
+        ],
+        [
+          420.0,
+          330.0
+        ],
+        [
+          330.0,
+          240.0
+        ],
+        [
+          360.0,
+          270.0
+        ],
+        [
+          300.0,
+          210.0
+        ],
+        [
+          450.0,
+          240.0
+        ],
+        [
+          390.0,
+          180.0
+        ],
+        [
+          360.0,
+          210.0
+        ],
+        [
+          300.0,
+          180.0
+        ],
+        [
+          270.0,
+          360.0
+        ],
+        [
+          240.0,
+          330.0
+        ],
+        [
+          240.0,
+          390.0
+        ],
+        [
+          270.0,
+          270.0
+        ],
+        [
+          390.0,
+          330.0
+        ],
+        [
+          420.0,
+          360.0
+        ],
+        [
+          330.0,
+          270.0
+        ],
+        [
+          360.0,
+          300.0
+        ],
+        [
+          420.0,
+          240.0
+        ],
+        [
+          450.0,
+          270.0
+        ],
+        [
+          390.0,
+          210.0
+        ],
+        [
+          270.0,
+          210.0
+        ],
+        [
+          420.0,
+          390.0
+        ],
+        [
+          360.0,
+          330.0
+        ],
+        [
+          390.0,
+          360.0
+        ],
+        [
+          450.0,
+          300.0
+        ],
+        [
+          330.0,
+          300.0
+        ],
+        [
+          390.0,
+          240.0
+        ],
+        [
+          420.0,
+          270.0
+        ],
+        [
+          420.0,
+          210.0
+        ],
+        [
+          270.0,
+          240.0
+        ],
+        [
+          330.0,
+          180.0
+        ],
+        [
+          240.0,
+          240.0
+        ],
+        [
+          240.0,
+          360.0
+        ],
+        [
+          210.0,
+          270.0
+        ],
+        [
+          240.0,
+          300.0
+        ],
+        [
+          210.0,
+          330.0
+        ],
+        [
+          210.0,
+          300.0
+        ],
+        [
+          240.0,
+          270.0
+        ],
+        [
+          360.0,
+          390.0
+        ],
+        [
+          330.0,
+          330.0
+        ],
+        [
+          330.0,
+          360.0
+        ],
+        [
+          300.0,
+          330.0
+        ],
+        [
+          300.0,
+          390.0
+        ],
+        [
+          330.0,
+          420.0
+        ],
+        [
+          360.0,
+          420.0
+        ],
+        [
+          330.0,
+          390.0
+        ],
+        [
+          270.0,
+          300.0
+        ],
+        [
+          300.0,
+          360.0
+        ],
+        [
+          270.0,
+          330.0
+        ],
+        [
+          270.0,
+          390.0
+        ],
+        [
+          300.0,
+          420.0
+        ]
+      ],
+      "01904955f4ef": [
+        [
+          270.0,
+          360.0
+        ],
+        [
+          240.0,
+          330.0
+        ],
+        [
+          270.0,
+          420.0
+        ],
+        [
+          240.0,
+          450.0
+        ],
+        [
+          240.0,
+          390.0
+        ],
+        [
+          60.0,
+          300.0
+        ],
+        [
+          90.0,
+          270.0
+        ],
+        [
+          120.0,
+          330.0
+        ],
+        [
+          30.0,
+          330.0
+        ],
+        [
+          150.0,
+          360.0
+        ],
+        [
+          270.0,
+          450.0
+        ],
+        [
+          120.0,
+          450.0
+        ],
+        [
+          240.0,
+          420.0
+        ],
+        [
+          240.0,
+          360.0
+        ],
+        [
+          210.0,
+          270.0
+        ],
+        [
+          240.0,
+          300.0
+        ],
+        [
+          210.0,
+          390.0
+        ],
+        [
+          210.0,
+          330.0
+        ],
+        [
+          210.0,
+          450.0
+        ],
+        [
+          150.0,
+          240.0
+        ],
+        [
+          60.0,
+          270.0
+        ],
+        [
+          30.0,
+          300.0
+        ],
+        [
+          90.0,
+          360.0
+        ],
+        [
+          60.0,
+          390.0
+        ],
+        [
+          180.0,
+          270.0
+        ],
+        [
+          150.0,
+          270.0
+        ],
+        [
+          180.0,
+          360.0
+        ],
+        [
+          180.0,
+          420.0
+        ],
+        [
+          150.0,
+          390.0
+        ],
+        [
+          150.0,
+          450.0
+        ],
+        [
+          120.0,
+          420.0
+        ],
+        [
+          150.0,
+          330.0
+        ],
+        [
+          90.0,
+          450.0
+        ],
+        [
+          120.0,
+          360.0
+        ],
+        [
+          150.0,
+          300.0
+        ],
+        [
+          90.0,
+          390.0
+        ],
+        [
+          210.0,
+          300.0
+        ],
+        [
+          240.0,
+          270.0
+        ],
+        [
+          210.0,
+          360.0
+        ],
+        [
+          210.0,
+          420.0
+        ],
+        [
+          180.0,
+          390.0
+        ],
+        [
+          180.0,
+          450.0
+        ],
+        [
+          150.0,
+          420.0
+        ],
+        [
+          180.0,
+          330.0
+        ],
+        [
+          90.0,
+          330.0
+        ],
+        [
+          120.0,
+          300.0
+        ],
+        [
+          60.0,
+          450.0
+        ],
+        [
+          30.0,
+          450.0
+        ],
+        [
+          30.0,
+          390.0
+        ],
+        [
+          60.0,
+          360.0
+        ],
+        [
+          90.0,
+          420.0
+        ],
+        [
+          300.0,
+          390.0
+        ],
+        [
+          120.0,
+          270.0
+        ],
+        [
+          60.0,
+          330.0
+        ],
+        [
+          90.0,
+          300.0
+        ],
+        [
+          60.0,
+          420.0
+        ],
+        [
+          30.0,
+          420.0
+        ],
+        [
+          0.0,
+          390.0
+        ],
+        [
+          30.0,
+          360.0
+        ],
+        [
+          120.0,
+          390.0
+        ],
+        [
+          180.0,
+          300.0
+        ],
+        [
+          270.0,
+          300.0
+        ],
+        [
+          270.0,
+          330.0
+        ],
+        [
+          270.0,
+          390.0
+        ]
+      ],
+      "cf7d747d6fdf": [
+        [
+          240.0,
+          90.0
+        ],
+        [
+          210.0,
+          0.0
+        ],
+        [
+          240.0,
+          150.0
+        ],
+        [
+          180.0,
+          90.0
+        ],
+        [
+          210.0,
+          120.0
+        ],
+        [
+          120.0,
+          30.0
+        ],
+        [
+          150.0,
+          60.0
+        ],
+        [
+          240.0,
+          120.0
+        ],
+        [
+          210.0,
+          150.0
+        ],
+        [
+          180.0,
+          60.0
+        ],
+        [
+          210.0,
+          90.0
+        ],
+        [
+          120.0,
+          0.0
+        ],
+        [
+          150.0,
+          30.0
+        ],
+        [
+          240.0,
+          30.0
+        ],
+        [
+          210.0,
+          60.0
+        ],
+        [
+          210.0,
+          180.0
+        ],
+        [
+          150.0,
+          0.0
+        ],
+        [
+          180.0,
+          30.0
+        ],
+        [
+          120.0,
+          90.0
+        ],
+        [
+          150.0,
+          120.0
+        ],
+        [
+          240.0,
+          60.0
+        ],
+        [
+          210.0,
+          30.0
+        ],
+        [
+          180.0,
+          120.0
+        ],
+        [
+          180.0,
+          0.0
+        ],
+        [
+          120.0,
+          60.0
+        ],
+        [
+          150.0,
+          90.0
+        ],
+        [
+          30.0,
+          0.0
+        ],
+        [
+          0.0,
+          120.0
+        ],
+        [
+          150.0,
+          180.0
+        ],
+        [
+          60.0,
+          180.0
+        ],
+        [
+          30.0,
+          150.0
+        ],
+        [
+          150.0,
+          210.0
+        ],
+        [
+          90.0,
+          210.0
+        ],
+        [
+          180.0,
+          180.0
+        ],
+        [
+          180.0,
+          150.0
+        ],
+        [
+          90.0,
+          90.0
+        ],
+        [
+          60.0,
+          60.0
+        ],
+        [
+          0.0,
+          90.0
+        ],
+        [
+          150.0,
+          150.0
+        ],
+        [
+          60.0,
+          150.0
+        ],
+        [
+          30.0,
+          120.0
+        ],
+        [
+          120.0,
+          210.0
+        ],
+        [
+          90.0,
+          180.0
+        ],
+        [
+          60.0,
+          30.0
+        ],
+        [
+          90.0,
+          60.0
+        ],
+        [
+          0.0,
+          60.0
+        ],
+        [
+          0.0,
+          30.0
+        ],
+        [
+          60.0,
+          120.0
+        ],
+        [
+          30.0,
+          90.0
+        ],
+        [
+          120.0,
+          180.0
+        ],
+        [
+          90.0,
+          150.0
+        ],
+        [
+          60.0,
+          0.0
+        ],
+        [
+          90.0,
+          30.0
+        ],
+        [
+          30.0,
+          60.0
+        ],
+        [
+          30.0,
+          30.0
+        ],
+        [
+          90.0,
+          120.0
+        ],
+        [
+          60.0,
+          90.0
+        ],
+        [
+          0.0,
+          150.0
+        ],
+        [
+          120.0,
+          150.0
+        ],
+        [
+          60.0,
+          210.0
+        ],
+        [
+          30.0,
+          180.0
+        ],
+        [
+          180.0,
+          210.0
+        ],
+        [
+          120.0,
+          120.0
+        ],
+        [
+          90.0,
+          0.0
+        ]
+      ],
+      "33fb719a5321": [
+        [
+          0.0,
+          120.0
+        ],
+        [
+          150.0,
+          180.0
+        ],
+        [
+          60.0,
+          180.0
+        ],
+        [
+          30.0,
+          150.0
+        ],
+        [
+          150.0,
+          210.0
+        ],
+        [
+          90.0,
+          210.0
+        ],
+        [
+          120.0,
+          240.0
+        ],
+        [
+          0.0,
+          240.0
+        ],
+        [
+          60.0,
+          300.0
+        ],
+        [
+          90.0,
+          270.0
+        ],
+        [
+          0.0,
+          420.0
+        ],
+        [
+          120.0,
+          330.0
+        ],
+        [
+          0.0,
+          360.0
+        ],
+        [
+          30.0,
+          330.0
+        ],
+        [
+          90.0,
+          90.0
+        ],
+        [
+          0.0,
+          90.0
+        ],
+        [
+          150.0,
+          150.0
+        ],
+        [
+          60.0,
+          150.0
+        ],
+        [
+          30.0,
+          120.0
+        ],
+        [
+          120.0,
+          210.0
+        ],
+        [
+          90.0,
+          180.0
+        ],
+        [
+          150.0,
+          240.0
+        ],
+        [
+          0.0,
+          210.0
+        ],
+        [
+          60.0,
+          270.0
+        ],
+        [
+          90.0,
+          240.0
+        ],
+        [
+          0.0,
+          330.0
+        ],
+        [
+          30.0,
+          300.0
+        ],
+        [
+          90.0,
+          360.0
+        ],
+        [
+          60.0,
+          390.0
+        ],
+        [
+          180.0,
+          270.0
+        ],
+        [
+          150.0,
+          270.0
+        ],
+        [
+          150.0,
+          330.0
+        ],
+        [
+          120.0,
+          360.0
+        ],
+        [
+          150.0,
+          300.0
+        ],
+        [
+          90.0,
+          390.0
+        ],
+        [
+          0.0,
+          60.0
+        ],
+        [
+          60.0,
+          120.0
+        ],
+        [
+          30.0,
+          90.0
+        ],
+        [
+          120.0,
+          180.0
+        ],
+        [
+          90.0,
+          150.0
+        ],
+        [
+          30.0,
+          210.0
+        ],
+        [
+          0.0,
+          180.0
+        ],
+        [
+          60.0,
+          240.0
+        ],
+        [
+          180.0,
+          240.0
+        ],
+        [
+          0.0,
+          300.0
+        ],
+        [
+          30.0,
+          270.0
+        ],
+        [
+          90.0,
+          330.0
+        ],
+        [
+          120.0,
+          300.0
+        ],
+        [
+          30.0,
+          390.0
+        ],
+        [
+          60.0,
+          360.0
+        ],
+        [
+          90.0,
+          120.0
+        ],
+        [
+          60.0,
+          90.0
+        ],
+        [
+          0.0,
+          150.0
+        ],
+        [
+          120.0,
+          150.0
+        ],
+        [
+          60.0,
+          210.0
+        ],
+        [
+          30.0,
+          180.0
+        ],
+        [
+          30.0,
+          240.0
+        ],
+        [
+          120.0,
+          270.0
+        ],
+        [
+          0.0,
+          270.0
+        ],
+        [
+          60.0,
+          330.0
+        ],
+        [
+          90.0,
+          300.0
+        ],
+        [
+          0.0,
+          390.0
+        ],
+        [
+          30.0,
+          360.0
+        ],
+        [
+          120.0,
+          120.0
+        ]
+      ],
+      "4ddbea3482fe": [
+        [
+          450.0,
+          330.0
+        ],
+        [
+          300.0,
+          270.0
+        ],
+        [
+          390.0,
+          270.0
+        ],
+        [
+          420.0,
+          300.0
+        ],
+        [
+          360.0,
+          360.0
+        ],
+        [
+          390.0,
+          390.0
+        ],
+        [
+          450.0,
+          360.0
+        ],
+        [
+          300.0,
+          300.0
+        ],
+        [
+          390.0,
+          300.0
+        ],
+        [
+          420.0,
+          330.0
+        ],
+        [
+          360.0,
+          270.0
+        ],
+        [
+          270.0,
+          360.0
+        ],
+        [
+          300.0,
+          450.0
+        ],
+        [
+          240.0,
+          330.0
+        ],
+        [
+          270.0,
+          420.0
+        ],
+        [
+          240.0,
+          450.0
+        ],
+        [
+          240.0,
+          390.0
+        ],
+        [
+          270.0,
+          270.0
+        ],
+        [
+          390.0,
+          450.0
+        ],
+        [
+          450.0,
+          390.0
+        ],
+        [
+          450.0,
+          420.0
+        ],
+        [
+          390.0,
+          330.0
+        ],
+        [
+          420.0,
+          360.0
+        ],
+        [
+          330.0,
+          270.0
+        ],
+        [
+          360.0,
+          300.0
+        ],
+        [
+          420.0,
+          390.0
+        ],
+        [
+          420.0,
+          420.0
+        ],
+        [
+          360.0,
+          330.0
+        ],
+        [
+          390.0,
+          360.0
+        ],
+        [
+          450.0,
+          300.0
+        ],
+        [
+          330.0,
+          300.0
+        ],
+        [
+          420.0,
+          270.0
+        ],
+        [
+          420.0,
+          450.0
+        ],
+        [
+          270.0,
+          450.0
+        ],
+        [
+          240.0,
+          420.0
+        ],
+        [
+          240.0,
+          360.0
+        ],
+        [
+          240.0,
+          300.0
+        ],
+        [
+          210.0,
+          390.0
+        ],
+        [
+          210.0,
+          330.0
+        ],
+        [
+          210.0,
+          450.0
+        ],
+        [
+          180.0,
+          360.0
+        ],
+        [
+          180.0,
+          420.0
+        ],
+        [
+          210.0,
+          300.0
+        ],
+        [
+          240.0,
+          270.0
+        ],
+        [
+          210.0,
+          360.0
+        ],
+        [
+          210.0,
+          420.0
+        ],
+        [
+          180.0,
+          390.0
+        ],
+        [
+          180.0,
+          450.0
+        ],
+        [
+          390.0,
+          420.0
+        ],
+        [
+          360.0,
+          390.0
+        ],
+        [
+          330.0,
+          330.0
+        ],
+        [
+          330.0,
+          360.0
+        ],
+        [
+          360.0,
+          450.0
+        ],
+        [
+          300.0,
+          330.0
+        ],
+        [
+          300.0,
+          390.0
+        ],
+        [
+          330.0,
+          420.0
+        ],
+        [
+          360.0,
+          420.0
+        ],
+        [
+          330.0,
+          390.0
+        ],
+        [
+          270.0,
+          300.0
+        ],
+        [
+          300.0,
+          360.0
+        ],
+        [
+          330.0,
+          450.0
+        ],
+        [
+          270.0,
+          330.0
+        ],
+        [
+          270.0,
+          390.0
+        ],
+        [
+          300.0,
+          420.0
+        ]
+      ],
+      "15359dd2534f": [
+        [
+          450.0,
+          330.0
+        ],
+        [
+          300.0,
+          270.0
+        ],
+        [
+          390.0,
+          270.0
+        ],
+        [
+          420.0,
+          300.0
+        ],
+        [
+          300.0,
+          240.0
+        ],
+        [
+          360.0,
+          240.0
+        ],
+        [
+          330.0,
+          210.0
+        ],
+        [
+          450.0,
+          210.0
+        ],
+        [
+          360.0,
+          180.0
+        ],
+        [
+          360.0,
+          360.0
+        ],
+        [
+          390.0,
+          390.0
+        ],
+        [
+          450.0,
+          360.0
+        ],
+        [
+          300.0,
+          300.0
+        ],
+        [
+          390.0,
+          300.0
+        ],
+        [
+          420.0,
+          330.0
+        ],
+        [
+          330.0,
+          240.0
+        ],
+        [
+          360.0,
+          270.0
+        ],
+        [
+          300.0,
+          210.0
+        ],
+        [
+          450.0,
+          240.0
+        ],
+        [
+          390.0,
+          180.0
+        ],
+        [
+          360.0,
+          210.0
+        ],
+        [
+          270.0,
+          360.0
+        ],
+        [
+          300.0,
+          450.0
+        ],
+        [
+          240.0,
+          330.0
+        ],
+        [
+          270.0,
+          420.0
+        ],
+        [
+          270.0,
+          270.0
+        ],
+        [
+          390.0,
+          450.0
+        ],
+        [
+          450.0,
+          390.0
+        ],
+        [
+          450.0,
+          420.0
+        ],
+        [
+          390.0,
+          330.0
+        ],
+        [
+          420.0,
+          360.0
+        ],
+        [
+          330.0,
+          270.0
+        ],
+        [
+          360.0,
+          300.0
+        ],
+        [
+          420.0,
+          240.0
+        ],
+        [
+          450.0,
+          270.0
+        ],
+        [
+          390.0,
+          210.0
+        ],
+        [
+          420.0,
+          180.0
+        ],
+        [
+          420.0,
+          390.0
+        ],
+        [
+          420.0,
+          420.0
+        ],
+        [
+          360.0,
+          330.0
+        ],
+        [
+          390.0,
+          360.0
+        ],
+        [
+          450.0,
+          300.0
+        ],
+        [
+          330.0,
+          300.0
+        ],
+        [
+          390.0,
+          240.0
+        ],
+        [
+          420.0,
+          270.0
+        ],
+        [
+          420.0,
+          210.0
+        ],
+        [
+          270.0,
+          240.0
+        ],
+        [
+          420.0,
+          450.0
+        ],
+        [
+          390.0,
+          420.0
+        ],
+        [
+          360.0,
+          390.0
+        ],
+        [
+          330.0,
+          330.0
+        ],
+        [
+          330.0,
+          360.0
+        ],
+        [
+          360.0,
+          450.0
+        ],
+        [
+          300.0,
+          330.0
+        ],
+        [
+          300.0,
+          390.0
+        ],
+        [
+          330.0,
+          420.0
+        ],
+        [
+          360.0,
+          420.0
+        ],
+        [
+          330.0,
+          390.0
+        ],
+        [
+          270.0,
+          300.0
+        ],
+        [
+          300.0,
+          360.0
+        ],
+        [
+          330.0,
+          450.0
+        ],
+        [
+          270.0,
+          330.0
+        ],
+        [
+          270.0,
+          390.0
+        ],
+        [
+          300.0,
+          420.0
+        ]
+      ],
+      "fb596716df8f": [
+        [
+          300.0,
+          270.0
+        ],
+        [
+          300.0,
+          240.0
+        ],
+        [
+          360.0,
+          240.0
+        ],
+        [
+          330.0,
+          210.0
+        ],
+        [
+          270.0,
+          150.0
+        ],
+        [
+          240.0,
+          210.0
+        ],
+        [
+          240.0,
+          150.0
+        ],
+        [
+          300.0,
+          300.0
+        ],
+        [
+          330.0,
+          240.0
+        ],
+        [
+          360.0,
+          270.0
+        ],
+        [
+          300.0,
+          210.0
+        ],
+        [
+          360.0,
+          210.0
+        ],
+        [
+          270.0,
+          180.0
+        ],
+        [
+          300.0,
+          180.0
+        ],
+        [
+          300.0,
+          150.0
+        ],
+        [
+          210.0,
+          150.0
+        ],
+        [
+          270.0,
+          360.0
+        ],
+        [
+          240.0,
+          330.0
+        ],
+        [
+          240.0,
+          390.0
+        ],
+        [
+          270.0,
+          270.0
+        ],
+        [
+          330.0,
+          270.0
+        ],
+        [
+          360.0,
+          300.0
+        ],
+        [
+          270.0,
+          210.0
+        ],
+        [
+          210.0,
+          180.0
+        ],
+        [
+          360.0,
+          330.0
+        ],
+        [
+          330.0,
+          300.0
+        ],
+        [
+          270.0,
+          240.0
+        ],
+        [
+          330.0,
+          180.0
+        ],
+        [
+          240.0,
+          180.0
+        ],
+        [
+          240.0,
+          240.0
+        ],
+        [
+          210.0,
+          210.0
+        ],
+        [
+          150.0,
+          180.0
+        ],
+        [
+          150.0,
+          210.0
+        ],
+        [
+          120.0,
+          240.0
+        ],
+        [
+          150.0,
+          360.0
+        ],
+        [
+          240.0,
+          360.0
+        ],
+        [
+          210.0,
+          270.0
+        ],
+        [
+          240.0,
+          300.0
+        ],
+        [
+          210.0,
+          390.0
+        ],
+        [
+          210.0,
+          330.0
+        ],
+        [
+          180.0,
+          180.0
+        ],
+        [
+          150.0,
+          240.0
+        ],
+        [
+          180.0,
+          270.0
+        ],
+        [
+          150.0,
+          270.0
+        ],
+        [
+          180.0,
+          360.0
+        ],
+        [
+          150.0,
+          330.0
+        ],
+        [
+          150.0,
+          300.0
+        ],
+        [
+          210.0,
+          300.0
+        ],
+        [
+          240.0,
+          270.0
+        ],
+        [
+          210.0,
+          360.0
+        ],
+        [
+          180.0,
+          330.0
+        ],
+        [
+          180.0,
+          240.0
+        ],
+        [
+          120.0,
+          300.0
+        ],
+        [
+          210.0,
+          240.0
+        ],
+        [
+          330.0,
+          330.0
+        ],
+        [
+          330.0,
+          360.0
+        ],
+        [
+          300.0,
+          330.0
+        ],
+        [
+          180.0,
+          210.0
+        ],
+        [
+          120.0,
+          270.0
+        ],
+        [
+          180.0,
+          300.0
+        ],
+        [
+          270.0,
+          300.0
+        ],
+        [
+          300.0,
+          360.0
+        ],
+        [
+          270.0,
+          330.0
+        ],
+        [
+          270.0,
+          390.0
+        ]
+      ],
+      "047ae7ee0222": [
+        [
+          0.0,
+          120.0
+        ],
+        [
+          150.0,
+          180.0
+        ],
+        [
+          60.0,
+          180.0
+        ],
+        [
+          30.0,
+          150.0
+        ],
+        [
+          150.0,
+          210.0
+        ],
+        [
+          90.0,
+          210.0
+        ],
+        [
+          120.0,
+          240.0
+        ],
+        [
+          0.0,
+          240.0
+        ],
+        [
+          60.0,
+          300.0
+        ],
+        [
+          90.0,
+          270.0
+        ],
+        [
+          120.0,
+          330.0
+        ],
+        [
+          0.0,
+          360.0
+        ],
+        [
+          30.0,
+          330.0
+        ],
+        [
+          180.0,
+          180.0
+        ],
+        [
+          90.0,
+          90.0
+        ],
+        [
+          0.0,
+          90.0
+        ],
+        [
+          150.0,
+          150.0
+        ],
+        [
+          60.0,
+          150.0
+        ],
+        [
+          30.0,
+          120.0
+        ],
+        [
+          120.0,
+          210.0
+        ],
+        [
+          90.0,
+          180.0
+        ],
+        [
+          150.0,
+          240.0
+        ],
+        [
+          0.0,
+          210.0
+        ],
+        [
+          60.0,
+          270.0
+        ],
+        [
+          90.0,
+          240.0
+        ],
+        [
+          0.0,
+          330.0
+        ],
+        [
+          30.0,
+          300.0
+        ],
+        [
+          90.0,
+          360.0
+        ],
+        [
+          60.0,
+          390.0
+        ],
+        [
+          180.0,
+          270.0
+        ],
+        [
+          150.0,
+          270.0
+        ],
+        [
+          150.0,
+          330.0
+        ],
+        [
+          120.0,
+          360.0
+        ],
+        [
+          150.0,
+          300.0
+        ],
+        [
+          90.0,
+          390.0
+        ],
+        [
+          60.0,
+          120.0
+        ],
+        [
+          30.0,
+          90.0
+        ],
+        [
+          120.0,
+          180.0
+        ],
+        [
+          90.0,
+          150.0
+        ],
+        [
+          30.0,
+          210.0
+        ],
+        [
+          0.0,
+          180.0
+        ],
+        [
+          60.0,
+          240.0
+        ],
+        [
+          180.0,
+          240.0
+        ],
+        [
+          0.0,
+          300.0
+        ],
+        [
+          30.0,
+          270.0
+        ],
+        [
+          90.0,
+          330.0
+        ],
+        [
+          120.0,
+          300.0
+        ],
+        [
+          30.0,
+          390.0
+        ],
+        [
+          60.0,
+          360.0
+        ],
+        [
+          90.0,
+          120.0
+        ],
+        [
+          60.0,
+          90.0
+        ],
+        [
+          0.0,
+          150.0
+        ],
+        [
+          120.0,
+          150.0
+        ],
+        [
+          60.0,
+          210.0
+        ],
+        [
+          30.0,
+          180.0
+        ],
+        [
+          30.0,
+          240.0
+        ],
+        [
+          180.0,
+          210.0
+        ],
+        [
+          120.0,
+          270.0
+        ],
+        [
+          0.0,
+          270.0
+        ],
+        [
+          60.0,
+          330.0
+        ],
+        [
+          90.0,
+          300.0
+        ],
+        [
+          0.0,
+          390.0
+        ],
+        [
+          30.0,
+          360.0
+        ],
+        [
+          120.0,
+          120.0
+        ]
+      ],
+      "9555dc46da20": [
+        [
+          150.0,
+          180.0
+        ],
+        [
+          60.0,
+          180.0
+        ],
+        [
+          150.0,
+          210.0
+        ],
+        [
+          90.0,
+          210.0
+        ],
+        [
+          120.0,
+          240.0
+        ],
+        [
+          0.0,
+          240.0
+        ],
+        [
+          60.0,
+          300.0
+        ],
+        [
+          90.0,
+          270.0
+        ],
+        [
+          0.0,
+          420.0
+        ],
+        [
+          120.0,
+          330.0
+        ],
+        [
+          0.0,
+          360.0
+        ],
+        [
+          30.0,
+          330.0
+        ],
+        [
+          150.0,
+          360.0
+        ],
+        [
+          60.0,
+          150.0
+        ],
+        [
+          120.0,
+          210.0
+        ],
+        [
+          90.0,
+          180.0
+        ],
+        [
+          150.0,
+          240.0
+        ],
+        [
+          0.0,
+          210.0
+        ],
+        [
+          60.0,
+          270.0
+        ],
+        [
+          90.0,
+          240.0
+        ],
+        [
+          0.0,
+          330.0
+        ],
+        [
+          30.0,
+          300.0
+        ],
+        [
+          90.0,
+          360.0
+        ],
+        [
+          60.0,
+          390.0
+        ],
+        [
+          180.0,
+          270.0
+        ],
+        [
+          150.0,
+          270.0
+        ],
+        [
+          180.0,
+          360.0
+        ],
+        [
+          150.0,
+          390.0
+        ],
+        [
+          120.0,
+          420.0
+        ],
+        [
+          150.0,
+          330.0
+        ],
+        [
+          120.0,
+          360.0
+        ],
+        [
+          150.0,
+          300.0
+        ],
+        [
+          90.0,
+          390.0
+        ],
+        [
+          210.0,
+          300.0
+        ],
+        [
+          180.0,
+          390.0
+        ],
+        [
+          150.0,
+          420.0
+        ],
+        [
+          180.0,
+          330.0
+        ],
+        [
+          120.0,
+          180.0
+        ],
+        [
+          30.0,
+          210.0
+        ],
+        [
+          0.0,
+          180.0
+        ],
+        [
+          60.0,
+          240.0
+        ],
+        [
+          180.0,
+          240.0
+        ],
+        [
+          0.0,
+          300.0
+        ],
+        [
+          30.0,
+          270.0
+        ],
+        [
+          90.0,
+          330.0
+        ],
+        [
+          120.0,
+          300.0
+        ],
+        [
+          60.0,
+          450.0
+        ],
+        [
+          30.0,
+          390.0
+        ],
+        [
+          60.0,
+          360.0
+        ],
+        [
+          90.0,
+          420.0
+        ],
+        [
+          60.0,
+          210.0
+        ],
+        [
+          30.0,
+          180.0
+        ],
+        [
+          30.0,
+          240.0
+        ],
+        [
+          180.0,
+          210.0
+        ],
+        [
+          120.0,
+          270.0
+        ],
+        [
+          0.0,
+          270.0
+        ],
+        [
+          60.0,
+          330.0
+        ],
+        [
+          90.0,
+          300.0
+        ],
+        [
+          60.0,
+          420.0
+        ],
+        [
+          30.0,
+          420.0
+        ],
+        [
+          0.0,
+          390.0
+        ],
+        [
+          30.0,
+          360.0
+        ],
+        [
+          120.0,
+          390.0
+        ],
+        [
+          180.0,
+          300.0
+        ]
+      ],
+      "150f1fc405ee": [
+        [
+          360.0,
+          240.0
+        ],
+        [
+          330.0,
+          210.0
+        ],
+        [
+          450.0,
+          210.0
+        ],
+        [
+          390.0,
+          150.0
+        ],
+        [
+          360.0,
+          180.0
+        ],
+        [
+          450.0,
+          90.0
+        ],
+        [
+          420.0,
+          120.0
+        ],
+        [
+          450.0,
+          30.0
+        ],
+        [
+          330.0,
+          120.0
+        ],
+        [
+          270.0,
+          150.0
+        ],
+        [
+          300.0,
+          30.0
+        ],
+        [
+          330.0,
+          0.0
+        ],
+        [
+          240.0,
+          90.0
+        ],
+        [
+          270.0,
+          60.0
+        ],
+        [
+          240.0,
+          150.0
+        ],
+        [
+          300.0,
+          210.0
+        ],
+        [
+          390.0,
+          180.0
+        ],
+        [
+          360.0,
+          210.0
+        ],
+        [
+          450.0,
+          120.0
+        ],
+        [
+          420.0,
+          150.0
+        ],
+        [
+          270.0,
+          180.0
+        ],
+        [
+          300.0,
+          180.0
+        ],
+        [
+          360.0,
+          90.0
+        ],
+        [
+          390.0,
+          60.0
+        ],
+        [
+          360.0,
+          0.0
+        ],
+        [
+          300.0,
+          150.0
+        ],
+        [
+          300.0,
+          60.0
+        ],
+        [
+          330.0,
+          30.0
+        ],
+        [
+          240.0,
+          120.0
+        ],
+        [
+          270.0,
+          90.0
+        ],
+        [
+          240.0,
+          0.0
+        ],
+        [
+          210.0,
+          90.0
+        ],
+        [
+          390.0,
+          210.0
+        ],
+        [
+          450.0,
+          150.0
+        ],
+        [
+          420.0,
+          180.0
+        ],
+        [
+          360.0,
+          120.0
+        ],
+        [
+          330.0,
+          150.0
+        ],
+        [
+          420.0,
+          60.0
+        ],
+        [
+          390.0,
+          90.0
+        ],
+        [
+          390.0,
+          0.0
+        ],
+        [
+          420.0,
+          0.0
+        ],
+        [
+          330.0,
+          60.0
+        ],
+        [
+          360.0,
+          30.0
+        ],
+        [
+          270.0,
+          120.0
+        ],
+        [
+          300.0,
+          90.0
+        ],
+        [
+          240.0,
+          30.0
+        ],
+        [
+          270.0,
+          0.0
+        ],
+        [
+          210.0,
+          60.0
+        ],
+        [
+          390.0,
+          240.0
+        ],
+        [
+          420.0,
+          210.0
+        ],
+        [
+          330.0,
+          180.0
+        ],
+        [
+          450.0,
+          180.0
+        ],
+        [
+          390.0,
+          120.0
+        ],
+        [
+          360.0,
+          150.0
+        ],
+        [
+          450.0,
+          60.0
+        ],
+        [
+          420.0,
+          90.0
+        ],
+        [
+          390.0,
+          30.0
+        ],
+        [
+          420.0,
+          30.0
+        ],
+        [
+          330.0,
+          90.0
+        ],
+        [
+          360.0,
+          60.0
+        ],
+        [
+          300.0,
+          0.0
+        ],
+        [
+          300.0,
+          120.0
+        ],
+        [
+          240.0,
+          60.0
+        ],
+        [
+          270.0,
+          30.0
+        ]
+      ],
+      "fabaea06b9d5": [
+        [
+          450.0,
+          330.0
+        ],
+        [
+          300.0,
+          270.0
+        ],
+        [
+          390.0,
+          270.0
+        ],
+        [
+          420.0,
+          300.0
+        ],
+        [
+          300.0,
+          240.0
+        ],
+        [
+          360.0,
+          240.0
+        ],
+        [
+          330.0,
+          210.0
+        ],
+        [
+          450.0,
+          210.0
+        ],
+        [
+          390.0,
+          150.0
+        ],
+        [
+          360.0,
+          180.0
+        ],
+        [
+          450.0,
+          90.0
+        ],
+        [
+          420.0,
+          120.0
+        ],
+        [
+          330.0,
+          120.0
+        ],
+        [
+          270.0,
+          150.0
+        ],
+        [
+          360.0,
+          360.0
+        ],
+        [
+          450.0,
+          360.0
+        ],
+        [
+          300.0,
+          300.0
+        ],
+        [
+          390.0,
+          300.0
+        ],
+        [
+          420.0,
+          330.0
+        ],
+        [
+          330.0,
+          240.0
+        ],
+        [
+          360.0,
+          270.0
+        ],
+        [
+          300.0,
+          210.0
+        ],
+        [
+          450.0,
+          240.0
+        ],
+        [
+          390.0,
+          180.0
+        ],
+        [
+          360.0,
+          210.0
+        ],
+        [
+          450.0,
+          120.0
+        ],
+        [
+          420.0,
+          150.0
+        ],
+        [
+          270.0,
+          180.0
+        ],
+        [
+          300.0,
+          180.0
+        ],
+        [
+          360.0,
+          90.0
+        ],
+        [
+          390.0,
+          60.0
+        ],
+        [
+          300.0,
+          150.0
+        ],
+        [
+          270.0,
+          270.0
+        ],
+        [
+          390.0,
+          330.0
+        ],
+        [
+          420.0,
+          360.0
+        ],
+        [
+          330.0,
+          270.0
+        ],
+        [
+          360.0,
+          300.0
+        ],
+        [
+          420.0,
+          240.0
+        ],
+        [
+          450.0,
+          270.0
+        ],
+        [
+          390.0,
+          210.0
+        ],
+        [
+          270.0,
+          210.0
+        ],
+        [
+          450.0,
+          150.0
+        ],
+        [
+          420.0,
+          180.0
+        ],
+        [
+          360.0,
+          120.0
+        ],
+        [
+          330.0,
+          150.0
+        ],
+        [
+          420.0,
+          60.0
+        ],
+        [
+          390.0,
+          90.0
+        ],
+        [
+          360.0,
+          330.0
+        ],
+        [
+          390.0,
+          360.0
+        ],
+        [
+          450.0,
+          300.0
+        ],
+        [
+          330.0,
+          300.0
+        ],
+        [
+          390.0,
+          240.0
+        ],
+        [
+          420.0,
+          270.0
+        ],
+        [
+          420.0,
+          210.0
+        ],
+        [
+          270.0,
+          240.0
+        ],
+        [
+          330.0,
+          180.0
+        ],
+        [
+          450.0,
+          180.0
+        ],
+        [
+          390.0,
+          120.0
+        ],
+        [
+          360.0,
+          150.0
+        ],
+        [
+          450.0,
+          60.0
+        ],
+        [
+          420.0,
+          90.0
+        ],
+        [
+          330.0,
+          90.0
+        ],
+        [
+          300.0,
+          120.0
+        ],
+        [
+          330.0,
+          330.0
+        ]
+      ],
+      "389146f2d744": [
+        [
+          240.0,
+          330.0
+        ],
+        [
+          240.0,
+          240.0
+        ],
+        [
+          210.0,
+          210.0
+        ],
+        [
+          150.0,
+          180.0
+        ],
+        [
+          60.0,
+          180.0
+        ],
+        [
+          150.0,
+          210.0
+        ],
+        [
+          90.0,
+          210.0
+        ],
+        [
+          120.0,
+          240.0
+        ],
+        [
+          0.0,
+          240.0
+        ],
+        [
+          60.0,
+          300.0
+        ],
+        [
+          90.0,
+          270.0
+        ],
+        [
+          120.0,
+          330.0
+        ],
+        [
+          30.0,
+          330.0
+        ],
+        [
+          150.0,
+          360.0
+        ],
+        [
+          210.0,
+          270.0
+        ],
+        [
+          240.0,
+          300.0
+        ],
+        [
+          210.0,
+          390.0
+        ],
+        [
+          210.0,
+          330.0
+        ],
+        [
+          120.0,
+          210.0
+        ],
+        [
+          90.0,
+          180.0
+        ],
+        [
+          150.0,
+          240.0
+        ],
+        [
+          60.0,
+          270.0
+        ],
+        [
+          90.0,
+          240.0
+        ],
+        [
+          0.0,
+          330.0
+        ],
+        [
+          30.0,
+          300.0
+        ],
+        [
+          90.0,
+          360.0
+        ],
+        [
+          60.0,
+          390.0
+        ],
+        [
+          180.0,
+          270.0
+        ],
+        [
+          150.0,
+          270.0
+        ],
+        [
+          180.0,
+          360.0
+        ],
+        [
+          150.0,
+          390.0
+        ],
+        [
+          120.0,
+          420.0
+        ],
+        [
+          150.0,
+          330.0
+        ],
+        [
+          120.0,
+          360.0
+        ],
+        [
+          150.0,
+          300.0
+        ],
+        [
+          90.0,
+          390.0
+        ],
+        [
+          210.0,
+          300.0
+        ],
+        [
+          240.0,
+          270.0
+        ],
+        [
+          210.0,
+          360.0
+        ],
+        [
+          180.0,
+          390.0
+        ],
+        [
+          150.0,
+          420.0
+        ],
+        [
+          180.0,
+          330.0
+        ],
+        [
+          120.0,
+          180.0
+        ],
+        [
+          30.0,
+          210.0
+        ],
+        [
+          60.0,
+          240.0
+        ],
+        [
+          180.0,
+          240.0
+        ],
+        [
+          0.0,
+          300.0
+        ],
+        [
+          30.0,
+          270.0
+        ],
+        [
+          90.0,
+          330.0
+        ],
+        [
+          120.0,
+          300.0
+        ],
+        [
+          30.0,
+          390.0
+        ],
+        [
+          60.0,
+          360.0
+        ],
+        [
+          90.0,
+          420.0
+        ],
+        [
+          210.0,
+          240.0
+        ],
+        [
+          60.0,
+          210.0
+        ],
+        [
+          30.0,
+          240.0
+        ],
+        [
+          180.0,
+          210.0
+        ],
+        [
+          120.0,
+          270.0
+        ],
+        [
+          0.0,
+          270.0
+        ],
+        [
+          60.0,
+          330.0
+        ],
+        [
+          90.0,
+          300.0
+        ],
+        [
+          30.0,
+          360.0
+        ],
+        [
+          120.0,
+          390.0
+        ],
+        [
+          180.0,
+          300.0
+        ]
+      ],
+      "37437d09d561": [
+        [
+          240.0,
+          90.0
+        ],
+        [
+          210.0,
+          0.0
+        ],
+        [
+          180.0,
+          90.0
+        ],
+        [
+          210.0,
+          120.0
+        ],
+        [
+          120.0,
+          30.0
+        ],
+        [
+          150.0,
+          60.0
+        ],
+        [
+          210.0,
+          150.0
+        ],
+        [
+          240.0,
+          0.0
+        ],
+        [
+          180.0,
+          60.0
+        ],
+        [
+          210.0,
+          90.0
+        ],
+        [
+          120.0,
+          0.0
+        ],
+        [
+          150.0,
+          30.0
+        ],
+        [
+          240.0,
+          30.0
+        ],
+        [
+          270.0,
+          0.0
+        ],
+        [
+          210.0,
+          60.0
+        ],
+        [
+          150.0,
+          0.0
+        ],
+        [
+          180.0,
+          30.0
+        ],
+        [
+          120.0,
+          90.0
+        ],
+        [
+          150.0,
+          120.0
+        ],
+        [
+          240.0,
+          60.0
+        ],
+        [
+          210.0,
+          30.0
+        ],
+        [
+          180.0,
+          120.0
+        ],
+        [
+          180.0,
+          0.0
+        ],
+        [
+          120.0,
+          60.0
+        ],
+        [
+          150.0,
+          90.0
+        ],
+        [
+          30.0,
+          0.0
+        ],
+        [
+          0.0,
+          120.0
+        ],
+        [
+          150.0,
+          180.0
+        ],
+        [
+          60.0,
+          180.0
+        ],
+        [
+          30.0,
+          150.0
+        ],
+        [
+          90.0,
+          210.0
+        ],
+        [
+          180.0,
+          180.0
+        ],
+        [
+          180.0,
+          150.0
+        ],
+        [
+          90.0,
+          90.0
+        ],
+        [
+          60.0,
+          60.0
+        ],
+        [
+          0.0,
+          90.0
+        ],
+        [
+          150.0,
+          150.0
+        ],
+        [
+          60.0,
+          150.0
+        ],
+        [
+          30.0,
+          120.0
+        ],
+        [
+          120.0,
+          210.0
+        ],
+        [
+          90.0,
+          180.0
+        ],
+        [
+          0.0,
+          210.0
+        ],
+        [
+          60.0,
+          30.0
+        ],
+        [
+          90.0,
+          60.0
+        ],
+        [
+          0.0,
+          60.0
+        ],
+        [
+          0.0,
+          30.0
+        ],
+        [
+          60.0,
+          120.0
+        ],
+        [
+          30.0,
+          90.0
+        ],
+        [
+          120.0,
+          180.0
+        ],
+        [
+          90.0,
+          150.0
+        ],
+        [
+          30.0,
+          210.0
+        ],
+        [
+          0.0,
+          180.0
+        ],
+        [
+          60.0,
+          0.0
+        ],
+        [
+          90.0,
+          30.0
+        ],
+        [
+          30.0,
+          60.0
+        ],
+        [
+          30.0,
+          30.0
+        ],
+        [
+          90.0,
+          120.0
+        ],
+        [
+          60.0,
+          90.0
+        ],
+        [
+          0.0,
+          150.0
+        ],
+        [
+          120.0,
+          150.0
+        ],
+        [
+          60.0,
+          210.0
+        ],
+        [
+          30.0,
+          180.0
+        ],
+        [
+          120.0,
+          120.0
+        ],
+        [
+          90.0,
+          0.0
+        ]
+      ],
+      "4e79e147c799": [
+        [
+          450.0,
+          330.0
+        ],
+        [
+          300.0,
+          270.0
+        ],
+        [
+          390.0,
+          270.0
+        ],
+        [
+          420.0,
+          300.0
+        ],
+        [
+          300.0,
+          240.0
+        ],
+        [
+          360.0,
+          240.0
+        ],
+        [
+          330.0,
+          210.0
+        ],
+        [
+          450.0,
+          210.0
+        ],
+        [
+          390.0,
+          150.0
+        ],
+        [
+          360.0,
+          180.0
+        ],
+        [
+          360.0,
+          360.0
+        ],
+        [
+          390.0,
+          390.0
+        ],
+        [
+          450.0,
+          360.0
+        ],
+        [
+          300.0,
+          300.0
+        ],
+        [
+          390.0,
+          300.0
+        ],
+        [
+          420.0,
+          330.0
+        ],
+        [
+          330.0,
+          240.0
+        ],
+        [
+          360.0,
+          270.0
+        ],
+        [
+          300.0,
+          210.0
+        ],
+        [
+          450.0,
+          240.0
+        ],
+        [
+          390.0,
+          180.0
+        ],
+        [
+          360.0,
+          210.0
+        ],
+        [
+          300.0,
+          180.0
+        ],
+        [
+          270.0,
+          360.0
+        ],
+        [
+          270.0,
+          270.0
+        ],
+        [
+          390.0,
+          450.0
+        ],
+        [
+          450.0,
+          390.0
+        ],
+        [
+          450.0,
+          420.0
+        ],
+        [
+          390.0,
+          330.0
+        ],
+        [
+          420.0,
+          360.0
+        ],
+        [
+          330.0,
+          270.0
+        ],
+        [
+          360.0,
+          300.0
+        ],
+        [
+          420.0,
+          240.0
+        ],
+        [
+          450.0,
+          270.0
+        ],
+        [
+          390.0,
+          210.0
+        ],
+        [
+          270.0,
+          210.0
+        ],
+        [
+          420.0,
+          180.0
+        ],
+        [
+          420.0,
+          390.0
+        ],
+        [
+          420.0,
+          420.0
+        ],
+        [
+          360.0,
+          330.0
+        ],
+        [
+          390.0,
+          360.0
+        ],
+        [
+          450.0,
+          300.0
+        ],
+        [
+          330.0,
+          300.0
+        ],
+        [
+          390.0,
+          240.0
+        ],
+        [
+          420.0,
+          270.0
+        ],
+        [
+          420.0,
+          210.0
+        ],
+        [
+          270.0,
+          240.0
+        ],
+        [
+          330.0,
+          180.0
+        ],
+        [
+          450.0,
+          180.0
+        ],
+        [
+          240.0,
+          300.0
+        ],
+        [
+          390.0,
+          420.0
+        ],
+        [
+          360.0,
+          390.0
+        ],
+        [
+          330.0,
+          330.0
+        ],
+        [
+          330.0,
+          360.0
+        ],
+        [
+          300.0,
+          330.0
+        ],
+        [
+          300.0,
+          390.0
+        ],
+        [
+          330.0,
+          420.0
+        ],
+        [
+          360.0,
+          420.0
+        ],
+        [
+          330.0,
+          390.0
+        ],
+        [
+          270.0,
+          300.0
+        ],
+        [
+          300.0,
+          360.0
+        ],
+        [
+          270.0,
+          330.0
+        ],
+        [
+          270.0,
+          390.0
+        ],
+        [
+          300.0,
+          420.0
+        ]
+      ],
+      "9ee8c379c773": [
+        [
+          330.0,
+          120.0
+        ],
+        [
+          270.0,
+          150.0
+        ],
+        [
+          300.0,
+          30.0
+        ],
+        [
+          330.0,
+          0.0
+        ],
+        [
+          240.0,
+          90.0
+        ],
+        [
+          270.0,
+          60.0
+        ],
+        [
+          210.0,
+          0.0
+        ],
+        [
+          240.0,
+          150.0
+        ],
+        [
+          180.0,
+          90.0
+        ],
+        [
+          210.0,
+          120.0
+        ],
+        [
+          120.0,
+          30.0
+        ],
+        [
+          150.0,
+          60.0
+        ],
+        [
+          270.0,
+          180.0
+        ],
+        [
+          360.0,
+          90.0
+        ],
+        [
+          360.0,
+          0.0
+        ],
+        [
+          300.0,
+          150.0
+        ],
+        [
+          300.0,
+          60.0
+        ],
+        [
+          330.0,
+          30.0
+        ],
+        [
+          240.0,
+          120.0
+        ],
+        [
+          270.0,
+          90.0
+        ],
+        [
+          210.0,
+          150.0
+        ],
+        [
+          240.0,
+          0.0
+        ],
+        [
+          180.0,
+          60.0
+        ],
+        [
+          210.0,
+          90.0
+        ],
+        [
+          120.0,
+          0.0
+        ],
+        [
+          150.0,
+          30.0
+        ],
+        [
+          330.0,
+          60.0
+        ],
+        [
+          360.0,
+          30.0
+        ],
+        [
+          270.0,
+          120.0
+        ],
+        [
+          300.0,
+          90.0
+        ],
+        [
+          240.0,
+          30.0
+        ],
+        [
+          270.0,
+          0.0
+        ],
+        [
+          210.0,
+          60.0
+        ],
+        [
+          210.0,
+          180.0
+        ],
+        [
+          150.0,
+          0.0
+        ],
+        [
+          180.0,
+          30.0
+        ],
+        [
+          120.0,
+          90.0
+        ],
+        [
+          150.0,
+          120.0
+        ],
+        [
+          330.0,
+          90.0
+        ],
+        [
+          360.0,
+          60.0
+        ],
+        [
+          300.0,
+          0.0
+        ],
+        [
+          300.0,
+          120.0
+        ],
+        [
+          240.0,
+          60.0
+        ],
+        [
+          270.0,
+          30.0
+        ],
+        [
+          210.0,
+          30.0
+        ],
+        [
+          240.0,
+          180.0
+        ],
+        [
+          180.0,
+          120.0
+        ],
+        [
+          180.0,
+          0.0
+        ],
+        [
+          120.0,
+          60.0
+        ],
+        [
+          150.0,
+          90.0
+        ],
+        [
+          150.0,
+          180.0
+        ],
+        [
+          180.0,
+          180.0
+        ],
+        [
+          180.0,
+          150.0
+        ],
+        [
+          90.0,
+          90.0
+        ],
+        [
+          60.0,
+          60.0
+        ],
+        [
+          150.0,
+          150.0
+        ],
+        [
+          60.0,
+          30.0
+        ],
+        [
+          90.0,
+          60.0
+        ],
+        [
+          60.0,
+          0.0
+        ],
+        [
+          90.0,
+          30.0
+        ],
+        [
+          90.0,
+          120.0
+        ],
+        [
+          120.0,
+          150.0
+        ],
+        [
+          120.0,
+          120.0
+        ],
+        [
+          90.0,
+          0.0
+        ]
+      ]
+    }
+  },
+  "dandi_external": {
+    "endpoint": "https://api.dandiarchive.org/api/dandisets/?search={term}&page_size=100",
+    "queries": {
+      "juxtacellular": [
+        "001853"
+      ],
+      "juxta": [
+        "001853"
+      ],
+      "ground truth": [
+        "000028",
+        "000168",
+        "000618",
+        "000893",
+        "000957",
+        "001250",
+        "001853",
+        "002048"
+      ],
+      "ground-truth": [
+        "000618",
+        "000893",
+        "002048"
+      ],
+      "cell-attached": [
+        "000168",
+        "000362"
+      ],
+      "simultaneous intracellular": [
+        "000294",
+        "001751"
+      ],
+      "paired recordings": [
+        "000223",
+        "000232",
+        "000618",
+        "001832",
+        "001835"
+      ],
+      "tetrode intracellular": [],
+      "extracellular intracellular": [
+        "000005",
+        "000294",
+        "000568"
+      ],
+      "paired extracellular": [
+        "000223",
+        "000232",
+        "000618"
+      ],
+      "patch clamp extracellular": [
+        "000294",
+        "000618",
+        "000965",
+        "001475"
+      ],
+      "patch-clamp extracellular": [
+        "000294",
+        "000618",
+        "000965"
+      ],
+      "patch silicon probe": [
+        "001853"
+      ],
+      "patch microelectrode array": [
+        "000294"
+      ],
+      "whole-cell extracellular": [
+        "000294"
+      ],
+      "loose patch": [],
+      "paired patch extracellular": [
+        "000618"
+      ],
+      "HD-MEA": [
+        "000223",
+        "000294",
+        "001132",
+        "001263",
+        "001603",
+        "001611",
+        "001747",
+        "001844",
+        "002020"
+      ],
+      "patch-clamp multielectrode": [
+        "000618"
+      ],
+      "patch probe simultaneous": [],
+      "simultaneous patch clamp": [
+        "000294",
+        "000965",
+        "001751"
+      ]
+    },
+    "screened_drafts": {
+      "000005": {
+        "name": "Electrophysiology data from thalamic and cortical neurons during somatosensation",
+        "files": 148,
+        "modalities": [
+          "CurrentClampSeries",
+          "CurrentClampStimulusSeries"
+        ]
+      },
+      "000028": {
+        "name": "Simulated cortical Neuropixels recording with ground truth",
+        "files": 3,
+        "modalities": [
+          "ElectricalSeries"
+        ]
+      },
+      "000168": {
+        "name": "Simultaneous loose seal cell-attached recordings  and two-photon imaging of GCaMP8 expressing mouse V1 neurons with drifting gratings visual stimuli",
+        "files": 170,
+        "modalities": [
+          "CurrentClampSeries",
+          "CurrentClampStimulusSeries",
+          "VoltageClampSeries",
+          "VoltageClampStimulusSeries"
+        ]
+      },
+      "000223": {
+        "name": "Inferring monosynaptic connections from paired spine calcium imaging and large-scale recording of extracellular spiking",
+        "files": 20,
+        "modalities": [
+          "ElectricalSeries"
+        ]
+      },
+      "000232": {
+        "name": "Rule-based modulation of a sensorimotor transformation across cortical areas",
+        "files": 179,
+        "modalities": [
+          "ElectricalSeries"
+        ]
+      },
+      "000294": {
+        "name": "A multi-modal fitting approach to construct single-neuron models with patch-clamp and high-density microelectrode arrays",
+        "files": 2,
+        "modalities": [
+          "CurrentClampSeries",
+          "CurrentClampStimulusSeries",
+          "ElectricalSeries"
+        ]
+      },
+      "000362": {
+        "name": "Simultaneous loose seal cell-attached recordings and two-photon imaging of GCaMP8 expressing mouse V1 neurons with drifting gratings visual stimuli  - RAW movies",
+        "files": 52,
+        "modalities": [
+          "CurrentClampSeries",
+          "CurrentClampStimulusSeries",
+          "VoltageClampSeries",
+          "VoltageClampStimulusSeries"
+        ]
+      },
+      "000568": {
+        "name": "Probing subthreshold dynamics of hippocampal neurons by pulsed optogenetics",
+        "files": 94,
+        "modalities": [
+          "ElectricalSeries"
+        ]
+      },
+      "000893": {
+        "name": "Primary cortical neurons recorded on high-density microelectrode arrays",
+        "files": 0,
+        "modalities": []
+      },
+      "000957": {
+        "name": "Neuropixels Ultra Probe Imposed Motion Dataset",
+        "files": 9,
+        "modalities": [
+          "ElectricalSeries"
+        ]
+      },
+      "000965": {
+        "name": "Cell class-specific electric field entrainment of neural activity",
+        "files": 0,
+        "modalities": []
+      },
+      "001132": {
+        "name": "Multimodal evaluation of network activity and optogenetic interventions in human hippocampal slices",
+        "files": 69,
+        "modalities": [
+          "ElectricalSeries"
+        ]
+      },
+      "001250": {
+        "name": "Spike sorting biases and information loss in a detailed cortical model",
+        "files": 121,
+        "modalities": [
+          "ElectricalSeries"
+        ]
+      },
+      "001263": {
+        "name": "Homophilic wiring principles underpin  neuronal network topology in vitro",
+        "files": 0,
+        "modalities": []
+      },
+      "001475": {
+        "name": "NHP patch-seq",
+        "files": 540,
+        "modalities": [
+          "CurrentClampSeries",
+          "CurrentClampStimulusSeries",
+          "ElectricalSeries",
+          "VoltageClampSeries",
+          "VoltageClampStimulusSeries"
+        ]
+      },
+      "001603": {
+        "name": "Preconfigured neuronal firing sequences in human brain organoids",
+        "files": 111,
+        "modalities": [
+          "ElectricalSeries"
+        ]
+      },
+      "001611": {
+        "name": "Spiking data of dissociated rat cortical cultures on HD-MEAs during repeated-stimulation experiment",
+        "files": 2700,
+        "modalities": []
+      },
+      "001747": {
+        "name": "SpikeCanvas: An IoT-Based Control Plane for Event-Driven Workflow Orchestration of  High-Density Neurophysiology Data",
+        "files": 160,
+        "modalities": [
+          "ElectricalSeries"
+        ]
+      },
+      "001751": {
+        "name": "Electrophysiological Dataset of Local Neuronal Microcircuits in the Primate Anterior Insular Cortex",
+        "files": 301,
+        "modalities": [
+          "CurrentClampSeries",
+          "CurrentClampStimulusSeries"
+        ]
+      },
+      "001832": {
+        "name": "Cholinergic interneuron control of GABAergic circuits targeting spiny projection neurons is disrupted in parkinsonian models",
+        "files": 354,
+        "modalities": [
+          "VoltageClampSeries"
+        ]
+      },
+      "001835": {
+        "name": "Injection of alpha-synuclein preformed fibrils into mouse M2 cortex impairs corticostriatal glutamate transmission compared to monomer injected mice",
+        "files": 0,
+        "modalities": []
+      },
+      "001844": {
+        "name": "Nitric Oxide Refines Retinal Circuit Architecture Independently of Retinal Wave Dynamics",
+        "files": 0,
+        "modalities": []
+      },
+      "001853": {
+        "name": "Juxtacellular and Extracellular hybrid data of same neuron with both devices",
+        "files": 0,
+        "modalities": []
+      },
+      "002020": {
+        "name": "High-density MEA recordings of spontaneous activity in developing rat cortical cultures",
+        "files": 129,
+        "modalities": []
+      },
+      "002048": {
+        "name": "NIH BRAIN CONNECTS - LINC UM1 - Pilot Data",
+        "files": 26,
+        "modalities": []
+      }
+    },
+    "verified_eligible": 0,
+    "method": "Search-term scope, not proof of archive-wide absence. Check both ElectricalSeries and intracellular modality; exclude simulations, imaging, unpaired files and empty drafts. 001853 (English) describes a matching experiment but has zero files. 001475 contains 529 icephys and 11 ephys files. Two ephys headers inspected: each has 15 single-channel 2 s sweeps at 10 kHz, not a paired multichannel session.",
+    "paired_000294": {
+      "records": [
+        {
+          "asset_id": "59a5babc-473f-482e-9860-290d492557fd",
+          "path": "sub-3436/sub-3436_ses-20211011T115848_ecephys+icephys.nwb",
+          "url": "https://dandiarchive.s3.amazonaws.com/blobs/f25/9b9/f259b976-1349-4d2d-a905-f9f92de6f3db",
+          "subject_id": "3436",
+          "description": "Simultaneous patch-clamp/HD-MEA recording using E-CODE protocols for cell cell1_211011_3436 for 4 experimental runs.",
+          "electrical_series_frames": [
+            3916458,
+            3914532,
+            3915387,
+            3915454
+          ],
+          "channels": 675,
+          "nominal_rate_hz": 20000,
+          "nominal_seconds": [
+            195.8229,
+            195.7266,
+            195.76935,
+            195.7727
+          ]
+        },
+        {
+          "asset_id": "120dc453-ad2f-4df2-8dd3-26c2ead322ed",
+          "path": "sub-3148/sub-3148_ses-20211006T112406_ecephys+icephys.nwb",
+          "url": "https://dandiarchive.s3.amazonaws.com/blobs/079/871/07987138-a52f-4997-9711-7bfacbfb5dec",
+          "subject_id": "3148",
+          "description": "Simultaneous patch-clamp/HD-MEA recording using E-CODE protocols for cell cell1_211006_3148 for 5 experimental runs.",
+          "electrical_series_frames": [
+            3915033,
+            3915352,
+            3915455,
+            3915409,
+            3915173
+          ],
+          "channels": 678,
+          "nominal_rate_hz": 20000,
+          "nominal_seconds": [
+            195.75165,
+            195.7676,
+            195.77275,
+            195.77045,
+            195.75865
+          ]
+        }
+      ],
+      "geometry": "MEA1k 26400-site array, 17.5 um pitch. NWB ElectricalSeries shapes from headers. Explicit time vectors not read: seconds are frames divided by nominal published frequency, not measured durations.",
+      "reason": "Two recorded embryonic rat cortical culture cells; nine runs, not nine subjects. Export assigns subject_id from cell name suffix, not a documented animal or independent preparation identifier. No evidence that a continuous 30 s patch interval spans the extracellular run. Require preparation and synchronization proof.",
+      "sources": [
+        "https://api.dandiarchive.org/api/dandisets/000294/versions/draft/",
+        "https://github.com/alejoe91/multimodalfitting/blob/24e8e6168b2d5be45c551bcc08b62fde187d01c7/notebooks/experimental/0-export-to-nwb.ipynb",
+        "https://www.biorxiv.org/content/10.1101/2022.08.03.502468v1.full"
+      ]
+    }
+  },
+  "next": "Obtain explicit folder-to-rat or file-to-retina-to-mouse mappings and a voltage-only transport. Preregister a compatible native clock, channel map and scoring window before staging; none of these external sources is a drop-in 32-channel 30 kHz panel."
+}

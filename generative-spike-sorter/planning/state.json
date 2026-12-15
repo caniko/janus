@@ -1,16 +1,48 @@
-{ "seal_policy": "ADR-29",
+{ "seal_policy": "ADR-32",
   "ship": false,
   "release_policy": {
-    "decision": "ADR-31",
-    "track_a": "STOP_NO_COMPARABLE_PUBLIC_SCORE. Neither a win nor a two-track pass. Conditional sign-off permits Track B.",
+    "decision": "ADR-32",
+    "status": "DO NOT SHIP",
+    "comparator_gate": "Production must beat official KIASORT, live seeded Lupin, MountainSort5 and Kilosort4 on the same biological recordings. No simulation proxy.",
     "audit": "verification/kiasort_public_audit.json",
-    "track_b": "ADR-29 opened pass. Sealed v5 failed both ADR-28 tiers. No release or retuning on v5.",
+    "kiasort": {
+      "status": "PENDING_ISSUE",
+      "issue_number": 1,
+      "issue_url": "https://github.com/caniko/janus/issues/1",
+      "pin": "5df7aa089a72d5d83049d316ee6ddaca516893e9",
+      "kit": "scripts/kiasort_handoff",
+      "required": "Verify source and coordinate hashes, clean pinned defaults, zero reference access and matching replays for opened 16 now and blind v6 before reference access. Resolve issue before release.",
+      "short_input": "300 one-second samples cannot fit 30 s at this pin. A 30-chunk diagnostic cannot qualify."
+    },
+    "v5_history": "ADR-31. Both sealed tiers failed. No release.",
     "protocol": "verification/sealed_paired_v5_protocol.json",
     "seals": "verification/sealed_paired_v5_seals.json",
     "score": "verification/sealed_paired_v5.json",
     "profile": "verification/solver_profile_v5.json",
     "opened_comparators": "verification/opened_comparators_v5.json",
-    "blockers": ["No comparable archived KIASORT results", "All-cell pooled F1 67/250 below Lupin 183/463", "Catastrophic deficit 723/2279 on 915_8_1", "Identifiable mean 51542/82173 below 7/10", "0/3 within three points of the best comparator; need 2/3"]
+    "blockers": ["Official KIASORT results and issue resolution", "ADR-32 opened mean, wins and catastrophe gates", "No verified independent panel or sealed pass"]
+  },
+  "pre_seal_v6": {
+    "status": "FROZEN",
+    "inventory": "verification/unopened_pool_audit_v6.json",
+    "verified_independent": 0,
+    "opened_dev": ["m108", "m57", "m14", "m113", "m139", "m15", "m52", "boyden419", "kampff9", "kampff14", "boyden509", "boyden513", "boyden915", "boyden1103", "boyden531", "boyden624"],
+    "identifiable": ["m108", "m57", "m113", "m15", "boyden419", "kampff9", "kampff14", "boyden509", "boyden915", "boyden1103", "boyden531"],
+    "unidentifiable": ["m14", "m139", "m52", "boyden513", "boyden624"],
+    "exclude_from_seals": ["m26", "m57", "m14", "m113", "m108", "m139", "m15", "m52", "Boyden 419", "Kampff 2014-11-25 Pair 3-0", "Kampff 2015-09-03 Pair 9 (0A and 0B)", "Kampff c14", "Boyden 509", "Boyden 513", "Boyden 915_10_1", "Boyden 915_17_1", "Boyden 915_18_1", "Boyden 531_2_2", "Boyden 624_2_2", "Boyden 624_5_1", "Boyden 624_5_2", "Boyden 915_8_1", "Boyden 1103_1_1", "Boyden 531_2_1", "Boyden 624_2_1"],
+    "scope": "Permanent animal/series, sibling and window exclusion. Metadata only until approval. Keep spe-1 locked.",
+    "exit_bar": {
+      "metric": "30 s, 15 kHz [150,449850), maximum one-to-one hits within 3 ticks, Fraction, same mapping at 7.5 ticks diagnostic only. Single-thread CPU; two byte-identical predictions.",
+      "pooled": "Strictly beat every comparator on all 16 and on the 11 identifiable cells. Include KIASORT once ingested.",
+      "lupin_identifiable_mean": "1148499295896347/1655438862300300",
+      "identifiable_mean_min": "max(3/4, max(comparator means) + 1/20)",
+      "current_identifiable_mean_min": "3/4",
+      "within_three_points": ">= 2/3 (8 of 11) at or above best comparator minus 3/100",
+      "catastrophes": "zero on all 16: best >= 1/2 and deficit >= 1/5",
+      "controls": ">=162 passing, zero skips; 11/11 noise zero calls; Montague 730217 and 730219 F1 >=89/100 and burst recall >=97/100; 34/34 identity, 8/8 hybrid, 14/14 neighborhood, 300/300 shared transient",
+      "review": "Gemini 4 Neon (high), literal diff: VERDICT: APPROVE"
+    },
+    "closed": "Retain ADR-29 closures. No standalone whitening thresholds, blind train cosine merges, size-based duplicate deletion, local MATLAB or unofficial KIASORT. P6 NO-GO unless init > 50% wall time."
   },
   "pre_seal_v5": {
     "status": "v5_opened_no_ship",
