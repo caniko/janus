@@ -1,8 +1,8 @@
 {
   "solver": {
-    "parent": "23bf36c225883ae7930c25b8933e9fd85c18247661f351ea8ad565aa022ac3bd",
+    "parent": "3ce809f85709c38863dc96b9b308c55175ead630007eceba573ccaa6557a0720",
     "replacement_git_blobs": {
-      "src/gensort/inference/footprint.py": "18ef1fbba6e02da238a7d3a1816a6e104a4128216a02a407f60c9dc25177c564"
+      "src/gensort/inference/footprint.py": "2fe6748859e1e4f9d3de6d8d6212fd292f39b8c11c47febbd7fc88c807a52cdb"
     }
   },
   "development_only": true,
@@ -36,7 +36,7 @@
       "peak_sd": 5.9195879937535425,
       "voltage_sha256": "e20819df9d761d9f3016746e6f0d456710d5dc40b3d39f96a31ccad67dd747db",
       "reference_sha256": "44f401c5acab6f5e923ec2b0a62a3e8b75a237cbd3f07c118fa94a7c68af4864",
-      "both_replays_sha256": "6601fc238533cf81f812a8df990d96626e79d8155b514075fe4e90182a6d1708",
+      "both_replays_sha256": "1e832a394a2c14260a9ee6638e1d853495f5ef79cabeb79e137770fb1d7ce937",
       "scores": {
         "40c915f": {
           "mapping": "m108:3:2:waveform:1",
@@ -143,9 +143,9 @@
           "precision": 1.0,
           "recall": 0.5555555555555556,
           "f1": 0.7142857142857143,
-          "events": 4031,
-          "trains": 39,
-          "sha256": "6ead10237fe996d3b74775cbdf26fa4ad8b11919a851da105cdcf3f81a391060",
+          "events": 4030,
+          "trains": 38,
+          "sha256": "231f7ebea27459d9661792fc74f9715b6bd2ce7878579ba8afcb408a30740b83",
           "same_mapping_05": {
             "tp": 10,
             "precision": 1.0,
@@ -304,7 +304,7 @@
       "peak_sd": 6.916324844814576,
       "voltage_sha256": "aa08630bd98786fb28ebf099e2aa6419d34e502a7593f0415e006873553112e8",
       "reference_sha256": "edc2112b836e6d1402d098f1fe21dfae23ab831635a062a96be33922f14c99c9",
-      "both_replays_sha256": "29b60a7a2c831da86554a882a4d2b043eceff0ee9b810f0fbc93cead23d9126f",
+      "both_replays_sha256": "5a3666cccbc93f3800dec7c60d2c054da4c74985e7e57fbb69dc272287a91558",
       "scores": {
         "40c915f": {
           "mapping": "m14:2:1:spatial:1:waveform:2",
@@ -412,8 +412,8 @@
           "recall": 0.46153846153846156,
           "f1": 0.3582089552238806,
           "events": 4981,
-          "trains": 53,
-          "sha256": "750dff864b198de2d575e9bf8940e20440a9bbcb1de1c139fa94ee173b38e3cc",
+          "trains": 52,
+          "sha256": "3ec4098c85ebfca405177d3caaf987a2ee20af056aaaefc2ee4c9716db5cf1f4",
           "same_mapping_05": {
             "tp": 12,
             "precision": 0.2926829268292683,

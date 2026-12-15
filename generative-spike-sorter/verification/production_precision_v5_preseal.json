@@ -1,8 +1,8 @@
 {
   "solver": {
-    "parent": "23bf36c225883ae7930c25b8933e9fd85c18247661f351ea8ad565aa022ac3bd",
+    "parent": "3ce809f85709c38863dc96b9b308c55175ead630007eceba573ccaa6557a0720",
     "replacement_git_blobs": {
-      "src/gensort/inference/footprint.py": "18ef1fbba6e02da238a7d3a1816a6e104a4128216a02a407f60c9dc25177c564"
+      "src/gensort/inference/footprint.py": "2fe6748859e1e4f9d3de6d8d6212fd292f39b8c11c47febbd7fc88c807a52cdb"
     }
   },
   "development_only": true,
@@ -28,7 +28,7 @@
   "command": ".venv/bin/python scripts/pre_seal_controls.py \"$DIR\" \"$V4/transient.npz\"",
   "tests": {
     "command": "PYTHONPATH=runs/sorrel-051 python3 scripts/task.py test",
-    "passed": 161,
+    "passed": 162,
     "skipped": 0,
     "failed": 0
   },

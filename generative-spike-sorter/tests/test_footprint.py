@@ -109,7 +109,7 @@ class ContestedFootprints(unittest.TestCase):
                     _resolve_rivals(block, Refinement(winners, (seed,), ()), targets,
                                     assignments, versions, children)
                     self.assertEqual(assignments[last.event_id].unit_id, target)
-                _cross_origin(block, winners, origins, owners, assignments, versions, children)
+                _cross_origin(block, winners, origins, owners, assignments, versions, children, {})
                 self.assertEqual(bool(owners['a'].diagnostics), target is None)
 
     def test_fragmented_winners_require_two_independent_groups(self):
@@ -202,12 +202,50 @@ class EventCompetition(unittest.TestCase):
         origins = dict.fromkeys(['a', *labels], 0)
         owners = {k: SimpleNamespace(diagnostics=[]) for k in origins}
         versions = {self.bank[0].key: (self.bank[0], np.eye(11, 6))}
-        _cross_origin(self.block, events, origins, owners, assignments, versions, [])
+        lineage = {k: ('a', 0) for k in labels}
+        _cross_origin(self.block, events, origins, owners, assignments, versions, [], lineage)
         result = [assignments[e.event_id].unit_id for e in events]
         self.assertEqual(set(result[::3]), {result[0]})
         self.assertEqual(set(result[1::3]), {result[0]})
         self.assertEqual(set(result[2::3]), {labels[2]})
         self.assertNotEqual(result[0], labels[2])
+
+    def test_sibling_vote_and_relabel_exclude_other_parents_after_rival_move(self):
+        from gensort.inference.footprint import _cross_origin, _directions, _resolve_rivals
+        from gensort.inference.refine import Refinement
+
+        parent, rival = 's:0:1', 's:0:10'
+        unit = replace(self.bank[0], unit_id=parent)
+        target = f'{rival}:waveform:0'
+        events = [self.event(parent, t) for t in range(100, 3300, 100)]
+        for e in events:
+            self.y[e.sample_index, 0] = -20.
+        seeds = tuple(self.event(rival, e.sample_index) for e in events[-8:])
+        means = _directions(self.block, np.array([100, 200]))
+        for split, group in ((False, 0), (True, 0), (True, 1)):
+            with self.subTest(split=split, rival_group=group):
+                assignments, children = {}, []
+                lineage = {target: (rival, 0)}
+                origins = {parent: 0, rival: group, target: group}
+                if split:
+                    for i, e in enumerate(events):
+                        child = f'{parent}:spatial:{i%2}'
+                        lineage[child] = (parent, i%2)
+                        origins[child] = 0
+                        assignments[e.event_id] = replace(e, unit_id=child)
+                owners = {k: SimpleNamespace(diagnostics=[]) for k in origins}
+                versions = {unit.key: (unit, np.eye(11, 6))}
+                targets = {rival: [(target, means, np.array([5000]), {})]}
+                _resolve_rivals(self.block, Refinement(tuple(events), seeds, ()), targets,
+                                assignments, versions, children)
+                moved = [assignments[e.event_id] for e in events[-8:]]
+                self.assertEqual({e.unit_id for e in moved}, {target})
+                _cross_origin(self.block, events, origins, owners, assignments, versions, children, lineage)
+                self.assertEqual([assignments[e.event_id] for e in events[-8:]], moved)
+                own = {assignments.get(e.event_id, e).unit_id for e in events[:-8]}
+                self.assertEqual(len(own), 1)
+                self.assertEqual(own == {parent}, not split)
+                self.assertNotIn(target, own)
 
     def test_competing_anchors_follow_the_flank_not_group_order(self):
         # Both templates peak at the same contact. Every origin wins both.

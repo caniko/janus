@@ -1,8 +1,8 @@
 {
   "solver": {
-    "parent": "23bf36c225883ae7930c25b8933e9fd85c18247661f351ea8ad565aa022ac3bd",
+    "parent": "3ce809f85709c38863dc96b9b308c55175ead630007eceba573ccaa6557a0720",
     "replacement_git_blobs": {
-      "src/gensort/inference/footprint.py": "18ef1fbba6e02da238a7d3a1816a6e104a4128216a02a407f60c9dc25177c564"
+      "src/gensort/inference/footprint.py": "2fe6748859e1e4f9d3de6d8d6212fd292f39b8c11c47febbd7fc88c807a52cdb"
     }
   },
   "development_only": true,
@@ -25,7 +25,7 @@
     "MemorySwapMax": 0
   },
   "scope": "One fresh process per source on a shared host; local acquisition through buffered write, including bounded diagnostics. Excludes interpreter startup and network staging. RSS is process high water.",
-  "command": "for k in gin dandi dense; do .venv/bin/python scripts/profile_solver.py \"$k\" > \"$W/candidate-profile-$k.json\"; done",
+  "command": "for k in gin dandi dense; do .venv/bin/python scripts/profile_solver.py \"$k\" > \"$W/guarded-profile-$k.json\"; done",
   "initialization_stages": [
     "pca_isosplit",
     "dictionary_and_alignment",
@@ -34,27 +34,27 @@
   "summary": {
     "gin": {
       "channels": 4,
-      "wall_s": 4.384716758999275,
-      "max_rss_kib": 481636,
-      "init_s": 0.7718308940093266,
-      "init_fraction": 0.176027537565615,
-      "raw_sha256": "cbd9f87ad6c61e3539179fa4d7add2fca922c063683800f6e713e89ae58393f3"
+      "wall_s": 2.755424977003713,
+      "max_rss_kib": 487504,
+      "init_s": 0.5601902919879649,
+      "init_fraction": 0.2033044980949267,
+      "raw_sha256": "0028881e26315c8112ef9ebd57d9d6caecb0fdb2a4617842d555070c86d85364"
     },
     "dandi": {
       "channels": 8,
-      "wall_s": 28.261864221989526,
-      "max_rss_kib": 879408,
-      "init_s": 5.817296413981239,
-      "init_fraction": 0.2058355516921284,
-      "raw_sha256": "e939b89b4fa0915007317d0b0e247ef614b6e2416cf315f38a5e09fefc72e928"
+      "wall_s": 16.93479789500998,
+      "max_rss_kib": 898480,
+      "init_s": 2.737095265008975,
+      "init_fraction": 0.16162550518630575,
+      "raw_sha256": "8b9371c58402a6dca860e2fbddf6116be3b396e8582360df5991c6fc826512a4"
     },
     "dense": {
       "channels": 32,
-      "wall_s": 89.57847857799788,
-      "max_rss_kib": 2346464,
-      "init_s": 24.41867500297667,
-      "init_fraction": 0.27259533082731263,
-      "raw_sha256": "191f686b701ddae568c971da03091e89ad199c8c929ef5e231d727fdf981fac7"
+      "wall_s": 75.80594758200459,
+      "max_rss_kib": 2400352,
+      "init_s": 18.748625718028052,
+      "init_fraction": 0.24732394114256473,
+      "raw_sha256": "ab465bb3c04da3aceea28220fb5baf97d40dbd9ebbbf7784ae49e170edc12598"
     }
   },
   "decision": "P6 NO-GO: initialization below half of measured wall time on all three sources. No training.",
@@ -116,60 +116,60 @@
         }
       ],
       "timing": {
-        "wall_s": 4.384716758999275,
+        "wall_s": 2.755424977003713,
         "stage_s": {
-          "input": 0.04365479099215008,
-          "filter": 0.5581304680090398,
-          "whitening": 1.5842050839855801,
-          "pca_isosplit": 0.4528508300136309,
-          "proposal": 0.18258872099977452,
-          "refinement": 0.6415273089805851,
-          "dictionary_and_alignment": 0.13639134299592115,
+          "input": 0.034734979999484494,
+          "filter": 0.17902213599882089,
+          "whitening": 0.7469216749741463,
+          "pca_isosplit": 0.35904913098784164,
+          "proposal": 0.10944277796079405,
+          "refinement": 0.5571683510061121,
+          "dictionary_and_alignment": 0.0916983830393292,
           "spatial_split": 0.0,
-          "burst_update": 0.084126068992191,
-          "uncertainty": 0.047976153015042655,
-          "residual_sta_ccg": 0.6381610749958782,
-          "output": 0.005978307977784425
+          "burst_update": 0.07963721800479107,
+          "uncertainty": 0.04226309398654848,
+          "residual_sta_ccg": 0.5473858479963383,
+          "output": 0.0042901420092675835
         },
-        "other_s": 0.009126608041697182,
+        "other_s": 0.0038112410402391106,
         "output_bytes": 351106,
         "refinement_by_seeds": {
           "1": {
             "components": 206,
             "seeds": 206,
-            "wall_s": 0.14196887380967382
+            "wall_s": 0.13435513501462992
           },
           "2-8": {
             "components": 189,
             "seeds": 540,
-            "wall_s": 0.40001987003779504
+            "wall_s": 0.3398729499458568
           },
           "9-16": {
             "components": 12,
             "seeds": 134,
-            "wall_s": 0.06660924399329815
+            "wall_s": 0.06017534599232022
           },
           "17-32": {
             "components": 2,
             "seeds": 34,
-            "wall_s": 0.014924810006050393
+            "wall_s": 0.011269978000200354
           }
         },
         "sampled_peak_rss_kib": {
-          "input": 400940,
-          "filter": 479988,
-          "whitening": 488596,
-          "pca_isosplit": 483236,
-          "proposal": 475860,
-          "refinement": 446316,
-          "dictionary_and_alignment": 483240,
+          "input": 401700,
+          "filter": 483908,
+          "whitening": 493444,
+          "pca_isosplit": 487944,
+          "proposal": 478284,
+          "refinement": 451624,
+          "dictionary_and_alignment": 487944,
           "spatial_split": null,
-          "burst_update": 441356,
-          "uncertainty": 441564,
-          "residual_sta_ccg": 468308,
-          "output": 440984
+          "burst_update": 446360,
+          "uncertainty": 446360,
+          "residual_sta_ccg": 473848,
+          "output": 446364
         },
-        "max_rss_kib": 481636
+        "max_rss_kib": 487504
       }
     },
     "dandi": {
@@ -190,65 +190,65 @@
         }
       ],
       "timing": {
-        "wall_s": 28.261864221989526,
+        "wall_s": 16.93479789500998,
         "stage_s": {
-          "input": 0.40688548400066793,
-          "filter": 1.950133452002774,
-          "whitening": 3.8839849940122804,
-          "pca_isosplit": 0.37917311099590734,
-          "proposal": 2.712775903972215,
-          "refinement": 12.075872777990298,
-          "dictionary_and_alignment": 2.725347399013117,
-          "spatial_split": 0.2768068379955366,
-          "burst_update": 0.10513157599780243,
-          "uncertainty": 0.158950836994336,
-          "residual_sta_ccg": 3.5401299439981813,
-          "output": 0.036903635002090596
+          "input": 0.037646764001692645,
+          "filter": 0.5369664400059264,
+          "whitening": 1.7309207559883362,
+          "pca_isosplit": 0.21367838598962408,
+          "proposal": 1.5653626230050577,
+          "refinement": 9.731947676002164,
+          "dictionary_and_alignment": 0.9580542560142931,
+          "spatial_split": 0.3181725549948169,
+          "burst_update": 0.07159962400328368,
+          "uncertainty": 0.11544158599281218,
+          "residual_sta_ccg": 1.6256038400024408,
+          "output": 0.025566468000761233
         },
-        "other_s": 0.009768270014319569,
+        "other_s": 0.0038369210087694228,
         "output_bytes": 3315942,
         "refinement_by_seeds": {
           "1": {
             "components": 482,
             "seeds": 482,
-            "wall_s": 0.3864834658597829
+            "wall_s": 0.28176121595606674
           },
           "2-8": {
             "components": 2711,
             "seeds": 9710,
-            "wall_s": 9.760028002798208
+            "wall_s": 7.887623999908101
           },
           "9-16": {
             "components": 190,
             "seeds": 2065,
-            "wall_s": 1.560822599916719
+            "wall_s": 1.276763894027681
           },
           "17-32": {
             "components": 14,
             "seeds": 273,
-            "wall_s": 0.18189517200517002
+            "wall_s": 0.15735535198473372
           },
           "33+": {
             "components": 5,
             "seeds": 209,
-            "wall_s": 0.10213962297711987
+            "wall_s": 0.0780074810172664
           }
         },
         "sampled_peak_rss_kib": {
-          "input": 467836,
-          "filter": 877988,
-          "whitening": 882712,
-          "pca_isosplit": 756636,
-          "proposal": 820936,
-          "refinement": 608220,
-          "dictionary_and_alignment": 758340,
-          "spatial_split": 568176,
-          "burst_update": 606680,
-          "uncertainty": 607100,
-          "residual_sta_ccg": 838208,
-          "output": 607100
+          "input": 456532,
+          "filter": 877796,
+          "whitening": 901920,
+          "pca_isosplit": 836136,
+          "proposal": 829496,
+          "refinement": 622544,
+          "dictionary_and_alignment": 837564,
+          "spatial_split": 625564,
+          "burst_update": 634120,
+          "uncertainty": 634380,
+          "residual_sta_ccg": 890524,
+          "output": 634484
         },
-        "max_rss_kib": 879408
+        "max_rss_kib": 898480
       }
     },
     "dense": {
@@ -258,76 +258,76 @@
           "frames": 1800000,
           "channels": 32,
           "seconds": 60.0,
-          "units": 147,
+          "units": 148,
           "proposals": 36893,
           "events": 9191,
-          "sha256": "25b372ef6477756a3445cdf764115e58b8ea2d75325a3763cbc33ae708d55c66",
-          "output_hash": "e939472982c6e11a96a0b5e1b55ab007e5b26191b60978f586b8a5dfecc75116",
+          "sha256": "1795e620ab2496c03572e8650d51dc76c45152ab0291fac3e249e3216d5c12fc",
+          "output_hash": "8f4606d0b6655cbaa2443e350024cd0938fac16a7a59981c3a149ea527643664",
           "updates": "shadow_only",
           "profiles": 16,
           "noise": "noise_model_inadequate"
         }
       ],
       "timing": {
-        "wall_s": 89.57847857799788,
+        "wall_s": 75.80594758200459,
         "stage_s": {
-          "input": 0.33564831799594685,
-          "filter": 5.611519109996152,
-          "whitening": 15.257033731017145,
-          "pca_isosplit": 1.211196143005509,
-          "proposal": 14.540315193982678,
-          "refinement": 23.42932092200499,
-          "dictionary_and_alignment": 8.667163665988483,
-          "spatial_split": 0.9367581890110159,
-          "burst_update": 1.21582420199411,
-          "uncertainty": 2.841357982993941,
-          "residual_sta_ccg": 15.417989493987989,
-          "output": 0.04923008898913395
+          "input": 0.29303413500019815,
+          "filter": 3.2500337829987984,
+          "whitening": 12.083658439965802,
+          "pca_isosplit": 1.4158076259773225,
+          "proposal": 11.158199653029442,
+          "refinement": 22.28074278800341,
+          "dictionary_and_alignment": 6.1746184390212875,
+          "spatial_split": 0.8887625100032892,
+          "burst_update": 1.0033294659951935,
+          "uncertainty": 4.493349630996818,
+          "residual_sta_ccg": 12.678146361009567,
+          "output": 0.06280138100555632
         },
-        "other_s": 0.06512153703079093,
-        "output_bytes": 6363541,
+        "other_s": 0.02346336899790913,
+        "output_bytes": 6385509,
         "refinement_by_seeds": {
           "33+": {
             "components": 316,
             "seeds": 20858,
-            "wall_s": 10.901906282102573
+            "wall_s": 10.543339914962417
           },
           "17-32": {
             "components": 320,
             "seeds": 7340,
-            "wall_s": 4.556478404861991
+            "wall_s": 4.346320169046521
           },
           "9-16": {
             "components": 492,
             "seeds": 6038,
-            "wall_s": 4.434306799041224
+            "wall_s": 4.265943882157444
           },
           "2-8": {
             "components": 568,
             "seeds": 2417,
-            "wall_s": 2.4261984270851826
+            "wall_s": 2.272483958135126
           },
           "1": {
             "components": 240,
             "seeds": 240,
-            "wall_s": 0.2347211269516265
+            "wall_s": 0.21568676484457683
           }
         },
         "sampled_peak_rss_kib": {
-          "input": 551192,
-          "filter": 2353284,
-          "whitening": 2177236,
-          "pca_isosplit": 1344428,
-          "proposal": 2096792,
-          "refinement": 1222820,
-          "dictionary_and_alignment": 1492688,
-          "spatial_split": 960808,
-          "burst_update": 971860,
-          "uncertainty": 972028,
-          "residual_sta_ccg": 2325664,
-          "output": 973240
+          "input": 550636,
+          "filter": 2354032,
+          "whitening": 2251176,
+          "pca_isosplit": 1359700,
+          "proposal": 2081324,
+          "refinement": 1211960,
+          "dictionary_and_alignment": 1497692,
+          "spatial_split": 1016948,
+          "burst_update": 1051892,
+          "uncertainty": 1052152,
+          "residual_sta_ccg": 2404652,
+          "output": 1053664
         },
-        "max_rss_kib": 2346464
+        "max_rss_kib": 2400352
       }
     }
   }

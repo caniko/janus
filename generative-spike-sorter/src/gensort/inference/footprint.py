@@ -390,7 +390,7 @@ def _supported(block, centers, left, right):
     return valid
 
 
-def _cross_origin(block, events, origins, owners, assignments, versions, children):
+def _cross_origin(block, events, origins, owners, assignments, versions, children, lineage):
     """A cross-group reassignment cannot vote for either origin."""
     rate = block.clock.rate_hz
     radius = max(1, round(.0004*rate))
@@ -410,24 +410,27 @@ def _cross_origin(block, events, origins, owners, assignments, versions, childre
             if origin == origins[labels[i]]:
                 counts[origin] += 1
                 independent[labels[i]] += 1
-                strata[events[i].unit_id][labels[i]].append(norm)
+                # Rivals may share a proposal group without sharing a parent.
+                child = lineage.get(labels[i])
+                if child is not None and child[0] == events[i].unit_id:
+                    strata[child[0]][labels[i]].append(norm)
         cross = sum(n >= 8 for n in counts.values()) >= 3
         siblings = set()
         for parent, modes in strata.items():
             strong = {k: np.median(v) for k, v in modes.items() if len(v) >= 8}
-            spatial = {k.removeprefix(parent).split(':waveform:')[0] for k in strong}
+            spatial = {lineage[k][1] for k in strong}
             if len(spatial) >= 2 or (len(strong) >= 2 and max(strong.values()) >= 2*min(strong.values())):
                 siblings.add(parent)
         # Without independent cross-group support, a sibling decision has
         # no authority over a second parent at the same signed peak.
         for parent in ([None] if cross else sorted(siblings)):
-            candidates = independent if cross else strata[parent]
-            anchor = min(candidates, key=lambda k: (-independent[k], k))
+            votes = independent if cross else {k: len(v) for k, v in strata[parent].items()}
+            anchor = min(votes, key=lambda k: (-votes[k], k))
             target = f'{anchor}:peak:{site}:{mode}:consensus'
             moves = []
             for i, score in zip(chosen, gains, strict=True):
                 e = events[i]
-                if not cross and e.unit_id != parent:
+                if not cross and (e.unit_id != parent or labels[i] not in votes):
                     continue
                 assignments[e.event_id] = _relabel(e, target, versions, children)
                 moves.append(dict(event=e.event_id, origin=e.unit_id, previous=labels[i],
@@ -533,6 +536,7 @@ def split_footprints(block, discoveries, units, coefficients, result, *, wavefor
         by_unit[event.unit_id].append(event)
     owners = {u.unit_id:r for r in discoveries for u in r.units}
     origins = {u.unit_id:i for i, r in enumerate(discoveries) for u in r.units}
+    lineage = {}
     rejected = defaultdict(list)
     targets = defaultdict(list)
     if waveform:
@@ -567,15 +571,16 @@ def split_footprints(block, discoveries, units, coefficients, result, *, wavefor
         labels = np.empty_like(spatial)
         for i in np.unique(spatial):
             key = f'{u.unit_id}:spatial:{i}' if split is not None else u.unit_id
+            first_child = len(ids)
             ix = np.flatnonzero(spatial == i)
             modes = None
             if waveform and _contested(times[ix], origins[u.unit_id], rejected, tolerance):
                 modes = _waveform_modes(block, times[ix], independent[ix])
             if modes is None:
-                labels[ix] = len(ids)
+                labels[ix] = first_child
                 ids.append(key)
             else:
-                labels[ix] = len(ids) + modes
+                labels[ix] = first_child + modes
                 ids.extend(f'{key}:waveform:{j}' for j in range(modes.max()+1))
                 counts = np.bincount(modes)
                 audit.setdefault('waveform_support', {})[key] = counts.tolist()
@@ -590,6 +595,8 @@ def split_footprints(block, discoveries, units, coefficients, result, *, wavefor
                     if norms.min() >= .8:
                         target = ids[labels[ix[modes == mode][0]]]
                         targets[u.unit_id].append((target, means/norms[:, None], times, audit))
+            for j in range(first_child, len(ids)):
+                lineage[ids[j]] = u.unit_id, i
         if len(ids) == 1:
             continue
         audit.update(kind='spatial_modes', parent=u.unit_id, children=ids, identity='unresolved')
@@ -609,7 +616,7 @@ def split_footprints(block, discoveries, units, coefficients, result, *, wavefor
         _resolve_rivals(block, result, targets, assignments, versions, children)
     duplicates = {}
     if waveform and len(discoveries) >= 2 and result.events:
-        _cross_origin(block, result.events, origins, owners, assignments, versions, children)
+        _cross_origin(block, result.events, origins, owners, assignments, versions, children, lineage)
         if len(result.events) > 1:
             duplicates = _duplicates(block, result.events, origins, assignments)
     if not children and not duplicates:
