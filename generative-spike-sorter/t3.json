@@ -1,0 +1,10 @@
+{
+  "$schema": "https://t3.codes/schema/t3.json",
+  "scripts": [
+    {"name": "Test reference", "command": "python3 scripts/task.py test", "icon": "test"},
+    {"name": "Run synthetic demo", "command": "python3 scripts/task.py demo", "icon": "play"},
+    {"name": "Inspect environment", "command": "python3 scripts/task.py doctor", "icon": "debug"},
+    {"name": "Check handoff", "command": "python3 scripts/task.py check", "icon": "lint"},
+    {"name": "Check readiness", "command": "python3 scripts/task.py readiness", "icon": "lint"}
+  ]
+}
