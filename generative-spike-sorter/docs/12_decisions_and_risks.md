@@ -1,3 +1,79 @@
+# 12 — Architecture decisions and research risks
+
+## Decision record
+
+| ID | Decision | Rationale and reversal condition |
+|---|---|---|
+| ADR-01 | Explicit zero-offline-training model first | Makes failures visible; add an encoder only after useful accuracy and a measured bottleneck |
+| ADR-02 | NumPy/SciPy reference, PyTorch scientific backend | Small independent oracle plus automatic differentiation; a second autodiff framework adds cost without resolving a current need |
+| ADR-03 | Fixed tetrode geometry by default | Four channels constrain only limited effective structure; enable restricted motion only with demonstrated identifiability |
+| ADR-04 | Rigid pose separate from flexible deformation | Stiffness acts on meaningful deformation modes; global pose should not be accidentally penalized as wire strain |
+| ADR-05 | Mechanics separate from temporal smoothness | Contact coupling and time evolution are different assumptions with different units and diagnostics |
+| ADR-06 | Preserve raw acquisition path | Sorting projections/residuals may alter physiological signals; SWR/LFP workflows need their own validated path |
+| ADR-07 | Confidence type is a schema field | Prevents conditional fit scores being interpreted as calibrated probability |
+| ADR-08 | Existing curation/export interfaces first | Research value lies in inference and evidence, not rebuilding a waveform editor |
+| ADR-09 | Offline CPU release precedes high-density/streaming | Bounded, testable implementation scope; revisit after profiling and scientific gates |
+| ADR-10 | Learned forward model is a separate experiment | It changes the statistical model and cannot be credited merely as solver acceleration |
+| ADR-11 | V2 segment-local indices from P0-02 | Removes storage-origin arithmetic from numerical code; explicit legacy ingress preserves old fixtures |
+| ADR-12 | C2 compact cubic B-spline renderer from P0-03 | Gives well-defined timing curvature at integer centers; frozen linear reference remains a compatibility test only |
+| ADR-13 | Temporal AR before spatial innovation whitening | Accounts for filtered-trace dependence; reject this restricted family when residual temporal/cross-lag checks fail |
+| ADR-14 | Separate acquisition groups, mechanical graph, noise domains and inference neighborhoods | Full-ring noise information is useful without automatic unit identity sharing or fabricated wire distances |
+| ADR-15 | Pinned PCA/ISO-SPLIT initialization plus early burst-merge proposals | Makes initialization concrete and exposes split-burst hypotheses before fitting unit-local history |
+| ADR-16 | Real NCS ingestion during P1 and two human scientific reviews | Test core fits before investing in motion and export plumbing; automation proceeds only within the approved stage |
+| ADR-17 | Anchor proposals at the local voltage extremum on their own contact | On collision seed 79631 a rebound template won 109 assignments five samples late. P2 moved no event more than 0.69 samples. Align before PCA, keep trigger provenance and use the pointwise median against sparse collisions. Do not widen the four-sample matching tolerance or force a merge. F1 rose from 0.503 to 1.000 and five new collision seeds scored 1.000. Revisit for amplitude splits and same-contact collisions. See `verification/collision_hardening.json`. |
+| ADR-18 | Screen proposal atoms without rewriting discovery identities | Two templates repeated the same GIN collisions from different origins. Compare a bounded sum of independently supported atoms against the free templates. For a directed CCG pair require better late-window prediction from a shared, history-scaled footprint. Keep the P1 record and joint null alternatives. Original collision recovery rose from 2/78 to 78/78, but m57 failed. Revisit for coupled cells, weak constituents and new collision geometries. See `verification/identity_followup.json`. |
+| ADR-19 | Compile the small complete-support cubic objective, not a learned initializer | Seven integer shifts per event span the allowed search. Reuse their whitened Gram matrix across hypotheses. In 64 sampled components the optimizer retained identical IDs and times. Use autograd for larger neighborhoods. Recheck parity before changing masks, the search radius or the noise operator. See `verification/refinement_followup.json`. |
+| ADR-20 | Compare event proposals in the same innovation metric as refinement | On m57, 96 of 104 reference times had a nearby P1 event, but only eight had a matched proposal. Filter both data and templates, including the causal tail. Let a singleton and one sparse subset compete alongside the existing hypotheses. Keep the classic default: matched innovations helped injections but missed the common-mode boundary case. See `verification/m57_cascade.json` and `verification/neighborhood_development.json`. |
+| ADR-21 | Keep overlapping support experimental | A common-median discovery view and off-group medians can recover a boundary footprint. Two windows can then alternate wins for one train. Require predictive gain across both halves for extra contacts. Use one proposal origin only for near-identical footprints with repeated shared centers. Preserve both parent records and leave identity unresolved. Revisit for synchronous cells and unstable Montague recovery. Never apply the reference transform to the final likelihood. |
+
+## Risk register and discriminating tests
+
+| Risk | Observable symptom | Required response/test |
+|---|---|---|
+| Electrode/source/template confounding | Many different trajectories fit similarly | Gauge fixes, profile likelihood/sensitivity, external calibration; freeze unsupported modes |
+| Overfitting unit count | Residual falls while false positives/oversplits rise | Complexity regularization, noise-only controls, independent truth and held-out selection |
+| Background absorbs spikes | Low residual but loss of synchronous/burst events | Restrict background support/rank; injection-recovery and spectral diagnostics |
+| Reference transform mismatch | Good filtered fit but structured raw residual | Apply the same observation operator and audit raw-domain residual separately |
+| Artificial certainty | High confidence for indistinguishable units | Explicit null/other hypotheses, calibration data and abstention |
+| Inverse crime | Excellent synthetic recovery that fails under a new simulator | Independent waveform/noise generation, held-out morphology/hardware, paired recordings |
+| Simulation-to-tissue mismatch | Failures on novel waveforms/artifacts | Maintain explicit fallback and model-mismatch flags; avoid claims of zero domain shift |
+| Greedy overlap errors | One unit's large event hides another | Joint local fits, alternative hypotheses, compare sequential subtraction ablation |
+| Burst-dependent distortion | Systematic missed/reassigned short-ISI spikes | Bounded physiological variation and separate burst/collision evaluation |
+| Boundary and gap corruption | Duplicate events or false refractory suppression | Physical-clock tests, half-open ownership, halo/gap regressions |
+| Unit identity switching | Same neuron acquires a new ID at chunk/motion boundaries | Session registry, lineage hypotheses and boundary identity metrics |
+| Candidate-selection bias | Reported confidence ignores events never proposed | Detection coverage tests and explicit conditioning/coverage limits |
+| GPU nondeterminism | Same configuration changes event topology | Deterministic kernels or explicit CPU fallback; record runtime envelope |
+| Curation losses | Integer times overwrite fractional timing/alternatives | Lossless canonical sidecars and stable event-ID round trips |
+| Pseudo-label confirmation | Encoder repeats the teacher's errors | Independent truth, holdout separation and disagreement audits |
+| Resource overrun | Full dense design tensor or endless fitting loop | Chunk/local sparse rendering, finite budgets, checkpoint and incomplete status |
+| Temporal pseudoreplication | Residual autocorrelation and artificially narrow intervals | Stable AR/innovation covariance, matched conditional support, residual diagnostics and independent coverage tests; no generic scalar-ESS posterior fix |
+| False cross-tetrode identity | Shared reference or synchronous cells appear to be one neuron | Distinct-noise-domain bookkeeping, held-out joint fits and shared-artifact/synchronous-distinct-neuron negative controls |
+| Burst split becomes self-reinforcing | Attenuated events cannot enter the first unit's ISI history | P2-07 cross-unit proposals before P2-02 finalization; recompute merged histories and retain two-cell hypotheses |
+| Interpolation curvature discontinuity | Timing optimizer or Hessian changes at integer phase | C2 basis with independent value/first-/second-derivative checks at knots and support boundaries |
+| Ungrounded stage completion | Pipeline grows while real-unit fit quality remains unknown | Gate A and Gate B require concrete evidence plus actual human review; no test/agent self-approval |
+
+## Preregistered falsification experiments
+
+**Geometry ambiguity.** Generate two physical parameterizations with indistinguishable observed voltages under the sparse contact layout. The estimator should preserve uncertainty or recover only the identifiable relative projection. A precise but wrong wire trajectory fails, even if its residual is excellent.
+
+**Template/motion competition.** Simulate waveform change without motion, motion without waveform change, both, and neither. Compare fixed, motion-only, physiology-only and combined models on held-out data. Check whether each model attributes changes correctly and how its confidence behaves when it cannot.
+
+**Collision and burst interaction.** Hold SNR/rate distributions comparable while varying temporal overlap and burst attenuation independently. Evaluate the interaction rather than inferring it from a global F1. Include simultaneous events from distinct units and short-ISI events from one unit.
+
+**False-positive pressure.** Present noise-only, artifact-only and out-of-family waveforms. The algorithm must sometimes return no confident unit or unresolved residual. Forcing a latent neuron to explain every excursion is not success.
+
+**Prior sensitivity.** Vary stiffness and temporal weights across a preregistered range. If a physical estimate moves substantially while the likelihood barely changes, report prior dominance. Do not choose the weight that happens to match hidden truth on the final test set.
+
+**Acceleration benefit.** Compare deterministic initialization and learned initialization with the same forward family, refinement budget, acceptance criteria and final evaluation. Include end-to-end inference time and fallback incidence. If the gain depends on degraded accuracy, hidden preprocessing or unrealistically easy recordings, the hybrid claim fails.
+
+## Open decisions that should be resolved with data
+
+The best spatial basis, useful motion degrees of freedom per probe, background/noise family, spike-history model, drift knot resolution, unit-count penalty and uncertainty approximation all need experiments. The specification provides safe initial choices and tests; it does not pretend the user’s conceptual proposal uniquely determines them.
+
+Use a short ADR update for every resolved choice: question, alternatives, experiment/measurement, decision, evidence, limitations and trigger for reconsideration. Preserve failed hypotheses. An honest negative result is part of the implementation package's scientific objective.
+
+The initial interpolation and clustering choices are now fixed engineering baselines; an agent should implement and qualify them before opening a broad algorithm search. Temporal AR plus spatial innovation covariance is similarly a deliberately limited first likelihood. Improving it requires a failed diagnostic or a measured scientific benefit, with development/test separation preserved.
+
 ## ADR-22 — Shared transients, abstention and the training gate
 
 Equal-loading competition rejected 1,080 false calls on matched controls

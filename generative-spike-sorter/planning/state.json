@@ -1,4 +1,352 @@
-{ "seal_policy": "ADR-32",
+{
+  "seal_policy": "ADR-32",
+  "schema_version": 1,
+  "prepared_on": "2026-12-12",
+  "handoff_status": "cpu_engineering_prototype_only",
+  "gate_policy": "AUTO_ADVANCE_ON_PASS",
+  "gate_decisions": {
+    "A": "Operator Authorization: Gate A Resolution & Autonomous Loop Resume, sections 0 and 2, Branch A",
+    "B": "Operator Authorization: Gate A Resolution & Autonomous Loop Resume, sections 0 and 3, AUTO_ADVANCE_ON_PASS"
+  },
+  "current_task": null,
+  "last_verified_evidence": "verification/sealed_paired_v4.json",
+  "paired_v4": {
+    "status": "done",
+    "protocol_commit": "e54288d",
+    "seal_commit": "3f82dcb",
+    "solver_commit": "93730e0",
+    "commit": "40c915f",
+    "evidence": "verification/sealed_paired_v4.json",
+    "profile": "verification/solver_profile_v4.json",
+    "command": "commands in sealed results and command in profile",
+    "environment": "CPython 3.12.13, deterministic CPU, one thread per process",
+    "exclude_from_seals": ["m26", "m57", "m14", "m113", "m108", "m139", "m15", "m52", "Boyden 419", "Kampff 2014-11-25 Pair 3-0", "Kampff 2015-09-03 Pair 9", "Kampff c14", "Boyden 509", "Boyden 513"],
+    "risk": "Both ADR-28 tiers failed. Exclude all listed sessions, siblings and other windows. Initialization at most 25.3% of wall time.",
+    "next": "Do not ship v1.0 or train P6. The solver needs better event coverage and identity assignment across recordings."
+  },
+  "general_recall_v4": {
+    "status": "done",
+    "adr": "7127290",
+    "diagnosis_commit": "9688e7f",
+    "solver_commit": "93730e0",
+    "commit": "780ad1c",
+    "evidence": "verification/production_precision_v4.json",
+    "diagnosis": "verification/general_recall_diagnosis_v4.json",
+    "command": "commands, checks.tests.command",
+    "environment": "CPython 3.12.13, deterministic CPU, single thread per worker",
+    "risk": "Reassignment does not recover undetected spikes. The 5 SD second pass failed. Neon reviewed the complete changed production files, not a literal Git patch.",
+    "next": "Use the disjoint ADR-28 validation only. The m15 history branch is closed."
+  },
+  "follower_landmark": {
+    "status": "done",
+    "solver_commit": "5cfac5f",
+    "protocol_commit": "d8f73af",
+    "diagnostic_commit": "516b87e",
+    "commit": "ab33847",
+    "evidence": "verification/follower_landmark.json",
+    "command": "method.command, checks.command",
+    "environment": "CPython 3.12.13, single CPU thread, 7 GiB process limit, Sorrel 0.5.1",
+    "risk": "Opened m15 only. Half-height timing failed. Comparator coincidences and earlier calls within the same burst do not establish neuronal identity.",
+    "next": "Closed under ADR-28. Do not pursue m15-only doublet heuristics."
+  },
+  "follower_trial": {
+    "status": "done",
+    "solver_commit": "5cfac5f",
+    "protocol_commit": "5d45e6e",
+    "candidate_commit": "4d5f301",
+    "commit": "6b2d5fd",
+    "evidence": "verification/follower_trial.json",
+    "command": "method.command, tests.command",
+    "environment": "CPython 3.12.13, Torch 2.15.0+cpu, single CPU thread, 7 GiB per process, Sorrel 0.5.1",
+    "risk": "Opened only. Rejected: 23 new hits and 25 nonmatches on m15 lowered precision. No change to production or sealed scores.",
+    "next": "Test a waveform timing landmark using voltage alone. Keep the 0.2 ms score, global floor, ADR-27 freeze and P6 NO-GO."
+  },
+  "paired_recall_v3": {
+    "status": "done",
+    "solver_commit": "5cfac5f",
+    "commit": "c0c965e",
+    "evidence": "verification/paired_recall_v3.json",
+    "command": "method.command",
+    "environment": "CPython 3.12.13, Torch 2.15.0+cpu, single CPU thread, 7 GiB per process, Sorrel 0.5.1",
+    "risk": "Post-score diagnosis only. Shift controls establish time locking, not cell identity. Duplicates and weak events still block release.",
+    "next": "Test voltage-only, history-conditioned proposals for attenuated within-burst spikes. Keep the global floor, fixed 0.2 ms score, ADR-27 freeze and P6 NO-GO."
+  },
+  "biological_v3": {
+    "status": "done",
+    "solver_commit": "5cfac5f",
+    "protocol_commit": "06b491d",
+    "seal_commit": "7a4b90e",
+    "commit": "547e4bb",
+    "evidence": "verification/sealed_paired_v3.json",
+    "diagnosis": "verification/bio_precision_diagnosis_v3.json",
+    "controls": "verification/production_precision_v3.json",
+    "profile": "verification/solver_profile_v3.json",
+    "command": "commands",
+    "environment": "CPython 3.12.13, Torch 2.15.0+cpu, single CPU thread, 7 GiB per process, Sorrel 0.5.1",
+    "exclude_from_seals": ["m26", "m57", "m14", "m113", "m108", "m139", "m15", "m52", "boyden419"],
+    "risk": "No sealed cell passed. Cleaner trains lost hits. Independent review unavailable. No v1.0 or P6.",
+    "next": "Opened-session diagnosis completed in paired_recall_v3. Keep collision work frozen under ADR-27."
+  },
+  "cross_time": {
+    "status": "done",
+    "solver_commit": "34fafa3",
+    "commit": "570a730",
+    "evidence": "verification/cross_time.json",
+    "command": "commands",
+    "environment": "CPython 3.12.13, SciPy 1.17.0, single CPU thread, 5 GiB per benchmark, Sorrel 0.5.1",
+    "risk": "The original short transfer did not activate. The longer transfer repeated the injected trajectory. No improvement on opened cells. Opt-in only.",
+    "next": "Superseded by ADR-27. Keep varying_cross off and freeze collision work."
+  },
+  "collision_starts": {
+    "status": "done",
+    "benchmark_commit": "702c993",
+    "commit": "a7b0112",
+    "evidence": "verification/collision_starts.json",
+    "command": "commands",
+    "environment": "CPython 3.12.13, SciPy 1.17.0, single CPU thread, 5 GiB per replay",
+    "risk": "The fixed-trace comparison measures objective changes, not recall. Clean wins fell on both jitters of one background. Keep 16 iterations and cost 12.",
+    "next": "See cross_time for the isolated-spike calibration and transfer checks."
+  },
+  "local_partners": {
+    "status": "done",
+    "solver_commit": "ad8ede5",
+    "validation_commit": "ee06860",
+    "commit": "7703ac1",
+    "evidence": "verification/local_partners.json",
+    "command": "commands",
+    "environment": "CPython 3.12.13, single CPU thread, 5 GiB per benchmark, Sorrel 0.5.1 for integration",
+    "risk": "Both jitters share a background. Most remaining misses have a scored pair that lost. m14 mapped precision remains 15.1%.",
+    "next": "See collision_starts for the equal-budget comparison."
+  },
+  "collision_refinement": {
+    "status": "done",
+    "solver_commit": "4af0fcb",
+    "commit": "f0e75bd",
+    "evidence": "verification/collision_refinement.json",
+    "command": "commands",
+    "environment": "CPython 3.12.13, single CPU thread, 5 GiB per benchmark, Sorrel 0.5.1 for integration",
+    "risk": "Both seeds use the same background and injection schedule. Most collisions remain unresolved. No improvement on opened cells.",
+    "next": "See local_partners for the proposal and scoring loss comparison."
+  },
+  "production_v2": {
+    "precision": {"status":"done","commit":"91881b6","evidence":"verification/production_precision_v2.json","command":"checks.command","environment":"CPU cp312 + sorrel-ephys 0.5.1","risk":"One paired cell cannot label every background event. Provisional spatial IDs can fragment a real neuron."},
+    "paired": {"status":"done","commit":"4f6d952","evidence":"verification/sealed_paired_v2.json","command":"replay","environment":"CPU cp312, SpikeInterface 0.106.0, MountainSort5 0.5.10, Lupin","risk":"Failed both precision and recall thresholds. Exclude opened m108 and m139 and siblings from later seals."},
+    "ring": {"status":"done","solver_commit":"91881b6","evidence":"verification/ring_benchmark_v2.json","command":"command","environment":"CPU cp312, single worker","risk":"Higher aggregate F1 hides poor collision recall. P3 drift support requires supplied calibration."},
+    "profile": {"status":"done","solver_commit":"91881b6","evidence":"verification/solver_profile_v2.json","command":"command","environment":"CPU cp312, single worker","risk":"Refinement dominates both multi-group workloads. Shared host; no throughput guarantee."},
+    "next": "See collision_refinement for the pair comparison and post-speedup profile."
+  },
+  "explicit_followup": {
+    "diagnostics": {"status":"done","commit":"45fd6b1","evidence":"verification/development_audit.json","command":"replay.command","environment":"CPU cp312","risk":"m26 low contrast; AR0/1/2/4/8 fail on withheld voltage."},
+    "identity": {"status":"done","commit":"3a50514","evidence":"verification/identity_followup.json","command":"replay.command","environment":"CPU cp312","risk":"Repeated injection family; below-floor events still missed."},
+    "refinement": {"status":"done","commit":"3a50514","evidence":"verification/refinement_followup.json","command":"profile_command, parity_command","environment":"CPU cp312","risk":"Autograd fallback for large components. Profiles are host-specific."},
+    "paired": {"status":"done","solver_commit":"3a50514","evidence":"verification/m57_result.json","command":"verification/m57_protocol.json:command then score.command","environment":"CPU cp312, SpikeInterface 0.106.0, MountainSort5 0.5.10","risk":"Failed: 2/104 versus 91/104. Exclude m57 and m26 siblings from sealed tests."},
+    "next": "See neighborhood_audit for the subsequent explicit-solver experiments."
+  },
+  "neighborhood_audit": {
+    "trace": {"status":"done","commit":"2423303","evidence":"verification/m57_cascade.json","command":"command","environment":"CPU cp312","risk":"Stage coverage includes chance coincidences. Only 8/104 at matched proposals."},
+    "development": {"status":"done","commit":"2423303","evidence":"verification/neighborhood_development.json","command":"command and noise.command","environment":"CPU cp312, native isosplit5 0.2.3","risk":"Boundary failure without overlap, unstable Montague with overlap. Rotated AR8 fails held-voltage screens."},
+    "paired": {"status":"done","solver_commit":"2423303","protocol":"verification/paired_range_protocol.json","evidence":"verification/paired_range_result.json","command":"command_per_k then score_per_k_and_seal","environment":"CPU cp312, SpikeInterface 0.106.0, MountainSort5 0.5.10","risk":"Primary arm 11/26 m14 and 27/100 m113. Exclude these sessions and siblings. Animal identity and physical gain unverified."},
+    "mixing": {"status":"done","base":"e5f589b","evidence":"verification/train_mixing.json","command":"commands.witness, commands.retrospective, commands.links, commands.observer_shift","environment":"CPU cp312, native isosplit5 0.2.3","risk":"No mapped train had adequate split support. The independent witness trains correspond poorly to the original predictions."},
+    "long_mixing": {"status":"done","base":"2d1a2d3","evidence":"verification/long_mixing.json","command":"commands.stage, commands.predict, commands.controls, commands.observer_intervention","environment":"CPU cp312, deterministic float64, one thread","risk":"Three of 41 eligible trains tracked the original predictions. None was previously mapped. Continuous variation and overlapping events remain plausible."},
+    "competition": {"status":"done","base":"f3a40f0","evidence":"verification/probe_competition.json","command":"commands.replay, commands.controls, commands.independent_verification","environment":"CPU cp312, deterministic float64, one thread","risk":"Agreement with archived predictions is not biological accuracy. The intervention excludes components larger than eight seeds."},
+    "held_whitening": {"status":"done","base":"004d6ef","evidence":"verification/held_whitening.json","command":"commands.forecast, commands.controls, commands.pulses_twice, commands.analytic_repro, commands.independent","environment":"CPU cp312, deterministic float64, one thread","risk":"Neither model passed the held voltage screens. Joint scoring missed synchronous synthetic pulses at high noise correlation. No new biological labels."},
+    "proposal_union": {"status":"done","base":"cef00f5","evidence":"verification/proposal_union.json","command":"commands.stage, commands.forecasts, commands.score, commands.independent, commands.artifact_intervention","environment":"CPU cp312, deterministic float64, one thread","risk":"Rejected. At 0.85 correlation the union recovered 120/120 synchronous events but added 240 false events on unmasked shared transients. Fixed bank only."},
+    "shared_transient": {"status":"done","base":"76a8312","evidence":"verification/shared_transient.json","command":"commands.stage, commands.forecasts, commands.score, commands.aggregate, commands.independent, commands.alias_twice","environment":"CPU cp312, deterministic float64, one thread","risk":"Fixed candidates passed the relative development rule only. Gain and delay mismatch left 233 false events. Cancellation hid 350/360 events from detection. Contrast-only redetection failed."},
+    "calibrated_transient": {"status":"done","base":"b696f66","evidence":"verification/calibrated_transient.json","command":"commands.stage, commands.forecasts, commands.score, commands.aggregate, commands.pilot_check, commands.independent, commands.margin_check, commands.attribution","environment":"CPU cp312, deterministic float64, one thread","risk":"Rejected. Pilot uncertainty vetoed too many true events in 15 of 132 synthetic comparisons. Calibration did not cover subsequent response drift."},
+    "subset_refit": {"status":"done","base":"6666201","evidence":"verification/subset_refit.json","command":"commands.stage, commands.forecasts, commands.score, commands.aggregate, commands.independent, commands.margin_check, commands.attribution, commands.repro_twice","environment":"CPU cp312, deterministic float64, one thread","risk":"Rejected. Compared with whole-overlap abstention, 226 extra matches came with 126 extra false events under drift. Misses exceeded joint proposals in 12 of 132 strata."},
+    "local_pilot": {"status":"done","base":"01527dd","evidence":"verification/local_pilot.json","command":"commands.operator, commands.stage, commands.inspect, commands.forecasts, commands.score, commands.aggregate, commands.pilot_check, commands.independent, commands.margin_check, commands.attribution","environment":"CPU cp312, deterministic float64, one thread","risk":"Rejected. Triggered recalibration missed more spikes than joint proposals in 13 of 132 primary strata. Changes after the pilots left 544 false events in 60 paired windows."},
+    "bracket_pilot": {"status":"done","base":"0fb178d","evidence":"verification/bracket_pilot.json","command":"commands.operator, commands.stage, commands.inspect, commands.forecasts, commands.score, commands.aggregate, commands.pilot_check, commands.independent, commands.margin_check, commands.attribution, commands.acquisition","environment":"CPU cp312, deterministic float64, one thread","risk":"Rejected. Endpoint agreement hid transient drift. Reverted changes produced 757 false spikes. Screening persistent changes retained only 142 of 720 reference spikes."},
+    "witness_transfer": {"status":"done","base":"2afe793","evidence":"verification/witness_transfer.json","command":"commands.operator, commands.stage, commands.inspect, commands.forecasts, commands.score, commands.aggregate, commands.transfer_check, commands.independent, commands.margin_check, commands.attribution, commands.localization, commands.acquisition","environment":"CPU cp312, deterministic float64, one thread","risk":"Rejected. No supported two-contact fit on 660 primary windows. Accurate estimates between artifacts still allowed 815 false spikes during hidden changes."},
+    "interval_reference": {"status":"done","base":"53b4fd5","evidence":"verification/interval_reference.json","command":"commands.strict, commands.independent, commands.isolation_example","environment":"CPU cp312, deterministic float64, one thread","risk":"Rejected. Reference energy affected raw fitted parameters in 54 of 60 paired reference removals. Archived before correction."},
+    "interval_reference_v2": {"status":"done","base":"28d4378","evidence":"verification/interval_reference_v2.json","command":"commands.operator, commands.isolation_example, commands.stage, commands.inspect, commands.forecasts, commands.score, commands.aggregate, commands.independent, commands.tally, commands.attribution","environment":"CPU cp312, deterministic float64, one thread","risk":"Rejected. All 60 raw isolation checks passed, but the local rule missed 2511 primary spikes and reported 1428 false events with incomplete references. Alias comparator limits conflict in all six strata."},
+    "paired_monitor": {"status":"done","base":"dbbb80d","evidence":"verification/paired_monitor.json","command":"commands.inventory, commands.bundle, commands.operator, commands.generator, commands.stage, commands.inspect, commands.forecasts, commands.score, commands.aggregate, commands.independent, commands.tally, commands.attribution","environment":"CPU cp312, deterministic float64, one thread","risk":"Rejected. Simulated post-transfer pickups resolved the aliases. Upstream sensing restored ambiguity, and one sample of lag produced 594 false calls. No matched real sensor verified."},
+    "reference_audit": {"status":"done","base":"c9c2aa2","evidence":"verification/reference_audit.json","command":"commands.analytic, commands.stage, commands.replay, commands.isolation, commands.independent, commands.summary, commands.power","environment":"CPU cp312, deterministic float64, one thread","risk":"DANDI 002092 shared reference lacks site-specific neural rejection evidence. All 16 files are development exposures. Direct subtraction increased late energy in 37/48 comparisons."},
+    "reference_hybrid": {"status":"done","base":"6afed21","evidence":"verification/reference_hybrid.json","command":"commands.cache, commands.control, commands.stage, commands.inspect, commands.forecast, commands.compare, commands.score, commands.aggregate, commands.operator, commands.waveforms, commands.pairs","environment":"CPU cp312, deterministic float64, one thread","risk":"Rejected. Fitted subtraction lost 721 proposal matches when the reference received an equal copy. Inverted reference-only pulses produced 532 additional coincidences. Simulated leakage is not a hardware measurement."},
+    "paired_rejection": {"status":"done","base":"0b63474","evidence":"verification/paired_rejection.json","command":"paired_rejection_v1.json commands.clock, commands.stage, commands.forecasts, commands.labels; paired_rejection.json commands.inputs, commands.controls, commands.focused, commands.seals, commands.score, commands.independent, commands.tally","environment":"CPU cp312, deterministic float64, one thread","risk":"No measured laser starts within declared 002092 voltage intervals. The separate English leave-one-out contrast weakened the normalized paired signal on 21 of 77 supported contacts. Integer ADC ticks corrected 188 half-frame placements. Prior failure preserved."},
+    "next": "Closed by ADR-22. No additional pickup hardware searches or clock audits. See production_v2."
+  },
+  "hardening": {
+    "collision": {"status":"done","commit":"6550ac5","evidence":"verification/collision_hardening.json"},
+    "real": {"status":"done","commit":"2719503","evidence":"verification/real_data_qualification.json","risk":"Noise screen failed; GIN hybrid collision misses."},
+    "dense": {"status":"done","commit":"6f98bb7","evidence":"verification/dense_overlap_curve.json","risk":"17 accepted amplitudes at lower bound."},
+    "comparison": {"status":"done","commit":"0c7fe02","evidence":"verification/comparator_benchmark.json","risk":"Paired English cell not recovered by either sorter."},
+    "profile": {"status":"done","evidence":"verification/solver_profile.json","admission":"NO-GO","next":"stop; no training or P6-01"}
+  },
+  "environment": "requirements-linux-x86_64-cp312.lock",
+  "decisions": [
+    "Local CPU. GIN Cheetah 5.7.4 selected for NCS; DANDI remains supplemental only.",
+    "P1-v2: the fixed eight-PC development run merged two Gaussian sources. Stop at a >10x eigenvalue drop before score whitening; retain same-excursion shoulders as unassigned. Keep original criteria and rerun with additional seeds.",
+    "Branch A: 10 s wideband NCS qualified. No waiver. Duplicate-score rejection preserved; unknown geometry. Operator authorized advancement, not a claim of manual packet review."
+  ],
+  "blockers": ["Biological validation pending: poor mapped precision on paired recordings and no operator linear-track/sleep session. Engineering prototype only.", "Noise adequacy, weak-event recovery and unit identity remain unresolved. No audited animal-disjoint manifests. No calibrated probability claim."],
+  "tasks": {
+    "P0-01": {
+      "status": "done",
+      "commit": "e00a1ec",
+      "evidence": ["requirements-linux-x86_64-cp312.lock", "runs/install.json", "runs/native-initializer-smoke.json", "runs/build.log"],
+      "notes": "python3 scripts/task.py doctor/test/check/demo/readiness (one action at a time); .venv/bin/python scripts/verify_native_initializer.py --repeats 10 --output runs/native-initializer-smoke.json. 61 pass, demo F1 1, 10 equal. Smoke only; next P0-02."
+    },
+    "P0-02": {
+      "status": "done",
+      "commit": "eaa0611",
+      "evidence": ["tests/test_v2.py", "runs/v2-check/unittest.txt"],
+      "notes": ".venv/bin/python scripts/verify_reference.py --output runs/v2-check and python3 scripts/task.py check passed. Frozen linear bank only; separate C2 fit next in P0-03."
+    },
+    "P0-03": {
+      "status": "done",
+      "commit": "eaa0611",
+      "evidence": ["tests/test_model.py", "runs/cubic/unittest.txt"],
+      "notes": ".venv/bin/python scripts/verify_reference.py --output runs/cubic; python3 scripts/task.py check. 66 pass. Max first derivative error 1.76e-11 at h=1e-5; timing curvature 1.31e-8 at h=1e-4. Fixed electrodes, regular time only. Next P1-03."
+    },
+    "P1-03": {
+      "status": "done",
+      "commit": "eaa0611",
+      "evidence": ["tests/fixtures/lab.py", "tests/test_readers.py", "runs/readers/unittest.txt", "tests/test_dandi_supplement.py", "verification/dandi_supplement.json", "verification/gate_a_gin_check.json"],
+      "notes": "scripts/inspect_gin.py: 320000 x 4 detached counts and volts verified; 43.594875 acquired seconds indexed. Physical grouping unknown."
+    },
+    "P1-01": {
+      "status": "done",
+      "commit": "eaa0611",
+      "evidence": ["tests/test_inference.py", "verification/gate_a_native.json", "runs/proposals/unittest.txt"],
+      "notes": ".venv/bin/python scripts/qualify.py; .venv/bin/python scripts/verify_reference.py --output runs/proposals; python3 scripts/task.py check passed. Native: 10 fresh canonical/permuted identical hashes; counts 300+300, 400, 400+120; duplicate scores return unsupported with candidates retained. Next independent P1-02 synthetic evidence only, real dependency blocked."
+    },
+    "P1-02": {
+      "status": "done",
+      "commit": "eaa0611",
+      "evidence": ["configs/gate_a.json", "verification/gate_a_development.json", "verification/gate_a_benchmark.json", "verification/gate_a_gin_check.json", "runs/gate-a-review/", "IMPLEMENTATION_STATUS.md"],
+      "notes": "Six synthetic controls passed. Two real NCS runs matched; 126 eligible detections at 94 centers, unsupported_initializer duplicate_scores. No inferred biological identities. Next P2-05."
+    },
+    "P2-05": {
+      "status": "done",
+      "evidence": ["verification/p205.json", "tests/test_objective.py"],
+      "notes": "scripts/noise_benchmark.py: stationary AR4/full passed; delayed sharing and GIN impaired, no calibration. P2-01 next under frozen noise."
+    },
+    "P2-01": {
+      "status": "done",
+      "evidence": ["verification/p201.json", "tests/test_refine.py"],
+      "notes": "scripts/refine_benchmark.py: bounded joint fit on stationary and GIN injections with supplied proposals. No blind-recovery claim. P2-07 next."
+    },
+    "P2-07": {
+      "status": "done",
+      "evidence": ["verification/p207.json", "tests/test_burst.py"],
+      "notes": "Directional peaks nominate split and coupled-distinct controls; neither accepted. Recompute history within each observed stretch. Next P2-02."
+    },
+    "P2-02": {
+      "status": "done",
+      "evidence": ["verification/p202.json", "verification/p202v2.json", "verification/p202v3.json", "tests/test_waveform.py"],
+      "notes": "Joint fixed-time waveform and attenuation fit. Locked collisions cannot identify attenuation. Retain separate topology alternatives for P2-03. Next P2-04."
+    },
+    "P2-04": {
+      "status": "done",
+      "evidence": ["verification/p204.json", "tests/test_background.py"],
+      "notes": "Restricted development nuisance fit; masked Student scale verified against SciPy. Separate LFP path untouched. Next P2-06."
+    },
+    "P2-06": {
+      "status": "done",
+      "evidence": ["verification/p206.json", "tests/test_neighborhood.py"],
+      "notes": "Full-domain train and independent witness-triggered predictions. Shared candidate retained; three negative controls did not merge. No physical placement claims. Next P2-03."
+    },
+    "P2-03": {
+      "status": "done",
+      "evidence": ["verification/gate_b_packet.json", "verification/gate_b_decision.json", "tests/test_topology.py"],
+      "notes": "Held voltage improved on six blind transfer fixtures and four witness controls. Shared positive accepted, three cross negatives rejected. No calibration. Gate B approved by operator policy. Next P3-01."
+    },
+    "P3-01": {
+      "status": "done",
+      "evidence": ["verification/p301.json", "tests/test_motion.py"],
+      "notes": "Synthetic calibrated local field only. One permitted axis, 0.106 um RMSE. Unsupported directions and stationary controls retain zero. Next P3-02."
+    },
+    "P3-02": {
+      "status": "done",
+      "evidence": ["verification/p302.json", "tests/test_mechanics.py", "configs/motion_competition.json"],
+      "notes": "Explicit body graph, pose-free modes and integrated prior verified. No calibration for actual hardware. Next P3-03."
+    },
+    "P3-03": {
+      "status": "done",
+      "evidence": ["verification/p303.json", "tests/test_identifiability.py"],
+      "notes": "Preregistered at bb0fd6f. Relative synthetic rigid and bend supported. Flat or gain-confounded fields retain fixed geometry. No production flex. Next P4-01."
+    },
+    "P4-01": {
+      "status": "done",
+      "evidence": ["verification/p401.json", "tests/test_session.py"],
+      "notes": "Frozen bank, one regular segment at a time. Four core schedules agree exactly. No inferred continuity across gaps. Next P4-02."
+    },
+    "P4-02": {
+      "status": "done",
+      "evidence": ["verification/p402.json", "tests/test_alternatives.py"],
+      "notes": "Conditional amplitude profiles only. K=1000 independent synthetic reference draws, observed-cell scope. No posterior or calibrated sorter probabilities. Next P4-03."
+    },
+    "P4-03": {
+      "status": "done",
+      "evidence": ["verification/p403.json", "tests/test_session_readers.py", "tests/test_dandi_supplement.py"],
+      "notes": "Full GIN session and two Open Ephys timing conventions replayed. Bounded NWB indexing; no general remote fetch. Ambiguous epochs rejected. Next P4-04."
+    },
+    "P4-04": {
+      "status": "done",
+      "evidence": ["verification/p404.json", "tests/test_nwb_export.py"],
+      "notes": "Validated and reopened point estimates, seven native processing tables and two voltage segments. Requires common clock reference and complete segment blocks. Next P4-05."
+    },
+    "P4-05": {
+      "status": "done",
+      "evidence": ["verification/p405.json", "verification/phy_sealed_failure.json", "tests/test_phy.py"],
+      "notes": "Pinned Sorrel 0.5.1 and SI 0.106.0 replay identical event partitions including ties. No rescue or notes import. Next P4-06."
+    },
+    "P4-06": {
+      "status": "done",
+      "evidence": ["configs/independent_eval.json", "verification/p406.json", "tests/test_independent.py"],
+      "notes": "Frozen transductive synthetic report including negative results, K=1000 conditional reference bank and exhaustive hard scores. Biological evidence pending. Next P4-07 engineering prototype."
+    },
+    "P4-07": {
+      "status": "done",
+      "evidence": ["CPU_RUNBOOK.md", "verification/p407.json", "verification/gin_session_407.json"],
+      "notes": "Fresh locked CPU environment verified, complete synthetic session and recovery. Public GIN incomplete, two abstentions and zero selected events. Local engineering prototype only. Next P5-01."
+    },
+    "P5-01": {
+      "status": "done",
+      "evidence": ["verification/p501.json", "verification/p501v2.json", "tests/test_dense.py"],
+      "notes": "Fixed clock tiles restored exact interior invariance. Bounded known-bank local proposals and full-domain refinement. Next P5-02."
+    },
+    "P5-02": {
+      "status": "done",
+      "evidence": ["verification/p502.json", "tests/test_acceleration.py"],
+      "notes": "Opt-in strict torch CPU convolution within tolerance. Explicit reference fallback. CUDA unavailable, not qualified. Next P5-03."
+    },
+    "P5-03": {
+      "status": "done",
+      "evidence": ["verification/p503.json", "tests/test_dense.py"],
+      "notes": "Synthetic fixed-bank linear and staggered shanks. Permutations preserved identities. Mismatched weak overlaps only 50% recall. Assess P6 eligibility next."
+    },
+    "P6-01": {
+      "status": "blocked",
+      "evidence": ["verification/optional_admission.json", "verification/paired_rejection.json", "verification/paired_rejection_v1.json", "verification/reference_hybrid.json", "verification/reference_audit.json", "verification/reference_catalog.json", "verification/paired_monitor.json", "verification/interval_reference_v2.json", "verification/interval_reference.json", "verification/witness_transfer.json", "verification/bracket_pilot.json", "verification/local_pilot.json", "verification/subset_refit.json", "verification/calibrated_transient.json", "verification/shared_transient.json", "verification/proposal_union.json", "verification/held_whitening.json", "verification/probe_competition.json", "verification/long_mixing.json", "verification/train_mixing.json", "verification/paired_range_result.json", "verification/neighborhood_development.json", "verification/m57_cascade.json", "verification/m57_result.json", "verification/identity_followup.json", "verification/matched_burst_replay.json", "verification/refinement_followup.json", "verification/development_audit.json"],
+      "notes": "NO-GO. Primary mapped F1 0.078 and 0.247, failed noise screens, no sealed grouped corpus and at most 1.19x on prior profiles if initialization were free. P6-01 not started."
+    },
+    "P6-02": {
+      "status": "todo",
+      "evidence": [],
+      "notes": "Requires P6-01 frozen independent splits and admissible teacher."
+    },
+    "P6-03": {
+      "status": "todo",
+      "evidence": [],
+      "notes": "Requires P6-02 frozen encoder."
+    },
+    "P6-04": {
+      "status": "todo",
+      "evidence": [],
+      "notes": "Requires P6-03 and untouched calibration/test splits."
+    },
+    "P7-01": {
+      "status": "todo",
+      "evidence": [],
+      "notes": "Requires P6-04 and independent biophysical data."
+    },
+    "P7-02": {
+      "status": "done",
+      "evidence": ["verification/optional_admission.json", "verification/p702.json", "tests/test_causal.py"],
+      "notes": "Replay-only provisional detections. No hardware deadline qualification. P6-01 remains blocked; no other eligible tasks."
+    }
+  },
   "ship": false,
   "release_policy": {
     "decision": "ADR-32",
@@ -105,4 +453,6 @@
       }
     },
     "next": "DO NOT SHIP. Keep v5 for read-only failure analysis, never for tuning or another seal. Any future validation requires new verified animal-disjoint data. P6 remains NO-GO."
-  } }
+  },
+  "required_next_human_gate": null
+}

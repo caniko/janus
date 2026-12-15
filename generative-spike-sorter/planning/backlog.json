@@ -1,0 +1,764 @@
+{
+  "$schema": "../schemas/backlog.schema.json",
+  "schema_version": 1,
+  "project": "generative-spike-sorter",
+  "prepared_on": "2026-12-12",
+  "default_goal": "Reach Gate A, pause for human scientific review; after approval reach Gate B and pause; proceed toward P4 only after both approvals",
+  "tasks": [
+    {
+      "id": "P0-01",
+      "phase": "P0",
+      "title": "Inventory and lock the target environment",
+      "depends_on": [],
+      "deliverables": [
+        "environment lock",
+        "baseline report"
+      ],
+      "acceptance": [
+        "Reference tests, import boundaries and demo reproduced",
+        "Select torch==2.15.0, spikeinterface==0.106.0 and isosplit5==0.2.3; resolve real platform-specific locks",
+        "Record complete dependency/build and native clustering defaults; no fabricated tested environment",
+        "No existing project data overwritten",
+        "Inventory Gate A local four-channel NCS source before reader work; record missing-data blocker immediately and continue independent authorized tasks",
+        "Resolve optional native initializer build with NumPy2-compatible build headers/toolchain; fallback remains a separately identified qualified Python/Numba backend"
+      ],
+      "optional": false,
+      "required_gates": []
+    },
+    {
+      "id": "P0-02",
+      "phase": "P0",
+      "title": "Make schema-v2 indices segment-local and validate ingress contracts",
+      "depends_on": [
+        "P0-01"
+      ],
+      "deliverables": [
+        "production v2 typed contracts",
+        "checked legacy_v1 migration",
+        "clock/mask/amplitude-domain tests",
+        "production amplitude_rel and unit baseline_amplitude_uv contracts with explicit gauge metadata"
+      ],
+      "acceptance": [
+        "Production sample_index is segment-local, with explicit segment_id and fractional_offset",
+        "Only legacy_v1 ingress handles old global indices; stored source time/segment consistency checked",
+        "Amplitude-unit conversion separate and voltage preserving",
+        "Invalid units, mappings, shapes and clocks fail; raw values round-trip",
+        "Production schema v2 includes segment-local sample_index AND active event amplitude_rel>0 plus unit baseline_amplitude_uv>0, amplitude_convention, amplitude_gauge_id, reference_grid_id and template_version",
+        "Reject amplitude_uv and reference_v1_fixture_only migration payloads from production-v2 input; no coordinate-only promotion",
+        "Verify voltage-preserving amplitude reparameterization on a frozen identical waveform/observation representation; zero legacy amplitudes remain explicitly inactive; a separate linear-to-C2 conversion requires its own error checks"
+      ],
+      "optional": false,
+      "required_gates": []
+    },
+    {
+      "id": "P0-03",
+      "phase": "P0",
+      "title": "Implement CPU float64 C2 cubic B-spline forward operator",
+      "depends_on": [
+        "P0-02"
+      ],
+      "deliverables": [
+        "PyTorch renderer",
+        "gradient tests",
+        "reference comparison"
+      ],
+      "acceptance": [
+        "C2 compact cubic B-splines are production default; coefficients distinguished from nodal samples",
+        "First/second derivatives checked at integer times and support joins against independent smooth oracle",
+        "Legacy linear compatibility retained without requiring identical fractional predictions",
+        "Mask/gauge/support invariants and static import boundary pass"
+      ],
+      "optional": false,
+      "required_gates": []
+    },
+    {
+      "id": "P1-03",
+      "phase": "P1",
+      "title": "Implement early NCS and local NWB readers; optional bounded DANDI input",
+      "depends_on": [
+        "P0-02"
+      ],
+      "deliverables": [
+        "lazy NCS input",
+        "local NWB ElectricalSeries/electrode region adapter",
+        "optional versioned DANDI range reader",
+        "real ten-second NCS inspection packet"
+      ],
+      "acceptance": [
+        "counts/uV/NWB volts and channel conversion applied exactly once",
+        "Segment-local time contract, NCS valid prefixes and discontinuities verified",
+        "NWB electrode-region mapping and explicit/regular times verified without full recording load",
+        "If optional remote input is enabled: asset/version identity, bounded cache/range reads and failure behavior tested; disabled remote input does not block Gate A",
+        "Real clip and preliminary colored-noise diagnostics available before Gate A; missing clip cannot count as pass",
+        "Gate A requires the local real NCS source recorded in review_gates.json; public NWB/DANDI is not an automatic substitute"
+      ],
+      "optional": false,
+      "required_gates": []
+    },
+    {
+      "id": "P1-01",
+      "phase": "P1",
+      "title": "Implement deterministic whitened PCA and qualified ISO-SPLIT initialization",
+      "depends_on": [
+        "P0-03"
+      ],
+      "deliverables": [
+        "proposal pipeline",
+        "sign-canonicalized whitened PCA",
+        "pinned ISO-SPLIT deterministic wrapper",
+        "candidate provenance"
+      ],
+      "acceptance": [
+        "isosplit5==0.2.3 native defaults and build hash recorded; 8-PC/20000-snippet wrapper limits frozen",
+        "Repeated-process, input-order and degeneracy behavior qualified; no hidden true templates or unit count",
+        "Preliminary temporal/spatial noise transforms fitted on declared data",
+        "All-noise/low-support behavior explicit; overlapping unit proposals retained",
+        "Native isosplit5 build/repeatability failure may select explicitly recorded SI Python/Numba low-level fallback only after equivalent qualification; no silent whole iterative pipeline substitution",
+        "Record initializer ID, axes/layout, initial labels/settings, source hashes and native/JIT/thread environment; fail unsupported_initializer if neither candidate qualifies"
+      ],
+      "optional": false,
+      "required_gates": []
+    },
+    {
+      "id": "P1-02",
+      "phase": "P1",
+      "title": "Establish unknown-template baseline",
+      "depends_on": [
+        "P1-01",
+        "P1-03"
+      ],
+      "deliverables": [
+        "blind fixture suite",
+        "baseline report"
+      ],
+      "acceptance": [
+        "Unknown-template/unit baseline evaluated on independent simulation without truth imports",
+        "Real ten-second NCS quality/noise/clock diagnostics included, with no claimed ground truth from residual",
+        "Frozen configurations, failures and waveform/ISI/CCG report prepared for human Gate A",
+        "No P2 task starts until Gate A approval"
+      ],
+      "optional": false,
+      "required_gates": []
+    },
+    {
+      "id": "P2-05",
+      "phase": "P2",
+      "title": "Implement conditional temporal AR and full-domain spatial innovation likelihood",
+      "depends_on": [
+        "P1-02",
+        "P1-03"
+      ],
+      "deliverables": [
+        "stable low-order AR fitting",
+        "shrinkage innovation covariance",
+        "fixed mask/gap conditional support",
+        "whiteness and calibration diagnostics"
+      ],
+      "acceptance": [
+        "Temporal AR then spatial whitening applied to both voltage and predictions",
+        "Common p_max burn-in, gaps and mask-set transitions handled without fake samples",
+        "Noise parameters fitted on declared spike/artifact-excluded training windows; normalization terms correct",
+        "Full statistical-domain cross terms retained despite local neuron identity",
+        "Residual auto/cross-lag tests decide adequacy; ESS scalar is not a posterior correction"
+      ],
+      "optional": false,
+      "required_gates": [
+        "A"
+      ]
+    },
+    {
+      "id": "P2-01",
+      "phase": "P2",
+      "title": "Jointly refine overlap components and continuous times",
+      "depends_on": [
+        "P1-02",
+        "P2-05"
+      ],
+      "deliverables": [
+        "overlap components",
+        "local hypotheses",
+        "time/amplitude optimizer"
+      ],
+      "acceptance": [
+        "Distinct-unit simultaneity preserved",
+        "Integer boundary recanonicalization correct",
+        "Finite search budgets and rejected-step rollback"
+      ],
+      "optional": false,
+      "required_gates": [
+        "A"
+      ]
+    },
+    {
+      "id": "P2-07",
+      "phase": "P2",
+      "title": "Generate early burst-aware identity proposals and merged histories",
+      "depends_on": [
+        "P2-01"
+      ],
+      "deliverables": [
+        "asymmetric CCG/footprint proposal generator",
+        "temporary merged assignment/history state",
+        "bounded candidate cache"
+      ],
+      "acceptance": [
+        "2-10 ms asymmetric lag peak is a proposal, not automatic same-neuron proof",
+        "Histories recomputed under candidate merged assignments before P2-02 finalization",
+        "Coupled-distinct-unit and overlap controls retained",
+        "No circular task dependency; final acceptance delegated to integrated P2-03"
+      ],
+      "optional": false,
+      "required_gates": [
+        "A"
+      ]
+    },
+    {
+      "id": "P2-02",
+      "phase": "P2",
+      "title": "Fit constrained waveforms and burst state",
+      "depends_on": [
+        "P2-07"
+      ],
+      "deliverables": [
+        "waveform updates",
+        "bounded history model",
+        "gauge transformations"
+      ],
+      "acceptance": [
+        "Consume proposed merged histories and refit bounded waveform/attenuation state",
+        "Amplitude/template normalization preserves voltage",
+        "Burst/overlap strata and coupled-distinct-cell controls evaluated",
+        "No unrestricted per-event waveform fit; iterate with P2-03"
+      ],
+      "optional": false,
+      "required_gates": [
+        "A"
+      ]
+    },
+    {
+      "id": "P2-04",
+      "phase": "P2",
+      "title": "Add restricted background and robust noise alternatives",
+      "depends_on": [
+        "P2-01"
+      ],
+      "deliverables": [
+        "background/null models",
+        "noise normalization",
+        "signal-leakage tests"
+      ],
+      "acceptance": [
+        "Masked covariance handled correctly",
+        "No unlimited spike absorber",
+        "Background/SWR signal path remains separate"
+      ],
+      "optional": false,
+      "required_gates": [
+        "A"
+      ]
+    },
+    {
+      "id": "P2-06",
+      "phase": "P2",
+      "title": "Propose and evaluate cross-tetrode joint inference neighborhoods",
+      "depends_on": [
+        "P2-01",
+        "P2-05"
+      ],
+      "deliverables": [
+        "cross-triggered waveform and residual correlation diagnostics",
+        "versioned joint inference neighborhoods",
+        "same-neuron versus distinct-neuron model comparisons"
+      ],
+      "acceptance": [
+        "Mechanical/acquisition groups unchanged by statistical sharing or joint-fit neighborhood",
+        "Zero-lag correlation cannot establish contact distance or a shared neuron",
+        "Full-ring noise uses synchronized comparable channels and restricted clean estimation windows",
+        "Held-out fit/complexity/collision evidence and common-reference/synchrony negative controls required",
+        "Accepted/rejected proposals, lineage and rollback retained"
+      ],
+      "optional": false,
+      "required_gates": [
+        "A"
+      ]
+    },
+    {
+      "id": "P2-03",
+      "phase": "P2",
+      "title": "Finalize joint model order, burst histories and cross-group identity",
+      "depends_on": [
+        "P2-02",
+        "P2-04",
+        "P2-06"
+      ],
+      "deliverables": [
+        "model-order engine",
+        "unit lineage",
+        "complexity bookkeeping"
+      ],
+      "acceptance": [
+        "Bounded alternation revisits merged histories, waveforms, assignments and split/merge topology",
+        "No automatic CCG/correlation merge; coupled-distinct-neuron and common-artifact controls pass",
+        "Accepted objective is the declared colored-noise/complexity criterion with rollback",
+        "Integrated before/after overlap, burst and cross-group packet prepared for human Gate B",
+        "No P3/P4 expansion before Gate B approval"
+      ],
+      "optional": false,
+      "required_gates": [
+        "A"
+      ]
+    },
+    {
+      "id": "P3-01",
+      "phase": "P3",
+      "title": "Implement anchored rigid relative motion",
+      "depends_on": [
+        "P2-03",
+        "P2-04"
+      ],
+      "deliverables": [
+        "motion spline",
+        "reference frame",
+        "sensitivity diagnostics"
+      ],
+      "acceptance": [
+        "Zero-motion control retained",
+        "Only allowed axes fit",
+        "Likelihood-only identification reported separately from prior curvature"
+      ],
+      "optional": false,
+      "required_gates": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "P3-02",
+      "phase": "P3",
+      "title": "Implement restricted flexible mechanics experiment",
+      "depends_on": [
+        "P3-01"
+      ],
+      "deliverables": [
+        "group graph",
+        "deformation basis",
+        "temporal integration"
+      ],
+      "acceptance": [
+        "PSD/nullspace/uncoupled groups verified",
+        "Pose and deformation separated",
+        "Knot spacing does not silently rescale prior"
+      ],
+      "optional": false,
+      "required_gates": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "P3-03",
+      "phase": "P3",
+      "title": "Run model competition and identifiability ablations",
+      "depends_on": [
+        "P3-02",
+        "P2-03"
+      ],
+      "deliverables": [
+        "preregistered ablations",
+        "failure report",
+        "production capability decision"
+      ],
+      "acceptance": [
+        "Nonidentifiable configurations flagged",
+        "Prior sensitivity quantified",
+        "Reject unsupported flex if it fails; do not fabricate physical recovery"
+      ],
+      "optional": false,
+      "required_gates": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "P4-01",
+      "phase": "P4",
+      "title": "Implement chunking, identity registry and checkpoint resume",
+      "depends_on": [
+        "P2-03",
+        "P3-03"
+      ],
+      "deliverables": [
+        "lazy core/halo schedule",
+        "unit registry",
+        "resumable state"
+      ],
+      "acceptance": [
+        "Half-open ownership without duplicate/gap events",
+        "Boundary/size invariance measured",
+        "Resume rejects changed inputs/config"
+      ],
+      "optional": false,
+      "required_gates": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "P4-02",
+      "phase": "P4",
+      "title": "Implement conditional alternatives and typed uncertainty",
+      "depends_on": [
+        "P2-03",
+        "P2-05"
+      ],
+      "deliverables": [
+        "joint hypothesis output",
+        "score semantics",
+        "calibration harness"
+      ],
+      "acceptance": [
+        "Null/overlap/unassigned joint alternatives retained",
+        "Curvature/posteriors use validated temporal/spatial likelihood and explicit conditioning",
+        "Scores remain uncalibrated if whiteness/calibration evidence is inadequate",
+        "Candidate coverage and independent probabilistic-truth evaluation reported"
+      ],
+      "optional": false,
+      "required_gates": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "P4-03",
+      "phase": "P4",
+      "title": "Harden early readers for sessions, Open Ephys and multi-stream timing",
+      "depends_on": [
+        "P1-03",
+        "P2-03"
+      ],
+      "deliverables": [
+        "session-scale NCS/NWB/DANDI hardening",
+        "Open Ephys versioned adapter",
+        "SpikeInterface 0.106.0 bridge",
+        "long-session timing fixtures"
+      ],
+      "acceptance": [
+        "Reuse early reader contracts rather than introducing real data for the first time",
+        "Open Ephys fix history and timestamps/memmap behavior regression-tested",
+        "No implicit materialization of full remote recordings",
+        "Session clocks, reset epochs and resource limits verified"
+      ],
+      "optional": false,
+      "required_gates": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "P4-04",
+      "phase": "P4",
+      "title": "Implement native-to-NWB export",
+      "depends_on": [
+        "P4-02",
+        "P4-03"
+      ],
+      "deliverables": [
+        "NWB writer",
+        "clock/scaling round-trip"
+      ],
+      "acceptance": [
+        "NWB voltage/time units correct",
+        "Continuous spike times retained",
+        "Alternatives/native provenance survive without pretending native Units models every alternative"
+      ],
+      "optional": false,
+      "required_gates": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "P4-05",
+      "phase": "P4",
+      "title": "Implement Phy plus compatible SpikeInterface curation.json interchange",
+      "depends_on": [
+        "P4-02",
+        "P4-03"
+      ],
+      "deliverables": [
+        "Phy export",
+        "lossless sidecars",
+        "curation import"
+      ],
+      "acceptance": [
+        "Phy view plus native event/alternative sidecars retain full precision and identity",
+        "Version-2 curation labels and ordered structural operations round-trip against pinned implementation",
+        "Sealed Phy and standalone curation histories not double-applied",
+        "Notes/rescue/unrepresentable changes explicitly retained or rejected; no silent loss",
+        "Sorrel compatibility verified by actual supported operations, no bespoke format assumed"
+      ],
+      "optional": false,
+      "required_gates": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "P4-06",
+      "phase": "P4",
+      "title": "Run independent evaluation and biological evidence gate",
+      "depends_on": [
+        "P4-01",
+        "P4-02",
+        "P4-03"
+      ],
+      "deliverables": [
+        "frozen dataset/split manifest",
+        "baseline comparisons",
+        "stratified report"
+      ],
+      "acceptance": [
+        "Independent simulator and partial-truth semantics",
+        "Paired-data claims limited to observed conditions",
+        "Missing biological data marked pending; no invented metrics",
+        "Add registered probability-ground-truth evaluation with fixed K=1000 draw schedule and explicit assumptions; exact-paper replication only after Methods/code are verified"
+      ],
+      "optional": false,
+      "required_gates": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "P4-07",
+      "phase": "P4",
+      "title": "Release the CPU research application",
+      "depends_on": [
+        "P4-04",
+        "P4-05",
+        "P4-06"
+      ],
+      "deliverables": [
+        "runbook",
+        "release report",
+        "capability inventory"
+      ],
+      "acceptance": [
+        "Fresh-environment commands work",
+        "Complete-session test and declared evidence scope",
+        "Unmet biological gate limits release label to engineering prototype"
+      ],
+      "optional": false,
+      "required_gates": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "P5-01",
+      "phase": "P5",
+      "title": "Profile and bound high-density resource use",
+      "depends_on": [
+        "P4-07"
+      ],
+      "deliverables": [
+        "profiles",
+        "memory model",
+        "local neighborhoods"
+      ],
+      "acceptance": [
+        "End-to-end cost includes IO",
+        "No dense all-unit/all-time tensor",
+        "Event accuracy preserved"
+      ],
+      "optional": false,
+      "required_gates": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "P5-02",
+      "phase": "P5",
+      "title": "Implement optional deterministic accelerated kernels",
+      "depends_on": [
+        "P5-01"
+      ],
+      "deliverables": [
+        "accelerated operations",
+        "CPU comparison",
+        "fallback"
+      ],
+      "acceptance": [
+        "Supported runtime reproduces scientific arrays",
+        "Cross-device comparison uses tolerances",
+        "Unavailable deterministic kernels fail or use explicit fallback"
+      ],
+      "optional": false,
+      "required_gates": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "P5-03",
+      "phase": "P5",
+      "title": "Validate dense-probe families independently",
+      "depends_on": [
+        "P5-02"
+      ],
+      "deliverables": [
+        "probe-specific benchmarks",
+        "coverage report"
+      ],
+      "acceptance": [
+        "Geometry/channel permutations handled",
+        "Unsupported domains visible",
+        "Quality/memory/throughput reported together"
+      ],
+      "optional": false,
+      "required_gates": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "P6-01",
+      "phase": "P6",
+      "title": "Freeze optional encoder training and evaluation datasets",
+      "depends_on": [
+        "P4-07",
+        "P5-01"
+      ],
+      "deliverables": [
+        "training manifest",
+        "independent splits",
+        "teacher provenance"
+      ],
+      "acceptance": [
+        "No animal/morphology/background leakage",
+        "Teacher failures retain uncertainty",
+        "Need for amortization supported by profiling"
+      ],
+      "optional": true,
+      "required_gates": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "P6-02",
+      "phase": "P6",
+      "title": "Train variable-channel proposal encoder",
+      "depends_on": [
+        "P6-01"
+      ],
+      "deliverables": [
+        "encoder implementation",
+        "checkpoint/model card"
+      ],
+      "acceptance": [
+        "No learned forward change in this experiment",
+        "Permutation/mask/geometry semantics",
+        "Frozen inference weights with gradients only on latents"
+      ],
+      "optional": true,
+      "required_gates": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "P6-03",
+      "phase": "P6",
+      "title": "Validate hybrid refinement and fallback",
+      "depends_on": [
+        "P6-02"
+      ],
+      "deliverables": [
+        "hybrid route",
+        "deterministic fallback",
+        "speed/quality report"
+      ],
+      "acceptance": [
+        "Same objective and validation as explicit route",
+        "Predeclared quality and end-to-end speed gate",
+        "OOD/invalid proposals trigger bounded fallback"
+      ],
+      "optional": true,
+      "required_gates": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "P6-04",
+      "phase": "P6",
+      "title": "Validate probability calibration after amortization",
+      "depends_on": [
+        "P6-03"
+      ],
+      "deliverables": [
+        "calibration artifact",
+        "stratified reliability",
+        "domain coverage"
+      ],
+      "acceptance": [
+        "Untouched independent test split",
+        "Coverage/conditional errors reported",
+        "No extrapolated confidence beyond supported domain"
+      ],
+      "optional": true,
+      "required_gates": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "P7-01",
+      "phase": "P7",
+      "title": "Explore a learned forward model as a separate model family",
+      "depends_on": [
+        "P6-04"
+      ],
+      "deliverables": [
+        "versioned model experiment",
+        "independent forward/identity checks"
+      ],
+      "acceptance": [
+        "Explicit baseline retained",
+        "Distinguish model change from inference acceleration",
+        "Independent biophysical data and mismatch tests"
+      ],
+      "optional": true,
+      "required_gates": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "P7-02",
+      "phase": "P7",
+      "title": "Explore causal streaming as a separate product mode",
+      "depends_on": [
+        "P5-03"
+      ],
+      "deliverables": [
+        "causal processing path",
+        "latency/revision protocol"
+      ],
+      "acceptance": [
+        "No future-sample leakage",
+        "Acquisition-to-output latency measured",
+        "Long-run stability and resource bounds"
+      ],
+      "optional": true,
+      "required_gates": [
+        "A",
+        "B"
+      ]
+    }
+  ],
+  "handoff_version": "1.2",
+  "human_review_gate_file": "planning/review_gates.json"
+}

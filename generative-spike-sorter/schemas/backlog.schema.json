@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Implementation backlog",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "project",
+    "tasks"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "project": {
+      "type": "string"
+    },
+    "tasks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "phase",
+          "title",
+          "depends_on",
+          "deliverables",
+          "acceptance",
+          "optional",
+          "required_gates"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^P[0-7]-[0-9]{2}$"
+          },
+          "phase": {
+            "type": "string",
+            "pattern": "^P[0-7]$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "depends_on": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "deliverables": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "acceptance": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "optional": {
+            "type": "boolean"
+          },
+          "required_gates": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "A",
+                "B"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
