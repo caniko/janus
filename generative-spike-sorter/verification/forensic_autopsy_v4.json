@@ -1,6 +1,6 @@
 {
  "solver": "40c915f7e4b04f46e002ce43aee95029b0b3216ba17121d9a9f8c8d593fe83a0",
- "runner_sha256": "644a115ea5bfee5c3a4d9c5baf02cb0843376ceb757d7d71c329daf2da53dd66",
+ "runner_sha256": "e2a4298ff9ecc23e610fa3e6709704fdd24aaf8b88d6ca317662fbb8c664287c",
  "method": {
   "command": "Opened data only. From the sorter directory, with single-thread CPU settings:\nPYTHONPATH=src:scripts:runs/sorrel-051 .venv/bin/python scripts/autopsy_v4.py V3 V4\nV3 and V4 are the bio-v3 and recall-v4 qualification roots with sealed/ inputs,\nKEY-opened.npy, KEY-other.json, identity.json and transient-{1,2,score}.json.\nOptionally supply --refs with the four hash-verified *opened* v4 reference arrays\n(KEY-opened.npy); otherwise read only those four preregistered assets for scoring.\nAll diagnostic output goes to stdout. Never import or invoke a new seal workflow.\n",
   "scope": "ADR-29 opened development only. No timing corrections or unions for credit.",
@@ -598,7 +598,7 @@
         "stability": 0.9991383624021166,
         "gain": 434344.9723032377,
         "penalty": 25614.133147606088,
-        "reference_windows": 4
+        "reference_windows": 2
        },
        {
         "label": 1,
@@ -607,7 +607,7 @@
         "stability": 0.9989790869335659,
         "gain": 317710.43079256424,
         "penalty": 19910.229508347613,
-        "reference_windows": 2
+        "reference_windows": 1
        },
        {
         "label": 2,
@@ -631,7 +631,7 @@
         "stability": 0.9985424976007892,
         "gain": 225991.37198085707,
         "penalty": 16610.749380937443,
-        "reference_windows": 4
+        "reference_windows": 3
        },
        {
         "label": 1,
@@ -673,7 +673,7 @@
         "stability": 0.9997143472803243,
         "gain": 1381613.992543461,
         "penalty": 40498.92094085508,
-        "reference_windows": 18
+        "reference_windows": 12
        },
        {
         "label": 1,
@@ -682,7 +682,7 @@
         "stability": 0.9979754324352753,
         "gain": 203059.2543446908,
         "penalty": 18272.796543176682,
-        "reference_windows": 11
+        "reference_windows": 8
        }
       ]
      },
@@ -697,7 +697,7 @@
         "stability": 0.9987129369868655,
         "gain": 681767.9950661274,
         "penalty": 22991.320662268365,
-        "reference_windows": 2
+        "reference_windows": 1
        },
        {
         "label": 1,
@@ -706,7 +706,7 @@
         "stability": 0.9992221971100671,
         "gain": 324464.5022262898,
         "penalty": 16466.19456739173,
-        "reference_windows": 22
+        "reference_windows": 17
        },
        {
         "label": 2,
@@ -745,7 +745,7 @@
         "stability": 0.9924079668352924,
         "gain": 18100.12764056573,
         "penalty": 2284.1917185251004,
-        "reference_windows": 2
+        "reference_windows": 1
        }
       ]
      },
@@ -4455,7 +4455,7 @@
         "stability": 0.9619718950810648,
         "gain": 10961.487753749532,
         "penalty": 2085.827160973375,
-        "reference_windows": 37
+        "reference_windows": 28
        }
       ]
      },
@@ -4470,7 +4470,7 @@
         "stability": 0.9877278720705719,
         "gain": 17745.629935057867,
         "penalty": 2060.9836105459167,
-        "reference_windows": 39
+        "reference_windows": 34
        },
        {
         "label": 1,
@@ -4494,7 +4494,7 @@
         "stability": 0.9866427783414635,
         "gain": 16148.563317580605,
         "penalty": 6676.212484427904,
-        "reference_windows": 138
+        "reference_windows": 89
        }
       ]
      },
@@ -4509,7 +4509,7 @@
         "stability": 0.9847654289268841,
         "gain": 12008.088231175057,
         "penalty": 4599.721019529865,
-        "reference_windows": 41
+        "reference_windows": 39
        },
        {
         "label": 1,
@@ -4527,7 +4527,7 @@
         "stability": 0.9961483988148875,
         "gain": 142535.2211454641,
         "penalty": 3831.5326172247924,
-        "reference_windows": 127
+        "reference_windows": 97
        }
       ]
      },
@@ -4542,7 +4542,7 @@
         "stability": 0.9964249111699349,
         "gain": 109533.80758042188,
         "penalty": 40234.51034332793,
-        "reference_windows": 193
+        "reference_windows": 100
        },
        {
         "label": 1,
@@ -4584,7 +4584,7 @@
         "stability": 0.99849569573927,
         "gain": 215298.53972367535,
         "penalty": 32949.9771458594,
-        "reference_windows": 149
+        "reference_windows": 100
        },
        {
         "label": 1,
@@ -4626,7 +4626,7 @@
         "stability": 0.985472285972797,
         "gain": 24426.56679402191,
         "penalty": 8709.454329248296,
-        "reference_windows": 88
+        "reference_windows": 77
        }
       ]
      },
@@ -4641,7 +4641,7 @@
         "stability": 0.9834965798208584,
         "gain": 26458.546159062487,
         "penalty": 6894.306492089258,
-        "reference_windows": 32
+        "reference_windows": 27
        }
       ]
      }
@@ -24367,7 +24367,7 @@
         "stability": 0.9990077596482576,
         "gain": 920170.1224553735,
         "penalty": 47901.43549499977,
-        "reference_windows": 15
+        "reference_windows": 12
        },
        {
         "label": 2,
@@ -24409,7 +24409,7 @@
         "stability": 0.9992590196793639,
         "gain": 986265.4104316141,
         "penalty": 30665.4617411171,
-        "reference_windows": 28
+        "reference_windows": 14
        },
        {
         "label": 1,
@@ -24427,7 +24427,7 @@
         "stability": 0.9987800985515148,
         "gain": 681326.3837941918,
         "penalty": 26468.199520508777,
-        "reference_windows": 13
+        "reference_windows": 7
        },
        {
         "label": 3,
@@ -24436,7 +24436,7 @@
         "stability": 0.9998137312830454,
         "gain": 2030243.2951799207,
         "penalty": 10521.618360883025,
-        "reference_windows": 3
+        "reference_windows": 2
        }
       ]
      },
@@ -24451,7 +24451,7 @@
         "stability": 0.9985195534272951,
         "gain": 433625.33189302485,
         "penalty": 24134.38181918008,
-        "reference_windows": 6
+        "reference_windows": 5
        },
        {
         "label": 1,
@@ -24460,7 +24460,7 @@
         "stability": 0.9934961494427407,
         "gain": 130360.04384061212,
         "penalty": 11463.111167542671,
-        "reference_windows": 25
+        "reference_windows": 16
        },
        {
         "label": 2,
@@ -24469,7 +24469,7 @@
         "stability": 0.9991181335933543,
         "gain": 1389575.0662645441,
         "penalty": 10219.74962388132,
-        "reference_windows": 6
+        "reference_windows": 3
        }
       ]
      },
@@ -24484,7 +24484,7 @@
         "stability": 0.9898757848405547,
         "gain": 59961.57810546709,
         "penalty": 14923.945379708048,
-        "reference_windows": 24
+        "reference_windows": 15
        },
        {
         "label": 1,
@@ -24517,7 +24517,7 @@
         "stability": 0.9668142120281702,
         "gain": 27421.778215091614,
         "penalty": 4551.01445917655,
-        "reference_windows": 8
+        "reference_windows": 7
        },
        {
         "label": 1,
@@ -24535,7 +24535,7 @@
         "stability": 0.9770051905892123,
         "gain": 26617.089308796523,
         "penalty": 2974.4049078738462,
-        "reference_windows": 6
+        "reference_windows": 5
        }
       ]
      },
@@ -24559,7 +24559,7 @@
         "stability": 0.9892555091415303,
         "gain": 61524.57675556105,
         "penalty": 4246.406097979125,
-        "reference_windows": 14
+        "reference_windows": 11
        }
       ]
      },
@@ -24574,7 +24574,7 @@
         "stability": 0.9783792282256696,
         "gain": 80951.73977867108,
         "penalty": 9591.672301697245,
-        "reference_windows": 17
+        "reference_windows": 9
        }
       ]
      },
@@ -24598,7 +24598,7 @@
         "stability": 0.9944685386298625,
         "gain": 80089.4551479234,
         "penalty": 4526.658136356706,
-        "reference_windows": 11
+        "reference_windows": 7
        }
       ]
      }
@@ -31605,7 +31605,7 @@
         "stability": 0.9519065910824149,
         "gain": 6918.288771791543,
         "penalty": 2592.988314933698,
-        "reference_windows": 45
+        "reference_windows": 37
        }
       ]
      },
@@ -31629,7 +31629,7 @@
         "stability": 0.990031313827371,
         "gain": 48904.24730544635,
         "penalty": 3990.2514339415807,
-        "reference_windows": 101
+        "reference_windows": 72
        },
        {
         "label": 2,
@@ -31647,7 +31647,7 @@
         "stability": 0.9719172571749453,
         "gain": 11860.631188471096,
         "penalty": 1244.4558475896913,
-        "reference_windows": 35
+        "reference_windows": 30
        }
       ]
      },
@@ -31680,7 +31680,7 @@
         "stability": 0.9991059275422748,
         "gain": 187587.09500441432,
         "penalty": 26083.276712775427,
-        "reference_windows": 75
+        "reference_windows": 57
        }
       ]
      },
@@ -31704,7 +31704,7 @@
         "stability": 0.9963042887103851,
         "gain": 51703.92207645547,
         "penalty": 7620.815961609147,
-        "reference_windows": 9
+        "reference_windows": 6
        }
       ]
      },
@@ -47831,7 +47831,7 @@
         "stability": 0.9951044008086873,
         "gain": 87016.06773119506,
         "penalty": 16887.799093166974,
-        "reference_windows": 9
+        "reference_windows": 8
        },
        {
         "label": 1,
@@ -47840,7 +47840,7 @@
         "stability": 0.9969779154435999,
         "gain": 76248.5460364482,
         "penalty": 14514.173830616515,
-        "reference_windows": 5
+        "reference_windows": 4
        }
       ]
      },
@@ -47855,7 +47855,7 @@
         "stability": 0.999166155962981,
         "gain": 327635.12160624197,
         "penalty": 64035.58499456456,
-        "reference_windows": 31
+        "reference_windows": 25
        },
        {
         "label": 1,
@@ -47879,7 +47879,7 @@
         "stability": 0.9969520468384349,
         "gain": 118791.95047625479,
         "penalty": 16550.51881168696,
-        "reference_windows": 50
+        "reference_windows": 48
        },
        {
         "label": 1,
@@ -47888,7 +47888,7 @@
         "stability": 0.9990624690442038,
         "gain": 263546.82195229275,
         "penalty": 36159.813405161934,
-        "reference_windows": 14
+        "reference_windows": 10
        },
        {
         "label": 2,
@@ -47924,7 +47924,7 @@
         "stability": 0.9951973605181975,
         "gain": 80566.66480953785,
         "penalty": 11644.113884815899,
-        "reference_windows": 30
+        "reference_windows": 27
        },
        {
         "label": 6,
@@ -47933,7 +47933,7 @@
         "stability": 0.9977918161203903,
         "gain": 268491.44380396185,
         "penalty": 20006.534739733328,
-        "reference_windows": 8
+        "reference_windows": 6
        },
        {
         "label": 7,
@@ -47957,7 +47957,7 @@
         "stability": 0.9984322015226204,
         "gain": 212768.94149345247,
         "penalty": 25024.665800683717,
-        "reference_windows": 22
+        "reference_windows": 21
        },
        {
         "label": 1,
@@ -47966,7 +47966,7 @@
         "stability": 0.9993738333758881,
         "gain": 1176096.1262318848,
         "penalty": 25722.39892557917,
-        "reference_windows": 11
+        "reference_windows": 7
        },
        {
         "label": 2,
@@ -47975,7 +47975,7 @@
         "stability": 0.9608205690902015,
         "gain": 16562.896793774962,
         "penalty": 3965.84083641443,
-        "reference_windows": 3
+        "reference_windows": 2
        }
       ]
      },
@@ -47990,7 +47990,7 @@
         "stability": 0.9996326033005726,
         "gain": 497863.67856069596,
         "penalty": 22582.18729737553,
-        "reference_windows": 8
+        "reference_windows": 7
        },
        {
         "label": 1,
@@ -66499,7 +66499,7 @@
         "stability": 0.9718626722212211,
         "gain": 21297.758733842238,
         "penalty": 7330.293579857687,
-        "reference_windows": 2
+        "reference_windows": 1
        }
       ]
      },
@@ -66556,7 +66556,7 @@
         "stability": 0.9976242497094936,
         "gain": 99399.3594019401,
         "penalty": 12633.325968555011,
-        "reference_windows": 208
+        "reference_windows": 99
        },
        {
         "label": 1,
@@ -66598,7 +66598,7 @@
         "stability": 0.9822711704102631,
         "gain": 206458.6066809876,
         "penalty": 22485.9175851503,
-        "reference_windows": 386
+        "reference_windows": 165
        },
        {
         "label": 1,
@@ -66622,7 +66622,7 @@
         "stability": 0.9961853314672563,
         "gain": 89120.36581819593,
         "penalty": 10425.026470946243,
-        "reference_windows": 108
+        "reference_windows": 83
        },
        {
         "label": 1,
@@ -66640,7 +66640,7 @@
         "stability": 0.9978042028479838,
         "gain": 350692.6829556768,
         "penalty": 5353.753268254303,
-        "reference_windows": 85
+        "reference_windows": 71
        },
        {
         "label": 3,
@@ -66664,7 +66664,7 @@
         "stability": 0.9959447184290375,
         "gain": 113358.34308624986,
         "penalty": 6773.151896339182,
-        "reference_windows": 6
+        "reference_windows": 5
        },
        {
         "label": 1,
@@ -66673,7 +66673,7 @@
         "stability": 0.9981100658848393,
         "gain": 390532.58344148606,
         "penalty": 9011.654702117177,
-        "reference_windows": 196
+        "reference_windows": 96
        },
        {
         "label": 2,
@@ -100591,7 +100591,7 @@
         "stability": 0.9952025016751185,
         "gain": 125346.05567378223,
         "penalty": 9736.637301722794,
-        "reference_windows": 8
+        "reference_windows": 7
        }
       ]
      },
@@ -118040,7 +118040,7 @@
         "stability": 0.9977494608367145,
         "gain": 82905.62966521228,
         "penalty": 2469.617919962127,
-        "reference_windows": 160
+        "reference_windows": 117
        },
        {
         "label": 2,
@@ -118049,7 +118049,7 @@
         "stability": 0.9986227833118555,
         "gain": 162917.46629938603,
         "penalty": 18080.12490492278,
-        "reference_windows": 36
+        "reference_windows": 31
        }
       ]
      },
@@ -118082,7 +118082,7 @@
         "stability": 0.998492717735876,
         "gain": 164464.92608910362,
         "penalty": 2506.6484145987615,
-        "reference_windows": 170
+        "reference_windows": 121
        },
        {
         "label": 3,
@@ -118091,7 +118091,7 @@
         "stability": 0.9978702816685789,
         "gain": 106092.34071854335,
         "penalty": 1786.8574570675123,
-        "reference_windows": 104
+        "reference_windows": 101
        },
        {
         "label": 4,
@@ -118100,7 +118100,7 @@
         "stability": 0.9976581052391599,
         "gain": 118550.59508759159,
         "penalty": 8745.722534425016,
-        "reference_windows": 18
+        "reference_windows": 17
        },
        {
         "label": 5,
@@ -118109,7 +118109,7 @@
         "stability": 0.9955211812397289,
         "gain": 55278.51771909295,
         "penalty": 6530.776126752449,
-        "reference_windows": 56
+        "reference_windows": 39
        }
       ]
      },
@@ -118124,7 +118124,7 @@
         "stability": 0.9989051435674321,
         "gain": 274040.26778995624,
         "penalty": 7415.039934528375,
-        "reference_windows": 235
+        "reference_windows": 155
        },
        {
         "label": 1,
@@ -118133,7 +118133,7 @@
         "stability": 0.9989123777248529,
         "gain": 489025.6804641472,
         "penalty": 11704.444552266372,
-        "reference_windows": 11
+        "reference_windows": 6
        },
        {
         "label": 2,
@@ -118160,7 +118160,7 @@
         "stability": 0.9958688292826624,
         "gain": 79673.52368217695,
         "penalty": 1397.0211685755019,
-        "reference_windows": 20
+        "reference_windows": 19
        }
       ]
      },
@@ -118211,7 +118211,7 @@
         "stability": 0.9908502906858299,
         "gain": 129007.22925861935,
         "penalty": 973.8493628577702,
-        "reference_windows": 57
+        "reference_windows": 55
        },
        {
         "label": 5,
@@ -118220,7 +118220,7 @@
         "stability": 0.9992801144440705,
         "gain": 541670.2272455136,
         "penalty": 3084.890764220363,
-        "reference_windows": 86
+        "reference_windows": 76
        },
        {
         "label": 6,
@@ -118262,7 +118262,7 @@
         "stability": 0.9985669534365965,
         "gain": 330736.4964177562,
         "penalty": 7366.614546924819,
-        "reference_windows": 55
+        "reference_windows": 44
        },
        {
         "label": 1,
@@ -118304,7 +118304,7 @@
         "stability": 0.9989720694682644,
         "gain": 176916.0678751121,
         "penalty": 10581.985443068428,
-        "reference_windows": 43
+        "reference_windows": 35
        },
        {
         "label": 1,
@@ -118313,7 +118313,7 @@
         "stability": 0.9807411246212775,
         "gain": 54098.75873017147,
         "penalty": 4745.793635922115,
-        "reference_windows": 100
+        "reference_windows": 75
        },
        {
         "label": 2,
@@ -118355,7 +118355,7 @@
         "stability": 0.9989725709051178,
         "gain": 184590.6122432414,
         "penalty": 7427.145826953774,
-        "reference_windows": 189
+        "reference_windows": 133
        },
        {
         "label": 3,
@@ -118364,7 +118364,7 @@
         "stability": 0.997063432321544,
         "gain": 65272.46593571021,
         "penalty": 1761.8493047734619,
-        "reference_windows": 91
+        "reference_windows": 83
        }
       ]
      },
@@ -118379,7 +118379,7 @@
         "stability": 0.9952974714008593,
         "gain": 110946.45374604878,
         "penalty": 12162.901599542158,
-        "reference_windows": 48
+        "reference_windows": 47
        },
        {
         "label": 1,
@@ -118388,7 +118388,7 @@
         "stability": 0.9991105337211815,
         "gain": 170293.83593353495,
         "penalty": 6494.411777026133,
-        "reference_windows": 65
+        "reference_windows": 45
        },
        {
         "label": 2,
@@ -118397,7 +118397,7 @@
         "stability": 0.9925573938455095,
         "gain": 123104.7174367653,
         "penalty": 2370.7831405031648,
-        "reference_windows": 164
+        "reference_windows": 122
        }
       ]
      }
@@ -165857,7 +165857,7 @@
         "stability": 0.9951639742672906,
         "gain": 309385.14935164154,
         "penalty": 73800.44552996577,
-        "reference_windows": 246
+        "reference_windows": 180
        }
       ]
      },
@@ -165872,7 +165872,7 @@
         "stability": 0.9988469614356768,
         "gain": 753379.4263514158,
         "penalty": 4855.303859439701,
-        "reference_windows": 358
+        "reference_windows": 231
        },
        {
         "label": 1,
@@ -165890,7 +165890,7 @@
         "stability": 0.998914802513923,
         "gain": 497900.8522538912,
         "penalty": 45642.41128982516,
-        "reference_windows": 15
+        "reference_windows": 14
        }
       ]
      },
@@ -165905,7 +165905,7 @@
         "stability": 0.9944864193179777,
         "gain": 62430.03691243471,
         "penalty": 94095.5967424525,
-        "reference_windows": 28
+        "reference_windows": 25
        },
        {
         "label": 1,
@@ -165914,7 +165914,7 @@
         "stability": 0.9995060969227363,
         "gain": 6074562.786638688,
         "penalty": 8213.667597816931,
-        "reference_windows": 586
+        "reference_windows": 231
        }
       ]
      },
@@ -165929,7 +165929,7 @@
         "stability": 0.9985609690386602,
         "gain": 227776.7586156251,
         "penalty": 96112.91878771996,
-        "reference_windows": 532
+        "reference_windows": 232
        }
       ]
      },
@@ -165944,7 +165944,7 @@
         "stability": 0.9961420862786781,
         "gain": 178757.1160363794,
         "penalty": 99090.82025985795,
-        "reference_windows": 389
+        "reference_windows": 204
        },
        {
         "label": 1,
@@ -165968,7 +165968,7 @@
         "stability": 0.9948788285561654,
         "gain": 262105.3001741539,
         "penalty": 119250.35532432624,
-        "reference_windows": 354
+        "reference_windows": 206
        }
       ]
      },
@@ -165983,7 +165983,7 @@
         "stability": 0.9979771555109203,
         "gain": 345347.89684271626,
         "penalty": 127330.43698168504,
-        "reference_windows": 351
+        "reference_windows": 203
        }
       ]
      },
@@ -165998,7 +165998,7 @@
         "stability": 0.9983996520101897,
         "gain": 215288.4231996516,
         "penalty": 139083.9323657868,
-        "reference_windows": 327
+        "reference_windows": 191
        }
       ]
      }
@@ -210876,7 +210876,7 @@
         "stability": 0.999457510747164,
         "gain": 610109.8053057449,
         "penalty": 28103.975082535475,
-        "reference_windows": 6
+        "reference_windows": 5
        },
        {
         "label": 1,
@@ -210885,7 +210885,7 @@
         "stability": 0.9937190384537555,
         "gain": 83069.75703813734,
         "penalty": 5110.69091742387,
-        "reference_windows": 6
+        "reference_windows": 4
        }
       ]
      },
@@ -210900,7 +210900,7 @@
         "stability": 0.9982564256782901,
         "gain": 212508.2351790962,
         "penalty": 21138.01297866473,
-        "reference_windows": 9
+        "reference_windows": 8
        }
       ]
      },
@@ -210915,7 +210915,7 @@
         "stability": 0.998329001940867,
         "gain": 168211.6139678785,
         "penalty": 14526.226664024058,
-        "reference_windows": 16
+        "reference_windows": 14
        }
       ]
      },
@@ -210930,7 +210930,7 @@
         "stability": 0.9973014560639086,
         "gain": 98239.16376132827,
         "penalty": 12802.173638009052,
-        "reference_windows": 128
+        "reference_windows": 95
        },
        {
         "label": 1,
@@ -210939,7 +210939,7 @@
         "stability": 0.9976192934845179,
         "gain": 77745.33922461528,
         "penalty": 4599.721019529865,
-        "reference_windows": 4
+        "reference_windows": 3
        }
       ]
      },
@@ -210972,7 +210972,7 @@
         "stability": 0.9963590245044658,
         "gain": 86978.33208766521,
         "penalty": 8479.728210437974,
-        "reference_windows": 131
+        "reference_windows": 100
        }
       ]
      },
@@ -210996,7 +210996,7 @@
         "stability": 0.995380057439131,
         "gain": 74434.78414464147,
         "penalty": 10581.985443068428,
-        "reference_windows": 72
+        "reference_windows": 66
        },
        {
         "label": 2,
@@ -211062,7 +211062,7 @@
         "stability": 0.9930747811320351,
         "gain": 49238.52899843683,
         "penalty": 3330.0820795808118,
-        "reference_windows": 10
+        "reference_windows": 7
        }
       ]
      }
@@ -230165,7 +230165,7 @@
         "stability": 0.8433122380872967,
         "gain": 12686.218736271816,
         "penalty": 1886.733719200355,
-        "reference_windows": 17
+        "reference_windows": 13
        }
       ]
      },
@@ -230180,7 +230180,7 @@
         "stability": 0.9482333658669269,
         "gain": 11512.225198993012,
         "penalty": 1142.0084853512003,
-        "reference_windows": 7
+        "reference_windows": 6
        }
       ]
      },
@@ -230210,7 +230210,7 @@
         "stability": 0.7114141595515278,
         "gain": 709.6777346274612,
         "penalty": 640.4315798123437,
-        "reference_windows": 8
+        "reference_windows": 7
        }
       ]
      },
@@ -230225,7 +230225,7 @@
         "stability": 0.8444101122040969,
         "gain": 1132.0843494178773,
         "penalty": 762.6197573029322,
-        "reference_windows": 20
+        "reference_windows": 16
        }
       ]
      },
@@ -230240,7 +230240,7 @@
         "stability": 0.5008050788845511,
         "gain": 458.0749063390068,
         "penalty": 626.6343525262021,
-        "reference_windows": 12
+        "reference_windows": 11
        }
       ]
      },
@@ -230270,7 +230270,7 @@
         "stability": 0.8344835326402313,
         "gain": 4254.1246273474835,
         "penalty": 1051.7585940056383,
-        "reference_windows": 17
+        "reference_windows": 16
        }
       ]
      }
@@ -233736,7 +233736,7 @@
         "stability": 0.9396716479251562,
         "gain": 17170.72535351165,
         "penalty": 4891.799201621777,
-        "reference_windows": 18
+        "reference_windows": 14
        }
       ]
      },
@@ -233751,7 +233751,7 @@
         "stability": 0.9358748662265267,
         "gain": 8142.438254919375,
         "penalty": 3379.070148301106,
-        "reference_windows": 14
+        "reference_windows": 11
        }
       ]
      },
@@ -233766,7 +233766,7 @@
         "stability": 0.9494445878914441,
         "gain": 6637.042037994639,
         "penalty": 3109.4298980523513,
-        "reference_windows": 8
+        "reference_windows": 7
        }
       ]
      },
@@ -233781,7 +233781,7 @@
         "stability": 0.9505551322118327,
         "gain": 11382.881686733004,
         "penalty": 4014.6593301496596,
-        "reference_windows": 16
+        "reference_windows": 15
        }
       ]
      },
@@ -233796,7 +233796,7 @@
         "stability": 0.8506245755153204,
         "gain": 5582.692630486371,
         "penalty": 3440.2834942651402,
-        "reference_windows": 47
+        "reference_windows": 44
        }
       ]
      },
@@ -233811,7 +233811,7 @@
         "stability": 0.876671407678806,
         "gain": 4603.394089215886,
         "penalty": 2060.9836105459167,
-        "reference_windows": 41
+        "reference_windows": 35
        },
        {
         "label": 1,
@@ -233835,7 +233835,7 @@
         "stability": 0.94139162214442,
         "gain": 12852.287254736166,
         "penalty": 7148.663336944661,
-        "reference_windows": 30
+        "reference_windows": 26
        }
       ]
      },
@@ -233850,7 +233850,7 @@
         "stability": 0.994158613133415,
         "gain": 57956.19675994491,
         "penalty": 4684.93844994991,
-        "reference_windows": 12
+        "reference_windows": 10
        },
        {
         "label": 1,
@@ -233859,7 +233859,7 @@
         "stability": 0.9961800552555247,
         "gain": 116214.26427462255,
         "penalty": 7983.831142437105,
-        "reference_windows": 11
+        "reference_windows": 9
        }
       ]
      }

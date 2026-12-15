@@ -488,8 +488,11 @@ def detection(b, raw, fit, ref, results):
     parents = {a.unit_id for r in fit.discoveries for a in r.units}
     discovery_groups = []
     for r in fit.discoveries:
-        counts = Counter(c['cluster'] for c in r.candidates if 'cluster' in c
-                         and np.any(abs(ref-c['sample_index']) <= 3))
+        centers = np.fromiter((c['sample_index'] for c in r.candidates), int, len(r.candidates))
+        counts = Counter()
+        for tick in ref:
+            window = r.candidates[around(centers, tick)]
+            counts.update({c['cluster'] for c in window if 'cluster' in c})
         discovery_groups.append(dict(status=r.status, triggers=len(r.candidates),
                                      clusters=[dict(d, reference_windows=counts[d['label']])
                                                for d in r.diagnostics if 'label' in d]))
