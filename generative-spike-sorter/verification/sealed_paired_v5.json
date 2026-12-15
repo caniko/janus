@@ -1,0 +1,666 @@
+{
+  "candidate": "aa32ad19b6814eeaa471367275f590e35533090ceff750841b452d8eb9dec9c0",
+  "protocol_sha256": "6f5b7b88780baf189e891cf5fd84e2b089c8639b2a8b16019fd3d2f9e32a10ee",
+  "seal_commit": "9ee9cd7b8a3e85199341630e8e68d4b750f1f6013304191a6d496fe247fe53c5",
+  "seals_sha256": "391ea6a3c96c9401d2eab8a5234a9ae15ffa6cdb303dea16df81266eea8b5159",
+  "sealed": {
+    "boyden915": {
+      "unit": "1",
+      "reference_bytes": 524288,
+      "scores": {
+        "production": {
+          "mapping": "boyden915:4:0:spatial:0:waveform:4",
+          "reference": 157,
+          "mapped_events": 144,
+          "tp": 63,
+          "precision": "7/16",
+          "recall": "63/157",
+          "f1": "18/43",
+          "events": 3683,
+          "trains": 54,
+          "sha256": "ff2a67d6da156df4bdada237e374cceaf7242972288055db3cbf93c61a2039e8",
+          "same_mapping_05": {
+            "tp": 64,
+            "precision": "4/9",
+            "recall": "64/157",
+            "f1": "128/301",
+            "fn": 93,
+            "fp": 80
+          },
+          "any_train_matches_02": 156,
+          "matching_trains_02": 19,
+          "multi_train_coincidences_02": 59,
+          "any_train_matches_05": 156,
+          "matching_trains_05": 34,
+          "multi_train_coincidences_05": 80,
+          "gaps": {
+            "detection": 1,
+            "timing": 0,
+            "fragmentation": 93
+          },
+          "fn": 94,
+          "fp": 81
+        },
+        "lupin": {
+          "mapping": "38",
+          "reference": 157,
+          "mapped_events": 161,
+          "tp": 117,
+          "precision": "117/161",
+          "recall": "117/157",
+          "f1": "39/53",
+          "events": 3146,
+          "trains": 21,
+          "sha256": "95de688c039df949bcb10ca0ff7088499b5d1e917f82653181b7a281678f63d1",
+          "same_mapping_05": {
+            "tp": 117,
+            "precision": "117/161",
+            "recall": "117/157",
+            "f1": "39/53",
+            "fn": 40,
+            "fp": 44
+          },
+          "any_train_matches_02": 157,
+          "matching_trains_02": 13,
+          "multi_train_coincidences_02": 32,
+          "any_train_matches_05": 157,
+          "matching_trains_05": 15,
+          "multi_train_coincidences_05": 57,
+          "gaps": {
+            "detection": 0,
+            "timing": 0,
+            "fragmentation": 40
+          },
+          "fn": 40,
+          "fp": 44
+        },
+        "mountainsort5": {
+          "mapping": "6",
+          "reference": 157,
+          "mapped_events": 112,
+          "tp": 96,
+          "precision": "6/7",
+          "recall": "96/157",
+          "f1": "192/269",
+          "events": 1508,
+          "trains": 10,
+          "sha256": "8124335c0f9f99748c67dcc7a4c8bfe8cf7a68d1029475c18311693e924ab93c",
+          "same_mapping_05": {
+            "tp": 96,
+            "precision": "6/7",
+            "recall": "96/157",
+            "f1": "192/269",
+            "fn": 61,
+            "fp": 16
+          },
+          "any_train_matches_02": 112,
+          "matching_trains_02": 5,
+          "multi_train_coincidences_02": 0,
+          "any_train_matches_05": 124,
+          "matching_trains_05": 8,
+          "multi_train_coincidences_05": 2,
+          "gaps": {
+            "detection": 45,
+            "timing": 12,
+            "fragmentation": 16
+          },
+          "fn": 61,
+          "fp": 16
+        },
+        "kilosort4": {
+          "mapping": "3",
+          "reference": 157,
+          "mapped_events": 635,
+          "tp": 143,
+          "precision": "143/635",
+          "recall": "143/157",
+          "f1": "13/36",
+          "events": 4268,
+          "trains": 8,
+          "sha256": "981c7dad7c3aa17d98110933867b5250bb7d151e82cda0b244ebf2f3c38d679e",
+          "same_mapping_05": {
+            "tp": 145,
+            "precision": "29/127",
+            "recall": "145/157",
+            "f1": "145/396",
+            "fn": 12,
+            "fp": 490
+          },
+          "any_train_matches_02": 157,
+          "matching_trains_02": 8,
+          "multi_train_coincidences_02": 124,
+          "any_train_matches_05": 157,
+          "matching_trains_05": 8,
+          "multi_train_coincidences_05": 135,
+          "gaps": {
+            "detection": 0,
+            "timing": 0,
+            "fragmentation": 14
+          },
+          "fn": 14,
+          "fp": 492
+        }
+      },
+      "peak_sd": 12.562301058351803,
+      "triggers": 157,
+      "reference_sha256": "bf8d5911e2da4c7a118ba73a26bb63244aa312ef22b5f01681aa5ad4addffacf",
+      "identifiable": true,
+      "solvable": true,
+      "margin": "-723/2279",
+      "within_three_points": false
+    },
+    "boyden1103": {
+      "unit": "1",
+      "reference_bytes": 524288,
+      "scores": {
+        "production": {
+          "mapping": "boyden1103:4:0",
+          "reference": 51,
+          "mapped_events": 79,
+          "tp": 50,
+          "precision": "50/79",
+          "recall": "50/51",
+          "f1": "10/13",
+          "events": 541,
+          "trains": 7,
+          "sha256": "cba3b5134d59b88141e2c7bfeeda572209b026df73d93f0f69b99a4cc9600ea0",
+          "same_mapping_05": {
+            "tp": 50,
+            "precision": "50/79",
+            "recall": "50/51",
+            "f1": "10/13",
+            "fn": 1,
+            "fp": 29
+          },
+          "any_train_matches_02": 51,
+          "matching_trains_02": 7,
+          "multi_train_coincidences_02": 13,
+          "any_train_matches_05": 51,
+          "matching_trains_05": 7,
+          "multi_train_coincidences_05": 20,
+          "gaps": {
+            "detection": 0,
+            "timing": 0,
+            "fragmentation": 1
+          },
+          "fn": 1,
+          "fp": 29
+        },
+        "lupin": {
+          "mapping": "37",
+          "reference": 51,
+          "mapped_events": 49,
+          "tp": 42,
+          "precision": "6/7",
+          "recall": "14/17",
+          "f1": "21/25",
+          "events": 909,
+          "trains": 23,
+          "sha256": "f05e8006b5e8578b89a032f5a0d4550353318f446daa4da48ce8748bbd4ef0b0",
+          "same_mapping_05": {
+            "tp": 42,
+            "precision": "6/7",
+            "recall": "14/17",
+            "f1": "21/25",
+            "fn": 9,
+            "fp": 7
+          },
+          "any_train_matches_02": 51,
+          "matching_trains_02": 8,
+          "multi_train_coincidences_02": 7,
+          "any_train_matches_05": 51,
+          "matching_trains_05": 14,
+          "multi_train_coincidences_05": 17,
+          "gaps": {
+            "detection": 0,
+            "timing": 0,
+            "fragmentation": 9
+          },
+          "fn": 9,
+          "fp": 7
+        },
+        "mountainsort5": {
+          "mapping": "1",
+          "reference": 51,
+          "mapped_events": 399,
+          "tp": 42,
+          "precision": "2/19",
+          "recall": "14/17",
+          "f1": "14/75",
+          "events": 399,
+          "trains": 1,
+          "sha256": "de74ad112edb3b8f0bb23c482241860ef8df1389aa76a58358a317a5065796a9",
+          "same_mapping_05": {
+            "tp": 45,
+            "precision": "15/133",
+            "recall": "15/17",
+            "f1": "1/5",
+            "fn": 6,
+            "fp": 354
+          },
+          "any_train_matches_02": 42,
+          "matching_trains_02": 1,
+          "multi_train_coincidences_02": 0,
+          "any_train_matches_05": 45,
+          "matching_trains_05": 1,
+          "multi_train_coincidences_05": 0,
+          "gaps": {
+            "detection": 9,
+            "timing": 3,
+            "fragmentation": 0
+          },
+          "fn": 9,
+          "fp": 357
+        },
+        "kilosort4": {
+          "mapping": "8",
+          "reference": 51,
+          "mapped_events": 818,
+          "tp": 50,
+          "precision": "25/409",
+          "recall": "50/51",
+          "f1": "100/869",
+          "events": 4378,
+          "trains": 9,
+          "sha256": "df5cbba42f71be58bcf8de8df8f0c375e205483d8d8199a921a2fcb652a10a10",
+          "same_mapping_05": {
+            "tp": 50,
+            "precision": "25/409",
+            "recall": "50/51",
+            "f1": "100/869",
+            "fn": 1,
+            "fp": 768
+          },
+          "any_train_matches_02": 51,
+          "matching_trains_02": 8,
+          "multi_train_coincidences_02": 50,
+          "any_train_matches_05": 51,
+          "matching_trains_05": 9,
+          "multi_train_coincidences_05": 50,
+          "gaps": {
+            "detection": 0,
+            "timing": 0,
+            "fragmentation": 1
+          },
+          "fn": 1,
+          "fp": 768
+        }
+      },
+      "peak_sd": 8.689261610421195,
+      "triggers": 51,
+      "reference_sha256": "0551089abbdf6b1a58f522717507463fe1d4d3ff5e5a8563caac30dac3cd2f04",
+      "identifiable": true,
+      "solvable": true,
+      "margin": "-23/325",
+      "within_three_points": false
+    },
+    "boyden531": {
+      "unit": "1",
+      "reference_bytes": 484440,
+      "scores": {
+        "production": {
+          "mapping": "boyden531:4:0:waveform:2",
+          "reference": 22,
+          "mapped_events": 27,
+          "tp": 17,
+          "precision": "17/27",
+          "recall": "17/22",
+          "f1": "34/49",
+          "events": 385,
+          "trains": 12,
+          "sha256": "bba83b72c98729777051aa05b0c840039651a3647dcd50ac24176ffd3c321261",
+          "same_mapping_05": {
+            "tp": 17,
+            "precision": "17/27",
+            "recall": "17/22",
+            "f1": "34/49",
+            "fn": 5,
+            "fp": 10
+          },
+          "any_train_matches_02": 22,
+          "matching_trains_02": 5,
+          "multi_train_coincidences_02": 5,
+          "any_train_matches_05": 22,
+          "matching_trains_05": 7,
+          "multi_train_coincidences_05": 6,
+          "gaps": {
+            "detection": 0,
+            "timing": 0,
+            "fragmentation": 5
+          },
+          "fn": 5,
+          "fp": 10
+        },
+        "lupin": {
+          "mapping": "18",
+          "reference": 22,
+          "mapped_events": 23,
+          "tp": 17,
+          "precision": "17/23",
+          "recall": "17/22",
+          "f1": "34/45",
+          "events": 359,
+          "trains": 16,
+          "sha256": "e70408462b93bcd48f66087df649ea8e7f7cc07a3a7de2ae20049c1f2fe98bcc",
+          "same_mapping_05": {
+            "tp": 17,
+            "precision": "17/23",
+            "recall": "17/22",
+            "f1": "34/45",
+            "fn": 5,
+            "fp": 6
+          },
+          "any_train_matches_02": 22,
+          "matching_trains_02": 5,
+          "multi_train_coincidences_02": 1,
+          "any_train_matches_05": 22,
+          "matching_trains_05": 6,
+          "multi_train_coincidences_05": 3,
+          "gaps": {
+            "detection": 0,
+            "timing": 0,
+            "fragmentation": 5
+          },
+          "fn": 5,
+          "fp": 6
+        },
+        "mountainsort5": {
+          "mapping": "2",
+          "reference": 22,
+          "mapped_events": 148,
+          "tp": 13,
+          "precision": "13/148",
+          "recall": "13/22",
+          "f1": "13/85",
+          "events": 164,
+          "trains": 2,
+          "sha256": "d8a270353a8f9dd26256036cdb08d15f3fccad8f52736d96b25f57d7f9e52fa1",
+          "same_mapping_05": {
+            "tp": 14,
+            "precision": "7/74",
+            "recall": "7/11",
+            "f1": "14/85",
+            "fn": 8,
+            "fp": 134
+          },
+          "any_train_matches_02": 13,
+          "matching_trains_02": 1,
+          "multi_train_coincidences_02": 0,
+          "any_train_matches_05": 14,
+          "matching_trains_05": 1,
+          "multi_train_coincidences_05": 0,
+          "gaps": {
+            "detection": 9,
+            "timing": 1,
+            "fragmentation": 0
+          },
+          "fn": 9,
+          "fp": 135
+        },
+        "kilosort4": {
+          "mapping": "3",
+          "reference": 22,
+          "mapped_events": 199,
+          "tp": 21,
+          "precision": "21/199",
+          "recall": "21/22",
+          "f1": "42/221",
+          "events": 599,
+          "trains": 4,
+          "sha256": "e9c27735fd32a51fb80cc1aadb9ba54bb28c858e437c76fa90d14ab6ce565991",
+          "same_mapping_05": {
+            "tp": 21,
+            "precision": "21/199",
+            "recall": "21/22",
+            "f1": "42/221",
+            "fn": 1,
+            "fp": 178
+          },
+          "any_train_matches_02": 22,
+          "matching_trains_02": 3,
+          "multi_train_coincidences_02": 16,
+          "any_train_matches_05": 22,
+          "matching_trains_05": 3,
+          "multi_train_coincidences_05": 17,
+          "gaps": {
+            "detection": 0,
+            "timing": 0,
+            "fragmentation": 1
+          },
+          "fn": 1,
+          "fp": 178
+        }
+      },
+      "peak_sd": 10.713842243105674,
+      "triggers": 22,
+      "reference_sha256": "8e52cfd0459a6be711317f29b584465d37d19e6e81e924b534f405cafa35c9d2",
+      "identifiable": true,
+      "solvable": true,
+      "margin": "-136/2205",
+      "within_three_points": false
+    },
+    "boyden624": {
+      "unit": "1",
+      "reference_bytes": 524288,
+      "scores": {
+        "production": {
+          "mapping": "boyden624:0:0:spatial:0:peak:-3:0:consensus",
+          "reference": 72,
+          "mapped_events": 448,
+          "tp": 4,
+          "precision": "1/112",
+          "recall": "1/18",
+          "f1": "1/65",
+          "events": 3808,
+          "trains": 79,
+          "sha256": "b93f58291135bb21d323a811e98e7a4fb2bd100272ed7728c5191f7b489dc5fb",
+          "same_mapping_05": {
+            "tp": 10,
+            "precision": "5/224",
+            "recall": "5/36",
+            "f1": "1/26",
+            "fn": 62,
+            "fp": 438
+          },
+          "any_train_matches_02": 36,
+          "matching_trains_02": 34,
+          "multi_train_coincidences_02": 8,
+          "any_train_matches_05": 54,
+          "matching_trains_05": 53,
+          "multi_train_coincidences_05": 26,
+          "gaps": {
+            "detection": 36,
+            "timing": 18,
+            "fragmentation": 32
+          },
+          "fn": 68,
+          "fp": 444
+        },
+        "lupin": {
+          "mapping": "34",
+          "reference": 72,
+          "mapped_events": 391,
+          "tp": 7,
+          "precision": "7/391",
+          "recall": "7/72",
+          "f1": "14/463",
+          "events": 2610,
+          "trains": 23,
+          "sha256": "0e25f8eb85068773422e029b0db2dc07182ea11c6d24a7228061956c65eab9ae",
+          "same_mapping_05": {
+            "tp": 13,
+            "precision": "13/391",
+            "recall": "13/72",
+            "f1": "26/463",
+            "fn": 59,
+            "fp": 378
+          },
+          "any_train_matches_02": 15,
+          "matching_trains_02": 8,
+          "multi_train_coincidences_02": 3,
+          "any_train_matches_05": 33,
+          "matching_trains_05": 13,
+          "multi_train_coincidences_05": 12,
+          "gaps": {
+            "detection": 57,
+            "timing": 18,
+            "fragmentation": 8
+          },
+          "fn": 65,
+          "fp": 384
+        },
+        "mountainsort5": {
+          "mapping": "1",
+          "reference": 72,
+          "mapped_events": 731,
+          "tp": 11,
+          "precision": "11/731",
+          "recall": "11/72",
+          "f1": "2/73",
+          "events": 1194,
+          "trains": 3,
+          "sha256": "4bad2ae0c578650f2bfcb963de6d55d3e79b73e60e4bb7e6e69fd9c425521608",
+          "same_mapping_05": {
+            "tp": 22,
+            "precision": "22/731",
+            "recall": "11/36",
+            "f1": "4/73",
+            "fn": 50,
+            "fp": 709
+          },
+          "any_train_matches_02": 13,
+          "matching_trains_02": 2,
+          "multi_train_coincidences_02": 0,
+          "any_train_matches_05": 25,
+          "matching_trains_05": 2,
+          "multi_train_coincidences_05": 1,
+          "gaps": {
+            "detection": 59,
+            "timing": 12,
+            "fragmentation": 2
+          },
+          "fn": 61,
+          "fp": 720
+        },
+        "kilosort4": {
+          "mapping": "3",
+          "reference": 72,
+          "mapped_events": 909,
+          "tp": 13,
+          "precision": "13/909",
+          "recall": "13/72",
+          "f1": "26/981",
+          "events": 4138,
+          "trains": 7,
+          "sha256": "fc791fcf76334d1223a2bd94805a72e82739a53a56b19dc9e929992b42ec2240",
+          "same_mapping_05": {
+            "tp": 20,
+            "precision": "20/909",
+            "recall": "5/18",
+            "f1": "40/981",
+            "fn": 52,
+            "fp": 889
+          },
+          "any_train_matches_02": 30,
+          "matching_trains_02": 7,
+          "multi_train_coincidences_02": 8,
+          "any_train_matches_05": 46,
+          "matching_trains_05": 7,
+          "multi_train_coincidences_05": 26,
+          "gaps": {
+            "detection": 42,
+            "timing": 16,
+            "fragmentation": 17
+          },
+          "fn": 59,
+          "fp": 896
+        }
+      },
+      "peak_sd": 5.341456798102526,
+      "triggers": 72,
+      "reference_sha256": "183321c43417db8cd694f98cdc4542b9e57e7237080d8355f9a4ddd221d62bf9",
+      "identifiable": false,
+      "solvable": false,
+      "margin": "-447/30095",
+      "within_three_points": true
+    }
+  },
+  "gate": {
+    "all": {
+      "count": 4,
+      "scores": {
+        "production": {
+          "reference": 302,
+          "mapped_events": 698,
+          "tp": 134,
+          "pooled_f1": "67/250",
+          "mean_f1": "259817/547820"
+        },
+        "lupin": {
+          "reference": 302,
+          "mapped_events": 624,
+          "tp": 183,
+          "pooled_f1": "183/463",
+          "mean_f1": "3259819/5521275"
+        },
+        "mountainsort5": {
+          "reference": 302,
+          "mapped_events": 1390,
+          "tp": 162,
+          "pooled_f1": "9/47",
+          "mean_f1": "27059171/100148700"
+        },
+        "kilosort4": {
+          "reference": 302,
+          "mapped_events": 2561,
+          "tp": 227,
+          "pooled_f1": "454/2863",
+          "mean_f1": "58005009/334933456"
+        }
+      }
+    },
+    "identifiable": {
+      "count": 3,
+      "scores": {
+        "production": {
+          "reference": 230,
+          "mapped_events": 250,
+          "tp": 130,
+          "pooled_f1": "13/24",
+          "mean_f1": "51542/82173"
+        },
+        "lupin": {
+          "reference": 230,
+          "mapped_events": 233,
+          "tp": 176,
+          "pooled_f1": "352/463",
+          "mean_f1": "27802/35775"
+        },
+        "mountainsort5": {
+          "reference": 230,
+          "mapped_events": 659,
+          "tp": 151,
+          "pooled_f1": "302/889",
+          "mean_f1": "361277/1028925"
+        },
+        "kilosort4": {
+          "reference": 230,
+          "mapped_events": 1652,
+          "tp": 214,
+          "pooled_f1": "214/941",
+          "mean_f1": "4606165/20741292"
+        }
+      }
+    },
+    "pooled_pass": false,
+    "mean_pass": false,
+    "within_three_points": 0,
+    "wins_pass": false,
+    "catastrophic": [
+      "boyden915"
+    ],
+    "passed": false
+  },
+  "track_a": "STOP_NO_COMPARABLE_PUBLIC_SCORE",
+  "ship": false
+}

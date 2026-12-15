@@ -1,0 +1,458 @@
+{
+  "decision": "DO NOT SHIP",
+  "ship": false,
+  "solver": "aa32ad19b6814eeaa471367275f590e35533090ceff750841b452d8eb9dec9c0",
+  "protocol_commit": "75c7356c3df952879e55d1d2d953fff7a23413a33fd0a4a196fae721b81f0411",
+  "seal_commit": "9ee9cd7b8a3e85199341630e8e68d4b750f1f6013304191a6d496fe247fe53c5",
+  "score": "verification/sealed_paired_v5.json",
+  "opened": "verification/opened_comparators_v5.json",
+  "track_a": "STOP_NO_COMPARABLE_PUBLIC_SCORE. See kiasort_public_audit.json. Kilosort4 is not KIASORT.",
+  "track_b": "All four Janus F1 scores trail Lupin. All-cell pooled 67/250 < 183/463. Identifiable mean 51542/82173 < 7/10, 0 of 3 within 3 points of best (need 2), 1 catastrophe (need 0). The non-identifiable cell stays in the all-cell pool. Boyden only: no conclusion about rat recordings.",
+  "method": "Post-seal, read-only. Rechecked complete replay matrix and reference hashes, no fitting. For each frozen Production train apply autopsy_v4.assign on sorted ticks at tolerance 3. Count matched reference indices by [0,10), [10,20), [20,30) s within the original crop. Rank by descending hit count then train key. outside_mapped counts reference indices not matched by the selected train. Coincidence is not proof of spike identity. Never sum these overlapping sets for scoring. Mapped FP denotes unmatched calls against this patch only, not a population-wide false-positive rate.",
+  "findings": {
+    "boyden915": "Catastrophic 723/2279 deficit to Lupin. 156/157 spikes have a match somewhere at 0.2 ms but only 63 in the mapped train. Another train matches 55 distinct missed references across all three time bins. The primary train also has 81 unmatched calls. Widening the same map to 0.5 ms adds only one hit. The main observed gap is train fragmentation, not timing.",
+    "boyden1103": "50/51 hits, but 29 unmatched calls in 79. Lupin has 42 hits and 7 unmatched in 49. No extra mapped hit at 0.5 ms. The precision loss outweighs the recall advantage.",
+    "boyden531": "17/22 hits for both Janus and Lupin. Janus makes 10 unmatched calls vs 6. All 22 reference spikes match somewhere, including four missed by the mapped train that coincide with another waveform train. The 0.5 ms diagnostic adds no mapped hits.",
+    "boyden624": "Weak STA, below both identifiability thresholds. Only 36/72 hits across all trains at 0.2 ms and 54 at 0.5 ms. Two trains tie at four hits (448 versus 78 calls); the frozen lexicographic rule selects the longer one. Its 444 unmatched calls account for 444 of 564 all-cell unmatched calls. Do not select by F1 after opening."
+  },
+  "partitions": {
+    "boyden915": {
+      "reference_per_10s": [
+        55,
+        67,
+        35
+      ],
+      "leading_trains": [
+        {
+          "train": "boyden915:4:0:spatial:0:waveform:4",
+          "calls": 144,
+          "hits": 63,
+          "outside_mapped": 0,
+          "hits_per_10s": [
+            21,
+            23,
+            19
+          ]
+        },
+        {
+          "train": "boyden915:4:0:spatial:0:waveform:4:peak:-17:0:consensus",
+          "calls": 79,
+          "hits": 55,
+          "outside_mapped": 55,
+          "hits_per_10s": [
+            16,
+            30,
+            9
+          ]
+        },
+        {
+          "train": "boyden915:3:0:spatial:0",
+          "calls": 90,
+          "hits": 28,
+          "outside_mapped": 19,
+          "hits_per_10s": [
+            9,
+            12,
+            7
+          ]
+        },
+        {
+          "train": "boyden915:1:0:waveform:1",
+          "calls": 234,
+          "hits": 16,
+          "outside_mapped": 11,
+          "hits_per_10s": [
+            6,
+            5,
+            5
+          ]
+        }
+      ]
+    },
+    "boyden1103": {
+      "reference_per_10s": [
+        23,
+        26,
+        2
+      ],
+      "leading_trains": [
+        {
+          "train": "boyden1103:4:0",
+          "calls": 79,
+          "hits": 50,
+          "outside_mapped": 0,
+          "hits_per_10s": [
+            22,
+            26,
+            2
+          ]
+        },
+        {
+          "train": "boyden1103:3:0",
+          "calls": 53,
+          "hits": 8,
+          "outside_mapped": 1,
+          "hits_per_10s": [
+            4,
+            4,
+            0
+          ]
+        },
+        {
+          "train": "boyden1103:0:0",
+          "calls": 184,
+          "hits": 2,
+          "outside_mapped": 0,
+          "hits_per_10s": [
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "train": "boyden1103:2:0",
+          "calls": 33,
+          "hits": 2,
+          "outside_mapped": 0,
+          "hits_per_10s": [
+            0,
+            2,
+            0
+          ]
+        }
+      ]
+    },
+    "boyden531": {
+      "reference_per_10s": [
+        11,
+        3,
+        8
+      ],
+      "leading_trains": [
+        {
+          "train": "boyden531:4:0:waveform:2",
+          "calls": 27,
+          "hits": 17,
+          "outside_mapped": 0,
+          "hits_per_10s": [
+            9,
+            2,
+            6
+          ]
+        },
+        {
+          "train": "boyden531:2:0:waveform:1",
+          "calls": 15,
+          "hits": 5,
+          "outside_mapped": 1,
+          "hits_per_10s": [
+            2,
+            0,
+            3
+          ]
+        },
+        {
+          "train": "boyden531:4:0:waveform:0",
+          "calls": 29,
+          "hits": 4,
+          "outside_mapped": 4,
+          "hits_per_10s": [
+            2,
+            1,
+            1
+          ]
+        },
+        {
+          "train": "boyden531:0:0:waveform:0",
+          "calls": 50,
+          "hits": 1,
+          "outside_mapped": 0,
+          "hits_per_10s": [
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "boyden624": {
+      "reference_per_10s": [
+        17,
+        25,
+        30
+      ],
+      "leading_trains": [
+        {
+          "train": "boyden624:0:0:spatial:0:peak:-3:0:consensus",
+          "calls": 448,
+          "hits": 4,
+          "outside_mapped": 0,
+          "hits_per_10s": [
+            0,
+            1,
+            3
+          ]
+        },
+        {
+          "train": "boyden624:0:0:spatial:1:waveform:1",
+          "calls": 78,
+          "hits": 4,
+          "outside_mapped": 4,
+          "hits_per_10s": [
+            0,
+            2,
+            2
+          ]
+        },
+        {
+          "train": "boyden624:5:0",
+          "calls": 46,
+          "hits": 3,
+          "outside_mapped": 2,
+          "hits_per_10s": [
+            1,
+            0,
+            2
+          ]
+        },
+        {
+          "train": "boyden624:0:2:waveform:1",
+          "calls": 43,
+          "hits": 2,
+          "outside_mapped": 2,
+          "hits_per_10s": [
+            0,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "replay_timing": {
+    "scope": "GNU time elapsed seconds and maximum RSS KiB per process, in replay order. Includes Python startup, validation, input, sorting and output. Up to three concurrent jobs on a shared host. seconds is the sum of process elapsed times, not batch latency.",
+    "summary": {
+      "production": {
+        "n": 8,
+        "seconds": 222.36,
+        "max_rss_kib": 1370460
+      },
+      "lupin": {
+        "n": 8,
+        "seconds": 355.2,
+        "max_rss_kib": 1367992
+      },
+      "mountainsort5": {
+        "n": 8,
+        "seconds": 162.28,
+        "max_rss_kib": 1366656
+      },
+      "kilosort4": {
+        "n": 8,
+        "seconds": 255.19,
+        "max_rss_kib": 1368532
+      }
+    },
+    "processes": {
+      "boyden915": {
+        "production": [
+          {
+            "wall_s": 27.19,
+            "max_rss_kib": 1363472
+          },
+          {
+            "wall_s": 32.82,
+            "max_rss_kib": 1365144
+          }
+        ],
+        "lupin": [
+          {
+            "wall_s": 46.99,
+            "max_rss_kib": 1363552
+          },
+          {
+            "wall_s": 44.03,
+            "max_rss_kib": 1367068
+          }
+        ],
+        "mountainsort5": [
+          {
+            "wall_s": 20.93,
+            "max_rss_kib": 1362224
+          },
+          {
+            "wall_s": 20.6,
+            "max_rss_kib": 1365944
+          }
+        ],
+        "kilosort4": [
+          {
+            "wall_s": 40.87,
+            "max_rss_kib": 1364340
+          },
+          {
+            "wall_s": 33.97,
+            "max_rss_kib": 1365516
+          }
+        ]
+      },
+      "boyden1103": {
+        "production": [
+          {
+            "wall_s": 30.83,
+            "max_rss_kib": 1363816
+          },
+          {
+            "wall_s": 23.18,
+            "max_rss_kib": 1366704
+          }
+        ],
+        "lupin": [
+          {
+            "wall_s": 47.85,
+            "max_rss_kib": 1364284
+          },
+          {
+            "wall_s": 44.07,
+            "max_rss_kib": 1364944
+          }
+        ],
+        "mountainsort5": [
+          {
+            "wall_s": 25.12,
+            "max_rss_kib": 1364108
+          },
+          {
+            "wall_s": 22.69,
+            "max_rss_kib": 1364356
+          }
+        ],
+        "kilosort4": [
+          {
+            "wall_s": 36.31,
+            "max_rss_kib": 1365968
+          },
+          {
+            "wall_s": 35.42,
+            "max_rss_kib": 1365748
+          }
+        ]
+      },
+      "boyden531": {
+        "production": [
+          {
+            "wall_s": 24.81,
+            "max_rss_kib": 1370376
+          },
+          {
+            "wall_s": 18.93,
+            "max_rss_kib": 1370460
+          }
+        ],
+        "lupin": [
+          {
+            "wall_s": 40.8,
+            "max_rss_kib": 1363956
+          },
+          {
+            "wall_s": 42.19,
+            "max_rss_kib": 1367992
+          }
+        ],
+        "mountainsort5": [
+          {
+            "wall_s": 18.15,
+            "max_rss_kib": 1364752
+          },
+          {
+            "wall_s": 16.96,
+            "max_rss_kib": 1365780
+          }
+        ],
+        "kilosort4": [
+          {
+            "wall_s": 24.98,
+            "max_rss_kib": 1365800
+          },
+          {
+            "wall_s": 27.63,
+            "max_rss_kib": 1366368
+          }
+        ]
+      },
+      "boyden624": {
+        "production": [
+          {
+            "wall_s": 26,
+            "max_rss_kib": 1365108
+          },
+          {
+            "wall_s": 38.6,
+            "max_rss_kib": 1366536
+          }
+        ],
+        "lupin": [
+          {
+            "wall_s": 43.93,
+            "max_rss_kib": 1365560
+          },
+          {
+            "wall_s": 45.34,
+            "max_rss_kib": 1365084
+          }
+        ],
+        "mountainsort5": [
+          {
+            "wall_s": 17.19,
+            "max_rss_kib": 1366656
+          },
+          {
+            "wall_s": 20.64,
+            "max_rss_kib": 1365720
+          }
+        ],
+        "kilosort4": [
+          {
+            "wall_s": 33.95,
+            "max_rss_kib": 1367052
+          },
+          {
+            "wall_s": 22.06,
+            "max_rss_kib": 1368532
+          }
+        ]
+      }
+    }
+  },
+  "reproduction": {
+    "scope": "Bash, on this host with the qualification caches, pinned local dependencies and untracked support files retained. Current HEAD must include the committed protocol and seals. Reruns on public references are not new blind experiments.",
+    "verify_local": [
+      "set -eo pipefail",
+      "cd \"$(git rev-parse --show-toplevel)/generative-spike-sorter\"",
+      "export Q=\"$(realpath ../.work/qualification)\"",
+      "export W=\"$Q/2026-12-15-janus-v5\" V3=\"$Q/2026-12-14-bio-v3\" V4=\"$Q/2026-12-14-recall-v4\" REFS=\"$Q/2026-12-15-autopsy-v4\" OLD=\"$Q/2026-12-15-preseal-v5\"",
+      "export KILOSORT_LOCAL_DOWNLOADS_PATH=\"$W/templates\" PYTHONPATH=\"$PWD/src:$PWD/scripts:$V3/deps:$PWD/runs/ms5-stack:$PWD/runs/sorrel-051:$W/ks4\"",
+      "export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 BLIS_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 NUMBA_NUM_THREADS=1 PYTHONHASHSEED=0",
+      "run() { systemd-run --user --pipe --collect --wait --working-directory=\"$PWD\" -p MemoryMax=11G -p MemorySwapMax=0 -p CPUWeight=40 --setenv=PATH --setenv=PYTHONPATH --setenv=KILOSORT_LOCAL_DOWNLOADS_PATH --setenv=OMP_NUM_THREADS --setenv=MKL_NUM_THREADS --setenv=BLIS_NUM_THREADS --setenv=OPENBLAS_NUM_THREADS --setenv=VECLIB_MAXIMUM_THREADS --setenv=NUMEXPR_NUM_THREADS --setenv=NUMBA_NUM_THREADS --setenv=PYTHONHASHSEED .venv/bin/python \"$@\" </dev/null; }",
+      "PYTHONPATH=runs/sorrel-051 python3 scripts/task.py test",
+      "run scripts/pre_seal_v5.py panel \"$V3\" \"$V4\" \"$REFS\" \"$OLD/guarded\"",
+      "run scripts/opened_comparators_v5.py report \"$V3\" \"$V4\" \"$OLD/provenance-headers.jsonl\" \"$W/opened\" \"$REFS\"",
+      "run scripts/paired_v5.py seal \"$W/sealed\" | diff -u verification/sealed_paired_v5_seals.json -",
+      "run scripts/paired_v5.py score \"$W/sealed\"",
+      "for k in gin dandi dense; do run scripts/profile_solver.py \"$k\"; done"
+    ],
+    "regenerate": "After the environment and run function above, use a fresh directory. Do not replace the original seals. A mismatch stops the replay before scoring.",
+    "fresh_directory": [
+      "D=$(mktemp -d \"$W/replay.XXXXXXXX\")",
+      "mkdir \"$D/opened\" \"$D/sealed\" \"$D/guarded\"",
+      "for k in m108 m57 m14 m113 m139 m15 m52 boyden419 kampff9 kampff14 boyden509 boyden513; do run scripts/opened_comparators_v5.py predict \"$V3\" \"$V4\" \"$OLD/provenance-headers.jsonl\" \"$D/opened\" \"$k\"; for i in 1 2; do run scripts/pre_seal_v5.py predict \"$V3\" \"$V4\" \"$k\" \"$D/guarded/$k-$i.json\"; done; done",
+      "run scripts/pre_seal_v5.py panel \"$V3\" \"$V4\" \"$REFS\" \"$D/guarded\"",
+      "run scripts/opened_comparators_v5.py report \"$V3\" \"$V4\" \"$OLD/provenance-headers.jsonl\" \"$D/opened\" \"$REFS\"",
+      "run scripts/pre_seal_controls.py \"$D/controls\" \"$V4/transient.npz\"",
+      "for k in boyden915 boyden1103 boyden531 boyden624; do run scripts/paired_v5.py stage \"$D/sealed\" \"$k\"; done",
+      "for i in 1 2; do for k in boyden915 boyden1103 boyden531 boyden624; do for a in production lupin mountainsort5 kilosort4; do run scripts/paired_v5.py predict \"$D/sealed\" \"$k\" \"$a\" \"$i\"; done; done; done",
+      "run scripts/paired_v5.py seal \"$D/sealed\" | diff -u verification/sealed_paired_v5_seals.json -",
+      "run scripts/paired_v5.py score \"$D/sealed\""
+    ]
+  }
+}

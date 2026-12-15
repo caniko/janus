@@ -1,0 +1,1444 @@
+{
+  "scope": "Opened only. Live comparators, verified two-replay Production from pre_seal_v5_dev. Kilosort4 is supplemental; keep the original ADR-29 identifiable membership.",
+  "protocol_sha256": "6f5b7b88780baf189e891cf5fd84e2b089c8639b2a8b16019fd3d2f9e32a10ee",
+  "versions": {
+    "isosplit5": "0.2.3",
+    "llvmlite": "0.50.0",
+    "mountainsort5": "0.5.10",
+    "numba": "0.68.1",
+    "numpy": "2.3.5",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.0",
+    "spikeinterface": "0.106.0",
+    "torch": "2.15.0+cpu",
+    "kilosort": "4.1.7",
+    "faiss-cpu": "1.16.1"
+  },
+  "ledger_sha256": "f6eee059b508ffb00a84c03580febe0c56d3c4de446c0f62927fa26b2cbf5f64",
+  "cells": {
+    "m108": {
+      "asset_id": "6864d7f3-08cf-4ae9-bf47-bf29048b7f7b",
+      "voltage_sha256": "e20819df9d761d9f3016746e6f0d456710d5dc40b3d39f96a31ccad67dd747db",
+      "xyz_sha256": "1f238bcca15f53e44c0def317b60eb783106b61774c956a7d2c5f2bc37a03d98",
+      "scores": {
+        "kilosort4": {
+          "mapping": "11",
+          "reference": 18,
+          "mapped_events": 446,
+          "tp": 17,
+          "precision": "17/446",
+          "recall": "17/18",
+          "f1": "17/232",
+          "events": 16939,
+          "trains": 20,
+          "sha256": "4346c539f6cf121e48640bbb6a178409482eeaa16f615212121b36984228495f",
+          "same_mapping_05": {
+            "tp": 18,
+            "precision": "9/223",
+            "recall": "1",
+            "f1": "9/116",
+            "fn": 0,
+            "fp": 428
+          },
+          "any_train_matches_02": 18,
+          "matching_trains_02": 11,
+          "multi_train_coincidences_02": 11,
+          "any_train_matches_05": 18,
+          "matching_trains_05": 14,
+          "multi_train_coincidences_05": 17,
+          "gaps": {
+            "detection": 0,
+            "timing": 0,
+            "fragmentation": 1
+          },
+          "fn": 1,
+          "fp": 429
+        },
+        "lupin": {
+          "mapping": "49",
+          "reference": 18,
+          "mapped_events": 16,
+          "tp": 13,
+          "precision": "13/16",
+          "recall": "13/18",
+          "f1": "13/17",
+          "events": 9188,
+          "trains": 28,
+          "sha256": "bc719d29740c50ff2c4c831ee2fb402b21f716e49def0ebb428fe8b75fd52e6d",
+          "same_mapping_05": {
+            "tp": 13,
+            "precision": "13/16",
+            "recall": "13/18",
+            "f1": "13/17",
+            "fn": 5,
+            "fp": 3
+          },
+          "any_train_matches_02": 17,
+          "matching_trains_02": 9,
+          "multi_train_coincidences_02": 4,
+          "any_train_matches_05": 18,
+          "matching_trains_05": 14,
+          "multi_train_coincidences_05": 7,
+          "gaps": {
+            "detection": 1,
+            "timing": 1,
+            "fragmentation": 4
+          },
+          "fn": 5,
+          "fp": 3
+        },
+        "mountainsort5": {
+          "mapping": "11",
+          "reference": 18,
+          "mapped_events": 92,
+          "tp": 2,
+          "precision": "1/46",
+          "recall": "1/9",
+          "f1": "2/55",
+          "events": 2503,
+          "trains": 12,
+          "sha256": "98271fe12540898011f731d2d3e96c2718301f01bb733e018a677e33c4d21733",
+          "same_mapping_05": {
+            "tp": 2,
+            "precision": "1/46",
+            "recall": "1/9",
+            "f1": "2/55",
+            "fn": 16,
+            "fp": 90
+          },
+          "any_train_matches_02": 5,
+          "matching_trains_02": 3,
+          "multi_train_coincidences_02": 0,
+          "any_train_matches_05": 9,
+          "matching_trains_05": 3,
+          "multi_train_coincidences_05": 0,
+          "gaps": {
+            "detection": 13,
+            "timing": 4,
+            "fragmentation": 3
+          },
+          "fn": 16,
+          "fp": 90
+        },
+        "production": {
+          "tp": 10,
+          "reference": 18,
+          "mapped_events": 10,
+          "sha256": "231f7ebea27459d9661792fc74f9715b6bd2ce7878579ba8afcb408a30740b83",
+          "f1": "5/7"
+        }
+      }
+    },
+    "m57": {
+      "asset_id": "172f686e-2352-452f-9677-bd6d84b5fd4e",
+      "voltage_sha256": "b499f0a192b5079e301b7b6dc041fd3346b6c84de5384aadc410be3d325692f1",
+      "xyz_sha256": "1f238bcca15f53e44c0def317b60eb783106b61774c956a7d2c5f2bc37a03d98",
+      "scores": {
+        "kilosort4": {
+          "mapping": "3",
+          "reference": 104,
+          "mapped_events": 449,
+          "tp": 99,
+          "precision": "99/449",
+          "recall": "99/104",
+          "f1": "198/553",
+          "events": 7706,
+          "trains": 18,
+          "sha256": "4fab15dd4cc30519c0fba379dc6de0d0abc637f532f99e209f3aebab22e54211",
+          "same_mapping_05": {
+            "tp": 100,
+            "precision": "100/449",
+            "recall": "25/26",
+            "f1": "200/553",
+            "fn": 4,
+            "fp": 349
+          },
+          "any_train_matches_02": 102,
+          "matching_trains_02": 11,
+          "multi_train_coincidences_02": 97,
+          "any_train_matches_05": 103,
+          "matching_trains_05": 15,
+          "multi_train_coincidences_05": 99,
+          "gaps": {
+            "detection": 2,
+            "timing": 1,
+            "fragmentation": 3
+          },
+          "fn": 5,
+          "fp": 350
+        },
+        "lupin": {
+          "mapping": "35",
+          "reference": 104,
+          "mapped_events": 136,
+          "tp": 98,
+          "precision": "49/68",
+          "recall": "49/52",
+          "f1": "49/60",
+          "events": 6288,
+          "trains": 29,
+          "sha256": "c21c3bfa5855cd62c89e21c79620fe05cae4e778c57440c3d27d9b0dab107598",
+          "same_mapping_05": {
+            "tp": 98,
+            "precision": "49/68",
+            "recall": "49/52",
+            "f1": "49/60",
+            "fn": 6,
+            "fp": 38
+          },
+          "any_train_matches_02": 100,
+          "matching_trains_02": 12,
+          "multi_train_coincidences_02": 10,
+          "any_train_matches_05": 100,
+          "matching_trains_05": 17,
+          "multi_train_coincidences_05": 25,
+          "gaps": {
+            "detection": 4,
+            "timing": 0,
+            "fragmentation": 2
+          },
+          "fn": 6,
+          "fp": 38
+        },
+        "mountainsort5": {
+          "mapping": "3",
+          "reference": 104,
+          "mapped_events": 136,
+          "tp": 91,
+          "precision": "91/136",
+          "recall": "7/8",
+          "f1": "91/120",
+          "events": 2283,
+          "trains": 8,
+          "sha256": "5c0f6813c39aef4118fcd4b637595580a6a68fc7e8463393d42f30e9ff01f9a5",
+          "same_mapping_05": {
+            "tp": 91,
+            "precision": "91/136",
+            "recall": "7/8",
+            "f1": "91/120",
+            "fn": 13,
+            "fp": 45
+          },
+          "any_train_matches_02": 94,
+          "matching_trains_02": 2,
+          "multi_train_coincidences_02": 0,
+          "any_train_matches_05": 97,
+          "matching_trains_05": 4,
+          "multi_train_coincidences_05": 0,
+          "gaps": {
+            "detection": 10,
+            "timing": 3,
+            "fragmentation": 3
+          },
+          "fn": 13,
+          "fp": 45
+        },
+        "production": {
+          "tp": 90,
+          "reference": 104,
+          "mapped_events": 114,
+          "sha256": "02877b6e5271a26f411735fb58bab99eb4f2bb1652a456703bdefc355cf51f53",
+          "f1": "90/109"
+        }
+      }
+    },
+    "m14": {
+      "asset_id": "d640df3f-a20f-4a2e-96d3-7e439273bc5d",
+      "voltage_sha256": "aa08630bd98786fb28ebf099e2aa6419d34e502a7593f0415e006873553112e8",
+      "xyz_sha256": "1f238bcca15f53e44c0def317b60eb783106b61774c956a7d2c5f2bc37a03d98",
+      "scores": {
+        "kilosort4": {
+          "mapping": "6",
+          "reference": 26,
+          "mapped_events": 161,
+          "tp": 11,
+          "precision": "11/161",
+          "recall": "11/26",
+          "f1": "2/17",
+          "events": 6778,
+          "trains": 15,
+          "sha256": "c21b3483771fe88844042674cc2ec3fe6bfd0c76597d5af3579aa2ceacadf8d5",
+          "same_mapping_05": {
+            "tp": 13,
+            "precision": "13/161",
+            "recall": "1/2",
+            "f1": "26/187",
+            "fn": 13,
+            "fp": 148
+          },
+          "any_train_matches_02": 26,
+          "matching_trains_02": 13,
+          "multi_train_coincidences_02": 19,
+          "any_train_matches_05": 26,
+          "matching_trains_05": 14,
+          "multi_train_coincidences_05": 23,
+          "gaps": {
+            "detection": 0,
+            "timing": 0,
+            "fragmentation": 15
+          },
+          "fn": 15,
+          "fp": 150
+        },
+        "lupin": {
+          "mapping": "46",
+          "reference": 26,
+          "mapped_events": 168,
+          "tp": 11,
+          "precision": "11/168",
+          "recall": "11/26",
+          "f1": "11/97",
+          "events": 4953,
+          "trains": 34,
+          "sha256": "8e643d862a7cf7f4b49c5afd4aa57449ee91285b7d7e5632d6753297cd9fa79d",
+          "same_mapping_05": {
+            "tp": 15,
+            "precision": "5/56",
+            "recall": "15/26",
+            "f1": "15/97",
+            "fn": 11,
+            "fp": 153
+          },
+          "any_train_matches_02": 23,
+          "matching_trains_02": 23,
+          "multi_train_coincidences_02": 17,
+          "any_train_matches_05": 26,
+          "matching_trains_05": 29,
+          "multi_train_coincidences_05": 21,
+          "gaps": {
+            "detection": 3,
+            "timing": 3,
+            "fragmentation": 12
+          },
+          "fn": 15,
+          "fp": 157
+        },
+        "mountainsort5": {
+          "mapping": "8",
+          "reference": 26,
+          "mapped_events": 227,
+          "tp": 6,
+          "precision": "6/227",
+          "recall": "3/13",
+          "f1": "12/253",
+          "events": 3561,
+          "trains": 11,
+          "sha256": "a1024ee5bccada684442bec72bfa3d7dd10c29333e16c0f54a5f0f05ae4140b0",
+          "same_mapping_05": {
+            "tp": 7,
+            "precision": "7/227",
+            "recall": "7/26",
+            "f1": "14/253",
+            "fn": 19,
+            "fp": 220
+          },
+          "any_train_matches_02": 13,
+          "matching_trains_02": 5,
+          "multi_train_coincidences_02": 0,
+          "any_train_matches_05": 22,
+          "matching_trains_05": 6,
+          "multi_train_coincidences_05": 2,
+          "gaps": {
+            "detection": 13,
+            "timing": 9,
+            "fragmentation": 7
+          },
+          "fn": 20,
+          "fp": 221
+        },
+        "production": {
+          "tp": 12,
+          "reference": 26,
+          "mapped_events": 41,
+          "sha256": "3ec4098c85ebfca405177d3caaf987a2ee20af056aaaefc2ee4c9716db5cf1f4",
+          "f1": "24/67"
+        }
+      }
+    },
+    "m113": {
+      "asset_id": "e5844f6e-b5cb-4dd0-8082-89daead209de",
+      "voltage_sha256": "061ac114c4bd399ce34273732dc84f7fcd211ecdabcc31fc7cea030704957cb8",
+      "xyz_sha256": "1f238bcca15f53e44c0def317b60eb783106b61774c956a7d2c5f2bc37a03d98",
+      "scores": {
+        "kilosort4": {
+          "mapping": "1",
+          "reference": 100,
+          "mapped_events": 607,
+          "tp": 96,
+          "precision": "96/607",
+          "recall": "24/25",
+          "f1": "192/707",
+          "events": 6651,
+          "trains": 15,
+          "sha256": "819830c02cab5a7d46329d0d2fcdb322f9b1c80664a9c3394ac1c9782d5d0493",
+          "same_mapping_05": {
+            "tp": 96,
+            "precision": "96/607",
+            "recall": "24/25",
+            "f1": "192/707",
+            "fn": 4,
+            "fp": 511
+          },
+          "any_train_matches_02": 96,
+          "matching_trains_02": 9,
+          "multi_train_coincidences_02": 35,
+          "any_train_matches_05": 97,
+          "matching_trains_05": 12,
+          "multi_train_coincidences_05": 58,
+          "gaps": {
+            "detection": 4,
+            "timing": 1,
+            "fragmentation": 0
+          },
+          "fn": 4,
+          "fp": 511
+        },
+        "lupin": {
+          "mapping": "37",
+          "reference": 100,
+          "mapped_events": 195,
+          "tp": 83,
+          "precision": "83/195",
+          "recall": "83/100",
+          "f1": "166/295",
+          "events": 3931,
+          "trains": 18,
+          "sha256": "a5fb18c2f7ad285ab1e39043982ae3e68faa06aeb9d2a96fe6d7ff57661502a3",
+          "same_mapping_05": {
+            "tp": 85,
+            "precision": "17/39",
+            "recall": "17/20",
+            "f1": "34/59",
+            "fn": 15,
+            "fp": 110
+          },
+          "any_train_matches_02": 90,
+          "matching_trains_02": 9,
+          "multi_train_coincidences_02": 13,
+          "any_train_matches_05": 93,
+          "matching_trains_05": 9,
+          "multi_train_coincidences_05": 18,
+          "gaps": {
+            "detection": 10,
+            "timing": 3,
+            "fragmentation": 7
+          },
+          "fn": 17,
+          "fp": 112
+        },
+        "mountainsort5": {
+          "mapping": "1",
+          "reference": 100,
+          "mapped_events": 113,
+          "tp": 45,
+          "precision": "45/113",
+          "recall": "9/20",
+          "f1": "30/71",
+          "events": 840,
+          "trains": 4,
+          "sha256": "b07ecb9cec89ff255ef01166e0676e9dcd6c594b166cc8e2dece995125668671",
+          "same_mapping_05": {
+            "tp": 46,
+            "precision": "46/113",
+            "recall": "23/50",
+            "f1": "92/213",
+            "fn": 54,
+            "fp": 67
+          },
+          "any_train_matches_02": 45,
+          "matching_trains_02": 1,
+          "multi_train_coincidences_02": 0,
+          "any_train_matches_05": 51,
+          "matching_trains_05": 3,
+          "multi_train_coincidences_05": 0,
+          "gaps": {
+            "detection": 55,
+            "timing": 6,
+            "fragmentation": 0
+          },
+          "fn": 55,
+          "fp": 68
+        },
+        "production": {
+          "tp": 66,
+          "reference": 100,
+          "mapped_events": 117,
+          "sha256": "86e763e3fdb15475d6cd3affb326ec6c9e38e2ad0b64a46e8e20ac57c46d5d2c",
+          "f1": "132/217"
+        }
+      }
+    },
+    "m139": {
+      "asset_id": "24a55043-6f2b-4807-b13c-3285bfb07d9e",
+      "voltage_sha256": "be83d9c0ac6db768688edbf863635690dc604a87ac14cdf4eb0ab155dc3821c0",
+      "xyz_sha256": "1f238bcca15f53e44c0def317b60eb783106b61774c956a7d2c5f2bc37a03d98",
+      "scores": {
+        "kilosort4": {
+          "mapping": "6",
+          "reference": 139,
+          "mapped_events": 416,
+          "tp": 55,
+          "precision": "55/416",
+          "recall": "55/139",
+          "f1": "22/111",
+          "events": 13063,
+          "trains": 26,
+          "sha256": "591b0e68fa5fefbd08f71b098a2f21ae330d982364eb9897f98345df886b0849",
+          "same_mapping_05": {
+            "tp": 55,
+            "precision": "55/416",
+            "recall": "55/139",
+            "f1": "22/111",
+            "fn": 84,
+            "fp": 361
+          },
+          "any_train_matches_02": 92,
+          "matching_trains_02": 20,
+          "multi_train_coincidences_02": 31,
+          "any_train_matches_05": 105,
+          "matching_trains_05": 24,
+          "multi_train_coincidences_05": 54,
+          "gaps": {
+            "detection": 47,
+            "timing": 13,
+            "fragmentation": 37
+          },
+          "fn": 84,
+          "fp": 361
+        },
+        "lupin": {
+          "mapping": "52",
+          "reference": 139,
+          "mapped_events": 484,
+          "tp": 7,
+          "precision": "7/484",
+          "recall": "7/139",
+          "f1": "2/89",
+          "events": 9466,
+          "trains": 32,
+          "sha256": "0d969ca7697cd7df5a61418d19f3e21158e67226f1363e603dea31e98333c000",
+          "same_mapping_05": {
+            "tp": 10,
+            "precision": "5/242",
+            "recall": "10/139",
+            "f1": "20/623",
+            "fn": 129,
+            "fp": 474
+          },
+          "any_train_matches_02": 41,
+          "matching_trains_02": 22,
+          "multi_train_coincidences_02": 13,
+          "any_train_matches_05": 65,
+          "matching_trains_05": 23,
+          "multi_train_coincidences_05": 22,
+          "gaps": {
+            "detection": 98,
+            "timing": 24,
+            "fragmentation": 34
+          },
+          "fn": 132,
+          "fp": 477
+        },
+        "mountainsort5": {
+          "mapping": "12",
+          "reference": 139,
+          "mapped_events": 246,
+          "tp": 4,
+          "precision": "2/123",
+          "recall": "4/139",
+          "f1": "8/385",
+          "events": 3856,
+          "trains": 12,
+          "sha256": "b4c479675e4c9b7121a388c3661e8525f6b3d2d9712185d3bb34e4c9b71e9633",
+          "same_mapping_05": {
+            "tp": 5,
+            "precision": "5/246",
+            "recall": "5/139",
+            "f1": "2/77",
+            "fn": 134,
+            "fp": 241
+          },
+          "any_train_matches_02": 17,
+          "matching_trains_02": 8,
+          "multi_train_coincidences_02": 0,
+          "any_train_matches_05": 37,
+          "matching_trains_05": 10,
+          "multi_train_coincidences_05": 0,
+          "gaps": {
+            "detection": 122,
+            "timing": 20,
+            "fragmentation": 13
+          },
+          "fn": 135,
+          "fp": 242
+        },
+        "production": {
+          "tp": 8,
+          "reference": 139,
+          "mapped_events": 532,
+          "sha256": "6d2f92a289238ca8f718e518956172522fdac217f6ddf99211d7aa8d117c45f4",
+          "f1": "16/671"
+        }
+      }
+    },
+    "m15": {
+      "asset_id": "7006db34-eb02-4453-b747-97ec1d3c4018",
+      "voltage_sha256": "b96c94f7fb7247032d3b9f2a489af192085d7bf851ee3a5790585c55a000b371",
+      "xyz_sha256": "1f238bcca15f53e44c0def317b60eb783106b61774c956a7d2c5f2bc37a03d98",
+      "scores": {
+        "kilosort4": {
+          "mapping": "5",
+          "reference": 218,
+          "mapped_events": 364,
+          "tp": 72,
+          "precision": "18/91",
+          "recall": "36/109",
+          "f1": "24/97",
+          "events": 3988,
+          "trains": 12,
+          "sha256": "16b93c1860450baeb194e3880b0b0aff3c4868df7c4764914d9002ac3a0d72c7",
+          "same_mapping_05": {
+            "tp": 206,
+            "precision": "103/182",
+            "recall": "103/109",
+            "f1": "206/291",
+            "fn": 12,
+            "fp": 158
+          },
+          "any_train_matches_02": 88,
+          "matching_trains_02": 7,
+          "multi_train_coincidences_02": 33,
+          "any_train_matches_05": 206,
+          "matching_trains_05": 11,
+          "multi_train_coincidences_05": 83,
+          "gaps": {
+            "detection": 130,
+            "timing": 118,
+            "fragmentation": 16
+          },
+          "fn": 146,
+          "fp": 292
+        },
+        "lupin": {
+          "mapping": "45",
+          "reference": 218,
+          "mapped_events": 181,
+          "tp": 102,
+          "precision": "102/181",
+          "recall": "51/109",
+          "f1": "68/133",
+          "events": 3520,
+          "trains": 36,
+          "sha256": "2fbef819cc89e23230d1ff31b763f880cced5fc22224cfecbf38c7e0ea6bdc92",
+          "same_mapping_05": {
+            "tp": 118,
+            "precision": "118/181",
+            "recall": "59/109",
+            "f1": "236/399",
+            "fn": 100,
+            "fp": 63
+          },
+          "any_train_matches_02": 193,
+          "matching_trains_02": 10,
+          "multi_train_coincidences_02": 8,
+          "any_train_matches_05": 209,
+          "matching_trains_05": 19,
+          "multi_train_coincidences_05": 27,
+          "gaps": {
+            "detection": 25,
+            "timing": 16,
+            "fragmentation": 91
+          },
+          "fn": 116,
+          "fp": 79
+        },
+        "mountainsort5": {
+          "mapping": "9",
+          "reference": 218,
+          "mapped_events": 45,
+          "tp": 44,
+          "precision": "44/45",
+          "recall": "22/109",
+          "f1": "88/263",
+          "events": 1836,
+          "trains": 16,
+          "sha256": "060d8fcce4373a3d3c52623c274ead49c9d65005b5eb69710f03c16302a50f2f",
+          "same_mapping_05": {
+            "tp": 45,
+            "precision": "1",
+            "recall": "45/218",
+            "f1": "90/263",
+            "fn": 173,
+            "fp": 0
+          },
+          "any_train_matches_02": 72,
+          "matching_trains_02": 5,
+          "multi_train_coincidences_02": 0,
+          "any_train_matches_05": 135,
+          "matching_trains_05": 8,
+          "multi_train_coincidences_05": 1,
+          "gaps": {
+            "detection": 146,
+            "timing": 63,
+            "fragmentation": 28
+          },
+          "fn": 174,
+          "fp": 1
+        },
+        "production": {
+          "tp": 116,
+          "reference": 218,
+          "mapped_events": 160,
+          "sha256": "b896a52d59656d00b0a6d6b3c78279774a3301fdeb14764d652fe3686e71f341",
+          "f1": "116/189"
+        }
+      }
+    },
+    "m52": {
+      "asset_id": "2df38d6e-2ef8-43f4-b2ea-0afa584e107e",
+      "voltage_sha256": "fe84ad3fafdabf6ae37f9ef353f131918d1998b8972496db6f2de9bfcf99177e",
+      "xyz_sha256": "1f238bcca15f53e44c0def317b60eb783106b61774c956a7d2c5f2bc37a03d98",
+      "scores": {
+        "kilosort4": {
+          "mapping": "4",
+          "reference": 170,
+          "mapped_events": 411,
+          "tp": 3,
+          "precision": "1/137",
+          "recall": "3/170",
+          "f1": "6/581",
+          "events": 1873,
+          "trains": 10,
+          "sha256": "a5b4112a022fa8b14f5115d709fe0faedf2f03021f37b7ac19d8c7e6f9d99db6",
+          "same_mapping_05": {
+            "tp": 4,
+            "precision": "4/411",
+            "recall": "2/85",
+            "f1": "8/581",
+            "fn": 166,
+            "fp": 407
+          },
+          "any_train_matches_02": 6,
+          "matching_trains_02": 4,
+          "multi_train_coincidences_02": 0,
+          "any_train_matches_05": 9,
+          "matching_trains_05": 5,
+          "multi_train_coincidences_05": 2,
+          "gaps": {
+            "detection": 164,
+            "timing": 3,
+            "fragmentation": 3
+          },
+          "fn": 167,
+          "fp": 408
+        },
+        "lupin": {
+          "mapping": "10",
+          "reference": 170,
+          "mapped_events": 371,
+          "tp": 2,
+          "precision": "2/371",
+          "recall": "1/85",
+          "f1": "4/541",
+          "events": 1892,
+          "trains": 17,
+          "sha256": "338fd045b8e82ff8708bf7fc968b86341f806d1a7503aae17f709ac1fd1e5226",
+          "same_mapping_05": {
+            "tp": 2,
+            "precision": "2/371",
+            "recall": "1/85",
+            "f1": "4/541",
+            "fn": 168,
+            "fp": 369
+          },
+          "any_train_matches_02": 4,
+          "matching_trains_02": 3,
+          "multi_train_coincidences_02": 0,
+          "any_train_matches_05": 9,
+          "matching_trains_05": 6,
+          "multi_train_coincidences_05": 0,
+          "gaps": {
+            "detection": 166,
+            "timing": 5,
+            "fragmentation": 2
+          },
+          "fn": 168,
+          "fp": 369
+        },
+        "mountainsort5": {
+          "mapping": null,
+          "reference": 170,
+          "mapped_events": 0,
+          "tp": 0,
+          "precision": null,
+          "recall": "0",
+          "f1": "0",
+          "events": 282,
+          "trains": 2,
+          "sha256": "104ea07ed74163ad3225fde9af6bdb8ce0453939a32aec306feea2476cd76549",
+          "same_mapping_05": {
+            "tp": 0,
+            "precision": null,
+            "recall": "0",
+            "f1": "0",
+            "fn": 170,
+            "fp": 0
+          },
+          "any_train_matches_02": 0,
+          "matching_trains_02": 0,
+          "multi_train_coincidences_02": 0,
+          "any_train_matches_05": 2,
+          "matching_trains_05": 1,
+          "multi_train_coincidences_05": 0,
+          "gaps": {
+            "detection": 170,
+            "timing": 2,
+            "fragmentation": 0
+          },
+          "fn": 170,
+          "fp": 0
+        },
+        "production": {
+          "tp": 1,
+          "reference": 170,
+          "mapped_events": 25,
+          "sha256": "8beab23ee843b679f038c4b1d7e44ccbf0223e2cc52c009eb3747f39a7d9630a",
+          "f1": "2/195"
+        }
+      }
+    },
+    "boyden419": {
+      "asset_id": "a274b18c-ae6e-44b2-aa1f-f7c060887661",
+      "voltage_sha256": "9ed29752779ac72107296a0a6818ab84d9251a2058aa0c3a6ea5cff23340a1f1",
+      "xyz_sha256": "f7d5f096335860c12a8765eda051da8a1b0604c6b07b6a3f697722180be90650",
+      "scores": {
+        "kilosort4": {
+          "mapping": "1",
+          "reference": 163,
+          "mapped_events": 915,
+          "tp": 139,
+          "precision": "139/915",
+          "recall": "139/163",
+          "f1": "139/539",
+          "events": 3497,
+          "trains": 6,
+          "sha256": "6959ef22b1d0bb1a7e1d36f4e6fcf9b0c8351cea26e30dcf0432717ee86674fc",
+          "same_mapping_05": {
+            "tp": 159,
+            "precision": "53/305",
+            "recall": "159/163",
+            "f1": "159/539",
+            "fn": 4,
+            "fp": 756
+          },
+          "any_train_matches_02": 153,
+          "matching_trains_02": 5,
+          "multi_train_coincidences_02": 111,
+          "any_train_matches_05": 161,
+          "matching_trains_05": 6,
+          "multi_train_coincidences_05": 159,
+          "gaps": {
+            "detection": 10,
+            "timing": 8,
+            "fragmentation": 14
+          },
+          "fn": 24,
+          "fp": 776
+        },
+        "lupin": {
+          "mapping": "7",
+          "reference": 163,
+          "mapped_events": 38,
+          "tp": 13,
+          "precision": "13/38",
+          "recall": "13/163",
+          "f1": "26/201",
+          "events": 3295,
+          "trains": 20,
+          "sha256": "1d5bbd2465bd2eb6c16b072d919ac6c2933a4db33c64afa593647057d578be8d",
+          "same_mapping_05": {
+            "tp": 13,
+            "precision": "13/38",
+            "recall": "13/163",
+            "f1": "26/201",
+            "fn": 150,
+            "fp": 25
+          },
+          "any_train_matches_02": 31,
+          "matching_trains_02": 12,
+          "multi_train_coincidences_02": 9,
+          "any_train_matches_05": 161,
+          "matching_trains_05": 14,
+          "multi_train_coincidences_05": 47,
+          "gaps": {
+            "detection": 132,
+            "timing": 130,
+            "fragmentation": 18
+          },
+          "fn": 150,
+          "fp": 25
+        },
+        "mountainsort5": {
+          "mapping": "6",
+          "reference": 163,
+          "mapped_events": 138,
+          "tp": 61,
+          "precision": "61/138",
+          "recall": "61/163",
+          "f1": "122/301",
+          "events": 1726,
+          "trains": 10,
+          "sha256": "cb0c816e34421d1b262356e19272c50933ecbf1b3a1e93a06ef5264ec36ddf78",
+          "same_mapping_05": {
+            "tp": 129,
+            "precision": "43/46",
+            "recall": "129/163",
+            "f1": "6/7",
+            "fn": 34,
+            "fp": 9
+          },
+          "any_train_matches_02": 63,
+          "matching_trains_02": 3,
+          "multi_train_coincidences_02": 0,
+          "any_train_matches_05": 154,
+          "matching_trains_05": 6,
+          "multi_train_coincidences_05": 5,
+          "gaps": {
+            "detection": 100,
+            "timing": 91,
+            "fragmentation": 2
+          },
+          "fn": 102,
+          "fp": 77
+        },
+        "production": {
+          "tp": 103,
+          "reference": 163,
+          "mapped_events": 149,
+          "sha256": "3ef5ed9c31eadd37b80c2d09807a8f9d339ab16dbb27c734a379abbc06808be8",
+          "f1": "103/156"
+        }
+      }
+    },
+    "kampff9": {
+      "asset_id": "3451a737-b7e3-427e-a6a1-14a5b3ad02cf",
+      "voltage_sha256": "6414e61a64f1b3302261a0c7c5e850fd48937bccff8d8edf99f12d6bac5aa497",
+      "xyz_sha256": "88e50bb7b4ca8868a4aa671d917a10321de1346df40a5bf969f61ab7c61df572",
+      "scores": {
+        "kilosort4": {
+          "mapping": "2",
+          "reference": 233,
+          "mapped_events": 683,
+          "tp": 230,
+          "precision": "230/683",
+          "recall": "230/233",
+          "f1": "115/229",
+          "events": 11090,
+          "trains": 18,
+          "sha256": "e31d5ac39d2cbc561710bb3c37af1b02829a5a7ea6d3de6df1f581a54542b5a0",
+          "same_mapping_05": {
+            "tp": 232,
+            "precision": "232/683",
+            "recall": "232/233",
+            "f1": "116/229",
+            "fn": 1,
+            "fp": 451
+          },
+          "any_train_matches_02": 230,
+          "matching_trains_02": 17,
+          "multi_train_coincidences_02": 108,
+          "any_train_matches_05": 233,
+          "matching_trains_05": 18,
+          "multi_train_coincidences_05": 181,
+          "gaps": {
+            "detection": 3,
+            "timing": 3,
+            "fragmentation": 0
+          },
+          "fn": 3,
+          "fp": 453
+        },
+        "lupin": {
+          "mapping": "33",
+          "reference": 233,
+          "mapped_events": 239,
+          "tp": 232,
+          "precision": "232/239",
+          "recall": "232/233",
+          "f1": "58/59",
+          "events": 8084,
+          "trains": 44,
+          "sha256": "182f8862c9e77899c354deb6e85da17630c7c89f96b59714adfc39ffc2f2ccbb",
+          "same_mapping_05": {
+            "tp": 232,
+            "precision": "232/239",
+            "recall": "232/233",
+            "f1": "58/59",
+            "fn": 1,
+            "fp": 7
+          },
+          "any_train_matches_02": 232,
+          "matching_trains_02": 35,
+          "multi_train_coincidences_02": 90,
+          "any_train_matches_05": 233,
+          "matching_trains_05": 39,
+          "multi_train_coincidences_05": 145,
+          "gaps": {
+            "detection": 1,
+            "timing": 1,
+            "fragmentation": 0
+          },
+          "fn": 1,
+          "fp": 7
+        },
+        "mountainsort5": {
+          "mapping": "1",
+          "reference": 233,
+          "mapped_events": 212,
+          "tp": 204,
+          "precision": "51/53",
+          "recall": "204/233",
+          "f1": "408/445",
+          "events": 3666,
+          "trains": 12,
+          "sha256": "6fb70d5960f4fa4185d053154979d9e4fc3e888bddaf5b2b7ac9226a1cd661e0",
+          "same_mapping_05": {
+            "tp": 204,
+            "precision": "51/53",
+            "recall": "204/233",
+            "f1": "408/445",
+            "fn": 29,
+            "fp": 8
+          },
+          "any_train_matches_02": 212,
+          "matching_trains_02": 6,
+          "multi_train_coincidences_02": 0,
+          "any_train_matches_05": 227,
+          "matching_trains_05": 7,
+          "multi_train_coincidences_05": 2,
+          "gaps": {
+            "detection": 21,
+            "timing": 15,
+            "fragmentation": 8
+          },
+          "fn": 29,
+          "fp": 8
+        },
+        "production": {
+          "tp": 215,
+          "reference": 233,
+          "mapped_events": 232,
+          "sha256": "7933fba41779cc567dd565637b858a3dad07b12c795deaa3c07a7a99f91ecc8e",
+          "f1": "86/93"
+        }
+      }
+    },
+    "kampff14": {
+      "asset_id": "e4a54ebe-9677-41d0-8f1f-d2d2ad3ffb73",
+      "voltage_sha256": "07392d940cc2d8698c2a9a6518586f903520d5a33abb97667b97f7b49f5c728c",
+      "xyz_sha256": "41be7ef5970c63cb381b577c41d960c211d3fa7e6fff2ccbc32647b05e48d6ca",
+      "scores": {
+        "kilosort4": {
+          "mapping": "5",
+          "reference": 102,
+          "mapped_events": 620,
+          "tp": 86,
+          "precision": "43/310",
+          "recall": "43/51",
+          "f1": "86/361",
+          "events": 4870,
+          "trains": 10,
+          "sha256": "35c4388a4b15bfed1e6c2c39dda9b519a345b048c7e934605615fb4411177894",
+          "same_mapping_05": {
+            "tp": 89,
+            "precision": "89/620",
+            "recall": "89/102",
+            "f1": "89/361",
+            "fn": 13,
+            "fp": 531
+          },
+          "any_train_matches_02": 99,
+          "matching_trains_02": 8,
+          "multi_train_coincidences_02": 21,
+          "any_train_matches_05": 99,
+          "matching_trains_05": 10,
+          "multi_train_coincidences_05": 40,
+          "gaps": {
+            "detection": 3,
+            "timing": 0,
+            "fragmentation": 13
+          },
+          "fn": 16,
+          "fp": 534
+        },
+        "lupin": {
+          "mapping": "16",
+          "reference": 102,
+          "mapped_events": 251,
+          "tp": 99,
+          "precision": "99/251",
+          "recall": "33/34",
+          "f1": "198/353",
+          "events": 4084,
+          "trains": 32,
+          "sha256": "203f3e72b738b27b93279b3dd80aeb640459c55f3f42470f84a5f4b30313c58a",
+          "same_mapping_05": {
+            "tp": 99,
+            "precision": "99/251",
+            "recall": "33/34",
+            "f1": "198/353",
+            "fn": 3,
+            "fp": 152
+          },
+          "any_train_matches_02": 101,
+          "matching_trains_02": 12,
+          "multi_train_coincidences_02": 19,
+          "any_train_matches_05": 101,
+          "matching_trains_05": 21,
+          "multi_train_coincidences_05": 35,
+          "gaps": {
+            "detection": 1,
+            "timing": 0,
+            "fragmentation": 2
+          },
+          "fn": 3,
+          "fp": 152
+        },
+        "mountainsort5": {
+          "mapping": "8",
+          "reference": 102,
+          "mapped_events": 207,
+          "tp": 86,
+          "precision": "86/207",
+          "recall": "43/51",
+          "f1": "172/309",
+          "events": 1996,
+          "trains": 13,
+          "sha256": "0e5215ac70f8c7dd39e8a78473eaf06f019a392601964aecbfc1d0e7cddb5aca",
+          "same_mapping_05": {
+            "tp": 86,
+            "precision": "86/207",
+            "recall": "43/51",
+            "f1": "172/309",
+            "fn": 16,
+            "fp": 121
+          },
+          "any_train_matches_02": 89,
+          "matching_trains_02": 3,
+          "multi_train_coincidences_02": 0,
+          "any_train_matches_05": 98,
+          "matching_trains_05": 9,
+          "multi_train_coincidences_05": 0,
+          "gaps": {
+            "detection": 13,
+            "timing": 9,
+            "fragmentation": 3
+          },
+          "fn": 16,
+          "fp": 121
+        },
+        "production": {
+          "tp": 61,
+          "reference": 102,
+          "mapped_events": 66,
+          "sha256": "c26762996e90bb8d8ea4f6061cb5057618ad0eed0cb0ee37891e7c9ea5a134df",
+          "f1": "61/84"
+        }
+      }
+    },
+    "boyden509": {
+      "asset_id": "332cea7e-f896-4ebe-a36c-fff0886e55ec",
+      "voltage_sha256": "b96b8401c062868706fa00440a19b7eaf2beba451b5c90c6807a7e759a606d03",
+      "xyz_sha256": "2bb31f3be50252a90e09ec840fc08fe31ffa55c9fa4dc4b48fc79ed2ca45a007",
+      "scores": {
+        "kilosort4": {
+          "mapping": "3",
+          "reference": 18,
+          "mapped_events": 449,
+          "tp": 15,
+          "precision": "15/449",
+          "recall": "5/6",
+          "f1": "30/467",
+          "events": 1515,
+          "trains": 4,
+          "sha256": "7ffeb5f90c1b1f40dc00878152fa609391e3896491a84c4d05997ebe22d1be9c",
+          "same_mapping_05": {
+            "tp": 15,
+            "precision": "15/449",
+            "recall": "5/6",
+            "f1": "30/467",
+            "fn": 3,
+            "fp": 434
+          },
+          "any_train_matches_02": 16,
+          "matching_trains_02": 3,
+          "multi_train_coincidences_02": 4,
+          "any_train_matches_05": 16,
+          "matching_trains_05": 4,
+          "multi_train_coincidences_05": 11,
+          "gaps": {
+            "detection": 2,
+            "timing": 0,
+            "fragmentation": 1
+          },
+          "fn": 3,
+          "fp": 434
+        },
+        "lupin": {
+          "mapping": "17",
+          "reference": 18,
+          "mapped_events": 17,
+          "tp": 17,
+          "precision": "1",
+          "recall": "17/18",
+          "f1": "34/35",
+          "events": 153,
+          "trains": 10,
+          "sha256": "a850aa03bab85292ea07cde966ead10b20a05ac1b9bd7c9866effa013f82f172",
+          "same_mapping_05": {
+            "tp": 17,
+            "precision": "1",
+            "recall": "17/18",
+            "f1": "34/35",
+            "fn": 1,
+            "fp": 0
+          },
+          "any_train_matches_02": 17,
+          "matching_trains_02": 2,
+          "multi_train_coincidences_02": 1,
+          "any_train_matches_05": 17,
+          "matching_trains_05": 4,
+          "multi_train_coincidences_05": 4,
+          "gaps": {
+            "detection": 1,
+            "timing": 0,
+            "fragmentation": 0
+          },
+          "fn": 1,
+          "fp": 0
+        },
+        "mountainsort5": {
+          "mapping": "1",
+          "reference": 18,
+          "mapped_events": 59,
+          "tp": 12,
+          "precision": "12/59",
+          "recall": "2/3",
+          "f1": "24/77",
+          "events": 59,
+          "trains": 1,
+          "sha256": "95bf69e50090afe57fbdc5ea0534dfd0c42f4d9492980e80782a54c2fe39f555",
+          "same_mapping_05": {
+            "tp": 16,
+            "precision": "16/59",
+            "recall": "8/9",
+            "f1": "32/77",
+            "fn": 2,
+            "fp": 43
+          },
+          "any_train_matches_02": 12,
+          "matching_trains_02": 1,
+          "multi_train_coincidences_02": 0,
+          "any_train_matches_05": 16,
+          "matching_trains_05": 1,
+          "multi_train_coincidences_05": 0,
+          "gaps": {
+            "detection": 6,
+            "timing": 4,
+            "fragmentation": 0
+          },
+          "fn": 6,
+          "fp": 47
+        },
+        "production": {
+          "tp": 16,
+          "reference": 18,
+          "mapped_events": 16,
+          "sha256": "8509bbb7f3eafc425978398ad140c304801e7706cb26c993a75f1d01e96c3bef",
+          "f1": "16/17"
+        }
+      }
+    },
+    "boyden513": {
+      "asset_id": "7f854fb2-e068-4879-9a8c-a5f47cad6492",
+      "voltage_sha256": "04fdc594ede94e9019a3f159ef1bc098353ddd09056daae7f45ff01854759020",
+      "xyz_sha256": "1dccaf754820581234647faeff0413fbb5a9b69368aa8301d2b2a1f269f66869",
+      "scores": {
+        "kilosort4": {
+          "mapping": "2",
+          "reference": 116,
+          "mapped_events": 126,
+          "tp": 50,
+          "precision": "25/63",
+          "recall": "25/58",
+          "f1": "50/121",
+          "events": 2031,
+          "trains": 5,
+          "sha256": "591167c4d28990a233f1e8ce8a5aa1482b5a924be2954bf1f1b261c12ef39fed",
+          "same_mapping_05": {
+            "tp": 52,
+            "precision": "26/63",
+            "recall": "13/29",
+            "f1": "52/121",
+            "fn": 64,
+            "fp": 74
+          },
+          "any_train_matches_02": 66,
+          "matching_trains_02": 5,
+          "multi_train_coincidences_02": 11,
+          "any_train_matches_05": 81,
+          "matching_trains_05": 5,
+          "multi_train_coincidences_05": 34,
+          "gaps": {
+            "detection": 50,
+            "timing": 15,
+            "fragmentation": 16
+          },
+          "fn": 66,
+          "fp": 76
+        },
+        "lupin": {
+          "mapping": "17",
+          "reference": 116,
+          "mapped_events": 38,
+          "tp": 28,
+          "precision": "14/19",
+          "recall": "7/29",
+          "f1": "4/11",
+          "events": 1232,
+          "trains": 21,
+          "sha256": "d0e3823ecad6b816b2a94a2416cf6df8ed8615090386d0fd51a25554153d2148",
+          "same_mapping_05": {
+            "tp": 28,
+            "precision": "14/19",
+            "recall": "7/29",
+            "f1": "4/11",
+            "fn": 88,
+            "fp": 10
+          },
+          "any_train_matches_02": 40,
+          "matching_trains_02": 13,
+          "multi_train_coincidences_02": 11,
+          "any_train_matches_05": 52,
+          "matching_trains_05": 14,
+          "multi_train_coincidences_05": 18,
+          "gaps": {
+            "detection": 76,
+            "timing": 12,
+            "fragmentation": 12
+          },
+          "fn": 88,
+          "fp": 10
+        },
+        "mountainsort5": {
+          "mapping": "1",
+          "reference": 116,
+          "mapped_events": 512,
+          "tp": 25,
+          "precision": "25/512",
+          "recall": "25/116",
+          "f1": "25/314",
+          "events": 512,
+          "trains": 1,
+          "sha256": "a154ea50b704617fde43d1f72c44af5e388a74a95db29642a8e8af0deb70cda2",
+          "same_mapping_05": {
+            "tp": 35,
+            "precision": "35/512",
+            "recall": "35/116",
+            "f1": "35/314",
+            "fn": 81,
+            "fp": 477
+          },
+          "any_train_matches_02": 25,
+          "matching_trains_02": 1,
+          "multi_train_coincidences_02": 0,
+          "any_train_matches_05": 35,
+          "matching_trains_05": 1,
+          "multi_train_coincidences_05": 0,
+          "gaps": {
+            "detection": 91,
+            "timing": 10,
+            "fragmentation": 0
+          },
+          "fn": 91,
+          "fp": 487
+        },
+        "production": {
+          "tp": 45,
+          "reference": 116,
+          "mapped_events": 82,
+          "sha256": "e4f2814e3a54d184a3111d88b8635e62251db614afab2c2a6c78202b76cd803e",
+          "f1": "5/11"
+        }
+      }
+    }
+  },
+  "pooled": {
+    "all": {
+      "count": 12,
+      "scores": {
+        "production": {
+          "reference": 1407,
+          "mapped_events": 1544,
+          "tp": 743,
+          "pooled_f1": "1486/2951",
+          "mean_f1": "435353390563127/761413966152840"
+        },
+        "lupin": {
+          "reference": 1407,
+          "mapped_events": 2134,
+          "tp": 705,
+          "pooled_f1": "1410/3541",
+          "mean_f1": "56475136014367144387/116704141898068272240"
+        },
+        "mountainsort5": {
+          "reference": 1407,
+          "mapped_events": 1987,
+          "tp": 580,
+          "pooled_f1": "580/1697",
+          "mean_f1": "955379515257036253/2947070260050063840"
+        },
+        "kilosort4": {
+          "reference": 1407,
+          "mapped_events": 5647,
+          "tp": 873,
+          "pooled_f1": "873/3527",
+          "mean_f1": "17716849494199717770019297/77246789406820442343262944"
+        }
+      }
+    },
+    "identifiable": {
+      "count": 8,
+      "scores": {
+        "production": {
+          "reference": 956,
+          "mapped_events": 864,
+          "tp": 677,
+          "pooled_f1": "677/910",
+          "mean_f1": "1697708489/2258199216"
+        },
+        "lupin": {
+          "reference": 956,
+          "mapped_events": 1073,
+          "tp": 657,
+          "pooled_f1": "1314/2029",
+          "mean_f1": "1003315546729/1514409479520"
+        },
+        "mountainsort5": {
+          "reference": 956,
+          "mapped_events": 1002,
+          "tp": 545,
+          "pooled_f1": "545/979",
+          "mean_f1": "254520793385147/544091250816960"
+        },
+        "kilosort4": {
+          "reference": 956,
+          "mapped_events": 4533,
+          "tp": 754,
+          "pooled_f1": "1508/5489",
+          "mean_f1": "7520870766467571119/29891416862447310016"
+        }
+      }
+    }
+  }
+}
