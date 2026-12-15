@@ -1,0 +1,31 @@
+{
+  "event_count": 12,
+  "limitations": [
+    "Dictionary is supplied, not inferred",
+    "Unit count is dictionary size, not inferred",
+    "No fitted motion, source locations, waveform change, or background fields",
+    "No hardware adapters",
+    "No global-optimum guarantee",
+    "No streaming or real-time claim"
+  ],
+  "objective": "0.5 * sum(valid * ((voltage_uv - prediction_uv) / noise_std_uv)^2)",
+  "objective_history": [
+    253178.5640226741,
+    224423.32781114912,
+    195697.4473228148,
+    172456.64760279786,
+    149263.88315760432,
+    128891.15052122113,
+    110846.56184522956,
+    94339.2342200741,
+    78668.72830190731,
+    63493.79539419785,
+    49747.332993037555,
+    36540.1818758274,
+    23955.008733325725,
+    23955.00873332572
+  ],
+  "solver": "known-template deterministic pursuit plus conditional fractional-time/amplitude refinement",
+  "stopped_reason": "gain_below_threshold",
+  "uncertainty_status": "uncalibrated; delta_nll is conditional objective evidence, not a posterior"
+}

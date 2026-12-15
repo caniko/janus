@@ -1,0 +1,26 @@
+{
+  "status": "pass",
+  "python": "3.12.16",
+  "system": "Linux",
+  "machine": "x86_64",
+  "pybind11": "2.13.6",
+  "setuptools": "84.2.1",
+  "wheel": "0.48.0",
+  "compiler": "GCC/G++ 14.2.0",
+  "source_sdist_sha256": "583cbb38711363a3d68a0a9ca616917fd2dca7c40978e901ae1168f679d045c2",
+  "wheel_sha256": "ab1fbe19e6e3c05e9551ecc01693ab9c2e7f23ee38c8fbd1974c8c3642b5488c",
+  "fresh_processes": 10,
+  "all_output_equal": true,
+  "one_run": {
+    "numpy": "2.3.5",
+    "label_shape": [
+      600
+    ],
+    "label_dtype": "int32",
+    "finite": true,
+    "cluster_count": 2,
+    "labels_sha256": "f3596d4fd7bdc1bb951324bc5dc472fcd074095661b378376a19ec2f35103b0c"
+  },
+  "scope": "Native build/import and one fixed well-conditioned clustering fixture only; not full P1 initializer qualification, production sorter accuracy, cross-platform determinism or optional environment validation.",
+  "first_attempt": "Failed before numerical code because Python sysconfig referenced missing clang/clang++; explicit installed GCC/G++ resolved the compiler probe."
+}

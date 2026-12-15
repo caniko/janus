@@ -1,0 +1,18 @@
+{
+  "npz_bytes_equal": true,
+  "scientific_array_hashes": {
+    "amplitude_uv": "09dcb3d23f7d4ae62c4f640d58ac80dc219920c0292e5ecaba29b29ac95fd0f8",
+    "conditional_leave_one_out_delta_nll": "a7b7fd44444862105424f2abbd9ae2d70769ce7241e9878c75ad65ace8c1f656",
+    "confidence_status": "15d39b7dca5f0422fca9517b75d7ccef84f0eefca5990205cad7a467646f61da",
+    "fractional_offset": "60a9029c8e4c4ff3924f4a9e5e396545753299841df5aba2317ecfa2c8e0b021",
+    "sample_index": "ff49e3bbaf4fce20bc29058f3fc31ae051b5552899cdc6b4e47094ddfaf1793b",
+    "schema_version": "ce78d81f96b8b8a157ef785f8afe15f35adbbeed1512f2831b37b1c844e817cb",
+    "segment_id": "c124a43fe2e0cb81cf831aa503f507a2e830452304b865c82a1d4d558150ca60",
+    "time_seconds": "1d78f926615b73ee56bacdf1d5f2bf341bcec48fb497dc757cffed4d41fcbc88",
+    "unit_id": "9fde96a51e8f389f7978a97c8e9f1aac3cfb97e9fc6d586dd4ad2e279e449d2e"
+  },
+  "scientific_arrays_equal": true,
+  "scope": "Same-runtime known-template fixture only; no cross-platform or biological guarantee",
+  "status": "pass",
+  "truth_removed_before_replay": true
+}

@@ -1,0 +1,14 @@
+{
+  "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+  "fit_thread_environment": {
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "machine": "x86_64",
+  "numpy": "2.3.5",
+  "python": "3.12.16",
+  "scipy": "1.17.0",
+  "source": "local repository",
+  "system": "Linux"
+}

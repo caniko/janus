@@ -1,0 +1,7 @@
+{
+  "generator": "gensort.synthetic.make_fixture",
+  "n_samples": 12000,
+  "sampling_rate_hz": 30000.0,
+  "scope": "Two supplied templates, 12 spikes including overlaps; NOT a blind sorting benchmark",
+  "seed": 17
+}

@@ -1,0 +1,20 @@
+{
+  "status": "pass",
+  "validator": "jsonschema 4.26.0 Draft202012Validator",
+  "schema_definitions": [
+    "schemas/backlog.schema.json",
+    "schemas/production_event.schema.json",
+    "schemas/production_unit.schema.json",
+    "schemas/research_config.schema.json",
+    "schemas/run_manifest.schema.json"
+  ],
+  "validated_instances": [
+    "planning/backlog.json",
+    "configs/research_tetrode.example.json",
+    "configs/research_dense.example.json",
+    "configs/production_event.example.json",
+    "configs/production_unit.example.json"
+  ],
+  "negative_controls": "Legacy amplitude/global-index/partial migration, missing gauge/baseline and mixed initializer identities rejected by test_proposed_contracts.py",
+  "scope": "Structural contracts only; scientific cross-artifact checks and remote T3 schema not included"
+}

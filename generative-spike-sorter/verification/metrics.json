@@ -1,0 +1,29 @@
+{
+  "confidence_calibration": "not implemented; objective differences are not posterior probabilities",
+  "f1": 1.0,
+  "false_negative": 0,
+  "false_positive": 0,
+  "matching": "maximum-cardinality one-to-one temporal matches, then one-to-one unit Hungarian assignment",
+  "matching_time_domain": "acquisition_seconds",
+  "max_timing_error_samples": 0.041557820651405564,
+  "median_timing_error_microseconds": 0.45658892688926755,
+  "precision": 1.0,
+  "predicted_events": 12,
+  "recall": 1.0,
+  "scope": "toy known-template fixture; not a real-data performance claim",
+  "tolerance_samples": 0.75,
+  "true_events": 12,
+  "true_positive": 12,
+  "unit_mapping": [
+    {
+      "matched_events": 6,
+      "predicted_unit_id": 0,
+      "true_unit_id": 0
+    },
+    {
+      "matched_events": 6,
+      "predicted_unit_id": 1,
+      "true_unit_id": 1
+    }
+  ]
+}

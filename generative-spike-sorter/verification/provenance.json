@@ -1,0 +1,45 @@
+{
+  "capabilities": {
+    "NWB_export": false,
+    "calibrated_posteriors": false,
+    "fractional_sample_interpolation": true,
+    "hardware_readers": false,
+    "known_template_fit": true,
+    "masked_gaussian_loss": true,
+    "mechanical_prior_evaluation": true,
+    "motion_inference": false,
+    "neural_amortization": false,
+    "unknown_template_learning": false
+  },
+  "determinism_contract": "Repeated execution in the same pinned runtime; no cross-platform bitwise guarantee",
+  "device": "CPU",
+  "float_dtype": "float64",
+  "inputs": {
+    "recording_sha256": "639442ab959a58f802f84cc120d9f0bc68742ab38ef3a37d75d9899b3fde2ea7",
+    "templates_sha256": "a85cfae16d44782efb5ddb9db3bb9e4cd57800751e85ceb753745c36e5ccadc3"
+  },
+  "numpy": "2.3.5",
+  "package_version": "0.1.2",
+  "platform": {
+    "machine": "x86_64",
+    "system": "Linux"
+  },
+  "python": "3.12.16",
+  "scipy": "1.17.0",
+  "solver_config": {
+    "fractional_tolerance": 1e-08,
+    "max_events": 64,
+    "min_gain": 40.0,
+    "min_valid_fraction": 0.85,
+    "refinement_sweeps": 3,
+    "refractory_ms": 0.6
+  },
+  "solver_uses_rng": false,
+  "source_sha256": "6ba1e81524ab10697b695075857e27bf713fe403b1d29fc9e5078902429d3af4",
+  "thread_environment": {
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "truth_used_by_solver": false
+}

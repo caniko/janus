@@ -1,0 +1,36 @@
+{
+  "all_output_equal": true,
+  "completed_fresh_processes": 10,
+  "executable": "/workspace/scratch/a320b6234dc3/v12_isosplit_build_env/bin/python",
+  "machine": "x86_64",
+  "one_run": {
+    "cluster_count": 2,
+    "feature_byte_encoding": "little-endian float64, Fortran order, values only",
+    "feature_sha256": "e019f372a52682d65aaf51b02edbf21b1720ae6e12fef0b4b9a1e13ca7056730",
+    "feature_shape": [
+      3,
+      600
+    ],
+    "finite": true,
+    "isosplit5": "0.2.3",
+    "label_byte_encoding": "little-endian int32, C order, values only",
+    "label_dtype": "int32",
+    "label_shape": [
+      600
+    ],
+    "labels_sha256": "f3596d4fd7bdc1bb951324bc5dc472fcd074095661b378376a19ec2f35103b0c",
+    "numpy": "2.3.5",
+    "sanity_passed": true
+  },
+  "python": "3.12.16",
+  "requested_fresh_processes": 10,
+  "scope": "One fixed well-conditioned 3-by-600 feature fixture in fresh processes; not full P1 initializer qualification, production sorting accuracy, cross-platform determinism, or optional environment validation.",
+  "status": "pass",
+  "system": "Linux",
+  "thread_environment": {
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTHONHASHSEED": "0"
+  }
+}
