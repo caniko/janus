@@ -25,5 +25,26 @@
       "all_pooled_f1": "1486/2951",
       "catastrophes": 0
     },
-    "next": "Keep v5 frozen. Require independent approval of the candidate, verify animal provenance for 22 sessions across 15 provisional families, and obtain explicit user approval before a new preregistration. No staging, prediction or reference access."
+    "independent_review": {
+      "model": "antigravity/gemini-4-neon:high",
+      "verdict": "APPROVE",
+      "range": "40c915f..aa32ad1",
+      "patch": ".work/qualification/2026-12-15-preseal-v5/40c915f-aa32ad1.full.patch",
+      "patch_sha256": "c173c209f76cd65f0a2cf6248a1a8db7d80471593f270e15bce9a90abc0ff391",
+      "ledger": ".work/qualification/2026-12-15-preseal-v5/neon-aa32ad1-ledger.json",
+      "ledger_sha256": "a38767f9d1d1af1bb5ffd680c8f18a9f84d43172d3f57f943aa1f73403bbc786",
+      "scope": "All 18 committed paths. The original patch omitted docs and planning. The primary agent verified the full diff and replay bytes separately from the read-only review.",
+      "risk": "m139 mapped calls rose from 144 to 532 while total events fell from 8977 to 8940. The best-hit train changed; F1 fell from 0.0636 to 0.0238. Keep this cell in the all-cell pool. Zero events on the 11 noise controls do not establish precision on weak cells."
+    },
+    "animal_provenance": {
+      "excluded_assets_checked": 14,
+      "candidates": 22,
+      "provisional_families": 15,
+      "verified_disjoint_animal": 11,
+      "disjoint_session_unknown_animal": 11,
+      "excluded_sibling": 0,
+      "balanced_panel_available": false,
+      "basis": "Boyden: four manuscript mice outside the excluded mouse set; 915 and 1103 resolve to B and E. Kampff: six source sessions on four dates, no verified rat crosswalk. No additional exclusions."
+    },
+    "next": "Keep v5 frozen. Verify two Kampff rats are distinct from each other and all exclusions, including c14 and both older pair experiments. Obtain explicit user sign-off before preregistration. No staging, prediction or reference access."
   } }
