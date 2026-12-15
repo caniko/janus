@@ -182,7 +182,18 @@ Keep followers, follower landmarks, varying cross-time support, Montague
 collision tuning and naive unwhitened 5 SD residual searches closed.
 P6 remains **NO-GO**.
 
-Phase 2/3 test debt (Neon-4): in `tests/test_footprint.py`, exercise
-`_cross_origin` after `_resolve_rivals` moves a winner across groups.
-Without `origin == origins[labels[i]]` that winner could supply the
-deciding vote. Verify it counts for neither group.
+## ADR-30 — Separate proposal support from spike ownership
+
+Common-median subtraction can hide a broad spike. Reconsider a rejected
+contrast cluster only when the original voltage predicts both a shared
+pulse and a second spatial component on the opposite time half. Require
+both views to support each match. Keep the ordinary stability cutoff and
+the transient vetoes.
+
+An acquisition group proposes events; it does not own them. Compare
+aligned full-probe shapes on held-out spikes, allowing bounded changes in
+amplitude. Choose refractory-compatible events together. A winner already
+reassigned across groups cannot vote for either group. Relabeling preserves
+the fitted time and voltage. Reject a duplicate only if one source explains
+the observation and a second source cannot justify its cost. Keep ambiguous
+pairs. These decisions do not certify biological identity.

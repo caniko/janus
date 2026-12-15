@@ -238,3 +238,18 @@ class EventCompetition(unittest.TestCase):
         self.assertEqual(after.events[-3:], (events[-4], *events[-2:]))
         self.assertEqual(after.trace[0]['duplicates'], {'b:2202': 'a:2200'})
         self.assertEqual(after.trace[0]['selected'], [e.event_id for e in after.events])
+
+    def test_distinct_supported_neighbor_is_not_an_alias_at_the_gain_floor(self):
+        events = []
+        for i, t in enumerate(range(100, 2100, 100)):
+            self.y[t, i%2] = -20.
+            if i%2:
+                self.y[t-2, 0] = -4.
+            events.append(self.event('ab'[i%2], t))
+        # A weak second source contributes voltage on both contacts.
+        # Scaling it up to 0.25 would cost more than omitting it.
+        self.y[2200, 0], self.y[2202, 1] = -20.4, -2.
+        events.extend((self.event('a', 2200), self.event('b', 2202)))
+        after = self.compete(events, self.bank[:2])
+        self.assertEqual(after.events, tuple(events))
+        self.assertFalse(after.rejected)

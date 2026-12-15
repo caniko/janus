@@ -15,5 +15,15 @@
       "regression": "Zero noise events; both Montague 730217/730219 F1 >= 89/100 and burst recall >= 97/100; 34/34 identity, 8/8 hybrid and shared-transient parity; tests pass with zero skips."
     },
     "closed": ["followers.py", "follower_landmark.py", "varying_cross / cross_time.py", "Montague collision tuning", "naive unwhitened 5 SD residual re-detection", "P6 training NO-GO"],
-    "next": "Phase 2/3: improve detection and identity on opened data only. Neon-4: test _cross_origin in tests/test_footprint.py after a cross-group _resolve_rivals reassignment; origin == origins[labels[i]] must reject that vote."
+    "qualification": {
+      "opened_panel_and_controls": "pass",
+      "panel": "verification/pre_seal_v5_dev.json",
+      "controls": "verification/production_precision_v5_preseal.json",
+      "profile": "verification/solver_profile_v5_preseal.json",
+      "identifiable_mean_f1": "1697708489/2258199216",
+      "identifiable_pooled_f1": "677/910",
+      "all_pooled_f1": "1486/2951",
+      "catastrophes": 0
+    },
+    "next": "Keep v5 frozen. Require independent approval of the candidate, verify animal provenance for 22 sessions across 15 provisional families, and obtain explicit user approval before a new preregistration. No staging, prediction or reference access."
   } }

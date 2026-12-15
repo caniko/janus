@@ -436,7 +436,7 @@ def _cross_origin(block, events, origins, owners, assignments, versions, childre
                 children=[target], identity='unresolved', reassigned=moves))
 
 
-def _pair_loss(voltage, first, second):
+def _pair_loss(voltage, first, second, charge):
     """Compare two single spikes with their bounded positive superposition."""
     y = voltage.ravel()
     bank = np.stack((first.ravel(), second.ravel()))
@@ -449,6 +449,11 @@ def _pair_loss(voltage, first, second):
     saved = amp*(2*dots-amp*energy)
     if np.isclose(saved[0], saved[1], rtol=1e-10, atol=0):
         return None  # Neither source owns a tie.
+    # Two distinct directions can both have significant support even
+    # when the lower gain bound makes a joint fit worse. Overrule the
+    # original refinement only for aliases or an unsupported source.
+    if saved.min() > charge and gram[0, 1] < .6*np.sqrt(energy.prod()):
+        return None
     # Box-constrained least squares in two dimensions: either the
     # unconstrained solution or a stationary point on one of four edges.
     trial = np.linalg.lstsq(bank.T, y, rcond=None)[0]
@@ -507,13 +512,14 @@ def _duplicates(block, events, origins, assignments):
         right = left+2*radius+1
         shifted = second[left:right]+(j-delay)*(second[left+1:right+1]-second[left:right])
         voltage = _windows(block, times[i:i+1], radius)[0]
-        trial = _pair_loss(voltage, first[halo:-halo], shifted)
+        charge = 24*min(sa, sb)**2
+        trial = _pair_loss(voltage, first[halo:-halo], shifted, charge)
         if trial is None:
             continue
         winner, saved, extra = trial
         # Abstain if neither single is explanatory. Retain two events
         # whenever the extra gain pays the same 12-nat charge as refinement.
-        if saved < .8*np.sum(voltage**2) or extra > 24*min(sa, sb)**2:
+        if saved < .8*np.sum(voltage**2) or extra > charge:
             continue
         loser = events[i+1-winner]
         rejected[loser.event_id] = events[i+winner].event_id

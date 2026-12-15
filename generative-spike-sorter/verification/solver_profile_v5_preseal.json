@@ -1,0 +1,334 @@
+{
+  "solver": {
+    "parent": "23bf36c225883ae7930c25b8933e9fd85c18247661f351ea8ad565aa022ac3bd",
+    "replacement_git_blobs": {
+      "src/gensort/inference/footprint.py": "18ef1fbba6e02da238a7d3a1816a6e104a4128216a02a407f60c9dc25177c564"
+    }
+  },
+  "development_only": true,
+  "driver": "scripts/profile_solver.py",
+  "driver_sha256": "cb353e53d48282b8ae920b27ff5b867b5ff06f424581aed758fe5e56b85ab060",
+  "environment": {
+    "python": "CPython 3.12.13 .venv",
+    "threads": {
+      "torch": 1,
+      "OMP_NUM_THREADS": 1,
+      "MKL_NUM_THREADS": 1,
+      "OPENBLAS_NUM_THREADS": 1,
+      "BLIS_NUM_THREADS": 1,
+      "NUMEXPR_NUM_THREADS": 1,
+      "VECLIB_MAXIMUM_THREADS": 1
+    },
+    "deterministic_algorithms": true,
+    "PYTHONHASHSEED": 0,
+    "MemoryMax": "11 GiB per unit",
+    "MemorySwapMax": 0
+  },
+  "scope": "One fresh process per source on a shared host; local acquisition through buffered write, including bounded diagnostics. Excludes interpreter startup and network staging. RSS is process high water.",
+  "command": "for k in gin dandi dense; do .venv/bin/python scripts/profile_solver.py \"$k\" > \"$W/candidate-profile-$k.json\"; done",
+  "initialization_stages": [
+    "pca_isosplit",
+    "dictionary_and_alignment",
+    "proposal"
+  ],
+  "summary": {
+    "gin": {
+      "channels": 4,
+      "wall_s": 4.384716758999275,
+      "max_rss_kib": 481636,
+      "init_s": 0.7718308940093266,
+      "init_fraction": 0.176027537565615,
+      "raw_sha256": "cbd9f87ad6c61e3539179fa4d7add2fca922c063683800f6e713e89ae58393f3"
+    },
+    "dandi": {
+      "channels": 8,
+      "wall_s": 28.261864221989526,
+      "max_rss_kib": 879408,
+      "init_s": 5.817296413981239,
+      "init_fraction": 0.2058355516921284,
+      "raw_sha256": "e939b89b4fa0915007317d0b0e247ef614b6e2416cf315f38a5e09fefc72e928"
+    },
+    "dense": {
+      "channels": 32,
+      "wall_s": 89.57847857799788,
+      "max_rss_kib": 2346464,
+      "init_s": 24.41867500297667,
+      "init_fraction": 0.27259533082731263,
+      "raw_sha256": "191f686b701ddae568c971da03091e89ad199c8c929ef5e231d727fdf981fac7"
+    }
+  },
+  "decision": "P6 NO-GO: initialization below half of measured wall time on all three sources. No training.",
+  "sources": {
+    "gin": {
+      "name": "gin",
+      "segments": [
+        {
+          "frames": 342559,
+          "channels": 4,
+          "seconds": 10.70496875,
+          "units": 0,
+          "proposals": 0,
+          "events": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "output_hash": "0ec1933b81d409e6bb0df8d36acaa5c103e3d567cd951a095557fcb1fa0cfe14",
+          "updates": "insufficient_support",
+          "profiles": 0,
+          "noise": "noise_model_inadequate"
+        },
+        {
+          "frames": 352031,
+          "channels": 4,
+          "seconds": 11.00096875,
+          "units": 1,
+          "proposals": 82,
+          "events": 28,
+          "sha256": "e317b18919459d7b8c1145082681f9922d49885d5ac46f33eda8fe1d4153ec33",
+          "output_hash": "56827856ffa6ebabba6bb79ae001c996cb0167af9fc314c00f1faf397478b766",
+          "updates": "insufficient_support",
+          "profiles": 16,
+          "noise": "noise_model_inadequate"
+        },
+        {
+          "frames": 348447,
+          "channels": 4,
+          "seconds": 10.88896875,
+          "units": 2,
+          "proposals": 257,
+          "events": 218,
+          "sha256": "cabc958cb304615c77734c660671967a84fa25bde1cb789f6c9efb2d47fae2c5",
+          "output_hash": "7c13fd27b40c21bd55a43de6d5ff0786881739dd03352fc3e1a5c68326ff9aab",
+          "updates": "shadow_only",
+          "profiles": 16,
+          "noise": "noise_model_inadequate"
+        },
+        {
+          "frames": 351999,
+          "channels": 4,
+          "seconds": 10.99996875,
+          "units": 2,
+          "proposals": 575,
+          "events": 486,
+          "sha256": "891a9a04509edc3c1b721af9a6a90fb1632e0b8b395eb51e12796455674c01e7",
+          "output_hash": "918ba12744e6528b973a46541c7fd0a0d323c63b3750b2d0ef8309231f1f19b4",
+          "updates": "shadow_only",
+          "profiles": 16,
+          "noise": "noise_model_inadequate"
+        }
+      ],
+      "timing": {
+        "wall_s": 4.384716758999275,
+        "stage_s": {
+          "input": 0.04365479099215008,
+          "filter": 0.5581304680090398,
+          "whitening": 1.5842050839855801,
+          "pca_isosplit": 0.4528508300136309,
+          "proposal": 0.18258872099977452,
+          "refinement": 0.6415273089805851,
+          "dictionary_and_alignment": 0.13639134299592115,
+          "spatial_split": 0.0,
+          "burst_update": 0.084126068992191,
+          "uncertainty": 0.047976153015042655,
+          "residual_sta_ccg": 0.6381610749958782,
+          "output": 0.005978307977784425
+        },
+        "other_s": 0.009126608041697182,
+        "output_bytes": 351106,
+        "refinement_by_seeds": {
+          "1": {
+            "components": 206,
+            "seeds": 206,
+            "wall_s": 0.14196887380967382
+          },
+          "2-8": {
+            "components": 189,
+            "seeds": 540,
+            "wall_s": 0.40001987003779504
+          },
+          "9-16": {
+            "components": 12,
+            "seeds": 134,
+            "wall_s": 0.06660924399329815
+          },
+          "17-32": {
+            "components": 2,
+            "seeds": 34,
+            "wall_s": 0.014924810006050393
+          }
+        },
+        "sampled_peak_rss_kib": {
+          "input": 400940,
+          "filter": 479988,
+          "whitening": 488596,
+          "pca_isosplit": 483236,
+          "proposal": 475860,
+          "refinement": 446316,
+          "dictionary_and_alignment": 483240,
+          "spatial_split": null,
+          "burst_update": 441356,
+          "uncertainty": 441564,
+          "residual_sta_ccg": 468308,
+          "output": 440984
+        },
+        "max_rss_kib": 481636
+      }
+    },
+    "dandi": {
+      "name": "dandi",
+      "segments": [
+        {
+          "frames": 1800000,
+          "channels": 8,
+          "seconds": 60.0,
+          "units": 23,
+          "proposals": 12739,
+          "events": 6298,
+          "sha256": "1b7899d8354469a40ce3cc62400784194aedeec912a4cb61f318ff87b6f837ba",
+          "output_hash": "2f67dd975f09f10c32b3363b26301097b3b9e5620e93275dd22a4d60e338d788",
+          "updates": "shadow_only",
+          "profiles": 16,
+          "noise": "noise_model_inadequate"
+        }
+      ],
+      "timing": {
+        "wall_s": 28.261864221989526,
+        "stage_s": {
+          "input": 0.40688548400066793,
+          "filter": 1.950133452002774,
+          "whitening": 3.8839849940122804,
+          "pca_isosplit": 0.37917311099590734,
+          "proposal": 2.712775903972215,
+          "refinement": 12.075872777990298,
+          "dictionary_and_alignment": 2.725347399013117,
+          "spatial_split": 0.2768068379955366,
+          "burst_update": 0.10513157599780243,
+          "uncertainty": 0.158950836994336,
+          "residual_sta_ccg": 3.5401299439981813,
+          "output": 0.036903635002090596
+        },
+        "other_s": 0.009768270014319569,
+        "output_bytes": 3315942,
+        "refinement_by_seeds": {
+          "1": {
+            "components": 482,
+            "seeds": 482,
+            "wall_s": 0.3864834658597829
+          },
+          "2-8": {
+            "components": 2711,
+            "seeds": 9710,
+            "wall_s": 9.760028002798208
+          },
+          "9-16": {
+            "components": 190,
+            "seeds": 2065,
+            "wall_s": 1.560822599916719
+          },
+          "17-32": {
+            "components": 14,
+            "seeds": 273,
+            "wall_s": 0.18189517200517002
+          },
+          "33+": {
+            "components": 5,
+            "seeds": 209,
+            "wall_s": 0.10213962297711987
+          }
+        },
+        "sampled_peak_rss_kib": {
+          "input": 467836,
+          "filter": 877988,
+          "whitening": 882712,
+          "pca_isosplit": 756636,
+          "proposal": 820936,
+          "refinement": 608220,
+          "dictionary_and_alignment": 758340,
+          "spatial_split": 568176,
+          "burst_update": 606680,
+          "uncertainty": 607100,
+          "residual_sta_ccg": 838208,
+          "output": 607100
+        },
+        "max_rss_kib": 879408
+      }
+    },
+    "dense": {
+      "name": "dense",
+      "segments": [
+        {
+          "frames": 1800000,
+          "channels": 32,
+          "seconds": 60.0,
+          "units": 147,
+          "proposals": 36893,
+          "events": 9191,
+          "sha256": "25b372ef6477756a3445cdf764115e58b8ea2d75325a3763cbc33ae708d55c66",
+          "output_hash": "e939472982c6e11a96a0b5e1b55ab007e5b26191b60978f586b8a5dfecc75116",
+          "updates": "shadow_only",
+          "profiles": 16,
+          "noise": "noise_model_inadequate"
+        }
+      ],
+      "timing": {
+        "wall_s": 89.57847857799788,
+        "stage_s": {
+          "input": 0.33564831799594685,
+          "filter": 5.611519109996152,
+          "whitening": 15.257033731017145,
+          "pca_isosplit": 1.211196143005509,
+          "proposal": 14.540315193982678,
+          "refinement": 23.42932092200499,
+          "dictionary_and_alignment": 8.667163665988483,
+          "spatial_split": 0.9367581890110159,
+          "burst_update": 1.21582420199411,
+          "uncertainty": 2.841357982993941,
+          "residual_sta_ccg": 15.417989493987989,
+          "output": 0.04923008898913395
+        },
+        "other_s": 0.06512153703079093,
+        "output_bytes": 6363541,
+        "refinement_by_seeds": {
+          "33+": {
+            "components": 316,
+            "seeds": 20858,
+            "wall_s": 10.901906282102573
+          },
+          "17-32": {
+            "components": 320,
+            "seeds": 7340,
+            "wall_s": 4.556478404861991
+          },
+          "9-16": {
+            "components": 492,
+            "seeds": 6038,
+            "wall_s": 4.434306799041224
+          },
+          "2-8": {
+            "components": 568,
+            "seeds": 2417,
+            "wall_s": 2.4261984270851826
+          },
+          "1": {
+            "components": 240,
+            "seeds": 240,
+            "wall_s": 0.2347211269516265
+          }
+        },
+        "sampled_peak_rss_kib": {
+          "input": 551192,
+          "filter": 2353284,
+          "whitening": 2177236,
+          "pca_isosplit": 1344428,
+          "proposal": 2096792,
+          "refinement": 1222820,
+          "dictionary_and_alignment": 1492688,
+          "spatial_split": 960808,
+          "burst_update": 971860,
+          "uncertainty": 972028,
+          "residual_sta_ccg": 2325664,
+          "output": 973240
+        },
+        "max_rss_kib": 2346464
+      }
+    }
+  }
+}
