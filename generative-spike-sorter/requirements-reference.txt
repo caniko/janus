@@ -1,0 +1,4 @@
+# Numerical package versions actually used to verify this bundle on Python 3.12.16.
+# This is not a full transitive/environment lockfile; generate one during P0.
+numpy==2.3.5
+scipy==1.17.0

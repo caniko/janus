@@ -1,0 +1,33 @@
+# Selected direct research/build targets for P0/P1; not a transitive platform lock.
+# Extras select what gets installed. Constraints alone install nothing.
+# See docs/14_environment_and_launch.md for controlled builds and qualification.
+numpy==2.3.5
+scipy==1.17.0
+torch==2.15.0
+spikeinterface==0.106.0
+isosplit5==0.2.3
+pybind11==2.13.6
+
+# Early local NCS/NWB readers.
+neo==0.14.6
+pynwb==4.2.0
+h5py==3.16.0
+
+# Optional bounded HTTP(S) range input, including eligible DANDI/S3 objects.
+remfile==0.1.17
+fsspec==2026.9.0
+
+# Separately qualified SI Python/Numba initializer fallback; not NumPy-only.
+numba==0.68.1
+scikit-learn==1.8.0
+
+# Development/schema checks and selected build headers/tools.
+jsonschema==4.26.0
+pytest==9.2.0
+setuptools==84.2.1
+wheel==0.48.0
+
+# With a pip version supporting --build-constraint, use this file for BOTH
+# runtime and isolated-build constraints; ordinary -c does not pin build envs.
+# A successful isosplit5 build on one host is not full P1 qualification.
+# DARTsort 0.5.35 remains an unverified requested comparator; resolve separately.

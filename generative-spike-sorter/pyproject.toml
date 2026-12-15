@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "generative-spike-sorter-reference"
+version = "0.1.2"
+description = "Deterministic fixed-template reference kernel and implementation handoff"
+requires-python = ">=3.11"
+dependencies = ["numpy>=2.0,<3", "scipy>=1.14,<2"]
+
+[project.optional-dependencies]
+torch = ["torch>=2.15,<3"]
+init = ["isosplit5>=0.2.3,<0.3", "pybind11>=2.13.6,<3"]
+init-fallback = [
+  "spikeinterface[sortingcomponents]>=0.106,<0.107",
+  "numba>=0.68.1,<0.69",
+  "scikit-learn>=1.8,<2",
+]
+io = [
+  "spikeinterface>=0.106,<0.107",
+  "neo[neuralynx]>=0.14.6,<0.15",
+  "pynwb>=4.2,<5",
+  "h5py>=3.16,<4",
+]
+io-remote = ["remfile>=0.1.17,<0.2", "fsspec[http]>=2026.9,<2027"]
+dev = ["jsonschema>=4.26,<5", "pytest>=9,<10"]
+
+[project.scripts]
+gensort = "gensort.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

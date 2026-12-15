@@ -1,0 +1,36 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+runs/
+data/
+checkpoints/
+model_weights/
+.env
+*.ncs
+*.ntt
+*.nev
+*.nvt
+*.nse
+*.nst
+*.nwb
+*.dat
+*.oebin
+*.bin
+*.h5
+*.hdf5
+*.zarr/
+
+# Only tiny, synthetic, redistributable reader fixtures belong here.
+# Re-include parent directories as well as files (e.g. data/ and *.zarr/).
+!tests/fixtures/
+!tests/fixtures/**/
+!tests/fixtures/**
+
+# Generated interpreter caches are never fixture payloads.
+__pycache__/
+*.py[cod]
