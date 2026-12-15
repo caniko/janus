@@ -1,0 +1,80 @@
+{
+  "as_of": "2026-12-15",
+  "decision": "STOP_NO_COMPARABLE_PUBLIC_SCORE",
+  "track_a_pass": null,
+  "reason": "No verified recording-to-score join, reproducible spike matching rule or KIASORT output trains for rescoring. Full Figshare sessions also exceed host RAM. This is the authorized Track A stop, not a Janus win. No subset, plot interpolation, MATLAB, surrogate implementation or solver changes.",
+  "public_search": {
+    "https://api.dandiarchive.org/api/dandisets/?search=KIASORT": 0,
+    "https://zenodo.org/api/records?q=KIASORT&size=10": 0,
+    "https://api.osf.io/v2/nodes/?filter%5Btitle%5D=KIASORT": 0,
+    "https://api.figshare.com/v2/articles/search": {"post": {"search_for": "KIASORT"}, "results": 0},
+    "https://api.datacite.org/dois?query=KIASORT": "One software release, 10.5281/zenodo.23598133 (NDI MATLAB integration), not benchmark outputs.",
+    "https://github.com/banaiek/KIASORT/tree/5df7aa089a72d5d83049d316ee6ddaca516893e9": "Only branch main. Recursive tree: 130 entries, not truncated. README links instructions and a GUI video. evaluate_labels.m and kiaSort_evaluate_labels.m handle cluster retention, not ground truth. No published comparison driver, recording archive or score table found. Both issues (#1, #2) concern dependencies. No tags or releases.",
+    "https://kiasort.com/": "Paper, source, tutorial, installation guide and video. No linked ground-truth results archive found."
+  },
+  "paper": {
+    "doi": "10.1523/JNEUROSCI.1594-25.2026",
+    "article": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13322612/",
+    "citation": "Banaie Boroujeni et al., J Neurosci 46(27):e1594252026. Electronic article; locations by section, equation and panel.",
+    "authors_simulations": {
+      "location": "Results, Biophysical simulation, drift correction, and benchmarking; Fig. 4C–E and S4A–C",
+      "quote": "The recording probe for simulation was 64 linearly organized channels and with 25 µm spacing and sampling frequency of 30 kHz.",
+      "introduction_quote": "5–10% higher sorting precision and identified 5–15% more high-quality single units",
+      "scope": "Relative ranges for pronounced neuron-specific drift, not absolute per-file results. Fig. 4D shows means, E proportions, for no drift, 10%, 25%, 50% and uniform drift. No linked archive identified for these simulations. The 1 h, 384-channel runtime comparison is separate."
+    },
+    "public_simulations": {
+      "location": "Results, last paragraph before real recordings; Fig. 4G as drawn (caption reverses F/G); S4E–G cited in text",
+      "quote": "We also evaluated KIASORT on the public Kilosort4 benchmark datasets.",
+      "comparison_quote": "Kilosort4 retained a modest advantage under its native 1-FN-FP > 0.8 quality score",
+      "figure": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/f0d0/13421142/f80938ed1f67/jneuro-46-e1594252026-g004.jpg",
+      "printed_labels": ["KIASORT 514", "Kilosort 4 551"],
+      "scope": "Printed on the 1-FN-FP plot, NOT F1 > 0.75 counts. No archive name/ID on the panel. F1 bars have no printed values. The preprocessing ablation in panel F reports percentage changes, not absolute scores.",
+      "verified_per_recording": {"precision": null, "recall": null, "f1": null, "units_f1_gt_0_75": null, "trains": null}
+    },
+    "metric": {
+      "location": "Materials and Methods, Benchmarking metrics, Eqs. 55–56",
+      "quote": "we assigned each cluster to the class by minimizing the Manhattan distance:",
+      "definition": "Per detected cluster, argmin over true classes of sum of absolute coordinate differences. No explicit one-to-one class constraint. Per-class TP/(TP+FP), TP/(TP+FN), 2PR/(P+R); Eq. 56 repeats P on the harmonic-mean left side. Wilcoxon signed-rank comparison across classes. High quality F1 > 0.75, distinct from 1-FN-FP > 0.8.",
+      "unresolved": "No verified timing tolerance, spike collision/tie policy, full feature-vector construction, duplicate class assignment handling, recording-specific preprocessing and inclusion rules or exact public benchmark command. Do not equate this with Janus one-to-one 3-tick matching or import the Kilosort tutorial defaults."
+    },
+    "availability_quote": "The whole pipeline and code for KIASORT is available from https://kiasort.com.",
+    "supplement": "https://www.jneurosci.org/content/jneuro/suppl/2026/06/05/JNEUROSCI.1594-25.2026.DC1/JN-RM-1594-25-suppl.pdf",
+    "supplement_access": "Direct PDF HTTP 403; NIHMS2184447-supplement-Supplementary_Information.docx returned a browser check. Indexed Fig. S4 caption, lines 26–29: “E. Distribution of recall (left) and precision (right) across units in benchmarking with the kilosort4 datasets.” and “G. Benchmarking on kilosort4 datasets with different types of drifts.” No file identifiers or numbers in these excerpts. Plotted labels unverified; not evidence of absence.",
+    "preprint": "https://www.biorxiv.org/content/10.1101/2025.07.10.664175v2.full",
+    "preprint_scope": "Fig. 4D–E and S5: authors' simulations. Fig. 4F: runtime. Benchmarking metrics uses the same Manhattan rule. Data availability links software. No per-archive output verified."
+  },
+  "figshare": {
+    "doi": "10.25378/janelia.25298815.v1",
+    "catalog": "https://api.figshare.com/v2/articles/25298815",
+    "scope": "Stringer and Pachitariu, Simulations from kilosort4 paper. Candidate source family, not a proven list of files used in Fig. 4. all_waveforms.npz is a waveform library.",
+    "method": "HTTP 206 ranges for ZIP directories and .ch headers, ZIP CRC checked. Not full downloads or full ZIP MD5 verification. No scoring. Each contains mtscomp sim.imec0.ap.cbin/.ch, probe .meta and ground-truth sim.imec0.ap_params.npz (st, cl, wfs per catalog); no KIASORT export identified.",
+    "common_header": {"n_channels": 385, "sample_rate": 30000, "dtype": "int16", "last_chunk_bound": 81000000, "seconds": 2700},
+    "columns": ["id", "zip", "bytes", "ch_sha256"],
+    "archives": [
+      [44729857, "sim_no_drift.zip", 43246418580, "e2f0ceccfc671324dc5c6109bca8b6a23c0e06deaeb83446f7964dccda683886"],
+      [44729869, "sim_med_drift.zip", 44873416729, "924958a89fd98f1e119514ae78493409aaf467c991f358507eede614cadd970a"],
+      [44729878, "sim_high_drift.zip", 45685097445, "b5eca71b0284a4206afc0d33bf50bdd530c5757dcbbef27d51b0bb8196c00583"],
+      [44729887, "sim_fast_drift.zip", 46373270252, "b9b546fa7a098cfa2f07d5503f3dfba8678878b702e41514b1f548b3af4af6cb"],
+      [44729884, "sim_step_drift.zip", 45123923227, "ec3151595590086b058ca01a3f6d4bdc99021c2439fdbb4b1ebeac2eb8a758ee"],
+      [44729881, "sim_stepNP2_drift.zip", 45135495230, "49ab277ea9b92b3347ff9489136e64481772dc5e873c97527ced7f42b490cb3f"],
+      [44718640, "sim_hybrid_KS042_2020-11-23.zip", 22704949533, "51c9a4d25ad39d78b9521afcc6edeb72ef69636dde44b78366e8c2a2abfabcab"],
+      [44729602, "sim_hybrid_NYU-37_2021-01-25.zip", 24632383958, "3600316f26e58e5b0801a8a9e9fe7786fa6e065f910addb118970caada2946c3"],
+      [44732935, "sim_hybrid_ZFM-01936_2021-01-24.zip", 22499473521, "0423cf01c4d87b73dea0b67ad274e46e85d03f10d5b7995e516f917ebba74ef1"]
+    ],
+    "host": {"cpus": 32, "ram_bytes": 64902774784, "available_bytes_at_audit": 29925007360, "disk_available_GiB_approx": 857},
+    "lower_bound": "Even discarding a sync channel, Block.voltage() allocates 81000000 * 384 * 8 = 248832000000 bytes before wideband.spike_band filtering. This exceeds physical RAM before filter workspace and solver state. Logical quartets do not stream the voltage. No comparable time/channel subset or corresponding archived KIASORT trains verified."
+  },
+  "kilosort4_cpu": {
+    "status": "include_on_track_b",
+    "opened_smoke_only": "DANDI 000618 Boyden 509 (v4), no references. Not a substitute for KIASORT.",
+    "versions": {"kilosort": "4.1.7", "faiss-cpu": "1.16.1", "torch": "2.15.0+cpu"},
+    "pilot": "At 15 kHz, data-derived templates failed on zero isolated clips in sampled batches. Use official 61-sample universal templates on native 30 kHz int16 with NWB x/y, nblocks=0, CPU, one thread. Keep all deduplicated units. No threshold search.",
+    "templates": "https://osf.io/download/6807fb5958b763aae139aa60/",
+    "templates_sha256": "cae1c96f8f4150be0a39627515750b70c4bc3548177cf487ae3c013f1ca6abd8",
+    "units": 4,
+    "spikes_before_analysis_crop": 1515,
+    "sorter_seconds": 17.03,
+    "log": ".work/qualification/2026-12-15-janus-v5/ks4-raw.log",
+    "log_sha256": "38d0e6958532b5330e9d94877de4196665e8d2b97a56818f5814b5e06b5b80d5"
+  }
+}

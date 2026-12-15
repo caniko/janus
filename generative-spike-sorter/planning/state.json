@@ -1,11 +1,18 @@
 { "seal_policy": "ADR-29",
+  "ship": false,
+  "release_policy": {
+    "decision": "ADR-31",
+    "track_a": "STOP_NO_COMPARABLE_PUBLIC_SCORE. Neither a win nor a two-track pass. Conditional sign-off permits Track B.",
+    "audit": "verification/kiasort_public_audit.json",
+    "track_b": "ADR-29 opened gates and ADR-28 sealed tiers against seeded Lupin, MountainSort5 and CPU Kilosort4."
+  },
   "pre_seal_v5": {
-    "status": "frozen",
+    "status": "panel_locked_pending_protocol",
     "evidence": "verification/sealed_paired_v4.json",
     "inventory": "verification/unopened_pool_audit_v5.json",
     "opened_dev": ["m108", "m57", "m14", "m113", "m139", "m15", "m52", "boyden419", "kampff9", "kampff14", "boyden509", "boyden513"],
-    "exclude_from_seals": ["m26", "m57", "m14", "m113", "m108", "m139", "m15", "m52", "Boyden 419", "Kampff 2014-11-25 Pair 3-0", "Kampff 2015-09-03 Pair 9 (0A and 0B)", "Kampff c14", "Boyden 509", "Boyden 513"],
-    "scope": "Exclude all windows, cells, sessions and siblings of each animal or series. No v5 staging, prediction or reference access. Verify animal independence before selection.",
+    "exclude_from_seals": ["m26", "m57", "m14", "m113", "m108", "m139", "m15", "m52", "Boyden 419", "Kampff 2014-11-25 Pair 3-0", "Kampff 2015-09-03 Pair 9 (0A and 0B)", "Kampff c14", "Boyden 509", "Boyden 513", "Boyden 915_10_1", "Boyden 915_17_1", "Boyden 915_18_1", "Boyden 531_2_2", "Boyden 624_2_2", "Boyden 624_5_1", "Boyden 624_5_2"],
+    "scope": "Exclude all windows, cells, sessions and siblings of each animal or series. Reserve the four representatives exclusively for v5. No staging until the protocol commit, no reference access until the seals commit.",
     "exit_bar": {
       "metric": "ADR-28 exact ratios, all 12 opened, 30 s, [150,449850) at 15 kHz, maximum one-to-one hits within 3 ticks. No unions or shifts.",
       "identifiable": "STA peak_sd >= 8 or best comparator F1 >= 1/2; nonempty",
@@ -46,10 +53,11 @@
       "disjoint_session_unknown_animal": 11,
       "excluded_sibling": 0,
       "balanced_panel_available": false,
-      "pool_status": "blocked_frozen",
+      "pool_status": "locked_path_b",
       "verified_boyden_mice": 4,
       "verified_kampff_animals": 0,
-      "basis": "Boyden: four manuscript mice outside the excluded mouse set; 915 and 1103 resolve to B and E. Kampff: six source sessions on four dates, no verified rat crosswalk. No additional exclusions.",
+      "basis": "Boyden fixed-array pairs and Table 1 resolve 915, 1103, 531 and 624 to B, E, C and F. Kampff: six sessions on four dates, no verified pair disjoint from c14. No inference to rats or other collections.",
+      "panel": {"B": "915_8_1", "E": "1103_1_1", "C": "531_2_1", "F": "624_2_1"},
       "kampff_article_check": {
         "age_source": "https://www.biorxiv.org/content/10.1101/370080v2.full#sec-12",
         "age_bound": "Surgery: spe-1 rats were at most eight months old. The earliest candidate (2017-12-05) was recorded 824 days after the later spe-2 exclusion (Pair 9, 2015-09-03). Neither Pair 3 nor Pair 9 can recur.",
@@ -58,5 +66,5 @@
         "limit": "Fiáth et al. report six rats for seven penetrations (50 µm probe). Join their file IDs to the audit workbook, columns A/D. c12 shares session 5 with excluded c14. At least two rats among c24, c26 and c45 differ from c14, but none of the three possible pairs is safe under all 21 assignments of the repeated rat. The shared date of c24 and c26 does not identify that rat."
       }
     },
-    "next": "Keep v5 frozen. Obtain a lab or curator record proving two Kampff recordings are from different rats and neither is from c14's rat. Keep all exclusions. Obtain explicit user sign-off before preregistration. No staging, prediction or reference access."
+    "next": "Commit ADR-31 protocol with all asset, solver, runner and comparator pins before staging any voltage."
   } }

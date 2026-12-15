@@ -1,7 +1,7 @@
 {
   "as_of": "2026-12-15",
   "dataset": "DANDI 000618 draft",
-  "policy": "ADR-29. Frozen. Rank by provenance only. No acquisition samples, Units tables, staging, predictions or panel assignment. A different file, cell, date or probe does not establish a different animal.",
+  "policy": "ADR-29. Metadata only through panel lock. No voltage screening, reference reads or replacements. A different file, cell, date or probe does not establish a different animal.",
   "queries": [
     "https://api.dandiarchive.org/api/dandisets/000618/versions/draft/assets/?order=path&page_size=100",
     "https://api.dandiarchive.org/api/dandisets/000618/versions/draft/assets/?path=sub-paired-{collection}&page_size=100",
@@ -93,7 +93,7 @@
         "provisional_families": 0
       }
     },
-    "interpretation": "Counts are relative to all 14 exclusions. Four distinct Allen mice occur among 11 Boyden files, but 531 and 624 cannot be assigned individually to C vs F by the conservative join. The 11 Kampff cells span six source sessions on four dates, not 11 verified rats. The total independent-animal count is unknown. No new exclusions.",
+    "interpretation": "Counts relative to the 14 prior exclusions. The fixed-array constraint resolves four Allen mice in the 11 Boyden files. No safe pair of Kampff rats can be named across the six source sessions. No positive sibling link to an earlier exclusion.",
     "verified_boyden_mice": 4,
     "verified_kampff_animals": 0,
     "balanced_panel_available": false
@@ -543,7 +543,25 @@
           },
           "use": "Refines the exposed rows. The conservative 96-match result alone is sufficient for disjointness. No assumption of one mouse per recording date."
         },
-        "array_position": "Allen Methods describes fixed array position with new pipette for neuron pairs 2/5, 8/10 and 7/11. The first two pairs correspond to 915_8 + 915_10 and 915_17 + 915_18 respectively. Neurons 7/11 are two of {531_2,624_2,624_5}; do not assume which from dates alone. No independent penetration serials."
+        "array_position": "The base join leaves 7/11 as two of {531_2,624_2,624_5}. The following independent session constraint resolves their mouse, not the order of the two neurons.",
+        "fixed_array_join": {
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6295521/#sec2-1-2",
+          "sections": "Surgical procedures; Recording session preparation; Recording session; Recording selection and explanation; Table 1.",
+          "quotes": [
+            "On the day of or before recording, craniotomies were performed under isoflurane anesthesia as before.",
+            "The electrode array was then inserted at a rate of roughly 5 μm/s to its target depth.",
+            "the electrode array remained in the same place between recordings, and a new pipette insertion was made",
+            "the same neurons that were patched earlier in the session"
+          ],
+          "date_key": "https://github.com/ewokdanceparty/spikeval/blob/4b132ac4c2761f3ca201b32713eaac3449de582a/base/spikevalLoadFilenames.m#L50-L52",
+          "rule": "Intersect possible surgery days {recording day, preceding day} within each documented fixed-array pair 2/5, 8/10 and 7/11. One unchanged insertion in one session requires a common preparation. This is not a one-mouse-per-day assumption.",
+          "proof": "Table 1 assigns neuron 3 to C and both 7 and 11 to F. The only possible stems for these three rows are 531_2, 624_2 and 624_5. The May 30–31 and June 23–24 preparation windows are disjoint. Only the two June 24 stems can be the fixed-array pair. Thus 531_2 is C, both 624 stems are F. No spike counts, amplitudes, firing rates, electrode pattern matching or ordering of the commented array used.",
+          "base_bijections": 96,
+          "remaining_bijections": 32,
+          "with_supplementary_anchors": 8,
+          "table_rows": {"531_2": [3], "624_2": [7, 11], "624_5": [7, 11]},
+          "scope": "The preceding match sets and metadata_by_asset_id.source describe the unconstrained join. remaining and ranking include the fixed-array constraint."
+        }
       }
     },
     "kampff": {
@@ -559,7 +577,16 @@
       ],
       "workbook_sha256": "4460df57d0f335dd774ed4f4f45b0a5edbf42d2d76c466d2b4ce01de2fb69b5b",
       "key": "Pair 3 (2014-11-25) and both electrode subsets of Pair 9 (2015-09-03) remain excluded. For the Neuropixels series, join Cell to workbook columns C/D (Date/Session), E:H (probe insertion), W (duration). All 12 durations agree within 0.052 s. Session 9 here is not the earlier Pair 9.",
-      "limit": "The worksheet identifies cells and insertions, not rats. No candidate shares the date or session of c14. No individual rat key or study-specific proof of no reuse across dates was found. Keep each date together pending a curator crosswalk, including c14 and both older pair experiments.",
+      "limit": "No identified pair is certified for v5. Permanently withhold the c-series from this seal. A new individual crosswalk would be new evidence, not a reinterpretation of dates.",
+      "negative_audit": {
+        "spe2": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5002440/ — Surgery and Results. Long-Evans rats, 32/128-channel probes. “Eleven animals were used to record all the pairs in this study” and multiple neurons per track. Not proof of a rat per date and not the c-series protocol.",
+        "spe1": "https://www.biorxiv.org/content/10.1101/370080v2.full#sec-12 — Surgery: “We used Lister-Hooded rats of both sexes, aged between 6 weeks and 8 months (weight 300-700 g).” The earliest candidate is 824 days after Pair 9, so neither older excluded rat can recur. Urethane use does not supply a c14 crosswalk.",
+        "archives": ["https://crcns.org/data-sets/methods/spe-1/about-spe-1", "https://crcns.org/data-sets/methods/spe-2/about-spe-2", "https://doi.org/10.7554/eLife.55167"],
+        "archive_limit": "The public descriptions, SpikeForest recording names and study-level NWB Participant do not supply c-series rat IDs. CRCNS spe-1 raw files require an account. No raw file or spike table used.",
+        "lab": "https://github.com/kampff-lab/sc.io/tree/0d110856ebbb2d20bf13c49c3b5d77bf622c9df4/Paired%20Recordings — checked 22 Markdown/Python files, history and both Data Summary.xlsx uploads (d01354750 and 5d7a5b656). Same Cell/Date/Session joins. No rat column. The earlier workbook SHA-256 is 9fb9c8ae1fd82e1860f45ce61402e2249217d752d413f44bab60a4e6ed89701e.",
+        "count": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7819990/#Tab1 — Fiáth et al. explicitly except the 50 μm data from their own acute procedures. Their perfusion paragraph cannot be transferred to the public files. Seven penetrations (c5, c8, c12, c24, c26, c32, c45), six rats; the repeated pair is not named.",
+        "counterexamples": "Session 5 links c12 to c14. Of 21 possible repeated pairs, c12/c24, c12/c26 and c12/c45 each violate an exclusion for a different candidate; c24/c26 could also be the same rat. No assignment covers the other sessions with a positive distinct-rat guarantee. c16, c21, c42 and c44 denote cells, not animals. Different dates cannot resolve this without a shared-preparation or terminal-use rule."
+      },
       "session_columns": [
         "date",
         "insert_x_y_z_l",
@@ -741,16 +768,17 @@
   },
   "ranking": {
     "target": {
-      "boyden": 2,
-      "kampff": 2
+      "boyden": 4,
+      "kampff": 0
     },
-    "rule": "Prioritize resolved mouse IDs, then numeric series, neuron and run. Take at most one per possible mouse set. For unresolved Kampff dates, prioritize verification by date then numeric cell; one representative per date. No signal-based ranking, no replacements, no panel selected.",
+    "rule": "Path B. One per verified mouse, first numeric neuron then run within each series. Fixed before voltage access. Boyden only: cannot establish cross-collection or rat performance. No substitutions.",
     "boyden_representatives": [
       "915_8_1",
       "1103_1_1",
-      "531_2_1"
+      "531_2_1",
+      "624_2_1"
     ],
-    "boyden_limit": "915 and 1103 are distinct mice B and E. Use at most one run across 531 and 624 until the C/F ambiguity is resolved.",
+    "boyden_limit": "One each from B, E, C and F. Reserve all other runs and neurons on these animals.",
     "kampff_eligible": [],
     "kampff_for_identity_checks_only": [
       "c16",
@@ -759,10 +787,15 @@
       "c44"
     ],
     "balanced_panel_available": false,
-    "blocker": "Need two Kampff animals proven distinct from each other and all exclusions before a balanced preregistration. Sealed v5 remains frozen.",
-    "panel": null,
-    "status": "blocked_frozen",
-    "interpretation": "Group rank prioritizes different proven or conservatively grouped mice for Boyden. For Kampff, group rank is for obtaining identity evidence only. Within-group ordering is a deterministic tie break, not a plan to substitute or open another file.",
+    "blocker": null,
+    "panel": {
+      "B": "5d48dc45-2dc4-422c-a291-32ed9a3787d5",
+      "E": "59970834-bd6d-4ca7-aa2e-7a93995db371",
+      "C": "0d57fb46-1d10-4ad4-9e8c-5aebcb8ac3f7",
+      "F": "4f9b4608-1915-423e-b8e9-425725600d6f"
+    },
+    "status": "locked_path_b",
+    "interpretation": "Animal groups cover 11 Boyden files. The four Kampff dates are provenance checks only.",
     "boyden_groups": [
       {
         "rank": 1,
@@ -798,21 +831,32 @@
       },
       {
         "rank": 3,
-        "group": "Allen 2018:C/F",
+        "group": "Allen 2018:C",
         "purpose": "animal_disjoint_pool",
         "representative": "531_2_1",
         "asset_id": "0d57fb46-1d10-4ad4-9e8c-5aebcb8ac3f7",
         "members": [
           "531_2_1",
-          "531_2_2",
+          "531_2_2"
+        ],
+        "member_asset_ids": [
+          "0d57fb46-1d10-4ad4-9e8c-5aebcb8ac3f7",
+          "7a6bf7ab-7961-4933-ac7c-3b250083aac1"
+        ]
+      },
+      {
+        "rank": 4,
+        "group": "Allen 2018:F",
+        "purpose": "animal_disjoint_pool",
+        "representative": "624_2_1",
+        "asset_id": "4f9b4608-1915-423e-b8e9-425725600d6f",
+        "members": [
           "624_2_1",
           "624_2_2",
           "624_5_1",
           "624_5_2"
         ],
         "member_asset_ids": [
-          "0d57fb46-1d10-4ad4-9e8c-5aebcb8ac3f7",
-          "7a6bf7ab-7961-4933-ac7c-3b250083aac1",
           "4f9b4608-1915-423e-b8e9-425725600d6f",
           "bad1eb1a-c499-4df5-9094-70d3917635a0",
           "ef10915b-f08d-49f1-ba2f-90f3288c8c4a",
@@ -890,7 +934,9 @@
     ],
     "provenance_priority_boyden": [
       "5d48dc45-2dc4-422c-a291-32ed9a3787d5",
-      "59970834-bd6d-4ca7-aa2e-7a93995db371"
+      "59970834-bd6d-4ca7-aa2e-7a93995db371",
+      "0d57fb46-1d10-4ad4-9e8c-5aebcb8ac3f7",
+      "4f9b4608-1915-423e-b8e9-425725600d6f"
     ],
     "kampff_required_evidence": "Curator or lab key for c14 and proposed cells, evidence of separation from earlier Pair 3/9 animals, and pairwise-distinct rats; a date or Session number is insufficient."
   },
@@ -1215,7 +1261,7 @@
       "dateModified": "2023-08-04T11:28:11.886693-04:00",
       "recording_date": "2016-05-31",
       "source_group": "531_2",
-      "animal_id": null,
+      "animal_id": "Allen 2018:C",
       "classification": "verified_disjoint_animal",
       "frames": 18120810,
       "channels": 32,
@@ -1225,12 +1271,9 @@
       "family_token": "531",
       "equivalence_key": "paired_boyden:531_2",
       "date_group": "paired_boyden:2016-05-31",
-      "possible_animal_ids": [
-        "Allen 2018:C",
-        "Allen 2018:F"
-      ],
+      "possible_animal_ids": ["Allen 2018:C"],
       "evidence_rule": "allen_disjoint",
-      "eligibility_group": "Allen 2018:C/F",
+      "eligibility_group": "Allen 2018:C",
       "animal_disjoint_verified": true,
       "group_rank": 3,
       "within_group_rank": 1,
@@ -1247,7 +1290,7 @@
       "dateModified": "2023-08-04T11:28:22.049427-04:00",
       "recording_date": "2016-05-31",
       "source_group": "531_2",
-      "animal_id": null,
+      "animal_id": "Allen 2018:C",
       "classification": "verified_disjoint_animal",
       "frames": 14628072,
       "channels": 32,
@@ -1257,12 +1300,9 @@
       "family_token": "531",
       "equivalence_key": "paired_boyden:531_2",
       "date_group": "paired_boyden:2016-05-31",
-      "possible_animal_ids": [
-        "Allen 2018:C",
-        "Allen 2018:F"
-      ],
+      "possible_animal_ids": ["Allen 2018:C"],
       "evidence_rule": "allen_disjoint",
-      "eligibility_group": "Allen 2018:C/F",
+      "eligibility_group": "Allen 2018:C",
       "animal_disjoint_verified": true,
       "group_rank": 3,
       "within_group_rank": 2,
@@ -1279,7 +1319,7 @@
       "dateModified": "2023-08-04T11:28:23.545008-04:00",
       "recording_date": "2016-06-24",
       "source_group": "624_2",
-      "animal_id": null,
+      "animal_id": "Allen 2018:F",
       "classification": "verified_disjoint_animal",
       "frames": 14449722,
       "channels": 32,
@@ -1289,15 +1329,12 @@
       "family_token": "624",
       "equivalence_key": "paired_boyden:624_2",
       "date_group": "paired_boyden:2016-06-24",
-      "possible_animal_ids": [
-        "Allen 2018:C",
-        "Allen 2018:F"
-      ],
+      "possible_animal_ids": ["Allen 2018:F"],
       "evidence_rule": "allen_disjoint",
-      "eligibility_group": "Allen 2018:C/F",
+      "eligibility_group": "Allen 2018:F",
       "animal_disjoint_verified": true,
-      "group_rank": 3,
-      "within_group_rank": 3,
+      "group_rank": 4,
+      "within_group_rank": 1,
       "rank_scope": "animal_disjoint_pool"
     },
     {
@@ -1311,7 +1348,7 @@
       "dateModified": "2023-08-04T11:28:25.182275-04:00",
       "recording_date": "2016-06-24",
       "source_group": "624_2",
-      "animal_id": null,
+      "animal_id": "Allen 2018:F",
       "classification": "verified_disjoint_animal",
       "frames": 14565303,
       "channels": 32,
@@ -1321,15 +1358,12 @@
       "family_token": "624",
       "equivalence_key": "paired_boyden:624_2",
       "date_group": "paired_boyden:2016-06-24",
-      "possible_animal_ids": [
-        "Allen 2018:C",
-        "Allen 2018:F"
-      ],
+      "possible_animal_ids": ["Allen 2018:F"],
       "evidence_rule": "allen_disjoint",
-      "eligibility_group": "Allen 2018:C/F",
+      "eligibility_group": "Allen 2018:F",
       "animal_disjoint_verified": true,
-      "group_rank": 3,
-      "within_group_rank": 4,
+      "group_rank": 4,
+      "within_group_rank": 2,
       "rank_scope": "animal_disjoint_pool"
     },
     {
@@ -1343,7 +1377,7 @@
       "dateModified": "2023-08-04T11:28:26.104348-04:00",
       "recording_date": "2016-06-24",
       "source_group": "624_5",
-      "animal_id": null,
+      "animal_id": "Allen 2018:F",
       "classification": "verified_disjoint_animal",
       "frames": 14580785,
       "channels": 32,
@@ -1353,15 +1387,12 @@
       "family_token": "624",
       "equivalence_key": "paired_boyden:624_5",
       "date_group": "paired_boyden:2016-06-24",
-      "possible_animal_ids": [
-        "Allen 2018:C",
-        "Allen 2018:F"
-      ],
+      "possible_animal_ids": ["Allen 2018:F"],
       "evidence_rule": "allen_disjoint",
-      "eligibility_group": "Allen 2018:C/F",
+      "eligibility_group": "Allen 2018:F",
       "animal_disjoint_verified": true,
-      "group_rank": 3,
-      "within_group_rank": 5,
+      "group_rank": 4,
+      "within_group_rank": 3,
       "rank_scope": "animal_disjoint_pool"
     },
     {
@@ -1375,7 +1406,7 @@
       "dateModified": "2023-08-04T11:28:25.785617-04:00",
       "recording_date": "2016-06-24",
       "source_group": "624_5",
-      "animal_id": null,
+      "animal_id": "Allen 2018:F",
       "classification": "verified_disjoint_animal",
       "frames": 14463187,
       "channels": 32,
@@ -1385,15 +1416,12 @@
       "family_token": "624",
       "equivalence_key": "paired_boyden:624_5",
       "date_group": "paired_boyden:2016-06-24",
-      "possible_animal_ids": [
-        "Allen 2018:C",
-        "Allen 2018:F"
-      ],
+      "possible_animal_ids": ["Allen 2018:F"],
       "evidence_rule": "allen_disjoint",
-      "eligibility_group": "Allen 2018:C/F",
+      "eligibility_group": "Allen 2018:F",
       "animal_disjoint_verified": true,
-      "group_rank": 3,
-      "within_group_rank": 6,
+      "group_rank": 4,
+      "within_group_rank": 4,
       "rank_scope": "animal_disjoint_pool"
     },
     {
@@ -1840,7 +1868,7 @@
       "rank_scope": "identity_check_only"
     }
   ],
-  "newly_excluded_siblings": [],
+  "newly_excluded_siblings": ["915_10_1", "915_17_1", "915_18_1", "531_2_2", "624_2_2", "624_5_1", "624_5_2"],
   "state_handoff": {
     "target": "planning/state.json#/pre_seal_v5/exclude_from_seals",
     "operation": "append only newly_excluded_siblings; empty list means no change",
@@ -1860,10 +1888,10 @@
       "Boyden 509",
       "Boyden 513"
     ],
-    "status": "frozen",
-    "panel_selected": false,
-    "preregistration_authorized": false,
-    "blocker": "No Kampff rat-level crosswalk for the c series. Require two rats proven distinct from each other and all exclusions, then explicit approval before preregistration."
+    "status": "locked_before_protocol",
+    "panel_selected": true,
+    "preregistration_authorized": true,
+    "blocker": null
   },
   "metadata_by_asset_id": {
     "59970834-bd6d-4ca7-aa2e-7a93995db371": {
@@ -8948,11 +8976,21 @@
         "e5d02ddd-ff2c-41a1-880d-9b8cbc49df43",
         "5d48dc45-2dc4-422c-a291-32ed9a3787d5"
       ],
+      "Allen 2018:C": [
+        "0d57fb46-1d10-4ad4-9e8c-5aebcb8ac3f7",
+        "7a6bf7ab-7961-4933-ac7c-3b250083aac1"
+      ],
       "Allen 2018:D": [
         "7f854fb2-e068-4879-9a8c-a5f47cad6492"
       ],
       "Allen 2018:E": [
         "59970834-bd6d-4ca7-aa2e-7a93995db371"
+      ],
+      "Allen 2018:F": [
+        "4f9b4608-1915-423e-b8e9-425725600d6f",
+        "bad1eb1a-c499-4df5-9094-70d3917635a0",
+        "ef10915b-f08d-49f1-ba2f-90f3288c8c4a",
+        "ea4d6747-cf73-4336-a4ee-636bf0dbacc6"
       ],
       "Allen 2018:G": [
         "332cea7e-f896-4ebe-a36c-fff0886e55ec"
@@ -8965,12 +9003,6 @@
       ]
     },
     "no_unique_animal_key": [
-      "0d57fb46-1d10-4ad4-9e8c-5aebcb8ac3f7",
-      "7a6bf7ab-7961-4933-ac7c-3b250083aac1",
-      "4f9b4608-1915-423e-b8e9-425725600d6f",
-      "bad1eb1a-c499-4df5-9094-70d3917635a0",
-      "ef10915b-f08d-49f1-ba2f-90f3288c8c4a",
-      "ea4d6747-cf73-4336-a4ee-636bf0dbacc6",
       "81eac257-7360-49ba-a61b-37309afda9ed",
       "b5a4d83d-51d9-40f6-a142-a2d38a678d76",
       "8f90fdf9-51e1-406a-80a2-0f305691977e",
@@ -8992,17 +9024,14 @@
       "2df38d6e-2ef8-43f4-b2ea-0afa584e107e",
       "e4a54ebe-9677-41d0-8f1f-d2d2ad3ffb73"
     ],
-    "non_singleton_animal_sets": {
-      "Allen 2018:C/F": [
-        "0d57fb46-1d10-4ad4-9e8c-5aebcb8ac3f7",
-        "7a6bf7ab-7961-4933-ac7c-3b250083aac1",
+    "non_singleton_animal_sets": {},
+    "within_session_array_groups": {
+      "Allen 7/11": [
         "4f9b4608-1915-423e-b8e9-425725600d6f",
         "bad1eb1a-c499-4df5-9094-70d3917635a0",
         "ef10915b-f08d-49f1-ba2f-90f3288c8c4a",
         "ea4d6747-cf73-4336-a4ee-636bf0dbacc6"
-      ]
-    },
-    "within_session_array_groups": {
+      ],
       "Allen 2/5": [
         "fd82fda2-523c-45ee-8590-649cd2385714",
         "5d48dc45-2dc4-422c-a291-32ed9a3787d5"

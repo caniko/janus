@@ -213,3 +213,30 @@ reassigned across groups cannot vote for either group. Relabeling preserves
 the fitted time and voltage. Reject a duplicate only if one source explains
 the observation and a second source cannot justify its cost. Keep ambiguous
 pairs. These decisions do not certify biological identity.
+
+## ADR-31 — Separate published comparisons from blind biological validation
+
+**Track A.** Require byte-identical Production replays and a win over
+published KIASORT and live seeded Lupin under the published scoring rule
+and at 0.2 ms. A comparison needs the same recording and window, an exact
+metric and enough archived results to rescore. The [paper, Fig. 4G](https://pmc.ncbi.nlm.nih.gov/articles/PMC13322612/)
+labels 514 and 551 for a different threshold, not per-file F1. No matching
+outputs were verified. A full [Figshare](https://doi.org/10.25378/janelia.25298815)
+session exceeds host RAM. Stop without a score (`verification/kiasort_public_audit.json`).
+The user's exception permits Track B, not a claim of superiority or a
+two-track pass.
+
+**Track B.** Keep ADR-29's opened gates and ADR-28's sealed gates. Include
+live CPU Kilosort4 alongside seeded Lupin and MountainSort5 in every
+sealed best-comparator decision. Kilosort4 is not a proxy for KIASORT.
+Compare unrounded ratios and commit the complete replay matrix before
+opening references.
+
+The public Kampff records cannot rule out c14's rat for a named pair.
+Use the approved Boyden-only alternative. In [Allen et al., Methods and
+Table 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC6295521/), neurons 7 and
+11 share a fixed array in one session. Only the two June 24 recordings
+can form that pair, leaving May 31 for neuron 3. This separates F from C
+without treating dates as animal IDs. Lock one session each from B, E,
+C and F in `verification/unopened_pool_audit_v5.json`, with no replacements.
+The seal cannot establish performance in rats or across collections.
