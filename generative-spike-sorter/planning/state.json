@@ -37,6 +37,8 @@
       "risk": "m139 mapped calls rose from 144 to 532 while total events fell from 8977 to 8940. The best-hit train changed; F1 fell from 0.0636 to 0.0238. Keep this cell in the all-cell pool. Zero events on the 11 noise controls do not establish precision on weak cells."
     },
     "animal_provenance": {
+      "audit": ".work/qualification/2026-12-15-preseal-v5/animal_provenance_audit_v5.json",
+      "audit_sha256": "1bde08f43075d963f93e774d7c55de4831e1ac422105b616831909335d73b963",
       "excluded_assets_checked": 14,
       "candidates": 22,
       "provisional_families": 15,
@@ -44,6 +46,9 @@
       "disjoint_session_unknown_animal": 11,
       "excluded_sibling": 0,
       "balanced_panel_available": false,
+      "pool_status": "blocked_frozen",
+      "verified_boyden_mice": 4,
+      "verified_kampff_animals": 0,
       "basis": "Boyden: four manuscript mice outside the excluded mouse set; 915 and 1103 resolve to B and E. Kampff: six source sessions on four dates, no verified rat crosswalk. No additional exclusions."
     },
     "next": "Keep v5 frozen. Verify two Kampff rats are distinct from each other and all exclusions, including c14 and both older pair experiments. Obtain explicit user sign-off before preregistration. No staging, prediction or reference access."

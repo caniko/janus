@@ -182,6 +182,14 @@ Keep followers, follower landmarks, varying cross-time support, Montague
 collision tuning and naive unwhitened 5 SD residual searches closed.
 P6 remains **NO-GO**.
 
+**Pre-seal decision: frozen.** The opened panel and controls passed.
+Neon-4 High approved `40c915f..aa32ad1` (see `planning/state.json`).
+The audit separates 11 Boyden recordings from the excluded animals.
+The 11 Kampff recordings span six source sessions, but the records do
+not identify the rats. A balanced panel needs two Kampff rats proven
+distinct from each other and from all exclusions, including c14 and
+Pairs 3 and 9. Require explicit user approval before preregistration.
+
 ## ADR-30 — Separate proposal support from spike ownership
 
 Common-median subtraction can hide a broad spike. Reconsider a rejected
