@@ -1,0 +1,16 @@
+{
+  "schema_version": 2,
+  "event_id": "event-example-001",
+  "unit_id": "unit-example-001",
+  "segment_id": "segment-0",
+  "clock_id": "acquisition-clock-0",
+  "sample_index_scope": "segment_local",
+  "sample_index": 1200,
+  "fractional_offset": 0.25,
+  "time_seconds": 0.04000833333333333,
+  "amplitude_convention": "relative_to_unit_baseline",
+  "amplitude_rel": 1.5,
+  "amplitude_gauge_id": "unit_l2_reference_grid_median_log_v1",
+  "template_version": "waveform-001",
+  "status": "assigned"
+}

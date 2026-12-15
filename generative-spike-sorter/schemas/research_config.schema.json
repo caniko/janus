@@ -1,0 +1,499 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Proposed research sorter configuration; not implemented by reference CLI",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "implementation_status",
+    "recording_manifest",
+    "runtime",
+    "model",
+    "solver",
+    "uncertainty",
+    "output",
+    "event_index_scope",
+    "noise",
+    "clustering",
+    "cross_group",
+    "amplitude_convention"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "implementation_status": {
+      "const": "proposed"
+    },
+    "recording_manifest": {
+      "type": "string",
+      "minLength": 1
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "backend",
+        "device",
+        "dtype",
+        "deterministic",
+        "chunk_seconds"
+      ],
+      "properties": {
+        "backend": {
+          "const": "torch"
+        },
+        "device": {
+          "enum": [
+            "cpu",
+            "cuda"
+          ]
+        },
+        "dtype": {
+          "enum": [
+            "float64",
+            "float32"
+          ]
+        },
+        "deterministic": {
+          "const": true
+        },
+        "chunk_seconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "max_memory_gib": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "waveform_family",
+        "motion_mode",
+        "geometry_file",
+        "background_mode",
+        "max_units_per_group",
+        "temporal_interpolation"
+      ],
+      "properties": {
+        "waveform_family": {
+          "enum": [
+            "channel_spline",
+            "restricted_spatial_basis"
+          ]
+        },
+        "motion_mode": {
+          "enum": [
+            "fixed",
+            "rigid_relative",
+            "flexible_restricted"
+          ]
+        },
+        "geometry_file": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "background_mode": {
+          "enum": [
+            "constant",
+            "slow_spline",
+            "restricted_low_rank"
+          ]
+        },
+        "max_units_per_group": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "waveform_support_ms": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "burst_rank": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "mechanics": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "interpretation",
+            "graph_file",
+            "weight"
+          ],
+          "properties": {
+            "interpretation": {
+              "const": "statistical_precision"
+            },
+            "graph_file": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "weight": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "temporal_interpolation": {
+          "const": "cubic_bspline_c2"
+        }
+      }
+    },
+    "solver": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "initializer",
+        "max_sweeps",
+        "restarts",
+        "relative_objective_tolerance",
+        "amplitude_bounds",
+        "burst_merge"
+      ],
+      "properties": {
+        "initializer": {
+          "enum": [
+            "deterministic",
+            "encoder_with_fallback"
+          ]
+        },
+        "max_sweeps": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "restarts": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "relative_objective_tolerance": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "amplitude_bounds": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "event_penalty": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unit_penalty": {
+          "type": "number",
+          "minimum": 0
+        },
+        "refractory_policy": {
+          "enum": [
+            "soft",
+            "disabled"
+          ]
+        },
+        "burst_merge": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "proposal",
+            "lag_window_ms",
+            "recompute_histories_for_each_hypothesis",
+            "ccg_alone_can_accept"
+          ],
+          "properties": {
+            "proposal": {
+              "const": "asymmetric_ccg_and_footprint"
+            },
+            "lag_window_ms": {
+              "const": [
+                2,
+                10
+              ]
+            },
+            "recompute_histories_for_each_hypothesis": {
+              "const": true
+            },
+            "ccg_alone_can_accept": {
+              "const": false
+            }
+          }
+        }
+      }
+    },
+    "uncertainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "calibration_id",
+        "retain_joint_alternatives"
+      ],
+      "properties": {
+        "method": {
+          "enum": [
+            "profile_scores",
+            "laplace_hypotheses"
+          ]
+        },
+        "calibration_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "retain_joint_alternatives": {
+          "const": true
+        },
+        "max_hypotheses": {
+          "type": "integer",
+          "minimum": 2
+        }
+      }
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "preserve_raw",
+        "native",
+        "overwrite"
+      ],
+      "properties": {
+        "preserve_raw": {
+          "const": true
+        },
+        "native": {
+          "const": true
+        },
+        "overwrite": {
+          "const": false
+        }
+      }
+    },
+    "event_index_scope": {
+      "const": "segment_local"
+    },
+    "noise": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "temporal_operator",
+        "initial_order",
+        "development_order_grid",
+        "conditional_prefix_samples",
+        "reset_policy",
+        "spatial_operator",
+        "covariance_domain",
+        "operator_order",
+        "noise_fit_source",
+        "posterior_requires_residual_diagnostics"
+      ],
+      "properties": {
+        "temporal_operator": {
+          "const": "per_fitting_coordinate_stable_ar"
+        },
+        "initial_order": {
+          "const": 4
+        },
+        "development_order_grid": {
+          "const": [
+            0,
+            1,
+            2,
+            4,
+            8
+          ]
+        },
+        "conditional_prefix_samples": {
+          "const": 8
+        },
+        "reset_policy": {
+          "const": "gap_or_observed_channel_set_change"
+        },
+        "spatial_operator": {
+          "const": "shrinkage_innovation_covariance"
+        },
+        "covariance_domain": {
+          "const": "full_array"
+        },
+        "operator_order": {
+          "const": "observation_then_ar_then_spatial"
+        },
+        "noise_fit_source": {
+          "const": "masked_background_only"
+        },
+        "posterior_requires_residual_diagnostics": {
+          "const": true
+        }
+      }
+    },
+    "clustering": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "package",
+        "max_pca_dimensions",
+        "eigenvalue_relative_tolerance",
+        "max_training_snippets_per_group",
+        "minimum_cluster_support",
+        "snippet_half_width_ms",
+        "detection_abs_z",
+        "selection",
+        "canonicalize_signs_and_labels",
+        "native_threads",
+        "qualification_status",
+        "initializer_id",
+        "backend_settings_source",
+        "fallback_policy"
+      ],
+      "properties": {
+        "method": {
+          "enum": [
+            "whitened_pca_isosplit5",
+            "whitened_pca_si_isosplit_numba"
+          ]
+        },
+        "package": {
+          "enum": [
+            "isosplit5==0.2.3",
+            "spikeinterface==0.106.0"
+          ]
+        },
+        "max_pca_dimensions": {
+          "const": 8
+        },
+        "eigenvalue_relative_tolerance": {
+          "const": 1e-10
+        },
+        "max_training_snippets_per_group": {
+          "const": 20000
+        },
+        "minimum_cluster_support": {
+          "const": 20
+        },
+        "snippet_half_width_ms": {
+          "const": 1.0
+        },
+        "detection_abs_z": {
+          "const": 5.0
+        },
+        "selection": {
+          "const": "deterministic_evenly_ranked"
+        },
+        "canonicalize_signs_and_labels": {
+          "const": true
+        },
+        "native_threads": {
+          "const": 1
+        },
+        "qualification_status": {
+          "const": "pending_target_build_tests"
+        },
+        "initializer_id": {
+          "enum": [
+            "isosplit5_0_2_3",
+            "si_isosplit_numba_0_106_0"
+          ]
+        },
+        "backend_settings_source": {
+          "const": "recorded_pinned_backend_settings_at_P1-01"
+        },
+        "fallback_policy": {
+          "const": "explicit_qualified_selection_only"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "initializer_id": {
+                "const": "isosplit5_0_2_3"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "method": {
+                "const": "whitened_pca_isosplit5"
+              },
+              "package": {
+                "const": "isosplit5==0.2.3"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "initializer_id": {
+                "const": "si_isosplit_numba_0_106_0"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "method": {
+                "const": "whitened_pca_si_isosplit_numba"
+              },
+              "package": {
+                "const": "spikeinterface==0.106.0"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "cross_group": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "proposal",
+        "identity_policy",
+        "merge_mechanical_groups",
+        "max_joint_tetrode_channels",
+        "requires_held_out_gain_and_negative_controls"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "proposal": {
+          "const": "zero_lag_cross_triggered_average_and_residual_correlation"
+        },
+        "identity_policy": {
+          "const": "local_until_validated_joint_fit"
+        },
+        "merge_mechanical_groups": {
+          "const": false
+        },
+        "max_joint_tetrode_channels": {
+          "const": 8
+        },
+        "requires_held_out_gain_and_negative_controls": {
+          "const": true
+        }
+      }
+    },
+    "amplitude_convention": {
+      "const": "relative_to_unit_baseline"
+    }
+  }
+}

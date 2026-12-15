@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Proposed production-v2 unit amplitude baseline",
+  "description": "Proposed minimal production-v2 amplitude/timing contract. This is not implemented by the reference CLI or coordinate-only legacy migration. Cross-artifact scientific validation remains required.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "unit_id",
+    "template_version",
+    "amplitude_convention",
+    "baseline_amplitude_uv",
+    "amplitude_gauge_id",
+    "reference_grid_id",
+    "baseline_status",
+    "calibration_record_id",
+    "support_channel_ids",
+    "group_ids"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "unit_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "template_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "amplitude_convention": {
+      "const": "relative_to_unit_baseline"
+    },
+    "baseline_amplitude_uv": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "amplitude_gauge_id": {
+      "const": "unit_l2_reference_grid_median_log_v1"
+    },
+    "reference_grid_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "baseline_status": {
+      "enum": [
+        "estimated",
+        "declared_reference"
+      ]
+    },
+    "calibration_record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "support_channel_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "group_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

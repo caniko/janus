@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Proposed production run manifest; reference has separate diagnostics/provenance",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "status",
+    "capabilities",
+    "scientific_hash",
+    "clock_convention",
+    "confidence_kind",
+    "artifacts",
+    "limitations",
+    "amplitude_convention"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "complete",
+        "incomplete",
+        "failed",
+        "insufficient_data"
+      ]
+    },
+    "capabilities": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "scientific_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "clock_convention": {
+      "const": "segment_local_with_fraction"
+    },
+    "confidence_kind": {
+      "enum": [
+        "none",
+        "objective_delta",
+        "approximate_posterior",
+        "calibrated_probability"
+      ]
+    },
+    "calibration_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "amplitude_convention": {
+      "const": "relative_to_unit_baseline"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "confidence_kind": {
+            "const": "calibrated_probability"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "calibration_id"
+        ],
+        "properties": {
+          "calibration_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  ]
+}

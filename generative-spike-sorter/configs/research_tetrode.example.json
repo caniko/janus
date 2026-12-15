@@ -1,0 +1,106 @@
+{
+  "schema_version": 2,
+  "implementation_status": "proposed",
+  "recording_manifest": "data/REPLACE_WITH_RECORDING_MANIFEST.json",
+  "runtime": {
+    "backend": "torch",
+    "device": "cpu",
+    "dtype": "float64",
+    "deterministic": true,
+    "chunk_seconds": 10,
+    "max_memory_gib": 4
+  },
+  "model": {
+    "waveform_family": "channel_spline",
+    "motion_mode": "fixed",
+    "geometry_file": null,
+    "background_mode": "constant",
+    "max_units_per_group": 12,
+    "waveform_support_ms": 3,
+    "burst_rank": 0,
+    "mechanics": {
+      "interpretation": "statistical_precision",
+      "graph_file": null,
+      "weight": 0
+    },
+    "temporal_interpolation": "cubic_bspline_c2"
+  },
+  "solver": {
+    "initializer": "deterministic",
+    "max_sweeps": 30,
+    "restarts": 3,
+    "relative_objective_tolerance": 1e-06,
+    "amplitude_bounds": [
+      0.1,
+      5
+    ],
+    "event_penalty": 20,
+    "unit_penalty": 100,
+    "refractory_policy": "soft",
+    "burst_merge": {
+      "proposal": "asymmetric_ccg_and_footprint",
+      "lag_window_ms": [
+        2,
+        10
+      ],
+      "recompute_histories_for_each_hypothesis": true,
+      "ccg_alone_can_accept": false
+    }
+  },
+  "uncertainty": {
+    "method": "profile_scores",
+    "calibration_id": null,
+    "retain_joint_alternatives": true,
+    "max_hypotheses": 16
+  },
+  "output": {
+    "preserve_raw": true,
+    "native": true,
+    "overwrite": false
+  },
+  "event_index_scope": "segment_local",
+  "noise": {
+    "temporal_operator": "per_fitting_coordinate_stable_ar",
+    "initial_order": 4,
+    "development_order_grid": [
+      0,
+      1,
+      2,
+      4,
+      8
+    ],
+    "conditional_prefix_samples": 8,
+    "reset_policy": "gap_or_observed_channel_set_change",
+    "spatial_operator": "shrinkage_innovation_covariance",
+    "covariance_domain": "full_array",
+    "operator_order": "observation_then_ar_then_spatial",
+    "noise_fit_source": "masked_background_only",
+    "posterior_requires_residual_diagnostics": true
+  },
+  "clustering": {
+    "method": "whitened_pca_isosplit5",
+    "package": "isosplit5==0.2.3",
+    "max_pca_dimensions": 8,
+    "eigenvalue_relative_tolerance": 1e-10,
+    "max_training_snippets_per_group": 20000,
+    "minimum_cluster_support": 20,
+    "snippet_half_width_ms": 1.0,
+    "detection_abs_z": 5.0,
+    "selection": "deterministic_evenly_ranked",
+    "canonicalize_signs_and_labels": true,
+    "native_threads": 1,
+    "qualification_status": "pending_target_build_tests",
+    "initializer_id": "isosplit5_0_2_3",
+    "backend_settings_source": "recorded_pinned_backend_settings_at_P1-01",
+    "fallback_policy": "explicit_qualified_selection_only"
+  },
+  "cross_group": {
+    "enabled": true,
+    "proposal": "zero_lag_cross_triggered_average_and_residual_correlation",
+    "identity_policy": "local_until_validated_joint_fit",
+    "merge_mechanical_groups": false,
+    "max_joint_tetrode_channels": 8,
+    "requires_held_out_gain_and_negative_controls": true
+  },
+  "amplitude_convention": "relative_to_unit_baseline"
+}

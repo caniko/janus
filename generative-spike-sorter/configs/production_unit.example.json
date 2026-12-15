@@ -1,0 +1,20 @@
+{
+  "schema_version": 2,
+  "unit_id": "unit-example-001",
+  "template_version": "waveform-001",
+  "amplitude_convention": "relative_to_unit_baseline",
+  "baseline_amplitude_uv": 20.0,
+  "amplitude_gauge_id": "unit_l2_reference_grid_median_log_v1",
+  "reference_grid_id": "grid-4ch-30khz-91samples-v1",
+  "baseline_status": "declared_reference",
+  "calibration_record_id": "illustrative-reference-only-not-measured",
+  "support_channel_ids": [
+    "tt0-c0",
+    "tt0-c1",
+    "tt0-c2",
+    "tt0-c3"
+  ],
+  "group_ids": [
+    "tt0"
+  ]
+}

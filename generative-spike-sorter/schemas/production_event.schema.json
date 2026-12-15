@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Proposed active production-v2 event row",
+  "description": "Proposed minimal production-v2 amplitude/timing contract. This is not implemented by the reference CLI or coordinate-only legacy migration. Cross-artifact scientific validation remains required.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "event_id",
+    "unit_id",
+    "segment_id",
+    "clock_id",
+    "sample_index_scope",
+    "sample_index",
+    "fractional_offset",
+    "time_seconds",
+    "amplitude_convention",
+    "amplitude_rel",
+    "amplitude_gauge_id",
+    "template_version",
+    "status"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "segment_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "clock_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sample_index_scope": {
+      "const": "segment_local"
+    },
+    "sample_index": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "fractional_offset": {
+      "type": "number",
+      "minimum": -0.5,
+      "exclusiveMaximum": 0.5
+    },
+    "time_seconds": {
+      "type": "number"
+    },
+    "amplitude_convention": {
+      "const": "relative_to_unit_baseline"
+    },
+    "amplitude_rel": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "amplitude_gauge_id": {
+      "const": "unit_l2_reference_grid_median_log_v1"
+    },
+    "template_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "assigned",
+        "provisional"
+      ]
+    }
+  }
+}
