@@ -143,3 +143,46 @@ replacement. Neither timing shifts nor unions of trains earn gate credit.
 P6 remains **NO-GO** until explicit CPU v1.0 passes or profiling shows
 initialization consumes more than half of total solver time. Neither route
 waives grouped splits or calibration.
+
+## ADR-29 — Freeze v5 until the opened recordings pass
+
+V4 failed both ADR-28 tiers. On Boyden 509 only 1 of 18 spikes reached any
+train. On Kampff c14, 99 of 102 did, but only 49 mapped. More sealed data
+cannot distinguish these failure modes. Treat all four sessions in
+`verification/sealed_paired_v4.json` as development data from now on.
+
+The fixed panel is m108, m57, m14, m113, m139, m15, m52, Boyden 419,
+Kampff 2015-09-03 Pair 9 0A, Kampff c14, Boyden 509 and Boyden 513.
+Exclude these, m26 and Kampff 2014-11-25 Pair 3-0 from every future seal,
+including all windows, sibling cells, Pair 9 0B and entire animal/series
+families. Session names alone cannot prove animal independence. Inventory
+only by metadata and headers (`verification/unopened_pool_audit_v5.json`).
+
+**Pre-Seal Exit Bar.** No staging, prediction or reference access for v5
+until one frozen candidate passes all of the following on the full panel.
+Use ADR-28's 30 s recordings, [150, 449850) at 15 kHz, one-to-one
+maximum hits at 0.2 ms, STA definition and unrounded count ratios. No
+credit for shifts, unions or 0.5 ms diagnostics. No replacements.
+
+1. Identifiable means peak >= 8 SD or either comparator F1 >= 1/2.
+   Require a nonempty tier and unweighted mean F1 >= 3/4.
+2. Sum hits, mapped calls and references before computing pooled F1.
+   Match or beat **both** MountainSort5 and seeded Lupin on **each** of
+   the full 12 and the identifiable tier. Report both tables.
+3. Zero catastrophes, including Boyden 509. Where best comparator F1 is
+   at least 1/2, a deficit of 1/5 **or more** fails (ADR-28 boundary).
+4. Zero calls on every noise control. Montague 730217 and 730219 must
+   each reach F1 >= 0.89 and burst recall >= 0.97. Require parity on
+   34/34 identity cases, 8/8 hybrids and shared transients, and passing
+   tests with zero skips. See `verification/production_precision_v4.json`.
+
+Passing permits a new preregistration, not release. Retain ADR-28's
+independent production review, replay barrier and release criteria.
+Keep followers, follower landmarks, varying cross-time support, Montague
+collision tuning and naive unwhitened 5 SD residual searches closed.
+P6 remains **NO-GO**.
+
+Phase 2/3 test debt (Neon-4): in `tests/test_footprint.py`, exercise
+`_cross_origin` after `_resolve_rivals` moves a winner across groups.
+Without `origin == origins[labels[i]]` that winner could supply the
+deciding vote. Verify it counts for neither group.

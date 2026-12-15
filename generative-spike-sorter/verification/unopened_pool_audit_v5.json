@@ -1,0 +1,394 @@
+{
+  "as_of": "2026-12-15",
+  "dataset": "DANDI 000618 draft",
+  "policy": "ADR-29. Metadata only; no staging, acquisition samples, Units tables, predictions or selection. Family tokens are exclusions, not evidence of animal identity.",
+  "queries": [
+    "https://api.dandiarchive.org/api/dandisets/000618/versions/draft/assets/?order=path&page_size=100",
+    "https://api.dandiarchive.org/api/dandisets/000618/versions/draft/assets/?path=sub-paired-{collection}&page_size=100",
+    "https://api.dandiarchive.org/api/dandisets/000618/versions/draft/assets/{asset_id}/"
+  ],
+  "method": "Follow next to exhaustion. Check unique IDs and count. DANDI Participant and Session cross-checked against general/subject/subject_id and general/session_id on all Boyden and Kampff assets. ETag-pinned NWB range reads: ElectricalSeries data shape, electrode count and regular starting_time/rate only. Duration = frames / Hz.",
+  "catalog": {
+    "total": 125,
+    "unique_paths": 125,
+    "prefix_counts": {
+      "crcns": 0,
+      "mea64c": 0,
+      "english": 30,
+      "boyden": 19,
+      "kampff": 15
+    },
+    "other_groups": {
+      "sub-hybrid-janelia": 60,
+      "test2.nwb": "DANDI Session paired_english/m139_200114_222743, excluded"
+    },
+    "aliases": "CRCNS and MEA64c absent, not alternate prefixes. All paths accounted for: paired English, Boyden, Kampff, Janelia hybrids and the m139 test file.",
+    "path_id_sha256": "2e80c5c4f07df5754722861a7a1427382eb859c03ba47884b10b3c0f3e1298b7"
+  },
+  "public_inventory": {
+    "source": "verification/public_inventory.json",
+    "matched_english_raw_counts_and_sample_ids": {
+      "m108": 2,
+      "m113": 3,
+      "m139": 7,
+      "m14": 2,
+      "m15": 4,
+      "m26": 3,
+      "m52": 2,
+      "m57": 6
+    },
+    "excluded_nonraw": [
+      "sub-paired-english/sub-paired-english_ses-paired-english-m139-200114-222743_desc-ms5-units_ecephys.nwb",
+      "test2.nwb"
+    ],
+    "note": "All eight English animal tokens excluded. 000115 has no established independent paired labels. Janelia hybrids are not paired recordings."
+  },
+  "excluded_families": {
+    "419": [
+      "419_1_7",
+      "419_1_8"
+    ],
+    "509": [
+      "509_1_1",
+      "509_1_2"
+    ],
+    "513": [
+      "513_1_1",
+      "513_1_2",
+      "513_2_2",
+      "513_2_3"
+    ],
+    "2014_11_25_Pair_3_0": [
+      "2014_11_25_Pair_3_0"
+    ],
+    "2015_09_03_Pair_9": [
+      "2015_09_03_Pair_9_0A",
+      "2015_09_03_Pair_9_0B"
+    ],
+    "c14": [
+      "c14"
+    ]
+  },
+  "budget": {
+    "session_disjoint_assets": 22,
+    "minimum_channels": 8,
+    "by_subject": {
+      "paired_boyden": 11,
+      "paired_kampff": 11
+    },
+    "family_tokens": 15,
+    "verified_animal_disjoint": 0,
+    "actual_independent_animals": null,
+    "interpretation": "No animal-level identifier supplied: subject IDs repeat across whole collections. Group Boyden by numeric series and Kampff by c-token provisionally. All 15 families require source-level animal and overlap checks before seal eligibility."
+  },
+  "remaining": [
+    {
+      "path": "sub-paired-boyden/sub-paired-boyden_ses-paired-boyden32c-1103-1-1_ecephys.nwb",
+      "asset_id": "59970834-bd6d-4ca7-aa2e-7a93995db371",
+      "etag": "218847ccc682686a5d3d7cba287be4f2-12",
+      "subject": "paired_boyden",
+      "session": "paired_boyden32c/1103_1_1",
+      "animal_id": null,
+      "frames": 11613440,
+      "channels": 32,
+      "hz": 30000.0,
+      "start_s": 0.0,
+      "duration_s": 387.11466666666666,
+      "family_token": "1103"
+    },
+    {
+      "path": "sub-paired-boyden/sub-paired-boyden_ses-paired-boyden32c-531-2-1_ecephys.nwb",
+      "asset_id": "0d57fb46-1d10-4ad4-9e8c-5aebcb8ac3f7",
+      "etag": "e3d72514709764a443aa5c012252d7a7-18",
+      "subject": "paired_boyden",
+      "session": "paired_boyden32c/531_2_1",
+      "animal_id": null,
+      "frames": 18120810,
+      "channels": 32,
+      "hz": 30000.0,
+      "start_s": 0.0,
+      "duration_s": 604.027,
+      "family_token": "531"
+    },
+    {
+      "path": "sub-paired-boyden/sub-paired-boyden_ses-paired-boyden32c-531-2-2_ecephys.nwb",
+      "asset_id": "7a6bf7ab-7961-4933-ac7c-3b250083aac1",
+      "etag": "f589f7098cb7d9f45f2d8e518d11e613-14",
+      "subject": "paired_boyden",
+      "session": "paired_boyden32c/531_2_2",
+      "animal_id": null,
+      "frames": 14628072,
+      "channels": 32,
+      "hz": 30000.0,
+      "start_s": 0.0,
+      "duration_s": 487.6024,
+      "family_token": "531"
+    },
+    {
+      "path": "sub-paired-boyden/sub-paired-boyden_ses-paired-boyden32c-624-2-1_ecephys.nwb",
+      "asset_id": "4f9b4608-1915-423e-b8e9-425725600d6f",
+      "etag": "ccae3bcf57c0fa2674af7e6732f8ef8a-14",
+      "subject": "paired_boyden",
+      "session": "paired_boyden32c/624_2_1",
+      "animal_id": null,
+      "frames": 14449722,
+      "channels": 32,
+      "hz": 30000.0,
+      "start_s": 0.0,
+      "duration_s": 481.6574,
+      "family_token": "624"
+    },
+    {
+      "path": "sub-paired-boyden/sub-paired-boyden_ses-paired-boyden32c-624-2-2_ecephys.nwb",
+      "asset_id": "bad1eb1a-c499-4df5-9094-70d3917635a0",
+      "etag": "56a7f1e8e2b3492603ae94e3bdef299e-14",
+      "subject": "paired_boyden",
+      "session": "paired_boyden32c/624_2_2",
+      "animal_id": null,
+      "frames": 14565303,
+      "channels": 32,
+      "hz": 30000.0,
+      "start_s": 0.0,
+      "duration_s": 485.5101,
+      "family_token": "624"
+    },
+    {
+      "path": "sub-paired-boyden/sub-paired-boyden_ses-paired-boyden32c-624-5-1_ecephys.nwb",
+      "asset_id": "ef10915b-f08d-49f1-ba2f-90f3288c8c4a",
+      "etag": "ca48d70dadc61026538a0e98f001f333-14",
+      "subject": "paired_boyden",
+      "session": "paired_boyden32c/624_5_1",
+      "animal_id": null,
+      "frames": 14580785,
+      "channels": 32,
+      "hz": 30000.0,
+      "start_s": 0.0,
+      "duration_s": 486.02616666666665,
+      "family_token": "624"
+    },
+    {
+      "path": "sub-paired-boyden/sub-paired-boyden_ses-paired-boyden32c-624-5-2_ecephys.nwb",
+      "asset_id": "ea4d6747-cf73-4336-a4ee-636bf0dbacc6",
+      "etag": "0ffd659c4ccf453010ec536b7b26dc42-14",
+      "subject": "paired_boyden",
+      "session": "paired_boyden32c/624_5_2",
+      "animal_id": null,
+      "frames": 14463187,
+      "channels": 32,
+      "hz": 30000.0,
+      "start_s": 0.0,
+      "duration_s": 482.1062333333333,
+      "family_token": "624"
+    },
+    {
+      "path": "sub-paired-boyden/sub-paired-boyden_ses-paired-boyden32c-915-10-1_ecephys.nwb",
+      "asset_id": "fd82fda2-523c-45ee-8590-649cd2385714",
+      "etag": "406f7d61329cc5bda41dc18107532b99-12",
+      "subject": "paired_boyden",
+      "session": "paired_boyden32c/915_10_1",
+      "animal_id": null,
+      "frames": 12199680,
+      "channels": 32,
+      "hz": 30000.0,
+      "start_s": 0.0,
+      "duration_s": 406.656,
+      "family_token": "915"
+    },
+    {
+      "path": "sub-paired-boyden/sub-paired-boyden_ses-paired-boyden32c-915-17-1_ecephys.nwb",
+      "asset_id": "98862548-b3ef-4cf1-9f1e-e08a90981a1b",
+      "etag": "9e0f36f8c428bb03b7db254fde949fd6-12",
+      "subject": "paired_boyden",
+      "session": "paired_boyden32c/915_17_1",
+      "animal_id": null,
+      "frames": 12339200,
+      "channels": 32,
+      "hz": 30000.0,
+      "start_s": 0.0,
+      "duration_s": 411.3066666666667,
+      "family_token": "915"
+    },
+    {
+      "path": "sub-paired-boyden/sub-paired-boyden_ses-paired-boyden32c-915-18-1_ecephys.nwb",
+      "asset_id": "e5d02ddd-ff2c-41a1-880d-9b8cbc49df43",
+      "etag": "c3199662b899da1f9b7a7cdbc24df19f-12",
+      "subject": "paired_boyden",
+      "session": "paired_boyden32c/915_18_1",
+      "animal_id": null,
+      "frames": 11741440,
+      "channels": 32,
+      "hz": 30000.0,
+      "start_s": 0.0,
+      "duration_s": 391.3813333333333,
+      "family_token": "915"
+    },
+    {
+      "path": "sub-paired-boyden/sub-paired-boyden_ses-paired-boyden32c-915-8-1_ecephys.nwb",
+      "asset_id": "5d48dc45-2dc4-422c-a291-32ed9a3787d5",
+      "etag": "b80137045384776c93738bfbe2bce9db-12",
+      "subject": "paired_boyden",
+      "session": "paired_boyden32c/915_8_1",
+      "animal_id": null,
+      "frames": 11909120,
+      "channels": 32,
+      "hz": 30000.0,
+      "start_s": 0.0,
+      "duration_s": 396.97066666666666,
+      "family_token": "915"
+    },
+    {
+      "path": "sub-paired-kampff/sub-paired-kampff_ses-paired-kampff-c16_ecephys.nwb",
+      "asset_id": "81eac257-7360-49ba-a61b-37309afda9ed",
+      "etag": "d6be82135690757a70b9ac1ac500432b-20",
+      "subject": "paired_kampff",
+      "session": "paired_kampff/c16",
+      "animal_id": null,
+      "frames": 20250849,
+      "channels": 32,
+      "hz": 30000.0,
+      "start_s": 0.0,
+      "duration_s": 675.0283,
+      "family_token": "c16"
+    },
+    {
+      "path": "sub-paired-kampff/sub-paired-kampff_ses-paired-kampff-c19_ecephys.nwb",
+      "asset_id": "b5a4d83d-51d9-40f6-a142-a2d38a678d76",
+      "etag": "cbee3076a73ad0b7dce684854caef457-24",
+      "subject": "paired_kampff",
+      "session": "paired_kampff/c19",
+      "animal_id": null,
+      "frames": 24301028,
+      "channels": 32,
+      "hz": 30000.0,
+      "start_s": 0.0,
+      "duration_s": 810.0342666666667,
+      "family_token": "c19"
+    },
+    {
+      "path": "sub-paired-kampff/sub-paired-kampff_ses-paired-kampff-c21_ecephys.nwb",
+      "asset_id": "8f90fdf9-51e1-406a-80a2-0f305691977e",
+      "etag": "590269827af5f7f7c55cd57763707fd4-31",
+      "subject": "paired_kampff",
+      "session": "paired_kampff/c21",
+      "animal_id": null,
+      "frames": 32401362,
+      "channels": 32,
+      "hz": 30000.0,
+      "start_s": 0.0,
+      "duration_s": 1080.0454,
+      "family_token": "c21"
+    },
+    {
+      "path": "sub-paired-kampff/sub-paired-kampff_ses-paired-kampff-c24_ecephys.nwb",
+      "asset_id": "5d8ccea6-c1e6-4d91-84b3-7cbeeb957aba",
+      "etag": "2a32b6d0ab43c5799bbb8069533b1cb4-24",
+      "subject": "paired_kampff",
+      "session": "paired_kampff/c24",
+      "animal_id": null,
+      "frames": 24301023,
+      "channels": 32,
+      "hz": 30000.0,
+      "start_s": 0.0,
+      "duration_s": 810.0341,
+      "family_token": "c24"
+    },
+    {
+      "path": "sub-paired-kampff/sub-paired-kampff_ses-paired-kampff-c26_ecephys.nwb",
+      "asset_id": "8f1f9cc7-4a1c-4f1b-8d30-027783a96716",
+      "etag": "d5bc03f41c2dcf5f5b5f27985207547b-35",
+      "subject": "paired_kampff",
+      "session": "paired_kampff/c26",
+      "animal_id": null,
+      "frames": 36451538,
+      "channels": 32,
+      "hz": 30000.0,
+      "start_s": 0.0,
+      "duration_s": 1215.0512666666666,
+      "family_token": "c26"
+    },
+    {
+      "path": "sub-paired-kampff/sub-paired-kampff_ses-paired-kampff-c27_ecephys.nwb",
+      "asset_id": "52313fac-be52-4add-b0e3-5d83c2207540",
+      "etag": "2182cb2a3cded7a86379ddfa70925951-24",
+      "subject": "paired_kampff",
+      "session": "paired_kampff/c27",
+      "animal_id": null,
+      "frames": 24301026,
+      "channels": 32,
+      "hz": 30000.0,
+      "start_s": 0.0,
+      "duration_s": 810.0342,
+      "family_token": "c27"
+    },
+    {
+      "path": "sub-paired-kampff/sub-paired-kampff_ses-paired-kampff-c28_ecephys.nwb",
+      "asset_id": "8ffb377a-1a01-45ec-b366-6cba6b36cd83",
+      "etag": "c3c1af9678516e0ed0b1a581889534c2-24",
+      "subject": "paired_kampff",
+      "session": "paired_kampff/c28",
+      "animal_id": null,
+      "frames": 24301030,
+      "channels": 32,
+      "hz": 30000.0,
+      "start_s": 0.0,
+      "duration_s": 810.0343333333333,
+      "family_token": "c28"
+    },
+    {
+      "path": "sub-paired-kampff/sub-paired-kampff_ses-paired-kampff-c42_ecephys.nwb",
+      "asset_id": "d02804c0-7e07-4ac8-908d-0118d34365b1",
+      "etag": "ee2a7e998a2fd1f97e96f2a69662f3a0-24",
+      "subject": "paired_kampff",
+      "session": "paired_kampff/c42",
+      "animal_id": null,
+      "frames": 24301029,
+      "channels": 32,
+      "hz": 30000.0,
+      "start_s": 0.0,
+      "duration_s": 810.0343,
+      "family_token": "c42"
+    },
+    {
+      "path": "sub-paired-kampff/sub-paired-kampff_ses-paired-kampff-c44_ecephys.nwb",
+      "asset_id": "8958d0b6-c478-47b5-a37a-74a207257f8b",
+      "etag": "4552b0b5cea8a6034de9bed80ad4ae76-16",
+      "subject": "paired_kampff",
+      "session": "paired_kampff/c44",
+      "animal_id": null,
+      "frames": 16200689,
+      "channels": 32,
+      "hz": 30000.0,
+      "start_s": 0.0,
+      "duration_s": 540.0229666666667,
+      "family_token": "c44"
+    },
+    {
+      "path": "sub-paired-kampff/sub-paired-kampff_ses-paired-kampff-c45_ecephys.nwb",
+      "asset_id": "e3c5e994-4dac-43f8-bedf-6ddff4cbd3f6",
+      "etag": "593e10ae08d36a8de4c4617f76666484-24",
+      "subject": "paired_kampff",
+      "session": "paired_kampff/c45",
+      "animal_id": null,
+      "frames": 24301033,
+      "channels": 32,
+      "hz": 30000.0,
+      "start_s": 0.0,
+      "duration_s": 810.0344333333334,
+      "family_token": "c45"
+    },
+    {
+      "path": "sub-paired-kampff/sub-paired-kampff_ses-paired-kampff-c46_ecephys.nwb",
+      "asset_id": "0d227acb-f240-4009-b2b3-cf1d57a714e4",
+      "etag": "2e449ba8231035b01016853a5e46f3d1-24",
+      "subject": "paired_kampff",
+      "session": "paired_kampff/c46",
+      "animal_id": null,
+      "frames": 24301032,
+      "channels": 32,
+      "hz": 30000.0,
+      "start_s": 0.0,
+      "duration_s": 810.0344,
+      "family_token": "c46"
+    }
+  ]
+}

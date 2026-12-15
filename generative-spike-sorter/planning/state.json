@@ -1,0 +1,19 @@
+{ "seal_policy": "ADR-29",
+  "pre_seal_v5": {
+    "status": "frozen",
+    "evidence": "verification/sealed_paired_v4.json",
+    "inventory": "verification/unopened_pool_audit_v5.json",
+    "opened_dev": ["m108", "m57", "m14", "m113", "m139", "m15", "m52", "boyden419", "kampff9", "kampff14", "boyden509", "boyden513"],
+    "exclude_from_seals": ["m26", "m57", "m14", "m113", "m108", "m139", "m15", "m52", "Boyden 419", "Kampff 2014-11-25 Pair 3-0", "Kampff 2015-09-03 Pair 9 (0A and 0B)", "Kampff c14", "Boyden 509", "Boyden 513"],
+    "scope": "Exclude all windows, cells, sessions and siblings of each animal or series. No v5 staging, prediction or reference access. Verify animal independence before selection.",
+    "exit_bar": {
+      "metric": "ADR-28 exact ratios, all 12 opened, 30 s, [150,449850) at 15 kHz, maximum one-to-one hits within 3 ticks. No unions or shifts.",
+      "identifiable": "STA peak_sd >= 8 or best comparator F1 >= 1/2; nonempty",
+      "identifiable_mean_f1_min": "3/4",
+      "pooled_f1": ">= MountainSort5 and seeded Lupin separately on all 12 and on the identifiable tier",
+      "catastrophes": "zero: loss >= 1/5 where best comparator >= 1/2, including Boyden 509",
+      "regression": "Zero noise events; both Montague 730217/730219 F1 >= 89/100 and burst recall >= 97/100; 34/34 identity, 8/8 hybrid and shared-transient parity; tests pass with zero skips."
+    },
+    "closed": ["followers.py", "follower_landmark.py", "varying_cross / cross_time.py", "Montague collision tuning", "naive unwhitened 5 SD residual re-detection", "P6 training NO-GO"],
+    "next": "Phase 2/3: improve detection and identity on opened data only. Neon-4: test _cross_origin in tests/test_footprint.py after a cross-group _resolve_rivals reassignment; origin == origins[labels[i]] must reject that vote."
+  } }
