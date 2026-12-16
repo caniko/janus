@@ -6,8 +6,14 @@
 
 - Run `gensort demo` on synthetic data or `gensort fit` on native NPZ recordings with supplied templates. The reference reports fitted events, diagnostics and provenance without requiring training data.
 - Migrate legacy event indices to segment-local coordinates and validate event and unit examples against the published schemas.
-- Export and validate Janus curation bundles, reconstruct voltage and import curation decisions without a Phy round trip.
+- Use `gensort-bundle` to export and validate Janus curation bundles and replay decisions against the original fit. The Python API also reconstructs voltage.
+- Check opened ADR-32 reports with `scripts/check_adr32.py`. Official KIASORT receipts now bind each score to its reference digest and check replay provenance.
 - Check package contracts, scientific review gates and reference repeatability with the project task scripts.
+
+### Fixed
+
+- Preserve original event indices in the experimental ownership split when rows are out of order. Distinguish silent contacts from attenuated local pulses.
+- Use the block's calibrated samples for weak-event proposals instead of re-centering each short tile. Coverage is synthetic.
 
 ### Validation
 

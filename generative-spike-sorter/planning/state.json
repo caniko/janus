@@ -9,7 +9,7 @@
     "B": "Operator Authorization: Gate A Resolution & Autonomous Loop Resume, sections 0 and 3, AUTO_ADVANCE_ON_PASS"
   },
   "current_task": null,
-  "last_verified_evidence": "verification/sealed_paired_v4.json",
+  "last_verified_evidence": "verification/sealed_paired_v5.json",
   "paired_v4": {
     "status": "done",
     "protocol_commit": "e54288d",

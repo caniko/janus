@@ -1,5 +1,12 @@
 # CPU engineering prototype
 
+**ADR-32: do not ship. Sealed v6 is FROZEN (0/4 independent sessions
+verified).** Use only approved inputs. Do not stage unopened recordings
+or access their references. Keep `varying_cross=False`, closed experiments
+and P6 off. No local MATLAB or unofficial KIASORT.
+
+## Local CPU environment
+
 Run from the sorter directory. Linux x86-64, CPython 3.12.13. Supply the
 qualified `isosplit5` wheel in `runs/wheels` as described in the environment
 record. The lock checks its digest. A different native build requires new
@@ -67,12 +74,76 @@ channel positions and a continuous valid segment. The optional Sorrel
 integration test uses `requirements-sorrel-linux-x86_64.txt` in an isolated
 target directory. Do not install the unrelated `sorrel` distribution.
 
+## Regression gate
+
+Use the research `.venv` described in [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md)
+with the isolated Sorrel 0.5.1 target at `runs/sorrel-051`. The launcher
+prefers `.venv` over the invoking Python and adds `src` to the import path.
+
+```bash
+PYTHONPATH=runs/sorrel-051 python3 scripts/task.py test
+```
+
+ADR-32 requires at least 162 passes and no failures, errors or skips.
+This tests the software, not biological performance.
+
+## Curation bundle
+
+Run this synthetic example from the sorter directory with the research
+environment (the fixture uses Torch). Choose a new output directory.
+The installed command is `gensort-bundle`. The module form also works
+from a source checkout.
+
+```bash
+export PYTHONPATH=src:.
+factory=scripts.generate_sorrel_fixture:make_fixture
+.venv/bin/python -m gensort.bundle_cli export runs/example-bundle --factory "$factory"
+.venv/bin/python -m gensort.bundle_cli validate runs/example-bundle
+.venv/bin/python -m gensort.bundle_cli import runs/example-bundle --factory "$factory"
+```
+
+Export and import execute a trusted zero-argument `module:callable` that
+returns a native fit or tuple of fits and the corresponding blocks.
+Never use code supplied with a bundle. Validation checks immutable files,
+not the journal or publisher identity. Import requires the original fit,
+reads `curation_journal.jsonl` by default (or `--journal PATH`) and prints
+JSON without writing back. Physical edits fail unless you explicitly pass
+`--allow-deferred-physical`, which returns them **unapplied**.
+
+## Opened receipt checks
+
+`scripts/check_adr32.py` reads metadata, not recordings. Start with one
+opened ownership report to see blockers. Use `--help` for the required
+fields. The second form shows all inputs, not an available passing run.
+
+```bash
+python3 scripts/check_adr32.py first.json
+python3 scripts/check_adr32.py first.json --repeat second.json \
+  --kiasort official-first.json official-second.json --evidence evidence.json
+```
+
+Use separate single-thread CPU reports with matching prediction digests
+and primary counts. `--kiasort` takes two opened receipts from
+`scripts/kiasort_handoff/ingest_kiasort.py`, not raw MATLAB exports.
+The checker verifies the panel, per-recording reference digests, pinned
+defaults, provenance and repeat agreement. No official short-input fix is
+registered for the current pin. The 30-chunk diagnostic cannot qualify.
+
+Exit 2 means invalid input. Exit 1 lists blockers. Exit 0 means only that
+the opened receipts meet the bar. Evidence ties the reports to test counts,
+control parity and the required Gemini 4 Neon (high) literal candidate-diff
+review with `VERDICT: APPROVE`. It is an attestation, not a signature.
+The checker always reports `ship: false` on a valid report.
+
 ## Qualification
 
 `verification/p407.json` records two fresh synthetic runs, each resumed,
 with 540 events over 98,304 frames and a gap. `verification/gin_session_407.json`
 records the real input: two abstentions and two processed segments with zero
 selected events. The independent report `verification/p406.json` shows a
-substantial identity regression. No paired recording or complete operator
-linear-track/sleep session was available. This is a local engineering
-prototype, not a validated sorter or a recommendation for biological use.
+substantial identity regression. That test lacked paired data and a
+complete operator linear-track/sleep session. Later paired evaluations
+failed both v5 tiers. All 16 opened recordings are development data.
+The [ADR-32 decision](docs/12_decisions_and_risks.md#adr-32--require-one-biological-comparison-and-a-margin-before-v6)
+requires official KIASORT and a separate blind panel. A successful opened
+check would allow preregistration only, not staging or release.

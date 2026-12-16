@@ -1,8 +1,36 @@
 # Implementation status — Gates A and B approved by operator policy
 
-**Explicit CPU v1.0: do not ship. P6: NO-GO.** No training started.
-ADR-28 replaces the unstratified gate. Keep `varying_cross=False`, collision
-and pickup work frozen, and the m15 history-follower branch closed.
+**Explicit CPU v1.0: do not ship. Sealed v6: FROZEN (0/4 independent
+sessions verified). P6: NO-GO.** No training started. Keep the ADR-29
+closures, `varying_cross=False`, collision and pickup freezes, and the
+m15 history-follower branch closed.
+
+## Current decision: ADR-32
+
+V5 failed both tiers (`verification/sealed_paired_v5.json`). All 16
+opened recordings are development evidence only. Keep the four retired
+Boyden families, siblings and windows excluded along with earlier
+exclusions. No new data staging or reference access. The
+[ADR-32 criteria](docs/12_decisions_and_risks.md#adr-32--require-one-biological-comparison-and-a-margin-before-v6)
+replace both ADR-31 tracks.
+
+`scripts/check_adr32.py` checks opened receipts against the fixed panel,
+including the 11 identifiable cells. It compares Production with seeded
+Lupin, MountainSort5, Kilosort4 and, when verified, official KIASORT.
+The pinned KIASORT defaults request 300 one-second chunks from 30 seconds.
+No official short-input resolution is registered. A 30-chunk diagnostic
+cannot count. A passing opened check would allow a new preregistration
+only. Approval and four verified independent sessions would still be
+required before staging. See [CPU_RUNBOOK.md](CPU_RUNBOOK.md).
+
+The recurring-ownership split is experimental. Synthetic tests cover
+permuted rows, silent contacts and weak-event proposals on calibrated
+inputs. These are regression checks, not new biological results.
+
+## Historical evidence
+
+The results, test counts and proposed next steps below refer to their
+original protocols. ADR-32 governs current work.
 
 Sealed v4 failed both tiers. Pooled F1 was 56.08% versus 74.16% for
 seeded Lupin. Production averaged 39.99% on the three identifiable cells.
@@ -115,7 +143,7 @@ GCC/G++ 16.2.0, C++14, -O3 -fPIC -fvisibility=hidden, isolated setuptools 84.2.1
 | Per-channel scale and offset | Applied once to observed samples; raw buffers retained |
 | Mechanical graph, PSD checks, translation nullspace, separate temporal penalty helpers | Implemented standalone; no motion trajectory is inferred by the demo |
 | One-to-one, unit-label-independent toy evaluation | Implemented |
-| Provenance and environment | CPU lock and scientific hashes; no resume |
+| Provenance and environment | CPU lock and scientific hashes. The reference demo does not resume. |
 | Checked v1 conversion | Coordinate-only artifact remains isolated. Separate promotion requires verified template bytes, calibration and channel map. |
 | Numerical import boundaries | AST checks implemented for present numerical modules and future module names; runtime truth-withheld replay retained; not a security sandbox |
 | Gate A/B execution ordering | Operator authorized `AUTO_ADVANCE_ON_PASS`. Both passed without waiver. |
@@ -134,6 +162,7 @@ GCC/G++ 16.2.0, C++14, -O3 -fPIC -fvisibility=hidden, isolated setuptools 84.2.1
 | Early Neuralynx and NWB input | Local fixtures, public GIN NCS inspection and bounded supplemental NWB read verified. |
 | Full-session/Open Ephys reader hardening | Unequal coverage on synchronized NCS grids, bounded NWB and explicit Open Ephys Binary streams. Tested SpikeInterface 0.106.0. |
 | NWB, Phy and Sorrel curation/export integration | NWB tables and deterministic Phy view. Sorrel 0.5.1 sealed and structural histories tested with SI 0.106.0. |
+| Janus bundle CLI | `gensort-bundle` exports and validates `janus-bundle/v1` and replays curation against the original native fit. No physical refit. |
 | Long-session chunking/checkpoint/resume | Bounded fixed-bank segment fitting with immutable accepted cores and validated restart. |
 | GPU/high-density kernels | Bounded local proposals, optional strict float64 convolution tested on CPU only. CUDA unqualified. |
 | Optional amortized encoder/learned forward | Specified; no weights or training are included |
@@ -143,7 +172,7 @@ GCC/G++ 16.2.0, C++14, -O3 -fPIC -fvisibility=hidden, isolated setuptools 84.2.1
 
 The generator makes **12,000 acquired samples at 30 kHz (0.4 seconds)**, split across two segments with a **50 ms physical gap**, four channels, two supplied normalized templates and 12 events. It includes masked samples, overlapping events and a simultaneous pair. Its clock spans 0.45 seconds. The solver receives the recording, dictionary, noise scales and config; synthetic truth is used only after fitting.
 
-Ten-second, minute-scale and full-session tests in the roadmap are future gates. They must not be confused with the subsecond reference verification. The example uses the same basic renderer for generating and fitting, so it is an operator consistency test, not an independent generative-model benchmark.
+Ten-second, minute-scale and full-session checks are separate from the subsecond reference verification. The example uses the same basic renderer for generating and fitting, so it is an operator consistency test, not an independent generative-model benchmark.
 
 ## Important reference restrictions
 
@@ -410,8 +439,10 @@ merge source. The importer now keeps that ID separate from active units.
 `verification/p405.json` records actual label, merge, split, merge-then-split
 and repeated-split operations. Standalone and sealed histories preserved
 the same event partition, including two events at one integer sample.
-Notes and rescue edits are unsupported. The isolated Linux wheel is pinned
-in `requirements-sorrel-linux-x86_64.txt`, not the unrelated `sorrel` package.
+This Phy/Sorrel path does not support notes or rescue edits. The isolated Linux
+wheel is pinned in `requirements-sorrel-linux-x86_64.txt`, not the unrelated
+`sorrel` package. The separate Janus bundle importer supports notes and
+topological edits. Physical requests are rejected or explicitly deferred.
 
 ## P4-06 — independent evaluation, biological validation pending
 
