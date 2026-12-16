@@ -1,14 +1,20 @@
 """Verify official exports. Sealed mode stages predictions only; it cannot score."""
 import argparse
+from fractions import Fraction
 from hashlib import sha256
 import json
 import math
 from pathlib import Path
+import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 OPENED = Path(__file__).with_name('opened_16_manifest.json')
 PIN = '5df7aa089a72d5d83049d316ee6ddaca516893e9'
+VERSIONS = ('matlab_version', 'umap_version', 'python_version')
+RECEIPT_FIELDS = {'key', 'source_sha256', 'xyz_sha256', 'sample_rate_hz', 'kiasort_commit',
+                  'kiasort_git_sha', 'profile', 'overrides', 'reference_access', 'wall_seconds', *VERSIONS}
+ARCHIVE_FIELDS = RECEIPT_FIELDS | {'trains'}
 QUALIFICATION = ROOT.parent / '.work/qualification'
 # Local-only bindings, never sent to MATLAB. Hash contiguous 15 kHz tick arrays.
 REFERENCES = {
@@ -47,29 +53,51 @@ def unique(pairs):
     return result
 
 
-def indexed(path):
-    rows = json.loads(path.read_bytes(), object_pairs_hook=unique)
+def _read_index(path):
+    # Bind the receipt to the exact bytes that were parsed, not a second read.
+    data = path.read_bytes()
+    rows = json.loads(data, object_pairs_hook=unique)
     if not isinstance(rows, list) or not rows:
         raise ValueError('expected nonempty JSON array')
-    return unique([(row['key'], row) for row in rows])
+    if any(not isinstance(row, dict) or not isinstance(row.get('key'), str)
+           or not row['key'].strip() for row in rows):
+        raise ValueError('expected recording objects with nonempty keys')
+    return unique([(row['key'], row) for row in rows]), sha256(data).hexdigest()
 
 
-def verify(row, asset):
+def indexed(path):
+    return _read_index(path)[0]
+
+
+def verify_metadata(row, asset, *, archive=False):
+    """Validate the official receipt independently of its exported trains."""
     key = asset['key']
     overrides = dict(numChannels=asset['channels'], samplingFrequency=30000, dataType='int16',
                      useGPU=False, parallelProcessing=False, umapSeed=0)
+    if not isinstance(row, dict) or row.keys() != (ARCHIVE_FIELDS if archive else RECEIPT_FIELDS):
+        raise ValueError(f'{key}: expected official receipt fields')
+    wall = row['wall_seconds']
     if (row['key'] != key or row['source_sha256'] != asset['source_sha256']
             or row['xyz_sha256'] != asset['xyz_sha256'] or asset['slice'] != [0, 900000]
-            or row['sample_rate_hz'] != 30000 or asset['sample_rate_hz'] != 30000
+            or type(row['sample_rate_hz']) is not int or row['sample_rate_hz'] != 30000
+            or asset['sample_rate_hz'] != 30000
             or row['kiasort_commit'] != PIN or row['kiasort_git_sha'] != PIN
             or row['profile'] != 'defaults' or row['overrides'] != overrides
-            or row['reference_access'] is not False or not math.isfinite(row['wall_seconds'])
-            or row['wall_seconds'] <= 0 or any(not isinstance(row[k], str) or not row[k].strip()
-                for k in ('matlab_version', 'umap_version', 'python_version'))):
+            or any(type(row['overrides'][k]) is not type(v) for k, v in overrides.items())
+            or row['reference_access'] is not False or type(wall) not in (int, float, Fraction)
+            or not math.isfinite(wall) or wall <= 0
+            or any(not isinstance(row[k], str) or not row[k].strip() for k in VERSIONS)):
         raise ValueError(f'{key}: nonqualifying receipt')
+
+
+def verify(row, asset):
+    verify_metadata(row, asset, archive=True)
+    key = asset['key']
+    if not isinstance(row['trains'], dict):
+        raise ValueError(f'{key}: expected trains object')
     trains = {}
     for unit, samples in row['trains'].items():
-        if (not unit or not isinstance(samples, list)
+        if (not re.fullmatch(r'u(?:0|[1-9][0-9]*)', unit) or not isinstance(samples, list) or not samples
                 or any(type(t) is not int or not 0 <= t < 900000 for t in samples)
                 or any(a >= b for a, b in zip(samples, samples[1:]))):
             raise ValueError(f'{key}/{unit}: expected strictly increasing zero-based samples')
@@ -80,11 +108,11 @@ def verify(row, asset):
 
 
 def ingest(args):
-    opened = indexed(OPENED)
+    opened, manifest_digest = _read_index(OPENED)
     if args.mode == 'sealed':
         if not args.manifest or not args.out:
             raise ValueError('sealed mode requires separate --manifest and new --out')
-        assets = indexed(args.manifest)
+        assets, manifest_digest = _read_index(args.manifest)
         seen = {a['source_sha256'] for a in opened.values()}
         if opened.keys() & assets.keys() or any(a['source_sha256'] in seen for a in assets.values()):
             raise ValueError('opened asset in sealed manifest')
@@ -92,14 +120,13 @@ def ingest(args):
         if args.manifest or opened.keys() != REFERENCES.keys():
             raise ValueError('opened mode requires the fixed 16-recording manifest')
         assets = opened
-    rows = indexed(args.archive)
+    rows, archive_digest = _read_index(args.archive)
     if rows.keys() != assets.keys():
         raise ValueError('missing or extra recordings')
     predictions = {k: verify(rows[k], a) for k, a in assets.items()}
     digest = sha256(json.dumps({k: r['trains'] for k, r in rows.items()}, sort_keys=True).encode()).hexdigest()
     result = dict(mode=args.mode, kiasort_commit=PIN, trains_sha256=digest,
-                  archive_sha256=sha256(args.archive.read_bytes()).hexdigest(),
-                  manifest_sha256=sha256((args.manifest or OPENED).read_bytes()).hexdigest(),
+                  archive_sha256=archive_digest, manifest_sha256=manifest_digest,
                   receipts={k: {n: v for n, v in r.items() if n != 'trains'} for k, r in rows.items()})
     if args.mode == 'sealed':
         result['ticks_15khz'] = predictions
@@ -107,7 +134,8 @@ def ingest(args):
         sys.path.insert(0, str(ROOT / 'scripts'))
         sys.path.insert(0, str(ROOT / 'src'))
         from paired_v5 import metrics  # autopsy_v4.score, including same-map 0.5 ms
-        result['scores'] = {k: metrics(reference(k), ts) for k, ts in predictions.items()}
+        result['scores'] = {k: dict(metrics(reference(k), ts), reference_sha256=REFERENCES[k][1])
+                            for k, ts in predictions.items()}
     return result
 
 
@@ -118,7 +146,10 @@ def main():
     parser.add_argument('--manifest', type=Path)
     parser.add_argument('--out', type=Path)
     args = parser.parse_args()
-    result = ingest(args)
+    try:
+        result = ingest(args)
+    except (OSError, ValueError, TypeError, KeyError, OverflowError) as exc:
+        parser.error(f'invalid KIASORT handoff: {exc}')
     path = args.out or ROOT / 'verification/opened_kiasort_v6.json'
     with path.open('x', encoding='utf-8') as out:
         json.dump(result, out, sort_keys=True, indent=2, allow_nan=False)
