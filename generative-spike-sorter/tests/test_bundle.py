@@ -710,6 +710,36 @@ class BundleTests(unittest.TestCase):
         self.cli('validate', self.root, error='templates_sha256')
         self.cli('import', self.root, '--factory', FACTORY, error='invalid_bundle')
 
+    def test_cli_rejects_truncation_and_invalid_manifest_before_replay(self):
+        export_bundle(self.fits, self.blocks, self.root)
+        manifest = self.root / 'manifest.json'
+        segment = self.root / 'segments/seg_0000.f32'
+        bad_digest = read_json(manifest)
+        bad_digest['invariants']['events_sha256'] = '0' * 64
+        for path, data, error in (
+            (segment, segment.read_bytes()[:-1], 'voltage size'),
+            (manifest, json.dumps(bad_digest).encode(), 'events_sha256 mismatch'),
+            (manifest, b'{"schema":', 'invalid bundle'),
+            (manifest, b'{"schema":"x","schema":"y"}', 'duplicate JSON key'),
+            (manifest, b'{"schema":"unknown"}', 'invalid bundle schema'),
+        ):
+            with self.subTest(error=error):
+                original = path.read_bytes()
+                path.write_bytes(data)
+                self.cli('validate', self.root, error=error)
+                self.cli('import', self.root, '--factory', FACTORY, error='invalid_bundle')
+                path.write_bytes(original)
+
+    def test_cli_malformed_journal_reports_line_without_partial_replay(self):
+        export_bundle(self.fits, self.blocks, self.root)
+        first = json.dumps(command(1, 'LabelUnit', unit_idx=0, label='good'))
+        for bad in ('{"seq":2', '{"seq":2,"seq":3}', '[]', '{"seq":NaN}'):
+            with self.subTest(bad=bad):
+                self.journal.write_text(first + '\n' + bad + '\n')
+                before = snapshot(self.root)
+                self.cli('import', self.root, '--factory', FACTORY, error='invalid_command line 2')
+                self.assertEqual(snapshot(self.root), before)
+
     def test_cli_import_default_and_explicit_journal(self):
         generate_fixture(self.root)
         before = snapshot(self.root)
