@@ -53,7 +53,9 @@ def local_candidates(block,atom,*,backend='reference'):
 def marginal_proposals(block,noise,atoms):
     """Local Gaussian score for a direct, temporally white voltage model.
 
-    The proposal uses the marginal covariance, not a cropped precision.
+    Use the marginal covariance and the same centered, calibrated samples
+    as refinement. Fitting a second baseline to each short tile biases
+    near-threshold scores when a strong event occupies the same window.
     For other coordinate maps and temporal models keep the empirical route.
     """
     if noise.phi.shape[1] or not np.array_equal(noise.coordinates,np.eye(len(block.channel_ids))):
@@ -64,13 +66,15 @@ def marginal_proposals(block,noise,atoms):
         wave = integer_kernel(atom.unit,atom.coefficients())
         weight = np.linalg.solve(noise.covariance[np.ix_(ix,ix)],wave.T).T
         norm = np.sqrt(np.sum(weight*wave))
-        filters[atom.unit.key] = ix,weight/norm,norm
+        gain = np.asarray([block.gain_uv[i] for i in ix])
+        offset = np.asarray([block.offset_uv[i] for i in ix])
+        filters[atom.unit.key] = ix,weight/norm,norm,gain,offset
 
     def propose(window,atom):
         u = atom.unit
-        ix,kernel,norm = filters[u.key]
-        y = window.raw[:,ix]*np.asarray(window.gain_uv)[ix]
-        y -= np.median(y,axis=0)
+        ix,kernel,norm,gain,offset = filters[u.key]
+        y = np.multiply(window.raw[:,ix],gain,dtype=np.float64)
+        y += offset
         scores = projection(y,kernel,'reference')
         # A constrained optimum can sit on the lower amplitude bound
         # and still beat the null. Do not censor it before model selection.
@@ -93,7 +97,7 @@ def marginal_proposals(block,noise,atoms):
 
 
 def dense_core(block,noise,atoms,start,stop,*,max_candidates=512,max_component=8,propose=None):
-    """An explicit core plus bounded context. Evaluate every move on full precision.
+    """A centered measured core plus bounded context. Evaluate every move on full precision.
 
     Memory: O(C*window + C² + component*knots*C + sum of compact factors).
     No unit-by-time cache. Reject over-budget components, never split them.
@@ -113,8 +117,8 @@ def dense_core(block,noise,atoms,start,stop,*,max_candidates=512,max_component=8
     if propose is None:
         propose = marginal_proposals(block,noise,atoms)
     candidates = []
-    # Estimate proposal center and scale on a fixed clock grid, not the
-    # incidental duration of the last I/O window.
+    # Keep tile-local proposals (including the empirical fallback's noise
+    # estimate) independent of the incidental duration of the I/O window.
     for t in range(block.start//tile*tile,block.stop,tile):
         a = max(0,t-pad)
         b = min(block.clock.length,t+tile+pad)

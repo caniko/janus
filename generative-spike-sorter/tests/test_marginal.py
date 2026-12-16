@@ -1,10 +1,36 @@
 import unittest
 from importlib.util import find_spec
+from pathlib import Path
+import tempfile
 import numpy as np
 
 
 @unittest.skipUnless(find_spec('torch'),'requires torch')
 class Marginal(unittest.TestCase):
+    def test_weak_follower_on_interleaved_shanks_with_permuted_adc_input(self):
+        from gensort.contracts import Block, Clock
+        from gensort.inference.dense import dense_core
+        from gensort.objective import Noise
+        from scripts.dense_profile import fixture
+
+        with tempfile.TemporaryDirectory() as root:
+            path = Path(root)/'synthetic'
+            ids, groups, atoms, truth = fixture(path, 2048, 32, 4, 83402, staggered=True, stress=True)
+            samples = np.fromfile(path).reshape(-1, len(ids))
+        order = np.random.default_rng(42).permutation(len(ids))
+        channels = tuple(ids[i] for i in order)
+        gain = np.linspace(.5, 2., len(ids))
+        offset = np.linspace(-20., 20., len(ids))
+        adc = (samples[:, order] - offset) / gain
+        block = Block(Clock('s', 'adc', len(adc), 0., 20000.), 0, channels,
+                      tuple(groups[k] for k in channels), adc, np.ones_like(adc, bool), tuple(gain), tuple(offset))
+        noise = Noise(np.eye(32), np.zeros((32, 0)), np.eye(32)+.0625)
+        events, _ = dense_core(block, noise, atoms, 0, len(adc))
+        self.assertEqual(len(events), len(truth))
+        for event, (unit, at) in zip(events, truth, strict=True):
+            self.assertEqual(event.unit_id, unit)
+            self.assertLessEqual(abs(event.sample_index + event.fractional_offset - at), 1.)
+
     def test_floor_is_a_feasible_boundary_not_a_detection_threshold(self):
         from gensort.contracts import Clock,Block,Unit
         from gensort.inference.dense import Atom,dense_core
