@@ -893,12 +893,16 @@ class BundleTests(unittest.TestCase):
                          sample_index=251, target_unit_idx=1)
         wrong_unit = dict(rescue, payload=dict(rescue['payload'], target_unit_idx=0))
         label = command(2, 'LabelUnit', unit_idx=0, label='good')
-        for rows in ((wrong_unit, patch), (rescue, label, patch), (rescue,)):
+        for rows in ((wrong_unit, patch), (rescue,)):
             with self.subTest(rows=rows):
                 write_rows(self.journal, *rows)
                 with self.assertRaises(CurationImportError) as error:
                     import_curation(self.fits, self.root)
                 self.assertEqual((error.exception.code, error.exception.seq), ('physical_edit', 1))
+        # A matching ApplyRefitPatch after an intervening topological edit resolves the pending request.
+        write_rows(self.journal, rescue, label, patch)
+        resolved = import_curation(self.fits, self.root)
+        self.assertEqual(resolved.labels.get(0), 'good')
 
     def test_invalid_physical_targets_and_windows(self):
         export_bundle(self.fits, self.blocks, self.root)

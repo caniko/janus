@@ -1052,6 +1052,8 @@ class _Replay:
                             if r['event_id'] == key), -1)
                 self.drop(cid, (key,))
 
+        default_cid = -1 if windowed or patch_cid is None else patch_cid
+
         def verify(row):
             ev_sid = sid if windowed else _integer(row['segment_id'], 'segment_id', len(data.segments))
             seg = data.segments[ev_sid]
@@ -1060,9 +1062,8 @@ class _Replay:
                 _check(_integer(row.get('segment_id', sid), 'segment_id') == sid and start <= tick < stop,
                        'refit event outside window')
             _integer(row.get('flags', 0), 'flags', 32)
-            cid = row.get('component_id', -1)
-            if cid is None:
-                cid = -1
+            raw_cid = row.get('component_id')
+            cid = default_cid if raw_cid is None else raw_cid
             _check(type(cid) is int, 'invalid component_id')
             if cid != -1:
                 _check(self.bundle.component(cid)['segment_id'] == ev_sid, 'refit component segment mismatch')
@@ -1095,8 +1096,9 @@ class _Replay:
                           unit_id=version['unit_id'], template_version=version['template_version'],
                           sample_index=sample, fractional_offset=row['fractional_offset'], time_seconds=time,
                           amplitude_rel=row['amplitude_rel'], status='provisional')
-            cid = row.get('component_id', -1)
-            self.activate(row, event, -1 if cid is None else cid)
+            raw_cid = row.get('component_id')
+            cid = default_cid if raw_cid is None else raw_cid
+            self.activate(row, event, cid)
             seeds.add(key)
 
         if windowed:
@@ -1223,7 +1225,8 @@ def _request(state, row):
         target = candidates[0]
         tick = target['sample_index']
         unit = state.unit(p['target_unit_idx']) if 'target_unit_idx' in p else target['unit_idx']
-        params = dict(component_id=p['component_id'], _promotion_version_idx=target['template_version_idx'],
+        promo_ver = target['template_version_idx'] if unit == target['unit_idx'] else None
+        params = dict(component_id=p['component_id'], _promotion_version_idx=promo_ver,
                       rescue_hints=[dict(sample_index=tick, unit_idx=unit)])
     if 't_start' in p or 't_stop' in p:
         start, stop = _window_bounds(data, sid, p)
@@ -1310,8 +1313,7 @@ def _journal(state, path, allow_deferred_physical, blocks):
         try:
             _envelope(row, last)
             if row['kind'] == 'ApplyRefitPatch':
-                if pending and pending[-1][1]['seq'] == last and _matches(state, pending[-1][1], row['payload']):
-                    pending.pop()
+                pending = [item for item in pending if not _matches(state, item[1], row['payload'])]
                 state.patch(row['payload'])
             elif row['class'] == 'physical':
                 pending.append((context, row))

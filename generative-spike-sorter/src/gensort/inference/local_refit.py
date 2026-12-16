@@ -247,9 +247,13 @@ def _candidates(window, active, start, stop, pinned, forbidden, hints, units, ci
             _integer(channel, 'channel_hint', window.templates.shape[2])
         _check((unit, t) not in seen, 'duplicate rescue hint')
         seen.add((unit, t))
+        hint_version = hint.get('template_version_idx')
         if promotion_version_idx is not None:
             version = _integer(promotion_version_idx, 'template_version_idx', len(window.owners))
             _check(window.owners[version] == unit, 'promotion template belongs to another unit')
+        elif hint_version is not None:
+            version = _integer(hint_version, 'template_version_idx', len(window.owners))
+            _check(window.owners[version] == unit, 'rescue template belongs to another unit')
         else:
             versions = [i for i, owner in enumerate(window.owners) if owner == unit]
             if not versions:
