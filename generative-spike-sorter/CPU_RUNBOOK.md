@@ -107,8 +107,17 @@ returns a native fit or tuple of fits and the corresponding blocks.
 Never use code supplied with a bundle. Validation checks immutable files,
 not the journal or publisher identity. Import requires the original fit,
 reads `curation_journal.jsonl` by default (or `--journal PATH`) and prints
-JSON without writing back. Physical edits fail unless you explicitly pass
-`--allow-deferred-physical`, which returns them **unapplied**.
+JSON without writing back. Import applies validated `ApplyRefitPatch`
+commands directly. A matching patch immediately after a physical request
+satisfies it. Unpatched requests fail unless you pass
+`--allow-deferred-physical` to run local refits. The report lists these
+requests in `deferred_physical` and their generated `ApplyRefitPatch`
+commands in `refit_receipts`. The Python `import_curation` API can use
+native `blocks` or, if omitted, the bundle's spike-band voltage.
+
+For interactive local refits, use
+`gensort refit-serve <bundle_dir> [--stdio | --socket <path>]` or
+`python -m gensort.refit_rpc <bundle_dir> [--stdio | --socket <path>]`.
 
 ## Opened receipt checks
 

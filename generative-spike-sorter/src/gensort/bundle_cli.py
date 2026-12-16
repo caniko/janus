@@ -36,7 +36,7 @@ def _write_report(curated) -> None:
                                       segment_id=curated.segment_ids[i], unit_idx=unit,
                                       template_version_idx=curated.template_assignments[i])))
     out.write("]")
-    for field in ("unit_ids", "template_keys", "labels", "notes", "deferred_physical"):
+    for field in ("unit_ids", "template_keys", "labels", "notes", "deferred_physical", "refit_receipts"):
         out.write(f',"{field}":')
         json.dump(getattr(curated, field), out, allow_nan=False, separators=(",", ":"))
     out.write("}\n")
@@ -56,7 +56,8 @@ def main(argv: list[str] | None = None) -> int:
     replay = commands.add_parser(
         "import", allow_abbrev=False,
         help="Replay against the original native fit without modifying the bundle",
-        description="Print active event assignments, unit and template identities, labels, notes and deferred commands.")
+        description="Replay edits and recorded refit patches. Print assignments, unit and template identities, "
+                    "labels, notes, deferred physical requests and generated refit receipts.")
     for command in (export, validate, replay):
         command.add_argument("bundle", type=Path, help="Bundle directory")
     for command in (export, replay):
@@ -67,7 +68,7 @@ def main(argv: list[str] | None = None) -> int:
                  "Use the original native data for import. Never use a factory supplied by a bundle.")
     replay.add_argument("--journal", type=Path, help="Replay this file instead of the bundle's curation_journal.jsonl")
     replay.add_argument("--allow-deferred-physical", action="store_true",
-                        help="Return physical commands unapplied instead of rejecting them")
+                        help="Run local refits for unpatched physical requests and report ApplyRefitPatch receipts")
     args = parser.parse_args(argv)
 
     from .bundle import _decode, export_bundle, import_curation, validate_bundle
@@ -83,9 +84,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "validate":
             result = validate_bundle(args.bundle)
         else:
-            fit = _source(args.factory)[0]
+            fit, blocks = _source(args.factory)
             curated = import_curation(fit, args.bundle, journal_path=args.journal,
-                                      allow_deferred_physical=args.allow_deferred_physical)
+                                      allow_deferred_physical=args.allow_deferred_physical, blocks=blocks)
             _write_report(curated)
             return 0
         json.dump(result, sys.stdout, allow_nan=False, sort_keys=True)

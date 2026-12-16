@@ -3,15 +3,18 @@ from dataclasses import replace
 from hashlib import sha256
 from io import StringIO
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
 
 import numpy as np
+import torch
 
 from gensort.bundle import (CurationImportError, export_bundle, import_curation,
                             reconstruct_voltage, validate_bundle)
 from gensort.bundle_cli import main
+from gensort.inference.local_refit import refit_window
 from gensort.inference.wideband import residual
 from scripts.generate_sorrel_fixture import POSITIONS_UM, generate_fixture, make_fixture
 
@@ -33,6 +36,19 @@ def write_rows(path, *rows):
 def command(seq, kind, *, category='topological', **payload):
     return {'seq': seq, 'timestamp_utc': '2026-12-15T06:00:01Z', 'author': 'curator',
             'class': category, 'kind': kind, 'payload': payload}
+
+
+def patch_checksum(payload):
+    body = {key: payload[key] for key in ('segment_id', 't_start', 't_stop', 'replaced_event_ids',
+                                          'new_events', 'alternatives', 'residual_l2_before', 'residual_l2_after')}
+    return sha256(json.dumps(body, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()).hexdigest()
+
+
+def recorded_patch(root, seq):
+    # Refit just the right member of the pair, allocating an ID not representable in binary64.
+    window = dict(segment_id=1, t_start=251, t_stop=252)
+    patch = refit_window(root, **window, min_next_event_id=LARGE_ID-1)
+    return command(seq, 'ApplyRefitPatch', category='physical', **window, **vars(patch))
 
 
 def event_digest(root):
@@ -91,6 +107,12 @@ def with_ties(fit, block):
 class BundleTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        cls.addClassCleanup(torch.set_num_threads, torch.get_num_threads())
+        for key in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS'):
+            if key in os.environ:
+                cls.addClassCleanup(os.environ.__setitem__, key, os.environ[key])
+            else:
+                cls.addClassCleanup(os.environ.pop, key, None)
         cls.fits, cls.blocks = make_fixture()
 
     def setUp(self):
@@ -654,19 +676,309 @@ class BundleTests(unittest.TestCase):
     def test_physical_commands_require_explicit_deferral(self):
         export_bundle(self.fits, self.blocks, self.root)
         ids = wire_ids(self.root)
-        requests = [command(1, 'RequestDeleteEvent', category='physical', event_id=ids[0, 'take-A:right']),
+        deleted = ids[0, 'take-A:right']
+        requests = [command(1, 'RequestDeleteEvent', category='physical', event_id=deleted, t_start=98, t_stop=99),
                     command(2, 'RequestRescueSpike', category='physical', segment_id=1, sample_index=164,
-                            channel_hint=2, target_unit_idx=1)]
+                            channel_hint=2, target_unit_idx=1),
+                    command(3, 'PromoteAbstention', category='physical', component_id=1)]
         write_rows(self.journal, *requests)
         with self.assertRaises(CurationImportError) as error:
             import_curation(self.fits, self.root)
-        self.assertEqual(error.exception.code, 'physical_edit')
+        self.assertEqual((error.exception.code, error.exception.line), ('physical_edit', 1))
+        before = snapshot(self.root)
+        active = {ids[sid, e.event_id] for sid, fit in enumerate(self.fits) for e in fit.refinement.events}
+        for blocks in (self.blocks, None):
+            with self.subTest(native=blocks is not None):
+                result = import_curation(self.fits, self.root, allow_deferred_physical=True, blocks=blocks)
+                self.assertEqual(snapshot(self.root), before)
+                self.assertEqual(result.deferred_physical, requests)
+                receipts = result.refit_receipts
+                last = requests[-1]['seq']
+                for row in receipts:
+                    self.assertGreater(row['seq'], last)
+                    last = row['seq']
+                    self.assertEqual((row['class'], row['kind']), ('physical', 'ApplyRefitPatch'))
+                    payload = row['payload']
+                    self.assertTrue(payload['refit_id'])
+                    self.assertEqual(payload['patch_sha256'], patch_checksum(payload))
+                deletion, rescue, promotion = (r['payload'] for r in receipts)
+                self.assertEqual(deletion['replaced_event_ids'], [deleted])
+                self.assertEqual(deletion['new_events'], [])
+                self.assertGreater(deletion['residual_l2_after'], deletion['residual_l2_before'])
+                # No other spikes on this support: distinguish native voltage from the float32 file.
+                margin = len(self.fits[1].coefficients[0])//2 + 2
+                sl = slice(rescue['t_start']-margin, rescue['t_stop']+margin)
+                voltage = self.blocks[1].voltage()[sl]
+                if blocks is None:
+                    voltage = voltage.astype('<f4').astype(float)
+                self.assertAlmostEqual(rescue['residual_l2_before'], np.linalg.norm(voltage), places=11)
+                expected = active - {deleted}
+                for p, sid, tick in ((rescue, 1, 164), (promotion, 0, 248)):
+                    self.assertEqual(p['segment_id'], sid)
+                    self.assertEqual(p['replaced_event_ids'], [])
+                    event, = p['new_events']
+                    key = event['event_id']
+                    self.assertGreater(key, max(ids.values()))
+                    self.assertNotIn(key, expected)
+                    expected.add(key)
+                    self.assertEqual(result.segment_ids[key], sid)
+                    self.assertEqual((result.unit_assignments[key], result.template_assignments[key]), (1, 2))
+                    self.assertIn([key], [a['seed_ids'] for a in p['alternatives']])
+                    self.assertLessEqual(abs(event['sample_index']-tick), 1)
+                    native = next(e for e in result.fit[sid].refinement.events if e.event_id == result.event_ids[key])
+                    self.assertEqual(native.key, self.fits[sid].units[2].key)
+                    for field in ('sample_index', 'fractional_offset', 'amplitude_rel'):
+                        self.assertEqual(getattr(native, field), event[field])
+                    self.assertEqual(native.time_seconds, self.blocks[sid].clock.seconds(
+                        event['sample_index'], event['fractional_offset']))
+                self.assertEqual(set(result.unit_assignments), expected)
+                self.assertEqual(set(result.template_assignments), expected)
+                self.assertNotIn('take-A:right', {e.event_id for e in result.fit[0].refinement.events})
+
+                # A recorded journal needs neither solver opt-in nor the original native voltage.
+                paired = []
+                for i, (request, receipt) in enumerate(zip(requests, receipts, strict=True)):
+                    paired.extend((dict(request, seq=2*i+1), dict(receipt, seq=2*i+2)))
+                journal = self.root.parent / 'recorded.jsonl'
+                for records in (receipts, paired):
+                    write_rows(journal, *records)
+                    replay = import_curation(self.fits, self.root, journal_path=journal)
+                    self.assertEqual(replay.deferred_physical, [])
+                    self.assertEqual(replay.refit_receipts, [])
+                    self.assertEqual(replay.unit_assignments, result.unit_assignments)
+                    self.assertEqual(replay.template_assignments, result.template_assignments)
+                    for actual, solved in zip(replay.fit, result.fit, strict=True):
+                        self.assertEqual(actual.refinement.events, solved.refinement.events)
+                        self.assertEqual(actual.refinement.rejected, solved.refinement.rejected)
+
+    def test_queued_rescue_sees_previous_deletion_at_nonzero_segment_start(self):
+        fit, block = self.fits[1], self.blocks[1]
+        block = replace(block, start=16, raw=block.raw[16:], valid=block.valid[16:])
+        export_bundle(fit, block, self.root)
+        old = wire_ids(self.root)[0, 'take-B:pair-right']
+        tick = 251 - block.start
+        window = dict(t_start=tick, t_stop=tick+1)
+        write_rows(self.journal, command(1, 'RequestDeleteEvent', category='physical', event_id=old, **window),
+                   command(2, 'RequestRescueSpike', category='physical', segment_id=0, sample_index=tick,
+                           target_unit_idx=1, **window))
+        result = import_curation(fit, self.root, allow_deferred_physical=True, blocks=block)
+        deletion, rescue = (row['payload'] for row in result.refit_receipts)
+        self.assertEqual(deletion['replaced_event_ids'], [old])
+        self.assertEqual(rescue['replaced_event_ids'], [])
+        self.assertEqual(rescue['residual_l2_before'], deletion['residual_l2_after'])
+        self.assertLess(rescue['residual_l2_after'], rescue['residual_l2_before'])
+        event, = rescue['new_events']
+        self.assertEqual(event['sample_index'], tick)
+        name = result.event_ids[event['event_id']]
+        native = next(e for e in result.fit.refinement.events if e.event_id == name)
+        self.assertEqual(native.sample_index, 251)
+        self.assertEqual(native.time_seconds, block.clock.seconds(251, event['fractional_offset']))
+
+    def test_overlapping_deletions_preserve_pending_targets_and_replay(self):
+        export_bundle(self.fits, self.blocks, self.root)
+        ids = wire_ids(self.root)
+        pair = [ids[1, 'take-B:pair-left'], ids[1, 'take-B:pair-right']]
+        requests = [command(seq, 'RequestDeleteEvent', category='physical', event_id=key, t_start=244, t_stop=255)
+                    for seq, key in enumerate(pair, 1)]
+        write_rows(self.journal, *requests)
         result = import_curation(self.fits, self.root, allow_deferred_physical=True)
-        self.assertEqual(result.deferred_physical, requests)
-        self.assertEqual(set(result.unit_assignments), {ids[sid, e.event_id] for sid, fit in enumerate(self.fits)
-                                                        for e in fit.refinement.events})
-        for curated, original in zip(result.fit, self.fits, strict=True):
-            self.assertEqual(curated.refinement.events, original.refinement.events)
+        first, second = result.refit_receipts
+        for key, receipt in zip(pair, result.refit_receipts, strict=True):
+            self.assertEqual(receipt['payload']['replaced_event_ids'], [key])
+            self.assertEqual(receipt['payload']['new_events'], [])
+            self.assertNotIn(key, result.unit_assignments)
+        self.assertEqual(first['payload']['residual_l2_after'], second['payload']['residual_l2_before'])
+        for records in ((first, second), (requests[0], first, dict(requests[1], seq=4), dict(second, seq=5))):
+            write_rows(self.journal, *records)
+            replay = import_curation(self.fits, self.root)
+            self.assertEqual(replay.fit[1].refinement.events, result.fit[1].refinement.events)
+
+    def test_deletion_requires_more_than_replacing_the_event_id(self):
+        export_bundle(self.fits, self.blocks, self.root)
+        ids = wire_ids(self.root)
+        key = ids[1, 'take-B:pair-right']
+        request = command(1, 'RequestDeleteEvent', category='physical', event_id=key)
+        patch = recorded_patch(self.root, 2)
+        event, = patch['payload']['new_events']
+        for tick in (251, 250, 252):
+            with self.subTest(tick=tick):
+                row = patch
+                if tick != 251:
+                    payload = dict(patch['payload'], t_start=250, t_stop=253,
+                                   new_events=[dict(event, sample_index=tick)])
+                    payload['patch_sha256'] = patch_checksum(payload)
+                    row = dict(patch, payload=payload)
+                write_rows(self.journal, request, row)
+                with self.assertRaises(CurationImportError) as error:
+                    import_curation(self.fits, self.root)
+                self.assertEqual((error.exception.code, error.exception.seq), ('physical_edit', 1))
+
+        # A true deletion may still refit the other member under a fresh ID.
+        window = dict(segment_id=1, t_start=244, t_stop=255)
+        deleted = refit_window(self.root, forbidden_event_ids=[key], **window)
+        write_rows(self.journal, request, command(2, 'ApplyRefitPatch', category='physical', **window, **vars(deleted)))
+        replay = import_curation(self.fits, self.root)
+        survivor, = deleted.new_events
+        self.assertNotIn(key, replay.unit_assignments)
+        self.assertEqual(replay.unit_assignments[survivor['event_id']], 0)
+
+    def test_deletion_allows_a_nearby_survivor_of_the_same_template(self):
+        fit, block = self.fits[1], self.blocks[1]
+        right = next(e for e in fit.refinement.events if e.event_id == 'take-B:pair-right')
+        extra = replace(right, event_id='neighbor', sample_index=250,
+                        time_seconds=block.clock.seconds(250, right.fractional_offset))
+        fit = replace(fit, seeds=fit.seeds + (extra,),
+                      refinement=replace(fit.refinement, events=fit.refinement.events + (extra,)))
+        export_bundle(fit, block, self.root)
+        key = wire_ids(self.root)[0, 'neighbor']
+        request = command(1, 'RequestDeleteEvent', category='physical', event_id=key, t_start=250, t_stop=252)
+        write_rows(self.journal, request)
+        result = import_curation(fit, self.root, allow_deferred_physical=True)
+        receipt, = result.refit_receipts
+        survivor, = receipt['payload']['new_events']
+        self.assertEqual((survivor['sample_index'], survivor['template_version_idx']), (251, 2))
+        write_rows(self.journal, request, receipt)
+        self.assertEqual(import_curation(fit, self.root).fit.refinement.events, result.fit.refinement.events)
+
+    def test_rescue_inherits_only_the_fixed_split_neighbors_template(self):
+        export_bundle(self.fits, self.blocks, self.root)
+        key = wire_ids(self.root)[1, 'take-B:pair-left']
+        split = command(1, 'SplitUnit', source_unit_idx=0, event_ids=[key], new_unit_idx=37)
+        rescue = command(2, 'RequestRescueSpike', category='physical', segment_id=1, sample_index=249,
+                         target_unit_idx=37, t_start=249, t_stop=250)
+        write_rows(self.journal, split, rescue)
+        result = import_curation(self.fits, self.root, allow_deferred_physical=True)
+        receipt, = result.refit_receipts
+        payload = receipt['payload']
+        self.assertEqual(payload['replaced_event_ids'], [])
+        event, = payload['new_events']
+        self.assertEqual((event['unit_idx'], event['template_version_idx']), (37, 0))
+        write_rows(self.journal, split, rescue, receipt)
+        replay = import_curation(self.fits, self.root)
+        self.assertEqual(replay.fit[1].refinement.events, result.fit[1].refinement.events)
+        self.assertEqual(replay.unit_assignments[key], 37)
+        forged = dict(payload, new_events=[dict(event, template_version_idx=1)])
+        forged['patch_sha256'] = patch_checksum(forged)
+        write_rows(self.journal, split, dict(receipt, payload=forged))
+        with self.assertRaisesRegex(CurationImportError, 'unit/template mismatch'):
+            import_curation(self.fits, self.root)
+
+    def test_promotion_preserves_rejected_template_version_on_solve_and_replay(self):
+        export_bundle(self.fits, self.blocks, self.root)
+        seed = wire_ids(self.root)[0, 'take-A:rival']
+        request = command(1, 'PromoteAbstention', category='physical', component_id=0, seed_id=seed,
+                          t_start=96, t_stop=97)
+        write_rows(self.journal, request)
+        result = import_curation(self.fits, self.root, allow_deferred_physical=True)
+        receipt, = result.refit_receipts
+        self.assertIn((0, 1), [(e['unit_idx'], e['template_version_idx']) for e in receipt['payload']['new_events']])
+        write_rows(self.journal, request, receipt)
+        replay = import_curation(self.fits, self.root)
+        self.assertEqual(replay.fit[0].refinement.events, result.fit[0].refinement.events)
+
+        # Same unit and tick, but only the first version was refit.
+        window = dict(segment_id=0, t_start=96, t_stop=97)
+        ordinary = refit_window(self.root, **window)
+        event, = ordinary.new_events
+        self.assertEqual((event['unit_idx'], event['template_version_idx']), (0, 0))
+        write_rows(self.journal, request, command(2, 'ApplyRefitPatch', category='physical', **window, **vars(ordinary)))
+        with self.assertRaises(CurationImportError) as error:
+            import_curation(self.fits, self.root)
+        self.assertEqual((error.exception.code, error.exception.seq), ('physical_edit', 1))
+
+    def test_only_immediate_matching_patch_satisfies_request(self):
+        export_bundle(self.fits, self.blocks, self.root)
+        patch = recorded_patch(self.root, 3)
+        rescue = command(1, 'RequestRescueSpike', category='physical', segment_id=1,
+                         sample_index=251, target_unit_idx=1)
+        wrong_unit = dict(rescue, payload=dict(rescue['payload'], target_unit_idx=0))
+        label = command(2, 'LabelUnit', unit_idx=0, label='good')
+        for rows in ((wrong_unit, patch), (rescue, label, patch), (rescue,)):
+            with self.subTest(rows=rows):
+                write_rows(self.journal, *rows)
+                with self.assertRaises(CurationImportError) as error:
+                    import_curation(self.fits, self.root)
+                self.assertEqual((error.exception.code, error.exception.seq), ('physical_edit', 1))
+
+    def test_invalid_physical_targets_and_windows(self):
+        export_bundle(self.fits, self.blocks, self.root)
+        ids = wire_ids(self.root)
+        rescue = dict(segment_id=1, sample_index=164, target_unit_idx=1)
+        invalid = [('RequestDeleteEvent', dict(event_id=i)) for i in
+                   (LARGE_ID, ids[0, 'take-A:weak'], float(ids[0, 'take-A:right']))]
+        invalid.extend([('PromoteAbstention', dict(component_id=99)),
+                        ('PromoteAbstention', dict(component_id=1, seed_id=ids[0, 'take-A:right']))])
+        for change in (dict(segment_id=2), dict(sample_index=448), dict(target_unit_idx=99), dict(channel_hint=4),
+                       dict(t_start=100, t_stop=164), dict(t_start=164, t_stop=449), dict(t_start=164)):
+            invalid.append(('RequestRescueSpike', dict(rescue, **change)))
+        for kind, payload in invalid:
+            with self.subTest(kind=kind, payload=payload):
+                write_rows(self.journal, command(1, kind, category='physical', **payload))
+                with self.assertRaises(CurationImportError) as error:
+                    import_curation(self.fits, self.root, allow_deferred_physical=True)
+                self.assertEqual((error.exception.code, error.exception.kind), ('invalid_command', kind))
+
+    def test_refit_patch_checksum_nonfinite_and_rehashed_invalid_rows(self):
+        export_bundle(self.fits, self.blocks, self.root)
+        ids = wire_ids(self.root)
+        patch = recorded_patch(self.root, 2)
+        p = patch['payload']
+        event, = p['new_events']
+        old = ids[1, 'take-B:pair-right']
+        self.assertEqual(event['event_id'], LARGE_ID)
+        self.assertEqual(p['replaced_event_ids'], [old])
+
+        def reject(payload, reason=None):
+            write_rows(self.journal, command(1, 'LabelUnit', unit_idx=0, label='good'), dict(patch, payload=payload))
+            with self.assertRaises(CurationImportError) as error:
+                import_curation(self.fits, self.root)
+            self.assertEqual((error.exception.code, error.exception.line), ('invalid_command', 2))
+            if reason:
+                self.assertIn(reason, error.exception.message)
+
+        reject(dict(p, residual_l2_after=p['residual_l2_after']+1), 'patch_sha256')
+        reject(dict(p, residual_l2_before=float('inf')), 'nonfinite')
+        reject(dict(p, new_events=[dict(event, amplitude_rel=float('nan'))]), 'nonfinite')
+        # Recompute the digest so each forged patch reaches semantic validation.
+        bad = [dict(segment_id=2), dict(t_start=-1), dict(t_stop=251), dict(t_stop=449),
+               dict(residual_l2_after=-1), dict(replaced_event_ids=[old, old]),
+               dict(replaced_event_ids=[ids[1, 'take-B:pair-left']]), dict(replaced_event_ids=[LARGE_ID]),
+               dict(new_events=[event, event]), dict(alternatives=[dict(p['alternatives'][0], seed_ids=[99])])]
+        for change in (dict(event_id=old), dict(event_id=2**63), dict(event_id=float(LARGE_ID)),
+                       dict(segment_id=0), dict(sample_index=252), dict(fractional_offset=.5),
+                       dict(amplitude_rel=0), dict(unit_idx=0), dict(template_version_idx=3), dict(component_id=1)):
+            bad.append(dict(new_events=[dict(event, **change)]))
+        for change in bad:
+            with self.subTest(change=change):
+                payload = dict(p, **change)
+                reject(dict(payload, patch_sha256=patch_checksum(payload)))
+
+    def test_refit_request_and_patch_window_limit_is_200_ms(self):
+        fit, block = self.fits[0], self.blocks[0]
+        limit = int(.2*block.clock.rate_hz)
+        stop = 98 + limit
+        # Keep the over-limit endpoint inside the segment.
+        pad = ((0, stop+1-len(block.raw)), (0, 0))
+        block = replace(block, clock=replace(block.clock, length=stop+1),
+                        raw=np.pad(block.raw, pad), valid=np.pad(block.valid, pad, constant_values=True))
+        export_bundle(fit, block, self.root)
+        key = wire_ids(self.root)[0, 'take-A:right']
+        request = command(1, 'RequestDeleteEvent', category='physical', event_id=key, t_start=98, t_stop=stop)
+        write_rows(self.journal, request)
+        result = import_curation(fit, self.root, blocks=block, allow_deferred_physical=True)
+        patch, = result.refit_receipts
+        self.assertEqual(patch['payload']['t_stop']-patch['payload']['t_start'], limit)
+        write_rows(self.journal, patch)
+        self.assertNotIn(key, import_curation(fit, self.root).unit_assignments)
+        for row in (request, patch):
+            with self.subTest(kind=row['kind']):
+                payload = dict(row['payload'], t_stop=stop+1)
+                if row is patch:
+                    payload['patch_sha256'] = patch_checksum(payload)
+                write_rows(self.journal, dict(row, payload=payload))
+                with self.assertRaises(CurationImportError) as error:
+                    import_curation(fit, self.root, blocks=block, allow_deferred_physical=True)
+                self.assertEqual(error.exception.code, 'invalid_command')
 
     def cli(self, *args, error=None):
         out, err = StringIO(), StringIO()
@@ -748,15 +1060,20 @@ class BundleTests(unittest.TestCase):
         self.assertEqual(result['labels'], {'0': 'good'})
         event = wire_ids(self.root)[0, 'take-A:right']
         journal = self.root.parent / 'edits.jsonl'
-        # Deferred physical payloads are opaque, including integers outside binary64 precision.
-        request = command(3, 'RequestDeleteEvent', category='physical', event_id=LARGE_ID)
+        # The recorded patch activates a real wire ID outside binary64 precision.
+        patch = recorded_patch(self.root, 3)
+        request = command(4, 'RequestDeleteEvent', category='physical', event_id=LARGE_ID, t_start=251, t_stop=252)
         write_rows(journal, command(1, 'SplitUnit', source_unit_idx=1, event_ids=[event], new_unit_idx=6),
-                   command(2, 'SetNote', target_kind='event', target_id=event, text='inspect'), request)
+                   command(2, 'SetNote', target_kind='event', target_id=event, text='inspect'), patch, request)
         self.cli(*args, '--journal', journal, '--allow', error='unrecognized arguments')
         self.cli(*args, '--journal', journal, error='physical_edit')
         result = self.cli(*args, '--journal', journal, '--allow-deferred-physical')
         self.assertEqual(result['labels'], {})
         self.assertEqual(result['deferred_physical'], [request])
+        receipt, = result['refit_receipts']
+        self.assertEqual(receipt['kind'], 'ApplyRefitPatch')
+        self.assertEqual(receipt['payload']['replaced_event_ids'], [LARGE_ID])
+        self.assertNotIn(LARGE_ID, {r['event_id'] for r in result['assignments']})
         self.assertEqual(result['notes'][0]['target_id'], event)
         self.assertEqual(result['notes'][0]['text'], 'inspect')
         moved = [r for r in result['assignments'] if r['unit_idx'] == 6]

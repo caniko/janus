@@ -14,7 +14,7 @@ import sys
 import numpy as np
 import scipy
 
-from . import __version__
+from . import __version__, refit_rpc
 from .core import FitResult, Recording, SolverConfig, fit_fixed_templates
 from .evaluation import evaluate_events
 from .io import file_sha256, load_recording, load_templates, save_events, save_recording, save_templates
@@ -80,7 +80,11 @@ def main(argv: list[str] | None = None) -> int:
     fit.add_argument("--templates", type=Path, required=True)
     fit.add_argument("--output", type=Path, required=True, help="New output directory")
     fit.add_argument("--config", type=Path)
+    serve = commands.add_parser("refit-serve", allow_abbrev=False, help="Serve local refits for a Janus bundle")
+    refit_rpc.add_arguments(serve)
     args = parser.parse_args(argv)
+    if args.command == "refit-serve":
+        return refit_rpc.run(serve, args)
     try:
         config = SolverConfig(**json.loads(args.config.read_text(encoding="utf-8"))) if args.config else SolverConfig()
         if args.command == "demo":

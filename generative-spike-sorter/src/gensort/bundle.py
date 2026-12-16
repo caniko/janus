@@ -25,13 +25,14 @@ and losing subsets without optimized events are evidence, not replayable edits.
 Singleton deltas are relative to the null; alternative deltas to the selection.
 
 ``import_curation`` requires the original fit. It replays a journal in memory,
-never writes back, and never refits. Original discovery, seed and solver trace
-records remain evidence, not a second run of inference. Only explicitly
-deferred physical commands are returned for later processing.
+never writes back, and applies recorded refit patches without solving again.
+Unpatched physical requests require explicit opt-in to a local refit. Original
+discovery, seed and solver trace records remain evidence.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, replace
+from bisect import bisect_left
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta
 from hashlib import sha256
 import json
@@ -73,6 +74,8 @@ class CuratedFit:
     segment. unit_assignments and template_assignments map *active* wire
     event_id to curated unit_idx and original template_version_idx. unit_ids
     and template_keys resolve these indices. Labels are keyed by unit_idx.
+    deferred_physical records requests executed locally; refit_receipts holds
+    the corresponding replayable ApplyRefitPatch commands, in execution order.
     """
     fit: object
     labels: dict[int, str]
@@ -84,6 +87,7 @@ class CuratedFit:
     template_assignments: dict[int, int]
     unit_ids: dict[int, str]
     template_keys: dict[int, tuple[str, str]]
+    refit_receipts: list[dict] = field(default_factory=list)
 
 
 def _check(ok, message):
@@ -662,6 +666,24 @@ class _Bundle:
                      time_seconds=fields['time_seconds'], status=fields['status'])
 
 
+def _validate_trials(trials, seeds, verify, choice=None):
+    _check(isinstance(trials, list), 'expected alternatives list')
+    for j, trial in enumerate(trials):
+        ids = _id_list(trial['seed_ids'], 'seed_ids', empty=True)
+        _check(_integer(trial['alt_idx'], 'alt_idx') == j and type(trial['replayable']) is bool
+               and ids <= seeds and isinstance(trial['events'], list)
+               and all(trial[k] is None or _number(trial[k]) for k in ('score', 'loss_delta')),
+               'invalid alternative')
+        seen = set()
+        for fields in trial['events']:
+            key = verify(fields)
+            _check(key not in seen, 'duplicate alternative event ID')
+            seen.add(key)
+        # Only score-only evidence may omit event rows.
+        if trial['events'] or trial['replayable'] or j == choice:
+            _check(seen == ids, 'alternative event IDs do not match seed IDs')
+
+
 def _validate_components(bundle, active):
     data, versions, sources = bundle.data, bundle.versions, bundle.sources
     a = data.events
@@ -710,25 +732,12 @@ def _validate_components(bundle, active):
                 discarded.add(key)
             trials = row['alternatives']
             choice = _integer(row['selected_alternative_idx'], 'selected_alternative_idx', len(trials))
-            for j, trial in enumerate(trials):
-                ids = {own(i) for i in trial['seed_ids']}
-                _check(_integer(trial['alt_idx'], 'alt_idx') == j and type(trial['replayable']) is bool
-                       and ids <= seeds and len(ids) == len(trial['seed_ids'])
-                       and all(trial[k] is None or _number(trial[k]) for k in ('score', 'loss_delta')),
-                       'invalid alternative')
-                seen = set()
-                for fields in trial['events']:
-                    key = verify(fields)
-                    _check(key not in seen, 'duplicate alternative event ID')
-                    seen.add(key)
-                    if j == choice:
-                        _check(key in active and a['component_id'][active[key]] == cid, 'missing selected event')
-                        _match_row(a, active[key], fields)
-                        selected.add(key)
-                # The current selection still identifies active events even when
-                # it is unscored. Only score-only evidence may omit event rows.
-                if trial['events'] or trial['replayable'] or j == choice:
-                    _check(seen == ids, 'alternative event IDs do not match seed IDs')
+            _validate_trials(trials, seeds, verify, choice)
+            for fields in trials[choice]['events']:
+                key = fields['event_id']
+                _check(key in active and a['component_id'][active[key]] == cid, 'missing selected event')
+                _match_row(a, active[key], fields)
+                selected.add(key)
         _check(not f.read(1), 'unindexed component data')
     for key, i in active.items():
         _check(key in selected or (a['component_id'][i] == -1 and key not in owners),
@@ -804,7 +813,15 @@ _COMMANDS = {
     'ResolveDuplicate': {'component_id', 'keep_event_ids', 'drop_event_ids', 'mode'},
     'SetNote': {'target_kind', 'target_id', 'text'},
 }
-
+_REQUESTS = {
+    'RequestDeleteEvent': {'event_id'},
+    'RequestRescueSpike': {'segment_id', 'sample_index', 'target_unit_idx', 'channel_hint'},
+    'PromoteAbstention': {'component_id', 'seed_id', 'rejected_seed_id', 'target_unit_idx'},
+}
+_PATCH_FIELDS = {'segment_id', 't_start', 't_stop', 'refit_id', 'replaced_event_ids', 'new_events',
+                 'alternatives', 'residual_l2_before', 'residual_l2_after', 'patch_sha256'}
+_JOURNAL_PATCH_FIELDS = {'refit_id', 'component_id', 'replaced_event_ids', 'new_events',
+                         'new_residual_l2', 'patch_sha256'}
 
 def _id_list(values, field, *, empty=False):
     _check(isinstance(values, list) and (empty or values), f'expected {field} list')
@@ -823,7 +840,12 @@ def _envelope(row, last):
     kind, payload = row['kind'], row['payload']
     _check(isinstance(payload, dict), 'invalid command payload')
     if row['class'] == 'physical':
-        _check(kind not in _COMMANDS, 'topological command classified as physical')
+        if kind == 'ApplyRefitPatch':
+            _check(set(payload) in (_PATCH_FIELDS, _JOURNAL_PATCH_FIELDS),
+                   'invalid ApplyRefitPatch payload')
+        else:
+            _check(kind in _REQUESTS and payload.keys() <= _REQUESTS[kind] | {'t_start', 't_stop'},
+                   'invalid physical request')
     else:
         _check(row['class'] == 'topological' and kind in _COMMANDS, 'unknown command class or kind')
         _check(set(payload) == _COMMANDS[kind], f'invalid {kind} payload')
@@ -863,9 +885,11 @@ class _Replay:
         self.wire = {(self.segment_ids[i], name): i for i, name in self.event_ids.items()}
         self.unit_ids = {v['unit_idx']: v['unit_id'] for v in bundle.versions}
         self.keys = {v['template_version_idx']: (v['unit_id'], v['template_version']) for v in bundle.versions}
-        self.labels, self.journal_notes, self.deferred = {}, {}, []
+        self.labels, self.journal_notes = {}, {}
+        self.deferred, self.receipts = [], []
+        self.max_event_id = len(bundle.sources)-1
         self.members, self.assignment, self.version = {}, {}, {}
-        self.changed = set()
+        self.changed = {}  # Wire overrides for journal edits; None marks a removed row.
         a = bundle.data.events
         for i, value in enumerate(a['event_id']):
             key = int(value)
@@ -925,11 +949,7 @@ class _Replay:
             for fields in trial['events']:
                 key = fields['event_id']
                 _check(key not in self.active, 'duplicate event ID in selection')
-                self.active[key] = self.bundle.native_event(component['segment_id'], fields)
-                self.version[key] = fields['template_version_idx']
-                self.assignment[key] = fields['unit_idx']
-                self.members.setdefault(cid, set()).add(key)
-                self.changed.add(key)
+                self.activate(fields, self.bundle.native_event(component['segment_id'], fields), cid)
         elif kind == 'ResolveDuplicate':
             cid = _integer(p['component_id'], 'component_id', len(self.bundle.index))
             keep = _id_list(p['keep_event_ids'], 'keep_event_ids')
@@ -940,11 +960,155 @@ class _Replay:
                    (p['mode'] == 'superposition' and len(keep) >= 2), 'invalid duplicate resolution mode')
             self.drop(cid, drop)
 
+    def activate(self, fields, event, cid):
+        key = fields['event_id']
+        self.active[key] = event
+        self.version[key] = fields['template_version_idx']
+        self.assignment[key] = fields['unit_idx']
+        if cid != -1:
+            self.members.setdefault(cid, set()).add(key)
+        self.changed[key] = dict(event_id=key, segment_id=self.segment_ids[key], component_id=cid,
+                                 flags=fields.get('flags', 0), template_version_idx=self.version[key],
+                                 unit_idx=self.assignment[key], sample_index=fields['sample_index'],
+                                 fractional_offset=event.fractional_offset, amplitude_rel=event.amplitude_rel)
+
     def drop(self, cid, ids):
         for key in ids:
             del self.active[key], self.assignment[key], self.version[key]
-            self.changed.add(key)
-            self.members[cid].remove(key)
+            self.changed[key] = None
+            if cid != -1:
+                self.members[cid].remove(key)
+
+    def refit_events(self, sid, start, stop):
+        """Include fixed neighbors whose tails reach the padded voltage window."""
+        margin = self.bundle.data.templates.shape[1]//2 + 2
+        start -= 2*margin
+        stop += 2*margin
+        a = self.bundle.data.events
+        lo = bisect_left(a['segment_id'], sid)
+        hi = bisect_left(a['segment_id'], sid+1, lo)
+        first = bisect_left(a['sample_index'], start, lo, hi)
+        last = bisect_left(a['sample_index'], stop, first, hi)
+        for i in range(first, last):
+            if int(a['event_id'][i]) not in self.changed:
+                row = {name: col[i].item() for name, col in a.items()}
+                row['unit_idx'] = self.assignment[row['event_id']]
+                yield row
+        for row in self.changed.values():
+            if row is not None and row['segment_id'] == sid and start <= row['sample_index'] < stop:
+                yield dict(row, unit_idx=self.assignment[row['event_id']])
+
+    def register(self, sid, key):
+        name = f'refit:{key}'
+        while (sid, name) in self.wire:
+            name += ':refit'
+        self.event_ids[key], self.segment_ids[key] = name, sid
+        self.wire[sid, name] = key
+        self.max_event_id = max(self.max_event_id, key)
+        return name
+
+    def patch(self, p):
+        from .inference.local_refit import patch_digest
+
+        data = self.bundle.data
+        windowed = 'segment_id' in p
+        identifiers(p['refit_id'])
+        if windowed:
+            sid = _integer(p['segment_id'], 'segment_id', len(data.segments))
+            segment = data.segments[sid]
+            start, stop = _window_bounds(data, sid, p)
+            _check(p['patch_sha256'] == patch_digest(sid, start, stop, p), 'patch_sha256 mismatch')
+            _check(all(_number(p[k]) and p[k] >= 0 for k in ('residual_l2_before', 'residual_l2_after')),
+                   'invalid refit residual')
+            seeds = _id_list(p['replaced_event_ids'], 'replaced_event_ids', empty=True)
+            _check(sorted(seeds) == p['replaced_event_ids'], 'unsorted replaced_event_ids')
+            aliases = set()
+            removed = 0
+            for row in self.refit_events(sid, start, stop):
+                key = row['event_id']
+                # A rescue can inherit its template from a fixed split or merged neighbor.
+                aliases.add((row['unit_idx'], row['template_version_idx']))
+                if key in seeds and start <= row['sample_index'] < stop:
+                    self.drop(row['component_id'], (key,))
+                    removed += 1
+            _check(removed == len(seeds), 'replaced event not active in refit window')
+        else:
+            digest = p['patch_sha256']
+            _check(isinstance(digest, str) and len(digest) == 64 and all(c in '0123456789abcdef' for c in digest),
+                   'invalid patch_sha256')
+            _check(_number(p['new_residual_l2']) and p['new_residual_l2'] >= 0, 'invalid refit residual')
+            patch_cid = p['component_id']
+            if patch_cid is not None:
+                _check(type(patch_cid) is int, 'invalid component_id')
+                self.bundle.component(patch_cid)
+            seeds = _id_list(p['replaced_event_ids'], 'replaced_event_ids', empty=True)
+            _check(sorted(seeds) == p['replaced_event_ids'], 'unsorted replaced_event_ids')
+            aliases = {(self.assignment[k], self.version[k]) for k in self.active}
+            for key in p['replaced_event_ids']:
+                _check(key in self.active, 'replaced event not active')
+                ev_sid = self.segment_ids[key]
+                ev_tick = self.active[key].sample_index - data.segments[ev_sid]['source_start_sample']
+                cid = next((r['component_id'] for r in self.refit_events(ev_sid, ev_tick, ev_tick + 1)
+                            if r['event_id'] == key), -1)
+                self.drop(cid, (key,))
+
+        def verify(row):
+            ev_sid = sid if windowed else _integer(row['segment_id'], 'segment_id', len(data.segments))
+            seg = data.segments[ev_sid]
+            tick = _integer(row['sample_index'], 'sample_index', seg['n_samples'])
+            if windowed:
+                _check(_integer(row.get('segment_id', sid), 'segment_id') == sid and start <= tick < stop,
+                       'refit event outside window')
+            _integer(row.get('flags', 0), 'flags', 32)
+            cid = row.get('component_id', -1)
+            if cid is None:
+                cid = -1
+            _check(type(cid) is int, 'invalid component_id')
+            if cid != -1:
+                _check(self.bundle.component(cid)['segment_id'] == ev_sid, 'refit component segment mismatch')
+            version = self.bundle.versions[_integer(row['template_version_idx'], 'template_version_idx',
+                                                    len(self.bundle.versions))]
+            unit = self.unit(row['unit_idx'])
+            _check(unit == version['unit_idx'] or (unit, row['template_version_idx']) in aliases,
+                   'refit unit/template mismatch')
+            amp = row['amplitude_rel']
+            _check(_number(amp) and amp > 0 and isfinite(amp * version['baseline_amplitude_uv']),
+                   'invalid refit amplitude')
+            clock = _clock(seg, data.manifest['sampling_rate_hz'])
+            sample = tick + seg['source_start_sample']
+            time = clock.seconds(sample, row['fractional_offset'])
+            return ev_sid, clock, version, sample, time
+
+        high = self.max_event_id
+        previous = (-1, -1, -1)
+        _check(isinstance(p['new_events'], list), 'expected new_events list')
+        for row in p['new_events']:
+            _check(isinstance(row, dict) and 'segment_id' in row and row.keys() <= _COLUMNS.keys(),
+                   'invalid refit event fields')
+            key = _integer(row['event_id'], 'event_id')
+            _check(key > high and key not in self.event_ids, 'refit event ID must be fresh')
+            ev_sid, clock, version, sample, time = verify(row)
+            _check((ev_sid, sample, key) > previous, 'unsorted refit events')
+            previous = ev_sid, sample, key
+            name = self.register(ev_sid, key)
+            event = Event(event_id=name, segment_id=clock.segment_id, clock_id=clock.clock_id,
+                          unit_id=version['unit_id'], template_version=version['template_version'],
+                          sample_index=sample, fractional_offset=row['fractional_offset'], time_seconds=time,
+                          amplitude_rel=row['amplitude_rel'], status='provisional')
+            cid = row.get('component_id', -1)
+            self.activate(row, event, -1 if cid is None else cid)
+            seeds.add(key)
+
+        if windowed:
+            def candidate(row):
+                key = _integer(row['event_id'], 'event_id')
+                _, _, _, _, time = verify(row)
+                _check(row['status'] in ('assigned', 'provisional') and _number(row['time_seconds'])
+                       and abs(time-row['time_seconds']) <= 1e-12, 'invalid refit candidate')
+                return key
+
+            # A losing candidate retains its source ID. Winners use the new IDs.
+            _validate_trials(p['alternatives'], seeds, candidate)
 
     def finish(self, notes):
         # Relabel from the original version once, not once per command. Distinct
@@ -971,6 +1135,11 @@ class _Replay:
 
             def assigned(key):
                 e = self.active[key]
+                # The shared bundle bank may span distinct native Rings.
+                if e.key not in bank:
+                    bank[e.key] = next((u, c) for source in self.fit
+                                       for u, c in zip(source.units, source.coefficients, strict=True)
+                                       if u.key == e.key)
                 uid = self.unit_ids[self.assignment[key]]
                 if uid == e.unit_id:
                     return e
@@ -1001,7 +1170,7 @@ class _Replay:
         else:
             fit = curate(self.fit, None)
         return CuratedFit(fit, self.labels, notes, self.deferred, self.event_ids, self.segment_ids,
-                          self.assignment, self.version, self.unit_ids, self.keys)
+                          self.assignment, self.version, self.unit_ids, self.keys, self.receipts)
 
 
 def _records(path, code):
@@ -1015,21 +1184,161 @@ def _records(path, code):
             yield line, row
 
 
-def _journal(state, path, allow_deferred_physical):
+def _window_bounds(data, sid, p):
+    start = _integer(p['t_start'], 't_start')
+    stop = _integer(p['t_stop'], 't_stop')
+    _check(start < stop <= data.segments[sid]['n_samples']
+           and stop-start <= int(.200 * data.manifest['sampling_rate_hz']), 'invalid refit window')
+    return start, stop
+
+
+def _request(state, row):
+    """Resolve the request target against active wire IDs, not source names."""
+    data = state.bundle.data
+    kind, p = row['kind'], row['payload']
+    if kind == 'RequestDeleteEvent':
+        key = _integer(p['event_id'], 'event_id')
+        _check(key in state.active, 'delete requires an active event')
+        sid = state.segment_ids[key]
+        tick = state.active[key].sample_index - data.segments[sid]['source_start_sample']
+        params = dict(forbidden_event_ids=[key])
+    elif kind == 'RequestRescueSpike':
+        sid = _integer(p['segment_id'], 'segment_id', len(data.segments))
+        tick = _integer(p['sample_index'], 'sample_index', data.segments[sid]['n_samples'])
+        hint = p.get('channel_hint')
+        if hint is not None:
+            _integer(hint, 'channel_hint', data.manifest['n_channels'])
+        unit = state.unit(p['target_unit_idx'])
+        params = dict(rescue_hints=[dict(sample_index=tick, unit_idx=unit, channel_hint=hint)])
+    else:
+        component = state.bundle.component(p['component_id'])
+        sid = component['segment_id']
+        candidates = component['rejected']
+        seed_key = 'rejected_seed_id' if 'rejected_seed_id' in p else ('seed_id' if 'seed_id' in p else None)
+        if seed_key is not None:
+            seed = _integer(p[seed_key], seed_key)
+            candidates = [r for r in candidates if r['seed_id'] == seed]
+        _check(len(candidates) == 1 and candidates[0]['seed_id'] not in state.active,
+               'promotion requires one rejected seed')
+        target = candidates[0]
+        tick = target['sample_index']
+        unit = state.unit(p['target_unit_idx']) if 'target_unit_idx' in p else target['unit_idx']
+        params = dict(component_id=p['component_id'], _promotion_version_idx=target['template_version_idx'],
+                      rescue_hints=[dict(sample_index=tick, unit_idx=unit)])
+    if 't_start' in p or 't_stop' in p:
+        start, stop = _window_bounds(data, sid, p)
+        _check(start <= tick < stop, 'request target outside refit window')
+    return sid, tick, params
+
+
+def _matches_deletion(state, key, tick, patch):
+    replaced = patch['replaced_event_ids']
+    if key not in replaced:
+        return False
+    # Refitting allocates fresh IDs even to surviving spikes. A survivor within
+    # the one-tick recentering range must be attributable to another source.
+    unit, version = state.assignment[key], state.version[key]
+    survivors = [e['sample_index'] for e in patch['new_events']
+                 if e['unit_idx'] == unit and e['template_version_idx'] == version]
+    if not any(abs(sample-tick) <= 1 for sample in survivors):
+        return True
+    origin = state.active[key].sample_index - tick
+    others = sorted(state.active[i].sample_index - origin for i in replaced
+                    if i != key and state.assignment[i] == unit and state.version[i] == version)
+    # Patch rows are time sorted; consume each possible neighbor at most once.
+    pos = 0
+    for sample in survivors:
+        pos = bisect_left(others, sample-1, pos)
+        if pos == len(others) or others[pos] > sample+1:
+            return False
+        pos += 1
+    return True
+
+
+def _matches(state, request, patch):
+    sid, tick, params = _request(state, request)
+    p = request['payload']
+    if 'segment_id' in patch:
+        if sid != patch['segment_id'] or not patch['t_start'] <= tick < patch['t_stop']:
+            return False
+        if 't_start' in p and (p['t_start'], p['t_stop']) != (patch['t_start'], patch['t_stop']):
+            return False
+    if 'event_id' in p:
+        return _matches_deletion(state, p['event_id'], tick, patch)
+    unit = params['rescue_hints'][0]['unit_idx']
+    version = params.get('_promotion_version_idx')
+    patch_cid = patch.get('component_id')
+    # Local optimization can recenter a rescue by one tick.
+    return any(e['segment_id'] == sid and e['unit_idx'] == unit and abs(e['sample_index']-tick) <= 1
+               and (version is None or e['template_version_idx'] == version)
+               and ('component_id' not in p
+                    or (e.get('component_id') if e.get('component_id') is not None else patch_cid) in (None, -1, p['component_id']))
+               for e in patch['new_events'])
+
+
+def _refit(state, request, blocks, seq, pending_deletes):
+    from .inference.local_refit import refit_window
+
+    data = state.bundle.data
+    sid, tick, params = _request(state, request)
+    margin = data.templates.shape[1]//2 + 2
+    if 't_start' in request['payload']:
+        start, stop = request['payload']['t_start'], request['payload']['t_stop']
+    else:
+        width = min(2*margin+1, int(.200 * data.manifest['sampling_rate_hz']))
+        start = max(0, tick-width//2)
+        stop = min(start+width, data.segments[sid]['n_samples'])
+    current = list(state.refit_events(sid, start, stop))
+    if pending_deletes:
+        params['pinned_events'] = [e for e in current if e['event_id'] in pending_deletes
+                                   and start <= e['sample_index'] < stop]
+    window = dict(segment_id=sid, t_start=start, t_stop=stop)
+    patch = refit_window(state.bundle, **window, **params, current_events=current,
+                         min_next_event_id=state.max_event_id if state.max_event_id >= 0 else None,
+                         block_override=None if blocks is None else blocks[sid])
+    payload = {**window, **vars(patch)}
+    state.patch(payload)
+    state.deferred.append(request)
+    state.receipts.append(dict(request, seq=seq, kind='ApplyRefitPatch', payload=payload))
+
+
+def _journal(state, path, allow_deferred_physical, blocks):
+    pending = []
     last = -1
     for line, row in _records(path, 'invalid_command'):
         context = dict(line=line, seq=row.get('seq'), kind=row.get('kind'))
         try:
             _envelope(row, last)
-            last = row['seq']
-            if row['class'] == 'physical':
-                if allow_deferred_physical is not True:
-                    raise CurationImportError('physical_edit', 'physical command requires deferred refit', **context)
-                state.deferred.append(row)
+            if row['kind'] == 'ApplyRefitPatch':
+                if pending and pending[-1][1]['seq'] == last and _matches(state, pending[-1][1], row['payload']):
+                    pending.pop()
+                state.patch(row['payload'])
+            elif row['class'] == 'physical':
+                pending.append((context, row))
             else:
                 state.apply(row)
+            last = row['seq']
         except CurationImportError:
             raise
+        except _BAD_INPUT as exc:
+            raise CurationImportError('invalid_command', str(exc), **context) from exc
+    if not pending:
+        return
+    if allow_deferred_physical is not True:
+        raise CurationImportError('physical_edit', 'physical command requires a refit patch', **pending[0][0])
+    if blocks is not None:
+        blocks = (blocks,) if isinstance(blocks, Block) else tuple(blocks)
+        _check(len(blocks) == len(state.bundle.data.segments) and all(isinstance(b, Block) for b in blocks),
+               'expected one Block per segment')
+    # Preserve the wire IDs of later deletion targets across overlapping solves.
+    pending_deletes = {row['payload']['event_id'] for _, row in pending
+                       if row['kind'] == 'RequestDeleteEvent' and type(row['payload'].get('event_id')) is int}
+    for context, request in pending:
+        try:
+            last = _integer(last+1, 'receipt seq', 1 << 64)
+            if request['kind'] == 'RequestDeleteEvent':
+                pending_deletes.discard(request['payload']['event_id'])
+            _refit(state, request, blocks, last, pending_deletes)
         except _BAD_INPUT as exc:
             raise CurationImportError('invalid_command', str(exc), **context) from exc
 
@@ -1058,11 +1367,12 @@ def _notes(state, path):
     return notes
 
 
-def import_curation(fit, bundle_dir, *, journal_path=None, allow_deferred_physical=False) -> CuratedFit:
+def import_curation(fit, bundle_dir, *, journal_path=None, allow_deferred_physical=False, blocks=None) -> CuratedFit:
     """Validate the original source, then replay strictly increasing uint64 commands.
 
-    Physical payloads are opaque and rejected unless explicitly deferred. No
-    command mutates the input fit or files, even if a later record is invalid.
+    Recorded patches replay directly. Opt in to solve remaining requests in
+    journal order using native blocks or, by default, bundle voltage. No command
+    mutates the input fit or files, even if a later record is invalid.
     """
     root = Path(bundle_dir)
     try:
@@ -1072,7 +1382,7 @@ def import_curation(fit, bundle_dir, *, journal_path=None, allow_deferred_physic
         raise CurationImportError('invalid_bundle', str(exc)) from exc
     try:
         path = root/'curation_journal.jsonl' if journal_path is None else Path(journal_path)
-        _journal(state, path, allow_deferred_physical)
+        _journal(state, path, allow_deferred_physical, blocks)
         return state.finish(_notes(state, root/'notes.jsonl'))
     except CurationImportError:
         raise
