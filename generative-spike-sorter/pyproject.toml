@@ -28,6 +28,7 @@ dev = ["jsonschema>=4.26,<5", "pytest>=9,<10"]
 
 [project.scripts]
 gensort = "gensort.__main__:main"
+gensort-bundle = "gensort.bundle_cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

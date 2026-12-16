@@ -19,9 +19,9 @@ when a template spans groups. CMR is a derived view, not stored voltage.
 ``validate_bundle`` checks immutable files and returns the manifest. Hashes
 check consistency, not authenticity. ``reconstruct_voltage`` renders float64
 windows from the float32 wire data, without Torch or the original fit. Native
-residual norms precede quantization; relative precision is not bounded for a
-near-zero residual. Components retain native trial evidence. A score-only
-losing subset has replayable=false: seed locations are NOT optimized events.
+residual norms precede quantization; export requires relative residual error
+below 1e-4 per segment (exact zero for a zero reference). Unscored selections
+and losing subsets without optimized events are evidence, not replayable edits.
 Singleton deltas are relative to the null; alternative deltas to the selection.
 
 ``import_curation`` requires the original fit. It replays a journal in memory,
@@ -35,7 +35,7 @@ from dataclasses import dataclass, replace
 from datetime import datetime, timedelta
 from hashlib import sha256
 import json
-from math import isfinite
+from math import hypot, isfinite
 from pathlib import Path
 
 import numpy as np
@@ -252,6 +252,11 @@ def _cross_group(events, group, tolerance):
     return cross
 
 
+def _scored_trial(trial):
+    # A synthetic selection may carry the trace's 'after' value, not a trial score.
+    return trial.get('score') is not None and trial.get('status') != 'native_selection'
+
+
 def _trials(row, selected, wire, event_fields):
     """Only a matching winner can borrow the optimized native parameters."""
     trials, choice = [], None
@@ -261,33 +266,37 @@ def _trials(row, selected, wire, event_fields):
     after = None if changed else row.get('after')
     for trial in row.get('alternatives', ()):
         ids = trial['ids']
-        _check(len(set(ids)) == len(ids) and set(ids) <= domain, 'invalid trial seed IDs')
+        seed_ids = set(ids)
+        _check(len(seed_ids) == len(ids) and seed_ids <= domain, 'invalid trial seed IDs')
         score = trial.get('score')
         events = trial.get('events')
         if events is None and not ids:
             events = ()
-        if (events is None and not changed and set(ids) == selected.keys()
+        if (events is None and not changed and seed_ids == selected.keys()
                 and (after is None or score == after)):
             events = [selected[key] for key in ids]
         exact = events is not None
         if exact:
             by_id = {e.event_id: e for e in events}
-            _check(len(by_id) == len(events) == len(ids), 'duplicate or missing trial events')
+            _check(len(events) == len(ids) and by_id.keys() == seed_ids, 'trial event IDs do not match seed IDs')
             if by_id == selected and (choice is None or score == after):
                 choice = len(trials)
         evidence = {k: v for k, v in trial.items() if k not in ('ids', 'events')}
         evidence.update(alt_idx=len(trials), score=score, seed_ids=[wire(i) for i in ids],
-                        events=[event_fields(e) for e in events] if exact else [], replayable=exact)
+                        events=[event_fields(e) for e in events] if exact else [],
+                        replayable=exact and _scored_trial(trial))
         if not exact:
             evidence['unavailable_reason'] = 'optimized_parameters_not_recorded'
+        elif not evidence['replayable']:
+            evidence['unavailable_reason'] = 'no_scored_trial'
         trials.append(evidence)
     if choice is None:
         # Incomplete support, post-solver ownership edits and alias abstentions
         # can leave a current selection with no corresponding scored trial.
         choice = len(trials)
         trials.append(dict(alt_idx=choice, score=after, seed_ids=[wire(i) for i in selected],
-                           events=[event_fields(e) for e in selected.values()], replayable=True,
-                           status='native_selection'))
+                           events=[event_fields(e) for e in selected.values()], replayable=False,
+                           status='native_selection', unavailable_reason='no_scored_trial'))
     base = trials[choice]['score']
     for trial in trials:
         score = trial['score']
@@ -338,9 +347,11 @@ def _component(row, cid, sid, seeds, active, rejected, wire, event_fields, resid
     return component, int(ambiguous) | (2 if truncated else 0)
 
 
-def _project_segment(ring, block, sid, versions, dominant, half, flags, sources, rows, offsets, stream):
+def _project_segment(ring, block, sid, versions, dominant, templates, flags, sources, columns,
+                     offsets, stream, voltage):
     from .inference.wideband import residual
 
+    half = templates.shape[1]//2 + 2
     lookup = {(v['unit_id'], v['template_version']): v for v in versions}
     bank = {u.key: u for u in ring.units}
     numbers = {}
@@ -386,7 +397,6 @@ def _project_segment(ring, block, sid, versions, dominant, half, flags, sources,
                                      error, half, block.start)
         component['score_type'] = r.score_type
         owned = set(component['seed_ids'])
-        owned.update(e['event_id'] for a in component['alternatives'] for e in a['events'])
         _check(owned.isdisjoint(assigned), 'event belongs to multiple components')
         for key in owned:
             assigned[key] = cid, bits
@@ -398,13 +408,20 @@ def _project_segment(ring, block, sid, versions, dominant, half, flags, sources,
     if len(set(dominant)) > 1:
         group = dict(zip(lookup, dominant, strict=True))
         cross = _cross_group(r.events, group, block.clock.rate_hz*3/10000)
-    for e in r.events:
+    # Sort only the wire projection, never the native residual accumulation.
+    for i, e in enumerate(sorted(r.events, key=lambda e: (e.sample_index, numbers[e.event_id]))):
         item = fields(e)
         cid, bits = assigned.get(item['event_id'], (-1, 0))
         extra = _integer(flags.get(e.event_id, 0), 'event flags', 32)
         _check(not extra & ~24, 'only pinned and pending-refit bits may be supplied')
         item.update(segment_id=sid, component_id=cid, flags=bits | extra | (4 if e.event_id in cross else 0))
-        rows.append(item)
+        for name, column in columns.items():
+            column[i] = item[name]
+    frac, amp = columns['fractional_offset'], columns['amplitude_rel']
+    # Nearest f32 to a canonical value just below .5 may be .5 itself.
+    np.minimum(frac, np.nextafter(np.float32(.5), np.float32(0)), out=frac)
+    _check(np.isfinite(amp).all() and (amp > 0).all(), 'unrepresentable amplitude')
+    _check_residual(sid, voltage, templates, columns, error, norm)
     return norm
 
 
@@ -451,27 +468,26 @@ def export_bundle(fit, blocks, out_dir, *, metadata=None) -> Path:
     (root/'events').mkdir()
     (root/'segments').mkdir()
     np.save(root/'templates.npy', templates, allow_pickle=False)
-    sources, rows, offsets, norms, voltage_hashes = [], [], [], [], []
+    sources, offsets, norms, voltage_hashes = [], [], [], []
+    count = sum(len(ring.refinement.events) for ring in rings)
+    events = {name: np.empty(count, dtype=dtype) for name, dtype in _COLUMNS.items()}
+    cursor = 0
     with (root/'components.jsonl').open('xb') as stream:
         for seg, block, ring, bits in zip(segments, blocks, rings, flags, strict=True):
             voltage = block.voltage().astype('<f4')
             _check(np.isfinite(voltage).all(), 'unrepresentable voltage')
             voltage.tofile(root/seg['path'])
             voltage_hashes.append(sha256(voltage).hexdigest())
-            del voltage
+            stop = cursor + len(ring.refinement.events)
+            columns = {name: a[cursor:stop] for name, a in events.items()}
             norms.append(_project_segment(ring, block, seg['segment_id'], versions, dominant,
-                                          k//2+2, bits, sources, rows, offsets, stream))
+                                          templates, bits, sources, columns, offsets, stream, voltage))
+            cursor = stop
+            del voltage
     np.save(root/'components.idx.npy', np.asarray(offsets, dtype='<i8').reshape(-1, 2), allow_pickle=False)
     for name, table in zip(_SIDECARS[:3], (segments, versions, sources)):
         (root/name).write_bytes(_encode(table))
-    rows.sort(key=lambda r: (r['segment_id'], r['sample_index'], r['event_id']))
-    for name, dtype in _COLUMNS.items():
-        column = np.fromiter((r[name] for r in rows), dtype=dtype, count=len(rows))
-        if name == 'fractional_offset':
-            # Nearest f32 to a canonical value just below .5 may be .5 itself.
-            np.minimum(column, np.nextafter(np.float32(.5), np.float32(0)), out=column)
-        if name == 'amplitude_rel':
-            _check(np.isfinite(column).all() and (column > 0).all(), 'unrepresentable amplitude')
+    for name, column in events.items():
         np.save(root/'events'/(name+'.npy'), column, allow_pickle=False)
     invariants = dict(events_sha256=_hash(_event_paths(root)), templates_sha256=_hash([root/'templates.npy']),
                       residual_l2_by_segment=norms, fit_sha256=_fit_digest(rings),
@@ -565,6 +581,26 @@ def _wire(root):
     return _Wire(root, m, segments, templates, events)
 
 
+def _check_residual(sid, voltage, templates, columns, native, norm):
+    # Bound the extra float64 workspace; reuse the prediction for both differences.
+    step = max(1, (1 << 20) // voltage.shape[1])
+    difference = 0.
+    for start in range(0, len(voltage), step):
+        stop = min(start + step, len(voltage))
+        wire = _prediction(templates, columns, start, stop)
+        np.subtract(voltage[start:stop], wire, out=wire)
+        if norm == 0:
+            _check(not wire.any() and not native[start:stop].any(),
+                   f'segment {sid}: float32 wire residual must exactly match zero native residual')
+        else:
+            wire -= native[start:stop]
+            difference = hypot(difference, np.linalg.norm(wire))
+        del wire
+    if norm:
+        relative = difference / norm
+        _check(relative < 1e-4, f'segment {sid}: float32 wire relative residual error {relative} must be < 1e-4')
+
+
 def reconstruct_voltage(bundle_dir, segment_id, t_start, t_stop):
     """Return (prediction, residual) in µV on [t_start,t_stop), including tails."""
     data = _wire(Path(bundle_dir))
@@ -573,19 +609,24 @@ def reconstruct_voltage(bundle_dir, segment_id, t_start, t_stop):
     s = data.segments[_integer(segment_id, 'segment_id', len(data.segments))]
     n, d = s['n_samples'], data.manifest['n_channels']
     _check(_integer(t_start, 't_start', n+1) <= _integer(t_stop, 't_stop', n+1), 'reversed window')
-    prediction = np.zeros((t_stop-t_start, d), dtype=np.float64)
     if t_stop == t_start:
-        return prediction, np.empty_like(prediction)
+        return np.empty((0, d), dtype=np.float64), np.empty((0, d), dtype=np.float64)
+    lo, hi = np.searchsorted(data.events['segment_id'], [segment_id, segment_id+1])
+    columns = {name: a[lo:hi] for name, a in data.events.items()}
+    prediction = _prediction(data.templates, columns, t_start, t_stop)
     voltage = np.memmap(data.root/s['path'], mode='r', dtype='<f4', shape=prediction.shape,
                         offset=t_start*d*4)
-    a = data.events
-    k = data.templates.shape[1]
-    lo, hi = np.searchsorted(a['segment_id'], [segment_id, segment_id+1])
-    start, stop = lo + np.searchsorted(a['sample_index'][lo:hi], [t_start-k//2-2, t_stop+k//2+2])
+    return prediction, voltage-prediction
+
+
+def _prediction(templates, a, t_start, t_stop):
+    _, k, d = templates.shape
+    prediction = np.zeros((t_stop-t_start, d), dtype=np.float64)
+    start, stop = np.searchsorted(a['sample_index'], [t_start-k//2-2, t_stop+k//2+2])
     for i in range(start, stop):
         center = int(a['sample_index'][i])-t_start-k//2
         offset, amp = float(a['fractional_offset'][i]), float(a['amplitude_rel'][i])
-        knots = data.templates[a['template_version_idx'][i]]
+        knots = templates[a['template_version_idx'][i]]
         for j in range(-2, 3):
             r = abs(j-offset)
             weight = (4+r*r*(3*r-6) if r < 1 else max(2-r, 0)**3)/6
@@ -594,7 +635,7 @@ def reconstruct_voltage(bundle_dir, segment_id, t_start, t_stop):
             if weight and first < last:
                 prediction[left+first:left+last] += np.multiply(knots[first:last], amp*weight,
                                                                 dtype=np.float64)
-    return prediction, voltage-prediction
+    return prediction
 
 
 @dataclass
@@ -670,12 +711,10 @@ def _validate_components(bundle, active):
             trials = row['alternatives']
             choice = _integer(row['selected_alternative_idx'], 'selected_alternative_idx', len(trials))
             for j, trial in enumerate(trials):
-                ids = trial['seed_ids']
-                exact = trial['replayable']
-                _check(_integer(trial['alt_idx'], 'alt_idx') == j and type(exact) is bool
-                       and all(own(i) in seeds for i in ids) and len(ids) == len(set(ids))
-                       and all(trial[k] is None or _number(trial[k]) for k in ('score', 'loss_delta'))
-                       and (len(trial['events']) == len(ids) if exact else not trial['events'] and j != choice),
+                ids = {own(i) for i in trial['seed_ids']}
+                _check(_integer(trial['alt_idx'], 'alt_idx') == j and type(trial['replayable']) is bool
+                       and ids <= seeds and len(ids) == len(trial['seed_ids'])
+                       and all(trial[k] is None or _number(trial[k]) for k in ('score', 'loss_delta')),
                        'invalid alternative')
                 seen = set()
                 for fields in trial['events']:
@@ -686,6 +725,10 @@ def _validate_components(bundle, active):
                         _check(key in active and a['component_id'][active[key]] == cid, 'missing selected event')
                         _match_row(a, active[key], fields)
                         selected.add(key)
+                # The current selection still identifies active events even when
+                # it is unscored. Only score-only evidence may omit event rows.
+                if trial['events'] or trial['replayable'] or j == choice:
+                    _check(seen == ids, 'alternative event IDs do not match seed IDs')
         _check(not f.read(1), 'unindexed component data')
     for key, i in active.items():
         _check(key in selected or (a['component_id'][i] == -1 and key not in owners),
@@ -876,7 +919,8 @@ class _Replay:
             component = self.bundle.component(cid)
             trials = component['alternatives']
             trial = trials[_integer(p['alt_idx'], 'alt_idx', len(trials))]
-            _check(trial['replayable'], 'optimized parameters unavailable for this alternative')
+            _check(trial['replayable'] and _scored_trial(trial),
+                   'scored optimized parameters unavailable for this alternative')
             self.drop(cid, self.members.get(cid, set()).copy())
             for fields in trial['events']:
                 key = fields['event_id']
@@ -941,11 +985,10 @@ class _Replay:
             events = [assigned(k) for k in original if k in self.active]
             rejected = r.rejected
             if self.changed:
-                extra = [assigned(k) for k in self.changed if k in self.active and k not in original
-                         and (sid is None or self.segment_ids[k] == sid)]
-                if extra:
-                    events.extend(extra)
-                    events.sort(key=lambda e: (segments[e.segment_id], e.sample_index+e.fractional_offset, e.event_id))
+                # Preserve native addition order, including ties outside the edit.
+                promoted = sorted(k for k in self.changed if k in self.active and k not in original
+                                  and (sid is None or self.segment_ids[k] == sid))
+                events.extend(assigned(k) for k in promoted)
                 seeds = {identify(e): e for e in ring.seeds}
                 rejected = tuple(e for e in rejected if identify(e) not in self.active)
                 rejected += tuple(seeds.get(k, e) for k, e in original.items() if k not in self.active)
@@ -993,15 +1036,21 @@ def _journal(state, path, allow_deferred_physical):
 
 def _notes(state, path):
     notes = []
+    mirrors = {}
     if path.exists():
         for line, row in _records(path, 'invalid_note'):
             try:
                 state.note(row)
                 if 'seq' in row:
                     seq = _integer(row['seq'], 'seq', 1 << 64)
+                    if seq in mirrors:
+                        # JSON metadata distinguishes e.g. true from 1, unlike dict equality.
+                        _check(_encode(row) == _encode(mirrors[seq]), 'conflicting note mirror')
+                        continue
                     mirror = state.journal_notes.pop(seq, None)
                     if mirror is not None:
                         _check(all(mirror[k] == row[k] for k in _COMMANDS['SetNote']), 'conflicting note mirror')
+                        mirrors[seq] = row
                 notes.append(row)
             except _BAD_INPUT as exc:
                 raise CurationImportError('invalid_note', str(exc), line=line, seq=row.get('seq')) from exc
