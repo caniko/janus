@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 import os
 from pathlib import Path
 import subprocess
@@ -10,7 +9,6 @@ import sys
 import tempfile
 import time
 import unittest
-import zipfile
 
 import numpy as np
 
@@ -26,74 +24,28 @@ if str(ROOT) not in sys.path:
 from scripts.generate_sorrel_fixture import make_fixture
 
 
-def _resolve_sorrel_bundle_env(tmp_root: Path) -> tuple[bool, dict[str, str]]:
-    """Locate Phase C `sorrel-py` bindings (`sorrel.open_bundle`).
-
-    Returns `(in_process, env)`:
-    - If the currently imported `sorrel` module already exposes `open_bundle`,
-      run in-process (`in_process=True`).
-    - Otherwise, check `SORREL_BUNDLE_PYTHONPATH` or `SORREL_BUNDLE_WHEEL` so
-      `scripts/task.py test` can keep `runs/sorrel-051` for legacy `test_phy.py`
-      while exercising the updated `sorrel-py` bindings with 0 skips.
-    """
+def _ensure_sorrel_bundle_bindings() -> None:
+    """Require published `sorrel-ephys==0.6.0` bindings (`sorrel.open_bundle`) in-process."""
     try:
         import sorrel
-
-        if hasattr(sorrel, "open_bundle"):
-            return True, dict(os.environ)
-    except ImportError:
-        pass
-
-    extra_py = os.environ.get("SORREL_BUNDLE_PYTHONPATH")
-    if extra_py and Path(extra_py).exists():
-        env = dict(os.environ)
-        env["PYTHONPATH"] = f"{extra_py}{os.pathsep}{ROOT / 'src'}{os.pathsep}{ROOT}"
-        return False, env
-
-    wheel = os.environ.get("SORREL_BUNDLE_WHEEL")
-    if wheel and Path(wheel).is_file():
-        unpacked = tmp_root / "_sorrel_bundle_pkg"
-        unpacked.mkdir(parents=True, exist_ok=True)
-        with zipfile.ZipFile(wheel) as zf:
-            zf.extractall(unpacked)
-        env = dict(os.environ)
-        env["PYTHONPATH"] = f"{unpacked}{os.pathsep}{ROOT / 'src'}{os.pathsep}{ROOT}"
-        return False, env
-
-    raise AssertionError(
-        "Updated sorrel-py with `open_bundle` is required for E2E tests. "
-        "Install the Phase C sorrel-ephys wheel on PYTHONPATH, or set "
-        "SORREL_BUNDLE_PYTHONPATH / SORREL_BUNDLE_WHEEL."
-    )
-
-
-def _run_sorrel_script(code: str, args: list[str], tmp_root: Path) -> dict:
-    in_process, env = _resolve_sorrel_bundle_env(tmp_root)
-    if in_process:
-        ns: dict = {"__name__": "__main__", "ARGS": args}
-        exec(compile(code, "<sorrel_e2e_helper>", "exec"), ns)
-        return ns["RESULT"]
-    wrapper = (
-        "import json, sys\n"
-        "ARGS = json.loads(sys.argv[1])\n"
-        f"{code}\n"
-        "print('__E2E_JSON__' + json.dumps(RESULT, allow_nan=False))\n"
-    )
-    proc = subprocess.run(
-        [sys.executable, "-c", wrapper, json.dumps(args)],
-        env=env,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    if proc.returncode != 0:
+    except ImportError as exc:
         raise AssertionError(
-            f"sorrel-py helper failed (rc={proc.returncode}):\nSTDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}"
+            "Published sorrel-ephys==0.6.0 with `open_bundle` is required for E2E tests. "
+            "Install via `pip install --no-deps --require-hashes -r requirements-sorrel-linux-x86_64.txt` "
+            "or `pip install -e '.[sorrel]'`."
+        ) from exc
+    if not hasattr(sorrel, "open_bundle"):
+        raise AssertionError(
+            "Imported `sorrel` module lacks `open_bundle` (likely shadowed by legacy runs/sorrel-051). "
+            "Run against clean `.venv` with published `sorrel-ephys==0.6.0`."
         )
-    for line in reversed(proc.stdout.splitlines()):
-        if line.startswith("__E2E_JSON__"):
-            return json.loads(line[len("__E2E_JSON__") :])
-    raise AssertionError(f"missing __E2E_JSON__ marker in helper output:\n{proc.stdout}\n{proc.stderr}")
+
+
+def _run_sorrel_script(code: str, args: list[str], _tmp_root: Path) -> dict:
+    _ensure_sorrel_bundle_bindings()
+    ns: dict = {"__name__": "__main__", "ARGS": args}
+    exec(compile(code, "<sorrel_e2e_helper>", "exec"), ns)
+    return ns["RESULT"]
 
 
 def _make_collision_burst_block() -> Block:

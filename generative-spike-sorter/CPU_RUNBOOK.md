@@ -70,18 +70,26 @@ or noise fit. Check the per-segment status. Zero events is not evidence of
 silence. No result is a calibrated probability or validated biological ID.
 
 The NWB and Phy exporters are separate Python APIs. Phy requires measured
-channel positions and a continuous valid segment. The optional Sorrel
-integration test uses `requirements-sorrel-linux-x86_64.txt` in an isolated
-target directory. Do not install the unrelated `sorrel` distribution.
+channel positions and a continuous valid segment. Published `sorrel-ephys==0.6.0`
+is pinned in `pyproject.toml` (`[project.optional-dependencies].sorrel`) and
+`requirements-sorrel-linux-x86_64.txt` for `janus-bundle/v1` and `janus-refit/v1`.
+Do not install the unrelated `sorrel` distribution. Frozen legacy P4-05
+`tests/test_phy.py` remains isolated on `runs/sorrel-051` (`0.5.1`) because
+Sorrel `0.6.0` rejects ambiguous equal-frame Phy splits (`89cd889e`) and removes
+empty merge sources (`922e31ab`).
 
 ## Regression gate
 
 Use the research `.venv` described in [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md)
-with the isolated Sorrel 0.5.1 target at `runs/sorrel-051`. The launcher
-prefers `.venv` over the invoking Python and adds `src` to the import path.
+with published `sorrel-ephys==0.6.0` installed via
+`pip install --no-deps --require-hashes -r requirements-sorrel-linux-x86_64.txt`
+(or `pip install -e ".[sorrel]"`). The launcher prefers `.venv`, adds `src` to
+the import path, runs the full pytest suite against clean `sorrel-ephys==0.6.0`
+without `SORREL_BUNDLE_WHEEL`, and isolates frozen legacy `tests/test_phy.py`
+on `runs/sorrel-051` when present.
 
 ```bash
-PYTHONPATH=runs/sorrel-051 python3 scripts/task.py test
+.venv/bin/python scripts/task.py test
 ```
 
 ADR-32 requires at least 162 passes and no failures, errors or skips.
@@ -135,8 +143,9 @@ Use separate single-thread CPU reports with matching prediction digests
 and primary counts. `--kiasort` takes two opened receipts from
 `scripts/kiasort_handoff/ingest_kiasort.py`, not raw MATLAB exports.
 The checker verifies the panel, per-recording reference digests, pinned
-defaults, provenance and repeat agreement. No official short-input fix is
-registered for the current pin. The 30-chunk diagnostic cannot qualify.
+profile (`adr33_30_chunks` under ADR-33 Path B for the opened 16 only),
+provenance and repeat agreement. The old diagnostic cannot qualify, and
+sealed ingestion requires a separate human-approved authorization.
 
 Exit 2 means invalid input. Exit 1 lists blockers. Exit 0 means only that
 the opened receipts meet the bar. Evidence ties the reports to test counts,

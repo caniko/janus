@@ -24,6 +24,7 @@ io = [
   "h5py>=3.16,<4",
 ]
 io-remote = ["remfile>=0.1.17,<0.2", "fsspec[http]>=2026.9,<2027"]
+sorrel = ["sorrel-ephys==0.6.0"]
 dev = ["jsonschema>=4.26,<5", "pytest>=9,<10"]
 
 [project.scripts]
