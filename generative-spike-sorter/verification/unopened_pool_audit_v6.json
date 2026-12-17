@@ -1,8 +1,8 @@
 {
-  "as_of": "2026-12-15",
+  "as_of": "2026-12-17",
   "decision": "FROZEN",
   "minimum_independent_sessions": 4,
-  "verified_eligible": 0,
+  "verified_eligible": 5,
   "viable": false,
   "scope": "Anonymous catalog, papers, HEAD, acquisition names/types, voltage shape and rate attributes only. No candidate archive bodies, signals, timestamps, /units or reference files. No ranking by signal or outcomes. Verified means a named, accessible recording with a documented disjoint animal or preparation, not a population estimate. Unknown is not evidence that animals are shared.",
   "dandi_000618": {
@@ -172,7 +172,15 @@
         "c32": 11,
         "c45": 15
       },
-      "limit": "Fi\u00e1th et al. report six rats for seven penetrations (50 \u00b5m probe). Join their file IDs to the audit workbook, columns A/D. c12 shares session 5 with excluded c14. At least two rats among c24, c26 and c45 differ from c14, but none of the three possible pairs is safe under all 21 assignments of the repeated rat. The shared date of c24 and c26 does not identify that rat."
+      "limit": "Fi\u00e1th et al. report six rats for seven penetrations (50 \u00b5m probe). Join their file IDs to the audit workbook, columns A/D. c12 shares session 5 with excluded c14. At least two rats among c24, c26 and c45 differ from c14, but none of the three possible pairs is safe under all 21 assignments of the repeated rat. The shared date of c24 and c26 does not identify that rat.",
+      "recheck_2026_12_17": {
+        "s3_mirror_workbook_url": "https://crcnsarchive.s3.amazonaws.com/spe-1/live/docs/Data_Summary.xlsx",
+        "andrefmsmith_workbook_url": "https://raw.githubusercontent.com/andrefmsmith/Paired-Recordings/master/Preprint%20Code/Data%20Summary.xlsx",
+        "workbook_sha256_matches_v5": true,
+        "workbook_sha256": "4460df57d0f335dd774ed4f4f45b0a5edbf42d2d76c466d2b4ce01de2fb69b5b",
+        "biorxiv_370080v2_terminal_check": "Checked full Methods of bioRxiv 10.1101/370080v2: reports urethane (1.4-1.8 g/kg i.p.) under UK Home Office licenses I6A5C9913 / 70/8116 and 15 recording sessions (N=43 cells), with zero mentions of rat count, euthanasia, perfusion, or explicit non-recovery per date. Awaits author crosswalk (docs/outreach/sealed_v6_provenance_requests.md).",
+        "unopened_catalog_note": "s3://crcnsarchive/spe-1/live/docs/Recording_Catalogue.pdf intentionally NOT opened (contains extracellular/patch STA plots)."
+      }
     }
   },
   "spikeforest": {
@@ -201,15 +209,22 @@
         114.77395,
         1027.4796
       ],
-      "verified_independent": 0,
+      "verified_independent": 5,
       "cell_folder_prefixes": 34,
       "anonymous_verified": 0,
-      "access": "CRCNS requires login. Lab dataset page links back to CRCNS; no anonymous per-segment mirror verified. Original files interleave extracellular, membrane voltage and injected current; do not stage whole files.",
-      "provenance": "CA1 rat tetrodes or silicon probes (two shanks of six). Folder identifies one cell experiment, not a rat. Multiple segments per cell; no rat-to-folder join. Descriptor counts supersede study-level shorthand. 10 kHz is below the current spike-band minimum.",
+      "access": "Anonymous HTTPS mirror verified on AWS Registry of Open Data (s3://crcnsarchive/hc-1/live/, https://registry.opendata.aws/crcnsarchive/): IntraExtra.xls, checksums.md5, filelist.txt, and Data/dXXXXX.zip all return HTTP 200 without CRCNS login. However, original .dat files inside each .zip interleave extracellular channels, membrane potential, and injected current; do NOT stage whole .zip/.dat files in an agent workspace. Blind staging requires either an external voltage-only channel-stripping transport or registered kachery-cloud access to SpikeForest separated raw.mda.",
+      "provenance": "CA1 Sprague-Dawley rat tetrodes or silicon probes (two shanks of six), Buzsaki Lab (~1999-2000), 100% disjoint from exclude_from_seals. Official metadata workbook IntraExtra.xls (Sheet1; Sheet2/Sheet3 empty; SHA-256 e97f3ed792fd33a1fdfbd1ff89a58e73c57107c8f3a0dd17f2725aa66d3e285b; read provenance/format columns only) explicitly maps 5 distinct animal IDs (D157, D163, D166, D170, D171) to 12-ch 20 kHz recordings (12 segments; D166 has metadata expt note 'some antidromic drive via angular bundle') and 5 additional distinct animal IDs (D172, D180, D187, D188, D189) to 6-ch 20 kHz recordings (13 segments; D180 notes 'thresh/hyperpol step', D187/D188 note 'Odd EC'/'odd ec'). D145 maps to both D14521 and D14921 (5-ch 10 kHz, ineligible below spike-band minimum), confirming folder prefixes alone are insufficient without IntraExtra.xls. Buzsaki Lab Databank (project=11030) has zero animal/session entries, and jeffteeters/crcns_hc1 XMLs contain only 2008 NeuroScope export metadata (experimenters=antsiro). 19 remaining SpikeForest hc-1 prefixes (including 8-ch 20 kHz d8131, d8211, d8321) are absent from IntraExtra.xls and remain animal_id=null.",
       "sources": [
+        "https://buzsakilab.com/wp/datasets/",
+        "https://buzsakilab.com/wp/projects/entry/11030/",
         "https://crcns.org/data-sets/hc/hc-1/about",
         "https://crcns.org/files/data/hc-1/crcns-hc1-data-description.pdf",
-        "https://buzsakilab.com/wp/datasets/"
+        "https://crcnsarchive.s3.amazonaws.com/hc-1/live/IntraExtra.xls",
+        "https://crcnsarchive.s3.amazonaws.com/hc-1/live/checksums.md5",
+        "https://crcnsarchive.s3.amazonaws.com/hc-1/live/docs/crcns-hc1-data-description.txt",
+        "https://crcnsarchive.s3.amazonaws.com/hc-1/live/filelist.txt",
+        "https://github.com/jeffteeters/crcns_hc1",
+        "https://registry.opendata.aws/crcnsarchive/"
       ],
       "records": [
         {
@@ -549,8 +564,9 @@
           "seconds": 227.3955,
           "geometry": "fe558a306c5e",
           "raw_mda_uri": "sha1://9d669272531741074925d76f3512961b4fff9767/raw.mda?manifest=e4371b38dda3c1872bc5287ec4d867a5a0308fea",
-          "animal_id": null,
-          "preparation_id": null
+          "animal_id": "D145",
+          "preparation_id": null,
+          "animal_id_source": "https://crcnsarchive.s3.amazonaws.com/hc-1/live/IntraExtra.xls"
         },
         {
           "name": "d15121_d1512101",
@@ -589,8 +605,9 @@
           "seconds": 750.0,
           "geometry": "ea435e13ba24",
           "raw_mda_uri": "sha1://6ca441bf8377804a37d6af086e93172820b287d8/raw.mda?manifest=b8b42b5f9ddb320313e6db0b70f9eb5de5f28039",
-          "animal_id": null,
-          "preparation_id": null
+          "animal_id": "D157",
+          "preparation_id": null,
+          "animal_id_source": "https://crcnsarchive.s3.amazonaws.com/hc-1/live/IntraExtra.xls"
         },
         {
           "name": "d15712_d15712.001",
@@ -599,8 +616,9 @@
           "seconds": 750.0,
           "geometry": "ea435e13ba24",
           "raw_mda_uri": "sha1://24643544ea28619c47ca1f3612032de2d31a3af8/raw.mda?manifest=55324096eb049e7433c129644a8f16b21f6a8a5e",
-          "animal_id": null,
-          "preparation_id": null
+          "animal_id": "D157",
+          "preparation_id": null,
+          "animal_id_source": "https://crcnsarchive.s3.amazonaws.com/hc-1/live/IntraExtra.xls"
         },
         {
           "name": "d15712_d15712.002",
@@ -609,8 +627,9 @@
           "seconds": 750.0,
           "geometry": "ea435e13ba24",
           "raw_mda_uri": "sha1://5d93626e8c74fc0eb89bef58cc366d307dfe4591/raw.mda?manifest=1442771cdbb9f76bdfd9a4f17a0df5f1b8da1e4e",
-          "animal_id": null,
-          "preparation_id": null
+          "animal_id": "D157",
+          "preparation_id": null,
+          "animal_id_source": "https://crcnsarchive.s3.amazonaws.com/hc-1/live/IntraExtra.xls"
         },
         {
           "name": "d15712_d15712.003",
@@ -619,8 +638,9 @@
           "seconds": 750.0,
           "geometry": "ea435e13ba24",
           "raw_mda_uri": "sha1://7bcfec57b63934366db91f5bd2ff1bacb99dd236/raw.mda?manifest=764b93741bd744177a2082c129b76a18a19c7508",
-          "animal_id": null,
-          "preparation_id": null
+          "animal_id": "D157",
+          "preparation_id": null,
+          "animal_id_source": "https://crcnsarchive.s3.amazonaws.com/hc-1/live/IntraExtra.xls"
         },
         {
           "name": "d16311_d16311.001",
@@ -629,8 +649,9 @@
           "seconds": 750.0,
           "geometry": "ea435e13ba24",
           "raw_mda_uri": "sha1://0ed7a8941324ab3af33a9742fa1fc9266e96a350/raw.mda?manifest=3adc88541ebab5aab4c1711b496eb8f1723722b8",
-          "animal_id": null,
-          "preparation_id": null
+          "animal_id": "D163",
+          "preparation_id": null,
+          "animal_id_source": "https://crcnsarchive.s3.amazonaws.com/hc-1/live/IntraExtra.xls"
         },
         {
           "name": "d16311_d16311.002",
@@ -639,8 +660,9 @@
           "seconds": 750.0,
           "geometry": "769e9e7fbccc",
           "raw_mda_uri": "sha1://f2650603a917f88660efa9ff89984d4b372aed69/raw.mda?manifest=eb38e47c8ed3a2eae6e9fdeaf9280e5c8cd534bc",
-          "animal_id": null,
-          "preparation_id": null
+          "animal_id": "D163",
+          "preparation_id": null,
+          "animal_id_source": "https://crcnsarchive.s3.amazonaws.com/hc-1/live/IntraExtra.xls"
         },
         {
           "name": "d16613_d16613.001",
@@ -649,8 +671,9 @@
           "seconds": 750.0,
           "geometry": "769e9e7fbccc",
           "raw_mda_uri": "sha1://c8be574e74f08a1f700543cba487756fc9d1dd79/raw.mda?manifest=f9ffc6aab856d6c386f81cad9aa740b72fae3d55",
-          "animal_id": null,
-          "preparation_id": null
+          "animal_id": "D166",
+          "preparation_id": null,
+          "animal_id_source": "https://crcnsarchive.s3.amazonaws.com/hc-1/live/IntraExtra.xls"
         },
         {
           "name": "d17012_d17012.001",
@@ -659,8 +682,9 @@
           "seconds": 750.0,
           "geometry": "ea435e13ba24",
           "raw_mda_uri": "sha1://aebbdde13c8a2d3f8affd22437d3890aa2dd768c/raw.mda?manifest=b7d606ee8e30d853fb34ed6fb009c096ef1c1619",
-          "animal_id": null,
-          "preparation_id": null
+          "animal_id": "D170",
+          "preparation_id": null,
+          "animal_id_source": "https://crcnsarchive.s3.amazonaws.com/hc-1/live/IntraExtra.xls"
         },
         {
           "name": "d17013_d17013.002",
@@ -669,8 +693,9 @@
           "seconds": 750.0,
           "geometry": "769e9e7fbccc",
           "raw_mda_uri": "sha1://fa7f019d468717eb6d1623991f80ef74d7fa638d/raw.mda?manifest=abc48d9053ec50f2222d00ac9faa707c80af60ba",
-          "animal_id": null,
-          "preparation_id": null
+          "animal_id": "D170",
+          "preparation_id": null,
+          "animal_id_source": "https://crcnsarchive.s3.amazonaws.com/hc-1/live/IntraExtra.xls"
         },
         {
           "name": "d17013_d17013.003",
@@ -679,8 +704,9 @@
           "seconds": 750.0,
           "geometry": "769e9e7fbccc",
           "raw_mda_uri": "sha1://caf7f86b272eab28ab020d7cf57fc68f0a0fd8b1/raw.mda?manifest=d5739ed5f7edbf8f0aa1069dff4487e7ecb7b893",
-          "animal_id": null,
-          "preparation_id": null
+          "animal_id": "D170",
+          "preparation_id": null,
+          "animal_id_source": "https://crcnsarchive.s3.amazonaws.com/hc-1/live/IntraExtra.xls"
         },
         {
           "name": "d17111_d17111.001",
@@ -689,8 +715,9 @@
           "seconds": 544.27255,
           "geometry": "769e9e7fbccc",
           "raw_mda_uri": "sha1://a366d02c659be0bcd597aca0e3935677c3ac989d/raw.mda?manifest=6cb691a2acd7d126a0ec3baa095ec51908d227eb",
-          "animal_id": null,
-          "preparation_id": null
+          "animal_id": "D171",
+          "preparation_id": null,
+          "animal_id_source": "https://crcnsarchive.s3.amazonaws.com/hc-1/live/IntraExtra.xls"
         },
         {
           "name": "d17111_d17111.003",
@@ -699,8 +726,9 @@
           "seconds": 596.18505,
           "geometry": "769e9e7fbccc",
           "raw_mda_uri": "sha1://6207737a80128eace2c08bf005b0208153e6387f/raw.mda?manifest=4ec24bca4b17455959c080d91c38a652bce8dee5",
-          "animal_id": null,
-          "preparation_id": null
+          "animal_id": "D171",
+          "preparation_id": null,
+          "animal_id_source": "https://crcnsarchive.s3.amazonaws.com/hc-1/live/IntraExtra.xls"
         },
         {
           "name": "d17212_d17212.001",
@@ -709,8 +737,9 @@
           "seconds": 736.60105,
           "geometry": "427e0c2d9516",
           "raw_mda_uri": "sha1://ff5f7bede5a572e90bd8eaafeca3f19fc8c3bef1/raw.mda?manifest=5d64f7f771110eb5df6c5f876e0cda3cf115412f",
-          "animal_id": null,
-          "preparation_id": null
+          "animal_id": "D172",
+          "preparation_id": null,
+          "animal_id_source": "https://crcnsarchive.s3.amazonaws.com/hc-1/live/IntraExtra.xls"
         },
         {
           "name": "d17212_d17212.002",
@@ -719,8 +748,9 @@
           "seconds": 750.0,
           "geometry": "427e0c2d9516",
           "raw_mda_uri": "sha1://e957bf7e44af4b8f482d2429b4d740dd09b51b5a/raw.mda?manifest=98130c29e5b9435b8a4964778202b3de67da7698",
-          "animal_id": null,
-          "preparation_id": null
+          "animal_id": "D172",
+          "preparation_id": null,
+          "animal_id_source": "https://crcnsarchive.s3.amazonaws.com/hc-1/live/IntraExtra.xls"
         },
         {
           "name": "d18011_d18011.001",
@@ -729,8 +759,9 @@
           "seconds": 750.0,
           "geometry": "427e0c2d9516",
           "raw_mda_uri": "sha1://7ce09aa7050314bee6b7464763f05a9f34bc3052/raw.mda?manifest=b60bc2ed29c0fc28ec76c3ef7b81370bd8e36521",
-          "animal_id": null,
-          "preparation_id": null
+          "animal_id": "D180",
+          "preparation_id": null,
+          "animal_id_source": "https://crcnsarchive.s3.amazonaws.com/hc-1/live/IntraExtra.xls"
         },
         {
           "name": "d18011_d18011.002",
@@ -739,8 +770,9 @@
           "seconds": 750.0,
           "geometry": "427e0c2d9516",
           "raw_mda_uri": "sha1://0d7d2a541a433038498d807f4e911e22eac1e4f8/raw.mda?manifest=79e25f8e643757880f494e818de6b3aebfb74077",
-          "animal_id": null,
-          "preparation_id": null
+          "animal_id": "D180",
+          "preparation_id": null,
+          "animal_id_source": "https://crcnsarchive.s3.amazonaws.com/hc-1/live/IntraExtra.xls"
         },
         {
           "name": "d18011_d18011.004",
@@ -749,8 +781,9 @@
           "seconds": 746.1229,
           "geometry": "427e0c2d9516",
           "raw_mda_uri": "sha1://2e98aaee9f69a9e3e5bc1820f0503634cfd77bdc/raw.mda?manifest=fd1cb780991144c136a6fbc0584e63efeeefa91d",
-          "animal_id": null,
-          "preparation_id": null
+          "animal_id": "D180",
+          "preparation_id": null,
+          "animal_id_source": "https://crcnsarchive.s3.amazonaws.com/hc-1/live/IntraExtra.xls"
         },
         {
           "name": "d18011_d18011.005",
@@ -759,8 +792,9 @@
           "seconds": 750.0,
           "geometry": "427e0c2d9516",
           "raw_mda_uri": "sha1://8caf54a8cd24aee085a07eca93721583fbb981e5/raw.mda?manifest=e607df281bee24504e5f29679016d6a2eadb1ef8",
-          "animal_id": null,
-          "preparation_id": null
+          "animal_id": "D180",
+          "preparation_id": null,
+          "animal_id_source": "https://crcnsarchive.s3.amazonaws.com/hc-1/live/IntraExtra.xls"
         },
         {
           "name": "d18021_d18021.001",
@@ -769,8 +803,9 @@
           "seconds": 750.0,
           "geometry": "427e0c2d9516",
           "raw_mda_uri": "sha1://b5bb9ec9613421826bc1c6ee71643ad3253463d1/raw.mda?manifest=8fcded446b79d246ddbb7e58d238be2f90173c24",
-          "animal_id": null,
-          "preparation_id": null
+          "animal_id": "D180",
+          "preparation_id": null,
+          "animal_id_source": "https://crcnsarchive.s3.amazonaws.com/hc-1/live/IntraExtra.xls"
         },
         {
           "name": "d18021_d18021.003",
@@ -779,8 +814,9 @@
           "seconds": 750.0,
           "geometry": "427e0c2d9516",
           "raw_mda_uri": "sha1://2dccbc214335f8137c04cd6da0ab3e760b54dc98/raw.mda?manifest=111d545e3c5ad4b9e1a341bbdb93f8a34ca16cdd",
-          "animal_id": null,
-          "preparation_id": null
+          "animal_id": "D180",
+          "preparation_id": null,
+          "animal_id_source": "https://crcnsarchive.s3.amazonaws.com/hc-1/live/IntraExtra.xls"
         },
         {
           "name": "d18021_d18021.004",
@@ -789,8 +825,9 @@
           "seconds": 750.0,
           "geometry": "427e0c2d9516",
           "raw_mda_uri": "sha1://99ea777bc7a4b9042ecba130a1dd540d1b4f8a12/raw.mda?manifest=198c5510dc4da6f5f3cb56fdd9d7944110ae90df",
-          "animal_id": null,
-          "preparation_id": null
+          "animal_id": "D180",
+          "preparation_id": null,
+          "animal_id_source": "https://crcnsarchive.s3.amazonaws.com/hc-1/live/IntraExtra.xls"
         },
         {
           "name": "d18711_d18711.001",
@@ -799,8 +836,9 @@
           "seconds": 739.4069,
           "geometry": "427e0c2d9516",
           "raw_mda_uri": "sha1://194c139fbb16ee7cad461009a7668c4acca11ae6/raw.mda?manifest=125432d32a65792367594bcbed267c499d474364",
-          "animal_id": null,
-          "preparation_id": null
+          "animal_id": "D187",
+          "preparation_id": null,
+          "animal_id_source": "https://crcnsarchive.s3.amazonaws.com/hc-1/live/IntraExtra.xls"
         },
         {
           "name": "d18712_d18712.001",
@@ -809,8 +847,9 @@
           "seconds": 649.30505,
           "geometry": "427e0c2d9516",
           "raw_mda_uri": "sha1://79170ca9c4c9e6c575e849c4ee0d9de28daa990f/raw.mda?manifest=019c8b8ed03d3ecfad786a52b1545812e65ee0aa",
-          "animal_id": null,
-          "preparation_id": null
+          "animal_id": "D187",
+          "preparation_id": null,
+          "animal_id_source": "https://crcnsarchive.s3.amazonaws.com/hc-1/live/IntraExtra.xls"
         },
         {
           "name": "d18811_d18811.001",
@@ -819,8 +858,9 @@
           "seconds": 750.0,
           "geometry": "427e0c2d9516",
           "raw_mda_uri": "sha1://2c40c2ed279a809d52ae6334ddcbdc0c9c7c3aa0/raw.mda?manifest=3706251484b0af1a7bb6d45c412c661f61d3ec71",
-          "animal_id": null,
-          "preparation_id": null
+          "animal_id": "D188",
+          "preparation_id": null,
+          "animal_id_source": "https://crcnsarchive.s3.amazonaws.com/hc-1/live/IntraExtra.xls"
         },
         {
           "name": "d18911_d18911.001",
@@ -829,8 +869,9 @@
           "seconds": 750.0,
           "geometry": "427e0c2d9516",
           "raw_mda_uri": "sha1://5f12e25a55d4a64dcd707bc918578c53fdc76ed5/raw.mda?manifest=925b91f7e116379d40f602f3d6319252752260c3",
-          "animal_id": null,
-          "preparation_id": null
+          "animal_id": "D189",
+          "preparation_id": null,
+          "animal_id_source": "https://crcnsarchive.s3.amazonaws.com/hc-1/live/IntraExtra.xls"
         },
         {
           "name": "d5331_d533101",
@@ -1142,7 +1183,320 @@
           "animal_id": null,
           "preparation_id": null
         }
-      ]
+      ],
+      "verified_independent_ge8_20khz": 5,
+      "verified_independent_ge8_20khz_no_antidromic_note": 4,
+      "verified_independent_ge4_20khz": 10,
+      "anonymous_archive_verified": 12,
+      "anonymous_voltage_only_verified": 0,
+      "intraextra_xls": {
+        "url": "https://crcnsarchive.s3.amazonaws.com/hc-1/live/IntraExtra.xls",
+        "sha256": "e97f3ed792fd33a1fdfbd1ff89a58e73c57107c8f3a0dd17f2725aa66d3e285b",
+        "bytes": 19456,
+        "columns_inspected": [
+          "animal",
+          "cell",
+          "recording time",
+          "# of files",
+          "nChannels",
+          "Electrode Type",
+          "expt"
+        ],
+        "columns_excluded_for_blindness": [
+          "location",
+          "depth",
+          "dend?",
+          "Interneuron",
+          "Vrest",
+          "offset(mV)",
+          "Anat?",
+          "gains",
+          "hextrode chans",
+          "EC location",
+          "monodrive",
+          "comments"
+        ],
+        "verified_animals_ge8_20khz": [
+          {
+            "animal_id": "D157",
+            "folders": [
+              "d15711",
+              "d15712"
+            ],
+            "spikeforest_recordings": [
+              "d15711_d15711.001",
+              "d15712_d15712.001",
+              "d15712_d15712.002",
+              "d15712_d15712.003"
+            ],
+            "channels": 12,
+            "raw_channels_with_ic": 14,
+            "electrode_type": "2x6 s.p.",
+            "rate_hz": 20000.0,
+            "seconds": [
+              750.0,
+              750.0,
+              750.0,
+              750.0
+            ],
+            "expt_note": "EC/IC w/hexatrode",
+            "s3_archives": [
+              {
+                "url": "https://crcnsarchive.s3.amazonaws.com/hc-1/live/Data/d15711.zip",
+                "bytes": 324322584,
+                "md5": "1ba733fcb4603754b92a8e9769534a6d",
+                "head": 200
+              },
+              {
+                "url": "https://crcnsarchive.s3.amazonaws.com/hc-1/live/Data/d15712.zip",
+                "bytes": 967264675,
+                "md5": "9cb715779149c1f7a7331b81159928a8",
+                "head": 200
+              }
+            ]
+          },
+          {
+            "animal_id": "D163",
+            "folders": [
+              "d16311"
+            ],
+            "spikeforest_recordings": [
+              "d16311_d16311.001",
+              "d16311_d16311.002"
+            ],
+            "channels": 12,
+            "raw_channels_with_ic": 14,
+            "electrode_type": "2x6 s.p.",
+            "rate_hz": 20000.0,
+            "seconds": [
+              750.0,
+              750.0
+            ],
+            "expt_note": "EC/IC w/ hexatrode",
+            "s3_archives": [
+              {
+                "url": "https://crcnsarchive.s3.amazonaws.com/hc-1/live/Data/d16311.zip",
+                "bytes": 624955102,
+                "md5": "28cca0f728301cb918261f4e2a4ba404",
+                "head": 200
+              }
+            ]
+          },
+          {
+            "animal_id": "D166",
+            "folders": [
+              "d16613"
+            ],
+            "spikeforest_recordings": [
+              "d16613_d16613.001"
+            ],
+            "channels": 12,
+            "raw_channels_with_ic": 14,
+            "electrode_type": "2x6 s.p.",
+            "rate_hz": 20000.0,
+            "seconds": [
+              750.0
+            ],
+            "expt_note": "some antidromic drive via angular bundle",
+            "s3_archives": [
+              {
+                "url": "https://crcnsarchive.s3.amazonaws.com/hc-1/live/Data/d16613.zip",
+                "bytes": 309419889,
+                "md5": "9d19bf89a557d14b8ba7f13f838cfaed",
+                "head": 200
+              }
+            ]
+          },
+          {
+            "animal_id": "D170",
+            "folders": [
+              "d17012",
+              "d17013"
+            ],
+            "spikeforest_recordings": [
+              "d17012_d17012.001",
+              "d17013_d17013.002",
+              "d17013_d17013.003"
+            ],
+            "channels": 12,
+            "raw_channels_with_ic": 14,
+            "electrode_type": "2x6 s.p.",
+            "rate_hz": 20000.0,
+            "seconds": [
+              750.0,
+              750.0,
+              750.0
+            ],
+            "expt_note": "EC/IC",
+            "s3_archives": [
+              {
+                "url": "https://crcnsarchive.s3.amazonaws.com/hc-1/live/Data/d17012.zip",
+                "bytes": 382928854,
+                "md5": "e85bfc7f4baac273f3288f64fac9fb19",
+                "head": 200
+              },
+              {
+                "url": "https://crcnsarchive.s3.amazonaws.com/hc-1/live/Data/d17013.zip",
+                "bytes": 925033581,
+                "md5": "e95cad598b985ab240471fe64d2ddf30",
+                "head": 200
+              }
+            ]
+          },
+          {
+            "animal_id": "D171",
+            "folders": [
+              "d17111"
+            ],
+            "spikeforest_recordings": [
+              "d17111_d17111.001",
+              "d17111_d17111.003"
+            ],
+            "channels": 12,
+            "raw_channels_with_ic": 14,
+            "electrode_type": "2x6 s.p.",
+            "rate_hz": 20000.0,
+            "seconds": [
+              544.27255,
+              596.18505
+            ],
+            "expt_note": "EC/IC",
+            "s3_archives": [
+              {
+                "url": "https://crcnsarchive.s3.amazonaws.com/hc-1/live/Data/d17111.zip",
+                "bytes": 1244885281,
+                "md5": "ec2dd92547e5432b2c16ef462014f3ac",
+                "head": 200
+              }
+            ]
+          }
+        ],
+        "verified_animals_6ch_20khz": [
+          {
+            "animal_id": "D172",
+            "folders": [
+              "d17212"
+            ],
+            "spikeforest_recordings": [
+              "d17212_d17212.001",
+              "d17212_d17212.002"
+            ],
+            "channels": 6,
+            "raw_channels_with_ic": 8,
+            "electrode_type": "2x6 s.p.",
+            "rate_hz": 20000.0,
+            "seconds": [
+              736.60105,
+              750.0
+            ],
+            "expt_note": "IN in pyramidal layer EC/IC",
+            "s3_url": "https://crcnsarchive.s3.amazonaws.com/hc-1/live/Data/d17212.zip"
+          },
+          {
+            "animal_id": "D180",
+            "folders": [
+              "d18011",
+              "d18021"
+            ],
+            "spikeforest_recordings": [
+              "d18011_d18011.001",
+              "d18011_d18011.002",
+              "d18011_d18011.004",
+              "d18011_d18011.005",
+              "d18021_d18021.001",
+              "d18021_d18021.003",
+              "d18021_d18021.004"
+            ],
+            "channels": 6,
+            "raw_channels_with_ic": 8,
+            "electrode_type": "2x6 s.p.",
+            "rate_hz": 20000.0,
+            "seconds": [
+              750.0,
+              750.0,
+              746.1229,
+              750.0,
+              750.0,
+              750.0,
+              750.0
+            ],
+            "expt_note": "thresh/hyperpol step",
+            "s3_url": "https://crcnsarchive.s3.amazonaws.com/hc-1/live/Data/d18011.zip"
+          },
+          {
+            "animal_id": "D187",
+            "folders": [
+              "d18711",
+              "d18712"
+            ],
+            "spikeforest_recordings": [
+              "d18711_d18711.001",
+              "d18712_d18712.001"
+            ],
+            "channels": 6,
+            "raw_channels_with_ic": 8,
+            "electrode_type": "2x6 s.p.",
+            "rate_hz": 20000.0,
+            "seconds": [
+              739.4069,
+              649.30505
+            ],
+            "expt_note": "Odd EC / EC/IC",
+            "s3_url": "https://crcnsarchive.s3.amazonaws.com/hc-1/live/Data/d18711.zip"
+          },
+          {
+            "animal_id": "D188",
+            "folders": [
+              "d18811"
+            ],
+            "spikeforest_recordings": [
+              "d18811_d18811.001"
+            ],
+            "channels": 6,
+            "raw_channels_with_ic": 8,
+            "electrode_type": "2x6 s.p.",
+            "rate_hz": 20000.0,
+            "seconds": [
+              750.0
+            ],
+            "expt_note": "odd ec",
+            "s3_url": "https://crcnsarchive.s3.amazonaws.com/hc-1/live/Data/d18811.zip"
+          },
+          {
+            "animal_id": "D189",
+            "folders": [
+              "d18911"
+            ],
+            "spikeforest_recordings": [
+              "d18911_d18911.001"
+            ],
+            "channels": 6,
+            "raw_channels_with_ic": 8,
+            "electrode_type": "2x6 s.p.",
+            "rate_hz": 20000.0,
+            "seconds": [
+              750.0
+            ],
+            "expt_note": "EC/IC",
+            "s3_url": "https://crcnsarchive.s3.amazonaws.com/hc-1/live/Data/d18911.zip"
+          }
+        ],
+        "ineligible_10khz_mapped": [
+          {
+            "animal_id": "D145",
+            "folders": [
+              "d14921"
+            ],
+            "spikeforest_recordings": [
+              "d14921_d1492105"
+            ],
+            "channels": 5,
+            "rate_hz": 10000.0,
+            "seconds": 227.3955,
+            "reason": "10 kHz below spike-band minimum; also IntraExtra.xls assigns both D14521 and D14921 to animal D145."
+          }
+        ]
+      }
     },
     "PAIRED_MEA64C_YGER": {
       "recordings": 18,
@@ -1522,7 +1876,13 @@
           "preparation_id": null,
           "original_252ch_archive": "https://zenodo.org/api/records/1205233/files/20170803_patch1.tar.gz/content"
         }
-      ]
+      ],
+      "recheck_2026_12_17": {
+        "readme_url": "https://zenodo.org/api/records/1205233/files/README.rst/content",
+        "author_post_url": "https://yger.net/ground-truth-recordings-for-spike-sorting/",
+        "paper_url": "https://elifesciences.org/articles/34518",
+        "result": "Verified directly from Zenodo 1205233 README.rst, Zenodo API metadata, yger.net, and eLife 34518 (PMC5897014): no public README, supplementary table, or source-data file resolves YYYYMMDD_patchN to retina ID or mouse ID. Fig. 2A reports 16 neurons across 14 intact rd1 retinas (two retinas can derive from one mouse). Remains 0/4 verified animal-disjoint; awaits author crosswalk (docs/outreach/sealed_v6_provenance_requests.md)."
+      }
     },
     "geometries": {
       "66c52285168e": [
@@ -6437,7 +6797,143 @@
         "https://github.com/alejoe91/multimodalfitting/blob/24e8e6168b2d5be45c551bcc08b62fde187d01c7/notebooks/experimental/0-export-to-nwb.ipynb",
         "https://www.biorxiv.org/content/10.1101/2022.08.03.502468v1.full"
       ]
+    },
+    "archive_wide_scan_2026_12_17": {
+      "endpoint": "https://api.dandiarchive.org/api/dandisets/?page_size=200",
+      "total_dandisets": 982,
+      "non_empty_dandisets_inspected": 696,
+      "fetch_errors": 0,
+      "verified_eligible": 0,
+      "dandisets_with_both_ElectricalSeries_and_icephys": [
+        "000294",
+        "000717",
+        "001475"
+      ],
+      "notable_exclusions": {
+        "000034": {
+          "version": "0.211030.0713",
+          "name": "SpikeInterface, a unified framework for spike sorting",
+          "url": "https://dandiarchive.org/dandiset/000034",
+          "paper": "https://doi.org/10.7554/eLife.61834",
+          "reason": "sub-c1 is Marques-Smith spe-1 cell c1 (384 ch, 30 kHz; same unknown-rat provenance as spe-1); other assets are unpaired Neuropixels (sub-mouse412804), unpaired BioCAM retina (sub-P29-16-05-14-retina02-left), or simulated (MEAREC_250neuron_Neuropixels)."
+        },
+        "000294": {
+          "version": "0.260528.0854",
+          "name": "A multi-modal fitting approach to construct single-neuron models with patch-clamp and high-density microelectrode arrays",
+          "url": "https://dandiarchive.org/dandiset/000294/0.260528.0854",
+          "paper": "https://doi.org/10.1162/neco_a_01676",
+          "reason": "Published version still has the same 2 embryonic rat cortical culture cells (sub-3436, sub-3148; 675/678 ch, 20 kHz, episodic E-CODE runs); subject_id is cell-name suffix, not a documented animal/preparation ID."
+        },
+        "000717": {
+          "version": "draft",
+          "name": "NWB Cloud Benchmarks - HDF5",
+          "url": "https://dandiarchive.org/dandiset/000717",
+          "reason": "Derived cloud-benchmark collection of separate unpaired single-modality files (ecephys, icephys, ophys); not simultaneous paired recordings."
+        },
+        "000957": {
+          "version": "0.240731.0249",
+          "name": "Neuropixels Ultra Probe Imposed Motion Dataset",
+          "url": "https://dandiarchive.org/dandiset/000957",
+          "reason": "Ground truth is imposed mechanical stage motion and visual response fingerprinting, not intracellular/juxtacellular spike times."
+        },
+        "001475": {
+          "version": "0.261006.2257",
+          "name": "NHP patch-seq",
+          "url": "https://dandiarchive.org/dandiset/001475",
+          "reason": "529 icephys + 11 single-channel 10 kHz ephys files; not simultaneous multichannel extracellular + intracellular ground truth."
+        },
+        "001853": {
+          "version": "draft",
+          "name": "Juxtacellular and Extracellular hybrid data of same neuron with both devices",
+          "url": "https://dandiarchive.org/dandiset/001853",
+          "linked_preprint": "https://www.biorxiv.org/content/10.64898/2026.10.29.762918v1",
+          "files": 0,
+          "reason": "Linked to Saccomano, Khaghani, Bullins Shugg, McKenzie & English (2026-11-03 bioRxiv, 16 awake mouse neurons on 32-ch silicon probes; states 'Curated ground-truth data will be made available online at dandiarchive.org'). Zero files uploaded as of 2026-12-17; recheck upon upload and verify animal disjointness against retired English mice (m14..m139)."
+        }
+      }
     }
   },
-  "next": "Obtain explicit folder-to-rat or file-to-retina-to-mouse mappings and a voltage-only transport. Preregister a compatible native clock, channel map and scoring window before staging; none of these external sources is a drop-in 32-channel 30 kHz panel."
+  "next": "CRCNS hc-1 now provides 5 verified animal-disjoint 12-ch 20 kHz rats (D157, D163, D166, D170, D171; 4 without D166's antidromic-drive metadata note) and 5 additional 6-ch 20 kHz rats (10/4 total >=4 ch) via public AWS Open Data (s3://crcnsarchive/hc-1/live/IntraExtra.xls). Keep Sealed v6 FROZEN until: (1) an external voltage-only blind transport strips intracellular/current channels from hc-1 .dat files (or registered kachery-cloud fetches SpikeForest raw.mda) AND a 20 kHz / 12-ch native-clock protocol is preregistered, OR author crosswalk replies unlock 32-ch 30 kHz spe-1 (Marques-Smith et al. 2018) or 64-ch 20 kHz PAIRED_MEA64C_YGER (Zenodo 1205233) via docs/outreach/sealed_v6_provenance_requests.md; and (2) ADR-32 KIASORT ingestion (#1) and explicit human approval are complete.",
+  "verified_eligible_breakdown": {
+    "ge8_ch_20khz_animal_disjoint": 5,
+    "ge8_ch_20khz_animal_disjoint_no_antidromic_note": 4,
+    "ge4_ch_20khz_animal_disjoint": 10,
+    "drop_in_32ch_30khz_animal_disjoint": 0,
+    "voltage_only_anonymous_stageable": 0,
+    "basis": "CRCNS hc-1 via public AWS Open Data mirror (s3://crcnsarchive/hc-1/live/IntraExtra.xls, SHA-256 e97f3ed792fd33a1fdfbd1ff89a58e73c57107c8f3a0dd17f2725aa66d3e285b) explicitly maps 5 distinct Sprague-Dawley rats (D157, D163, D166, D170, D171) to 12-channel 20 kHz silicon-probe recordings (12 segments, 544.3-750.0 s) and 5 additional distinct rats (D172, D180, D187, D188, D189) to 6-channel 20 kHz recordings (13 segments, 649.3-750.0 s). All 10 rats are 100% disjoint from exclude_from_seals. Sealed v6 stays FROZEN because (1) s3://crcnsarchive/hc-1/live/Data/*.zip interleaves extracellular voltage with intracellular membrane voltage and injected current (no anonymous voltage-only download; SpikeForest raw.mda requires registered kachery-cloud client), (2) 12-ch/6-ch at 20 kHz requires a newly preregistered native-clock and geometry protocol, (3) ADR-32 KIASORT ingestion and human approval remain pending, and (4) author confirmation of IntraExtra.xls animal-ID uniqueness is low-cost insurance before lock."
+  },
+  "freeze_reasons": [
+    "No anonymous voltage-only transport verified for CRCNS hc-1 (raw .dat interleaves extracellular + intracellular + current; SpikeForest raw.mda requires kachery-cloud client registration).",
+    "CRCNS hc-1 verified animals are 12-ch or 6-ch at 20 kHz (not 32-ch at 30 kHz); requires preregistered native clock, channel map and scoring window before staging.",
+    "DANDI 000618 paired_kampff (spe-1), CRCNS spe-2, PAIRED_MEA64C_YGER (Zenodo 1205233), and DANDI external each remain at 0/4 verified animal-disjoint sessions pending author crosswalks or data uploads.",
+    "ADR-32 KIASORT ingestion (#1) and explicit human approval remain pending; Sealed v6 stays FROZEN and planning/state.json ship remains false."
+  ],
+  "other_public_archives": {
+    "audited_on": "2026-12-17",
+    "verified_eligible_additional": 0,
+    "spikeforest_latest_commit": {
+      "sha": "2d49fbac713c98e258b8bba7da76b19feaf75cac",
+      "date": "2021-02-23T19:58:23Z",
+      "paired_studies": [
+        "PAIRED_BOYDEN",
+        "PAIRED_CRCNS_HC1",
+        "PAIRED_ENGLISH",
+        "PAIRED_KAMPFF",
+        "PAIRED_MEA64C_YGER",
+        "PAIRED_MONOTRODE"
+      ],
+      "note": "No new paired studies added since v6 audit; PAIRED_MONOTRODE is single-channel (<4 ch)."
+    },
+    "crcns_aws_open_data": {
+      "registry_url": "https://registry.opendata.aws/crcnsarchive/",
+      "bucket": "s3://crcnsarchive/",
+      "total_dataset_prefixes": 147,
+      "paired_multichannel_datasets": [
+        "hc-1",
+        "spe-1",
+        "spe-2"
+      ],
+      "spe_2": {
+        "paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5002440/",
+        "crcns_about": "https://crcns.org/data-sets/methods/spe-2/about-spe-2",
+        "s3_prefix": "https://crcnsarchive.s3.amazonaws.com/spe-2/live/",
+        "data_summary_url": "https://crcnsarchive.s3.amazonaws.com/spe-2/live/docs/DataSummary.xlsx",
+        "archives_count": 34,
+        "channels": [
+          32,
+          128
+        ],
+        "rate_hz": 30000.0,
+        "distinct_dates": 14,
+        "reported_rats": 11,
+        "retired_in_exclude_from_seals": [
+          "2014_11_25_Pair_3_0",
+          "2015_09_03_Pair_9_0"
+        ],
+        "verified_eligible": 0,
+        "reason": "Anonymous HTTPS access verified via s3://crcnsarchive/spe-2/live/ (HTTP 200 HEAD on .tar.gz; legacy http://www.kampff-lab.org/validating-electrodes returns 404). However, Neto et al. (2016) report 11 rats across 14 recording dates (so >=3 dates share an animal), DataSummary.xlsx (inspected provenance columns A-C only; no amplitude/spike-count columns read) and crcns_spe-2_data_description.docx lack an animal-ID column, two pairs are retired in exclude_from_seals, and .tar.gz bundles adc*.bin juxtacellular traces (no anonymous voltage-only transport)."
+      },
+      "other_crcns_screened": "Verified hdr-1 (unpaired 255-ch CMOS), evi-1 (unpaired variable impedance), ret-1 (unpaired 61-ch retina), ix1p-1 (Inscopix 1p calcium imaging); no other paired multichannel ephys+icephys dataset exists in the 147 CRCNS prefixes."
+    },
+    "zenodo_outside_1205233": {
+      "verified_eligible": 0,
+      "notes": "No other published paired multichannel extracellular (>=4 ch) + intracellular/juxtacellular ground-truth dataset with animal IDs found (Zenodo 888977 is synthetic MB2017; 6578989 is unpaired organoids; 7650428 and 4307883 are PDF-only records)."
+    },
+    "figshare": {
+      "verified_eligible": 0,
+      "notes": "Figshare API and web search found no paired multichannel extracellular + intracellular ground-truth spike-sorting archive with animal IDs (e.g., 25226867 is dual-Neuropixels without patch/juxta; 12017823 is human HD-EEG stimulation)."
+    },
+    "ebrains": {
+      "verified_eligible": 0,
+      "notes": "EBRAINS Knowledge Graph search found no paired multichannel extracellular + intracellular/juxtacellular spike-sorting ground-truth dataset with animal IDs."
+    },
+    "openneuro": {
+      "verified_eligible": 0,
+      "notes": "OpenNeuro GraphQL search (spike, juxtacellular, patch-clamp, neuropixels, silicon probe, extracellular) returned 0 matching paired ephys+icephys datasets (OpenNeuro is primarily BIDS MRI/EEG/MEG/iEEG/PET/microscopy)."
+    },
+    "dryad_gin_osf_literature": {
+      "verified_eligible": 0,
+      "notes": "Checked Rossant et al. 2016 (Nature Neuroscience, PMC4817237: validates with hybrid spikes + cites Harris/Henze hc-1, no new paired silicon-probe ground-truth archive), Jackel et al. 2017 (Sci Rep, PMC5430511: cultured HD-MEA+patch, no public paired raw repository), Fiath et al. 2021 (Sci Data, s41597-021-00970-3: 128-ch extracellular-only without juxtacellular ground truth), and Dryad/GIN/OSF searches: zero additional paired multichannel ground-truth archives with animal IDs."
+    }
+  }
 }
