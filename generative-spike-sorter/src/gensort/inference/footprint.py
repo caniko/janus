@@ -3,7 +3,7 @@ from collections import Counter, defaultdict
 from dataclasses import replace
 
 import numpy as np
-from scipy.cluster.hierarchy import linkage, to_tree
+from scipy.cluster.hierarchy import fcluster, linkage, to_tree
 from scipy.special import logsumexp
 
 from . import MIN_SUPPORT
@@ -399,7 +399,8 @@ def _cross_origin(block, events, origins, owners, assignments, versions, childre
     ticks = np.rint(times).astype(int)
     valid = np.flatnonzero(_supported(block, ticks, pad, pad))
     if len(valid) < 24:
-        return
+        return {}
+    consensuses = {}
     labels = [assignments.get(e.event_id, e).unit_id for e in events]
     for site, mode, winners, gains, norms in _ownership(block, times[valid], radius, .001*rate):
         chosen = valid[winners]
@@ -427,6 +428,7 @@ def _cross_origin(block, events, origins, owners, assignments, versions, childre
             votes = independent if cross else {k: len(v) for k, v in strata[parent].items()}
             anchor = min(votes, key=lambda k: (-votes[k], k))
             target = f'{anchor}:peak:{site}:{mode}:consensus'
+            consensuses[target] = anchor, parent
             moves = []
             for i, score in zip(chosen, gains, strict=True):
                 e = events[i]
@@ -437,6 +439,7 @@ def _cross_origin(block, events, origins, owners, assignments, versions, childre
                                   target=target, explained=float(score)))
             owners[anchor].diagnostics.append(dict(kind='spatial_modes', parent=anchor,
                 children=[target], identity='unresolved', reassigned=moves))
+    return consensuses
 
 
 def _pair_loss(voltage, first, second, charge):
@@ -529,6 +532,207 @@ def _duplicates(block, events, origins, assignments):
     return rejected
 
 
+def _sibling(block, times, source, residents):
+    """Score only against the opposite time fold of one direct sibling."""
+    rate = block.clock.rate_hz
+    a, b = times[source], times[residents]
+    if len(b) < 18:
+        return []
+    # Compare the central 2 ms with the two 9 ms shoulders. Expect >=2
+    # coincidences, observe <=20% of expectation, veto one-sided bursts.
+    edges = np.array([-10., -1., 1., 10.]) * .001 * rate
+    left, center, right = np.diff(np.searchsorted(b, a[:, None]+edges), axis=1).sum(axis=0)
+    if (left+right < 18 or 45*center > left+right or
+            (not center and max(left, right) >= 8 and max(left, right) >= 3*min(left, right))):
+        return []
+    radius = max(1, round(.00033*rate))
+    indices = np.array(sorted(source+residents))
+    t = times[indices]
+    if not _supported(block, np.floor(t).astype(int), radius+1, radius+2).all():
+        return []
+    x = _windows(block, t, radius).reshape(len(t), -1)
+    norm = np.linalg.norm(x, axis=1)
+    if not norm.all():
+        return []
+    x /= norm[:, None]
+    learn = np.isin(indices, residents)
+    dt = t-b[len(b)//2]
+    folds = [learn & (dt < -2*radius-4), learn & (dt >= 2*radius+4)]
+    if min(f.sum() for f in folds) < 8:
+        return []
+    means = np.stack([np.median(x[f], axis=0) for f in folds])
+    lengths = np.linalg.norm(means, axis=1)
+    if not lengths.all() or means[0] @ means[1] < .9*lengths.prod():
+        return []
+    weight = np.empty(len(t))
+    for template, test in zip(means/lengths[:, None], (dt >= 0, dt < 0)):
+        weight[test] = np.maximum(0, x[test] @ template)**2
+    chosen = _compatible(t, np.flatnonzero(weight >= .5), weight, .001*rate)
+    added = indices[chosen[~learn[chosen]]]
+    # Restoring all incumbents must not introduce a refractory conflict.
+    if (not 8 <= len(added) < len(a) or 2*learn[chosen].sum() < len(b) or
+            np.any(np.diff(np.sort(np.r_[b, times[added]])) < .001*rate)):
+        return []
+    return added
+
+
+def _overlap(block, times, labels, groups, ids, radius, rows, main):
+    """A repeated overlap must also predict from isolated partner calls."""
+    tol = .0003*block.clock.rate_hz
+    before = np.searchsorted(times, times[ids]-tol)
+    after = np.searchsorted(times, times[ids]+tol, side='right')
+    if not np.all(after-before == 2):
+        return False
+    other = before+(ids == before)
+    partner = labels[other[0]]
+    if partner == labels[ids[0]] or any(labels[i] != partner for i in other):
+        return False
+    gap = np.diff(times) > 2*radius+1
+    alone = np.r_[True, gap] & np.r_[gap, True]
+    samples = np.asarray(groups[partner])
+    samples = times[samples[alone[samples]]]
+    halo = radius+int(np.ceil(tol))
+    samples = samples[_supported(block, np.floor(samples).astype(int), halo, halo+1)]
+    if len(samples) < 4:
+        return False
+    if len(samples) > 512:
+        samples = samples[np.linspace(0, len(samples)-1, 512, dtype=int)]
+    template = np.median(_windows(block, samples, halo), axis=0)
+    pos = (times[ids]-times[other])[:, None]+np.arange(2*radius+1)+halo-radius
+    j = np.floor(pos).astype(int)
+    frac = (pos-j)[:, :, None]
+    aligned = ((1-frac)*template[j]+frac*template[np.minimum(j+1, 2*halo)]).reshape(rows.shape)
+    fit = np.sum(rows*aligned, axis=1)
+    return np.all(fit > np.maximum(.5, rows @ main)*np.linalg.norm(aligned, axis=1))
+
+
+def _alternatives(block, times, indices, clear, labels, groups, radius, valid):
+    """Separate one recurring weak shape without using gain as identity."""
+    rate = block.clock.rate_hz
+    ids = np.asarray(indices)
+    t = times[ids]
+    close = np.diff(t) <= .001*rate
+    isolated = ~(np.r_[False, close] | np.r_[close, False])
+    ids = ids[isolated & valid[ids]]
+    if not 16 <= len(ids) <= 1024:
+        # Bound quadratic clustering work on long trains.
+        return []
+    waves = _windows(block, times[ids], radius)
+    x = waves.reshape(len(ids), -1)
+    norm = np.linalg.norm(x, axis=1)
+    if not norm.all():
+        return []
+    unit = x/norm[:, None]
+    # Disjoint windows. Interleave to test local recurrence even during drift.
+    even = np.arange(len(ids)) % 2 == 0
+    centers = np.stack([np.median(unit[f], axis=0) for f in (even, ~even)])
+    lengths = np.linalg.norm(centers, axis=1)
+    if not lengths.all() or centers[0] @ centers[1] < .9*lengths.prod():
+        return []
+    centers /= lengths[:, None]
+    strength = np.linalg.norm(centers.reshape(2, *waves.shape[1:]), axis=1)
+    shared = np.all(strength >= .75*strength.max(axis=1, keepdims=True), axis=0)
+    if shared.sum() < 2:
+        return []
+    mask = np.tile(shared, waves.shape[1])
+    local = x[:, mask]
+    local_norm = np.linalg.norm(local, axis=1)
+    weak = np.zeros(len(ids), bool)
+    for center, train in zip(centers, (even, ~even)):
+        pulse = center[mask]
+        pulse /= np.linalg.norm(pulse)
+        projection = local @ pulse
+        typical = np.median(projection[train])
+        if typical <= 0:
+            return []
+        weak |= ~train & (projection < typical/np.sqrt(2)) & (projection < .85*local_norm)
+    candidates = np.flatnonzero(weak)
+    if len(candidates) < 4 or len(candidates)*2 >= len(ids):
+        return []
+    # Complete linkage prevents chains. Every member must beat the parent
+    # against the other members alone, not just against its own centroid.
+    for y in (unit, local):
+        if y is local:
+            if not local_norm.all():
+                continue
+            y = local/local_norm[:, None]
+        main = y[~weak].sum(axis=0)
+        length = np.linalg.norm(main)
+        if not length:
+            continue
+        main /= length
+        modes, overlaps = [], []
+        tree = linkage(y[candidates], method='complete', metric='cosine')
+        clusters = fcluster(tree, .5, criterion='distance')
+        for group in np.unique(clusters):
+            ix = candidates[clusters == group]
+            if len(ix) < 3:
+                continue
+            # Never accept a burst as repeated support.
+            if np.any(np.diff(times[ids[ix]]) <= .010*rate):
+                continue
+            rows = y[ix]
+            total = rows.sum(axis=0)
+            if main @ total > .8*np.linalg.norm(total):
+                continue
+            peers = total-rows
+            fit = np.sum(rows*peers, axis=1)/np.linalg.norm(peers, axis=1)
+            if np.all((fit >= .6) & (fit > rows @ main)):
+                selected = ids[ix]
+                if len(ix) >= 4 and clear[selected].all():
+                    modes.append(selected)
+                elif y is unit and _overlap(block, times, labels, groups, selected, radius, rows, main):
+                    overlaps.append(selected)
+        # One independent alternative, not a chain or a field partition.
+        # A co-firing partner never establishes a new identity on its own.
+        if len(modes) != 1 or len(overlaps) > 1:
+            continue
+        if overlaps and len(overlaps[0]) >= len(modes[0]):
+            continue
+        if 2*sum(map(len, modes+overlaps)) > len(candidates):
+            return [('recurring', modes[0])] + [('overlap', ix) for ix in overlaps]
+    return []
+
+
+def _correct_ownership(block, events, assignments, lineage, consensuses, versions, children):
+    """One pass over surviving assignments. No corrected event supplies a vote."""
+    if len(events) < 16:
+        return
+    times = np.array([e.sample_index-block.start+e.fractional_offset for e in events])
+    near = np.diff(times) <= .0003*block.clock.rate_hz
+    clear = ~(np.r_[False, near] | np.r_[near, False])
+    radius = max(1, round(.00033*block.clock.rate_hz))
+    valid = _supported(block, np.floor(times).astype(int), radius, radius+1)
+    labels = [assignments.get(e.event_id, e).unit_id for e in events]
+    groups, peaks = defaultdict(list), defaultdict(list)
+    for i, label in enumerate(labels):
+        groups[label].append(i)
+    for target, (anchor, parent) in consensuses.items():
+        if target in groups:
+            peaks[anchor].append((target, parent))
+
+    def relabel(indices, target):
+        for i in indices:
+            e = events[i]
+            assignments[e.event_id] = _relabel(e, target, versions, children)
+
+    for label, ids in groups.items():
+        if label in consensuses or len(ids) < 8:
+            continue
+        root = lineage[label][0] if label in lineage else label
+        if any(events[i].unit_id != root for i in ids):
+            continue
+        if label not in peaks:
+            for kind, selected in _alternatives(block, times, ids, clear, labels, groups, radius, valid):
+                relabel(selected, f'{label}:{kind}')
+        elif len(peaks[label]) == 1:
+            target, parent = peaks[label][0]
+            # A cross-group consensus has no single parent, even if duplicate
+            # removal left only one parent's events in the surviving train.
+            if parent == root:
+                relabel(_sibling(block, times, ids, groups[target]), target)
+
+
 def split_footprints(block, discoveries, units, coefficients, result, *, waveform=False):
     """Keep the original calibration on relabeling; account for duplicate rejections."""
     by_unit = defaultdict(list)
@@ -616,9 +820,13 @@ def split_footprints(block, discoveries, units, coefficients, result, *, wavefor
         _resolve_rivals(block, result, targets, assignments, versions, children)
     duplicates = {}
     if waveform and len(discoveries) >= 2 and result.events:
-        _cross_origin(block, result.events, origins, owners, assignments, versions, children, lineage)
+        consensuses = _cross_origin(block, result.events, origins, owners, assignments,
+                                    versions, children, lineage)
         if len(result.events) > 1:
             duplicates = _duplicates(block, result.events, origins, assignments)
+        retained = ([e for e in result.events if e.event_id not in duplicates]
+                    if duplicates else result.events)
+        _correct_ownership(block, retained, assignments, lineage, consensuses, versions, children)
     if not children and not duplicates:
         return result
     for unit, c in children:

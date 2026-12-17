@@ -190,6 +190,102 @@ class EventCompetition(unittest.TestCase):
         np.testing.assert_array_equal(voltage(replace(before, events=retained)), voltage(after))
         return after
 
+    def test_only_one_direct_sibling_can_acquire_compatible_events(self):
+        from gensort.inference.footprint import _correct_ownership
+
+        anchor, peak = 'a:waveform:0', 'consensus'
+        events = [self.event('a', t) for t in range(100, 4900, 100)]
+        for i, e in enumerate(events):
+            self.y[e.sample_index, int(i == 0)] = -20.
+        versions = {self.bank[0].key: (self.bank[0], np.eye(11, 6))}
+
+        def correct(parent, rival=False, second=False):
+            rows = list(events)
+            if rival:
+                rows[2] = replace(rows[2], unit_id='b')
+            assigned = {e.event_id: replace(e, unit_id=peak if i%2 else anchor)
+                        for i, e in enumerate(rows)}
+            peaks = {peak: (anchor, parent)}
+            if second:
+                peaks['other'] = (anchor, parent)
+                assigned[rows[-1].event_id] = replace(rows[-1], unit_id='other')
+            _correct_ownership(self.block, rows, assigned, {anchor: ('a', 0)}, peaks, versions, [])
+            return [assigned[e.event_id].unit_id for e in rows]
+
+        self.assertEqual(correct('a'), [anchor] + [peak]*47)
+        # A foreign winner, a cross-parent consensus or competing branches
+        # must not extend a train even with exactly the same voltage.
+        for labels in (correct('a', rival=True), correct(None), correct('a', second=True)):
+            self.assertEqual(labels[::2], [anchor]*24)
+
+    def test_recurring_shape_not_gain_noise_or_burst_creates_a_child(self):
+        for case in ('recurring', 'gain', 'one-off', 'burst', 'two shapes'):
+            with self.subTest(case=case):
+                self.y.fill(0.)
+                events = []
+                alternative = {3, 10, 17, 24}
+                for i in range(36):
+                    t = 100+200*i
+                    if case == 'burst' and i in alternative:
+                        t = 8000+40*i//7
+                    if i in alternative and case == 'gain':
+                        self.y[t, :2] = -4.
+                    elif i in alternative and (case != 'one-off' or i == 3):
+                        self.y[t+3, :2] = -12.
+                    elif case == 'two shapes' and i-1 in alternative:
+                        self.y[t-3, :2] = -12.
+                    else:
+                        self.y[t, :2] = -20.
+                    events.append(self.event('a', t))
+                events.sort(key=lambda e: e.sample_index)
+                after = self.compete(events, self.bank[:2])
+                self.assertEqual([e.event_id for e in after.events], [e.event_id for e in events])
+                changed = {i for i, e in enumerate(after.events) if e.unit_id != 'a'}
+                self.assertEqual(changed, alternative if case == 'recurring' else set())
+
+    def test_overlaps_need_isolated_partner_support_and_preserve_both_calls(self):
+        for supported in (False, True):
+            self.y.fill(0.)
+            events = []
+            for i in range(40):
+                t = 100+200*i
+                events.append(self.event('a', t))
+                if i in (3, 10, 17, 24):
+                    self.y[t+3, :2] = -12.
+                elif i in (5, 12, 19):
+                    self.y[t+1, 2:4] = -20.
+                    self.y[t-3, :2] = -8.
+                    events.append(self.event('b', t+1))
+                else:
+                    self.y[t, :2] = -20.
+            if supported:
+                for t in range(8500, 9500, 200):
+                    events.append(self.event('b', t))
+                    self.y[t, 2:4] = -20.
+            after = self.compete(events, self.bank[:2])
+            self.assertEqual([e.event_id for e in after.events], [e.event_id for e in events])
+            self.assertEqual([e.sample_index for e in after.events if e.unit_id == 'a:overlap'],
+                             [1100, 2500, 3900] if supported else [])
+            self.assertEqual([e for e in after.events if e.unit_id == 'b'],
+                             [e for e in events if e.unit_id == 'b'])
+
+    def test_montague_burst_followers_and_collisions_keep_their_owners(self):
+        # Montague injection timing on the 15 kHz clock: 3 ms, 0.55 gain
+        # followers and a second source about 0.13 ms from the first.
+        events = []
+        for i, t in enumerate(range(200, 9800, 300)):
+            events.append(self.event('a', t))
+            self.y[t, :2] = -20.
+            if i%2:
+                self.y[t+45, :2] = -11.
+                events.append(self.event('a', t+45))
+            else:
+                self.y[t+2, 2:4] = -18.
+                events.append(self.event('b', t+2))
+        after = self.compete(events, self.bank[:2])
+        self.assertEqual(after.events, tuple(events))
+        self.assertFalse(after.rejected)
+
     def test_attenuated_sibling_events_reunite_but_orthogonal_neighbor_does_not(self):
         from gensort.inference.footprint import _cross_origin
 
