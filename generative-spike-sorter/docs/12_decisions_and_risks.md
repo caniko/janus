@@ -378,7 +378,11 @@ Passing allows a new preregistration, not release. Require approval and
 at least four verified independent sessions. Keep ADR-28's blind protocol
 and apply the stricter pooled, mean, win-rate and catastrophe rules above
 to the new panel with its own denominators. No staging until then.
-`verification/unopened_pool_audit_v6.json` records no eligible panel.
+`verification/unopened_pool_audit_v6.json` records no stageable panel (`0`
+drop-in 32-ch 30 kHz animal-disjoint sessions and `0` voltage-only anonymous
+stageable sessions; `5` provenance-verified 12-ch 20 kHz CRCNS `hc-1` rats
+remain frozen pending blind extraction, author confirmations, approved ADR-34,
+and distinct sealed KIASORT authorization).
 Keep ADR-29's closed experiments off, including standalone spatial whitening
 thresholds, blind whole-train cosine merges and size-based duplicate deletion.
 No local MATLAB installation or unofficial KIASORT. P6 remains NO-GO
@@ -454,3 +458,133 @@ An empty prediction after scoring crop is a separate case. Compare evidence
 as well as trains across fresh replay IDs. These are contributor attestations,
 not signatures. Keep zero scores in both applicable pools. No sealed staging,
 reference access by the contributor, or change to the release bar.
+
+## ADR-34 — One blind holdout at its acquisition rate (proposed)
+
+**Not approved. Sealed v6 remains FROZEN, `ship: false`, and `release_policy.status: "DO NOT SHIP"`.**
+Metadata outreach and synthetic qualification only. No acquisition, staging,
+blind predictions, scoring or release. `planning/state.json` preserves
+`pre_seal_v6.verified_independent: 0` (0 drop-in 32-ch 30 kHz animal-disjoint
+sessions; 0 voltage-only stageable sessions) while reconciling the
+`verification/unopened_pool_audit_v6.json` inventory count of `5`
+provenance-verified 12-ch 20 kHz CRCNS `hc-1` rats (`D157`, `D163`, `D166`,
+`D170`, `D171`; `4` excluding antidromic `D166`). Inventory counts do not
+unlock a panel.
+
+**Select once, before voltage.** At a preregistered metadata cutoff take the
+first eligible branch below. Require at least four verified independent
+animals, one session and one paired cell per animal. Retain all ADR-28–32
+animal, series, sibling and window exclusions. A date, penetration, patch
+number or second retina does not establish independence. Record the provenance
+replies and the exact deterministic selection before acquisition. For multiple
+eligible records per animal, use the lexicographically first stable recording
+ID. Never rank by signal, reference availability after opening, sorter output
+or score.
+
+1. **Email #1 → CRCNS `spe-1` / DANDI `000618`.** Prefer the 32-channel,
+   30 kHz drop-in if the authors establish at least four distinct terminal rats
+   disjoint from `c14` and every other excluded family. Require a rat crosswalk
+   or explicit non-recovery and session/date evidence that proves the same
+   separation. Keep the existing 30 kHz acquisition and 15 kHz spike-band path.
+2. **Otherwise Email #2 → `PAIRED_MEA64C_YGER`.** Require recording → retina →
+   mouse provenance for at least four distinct mice. Certify the exact
+   64-channel, 20 kHz subset, contact order, locations, origin, conversion and
+   reference alignment. The 252-contact Zenodo originals are not that subset
+   and the archives contain references. Require a separate blind voltage export
+   and qualify the 2-D geometry, grouping and sorter settings synthetically
+   before admission. Do not copy the silicon shank map.
+3. **Otherwise Email #3 → CRCNS `hc-1`.** Confirm `D157`, `D163`, `D170` and
+   `D171` are distinct rats. Proposed segments: `d15711.001`, `d16311.001`,
+   `d17012.001`, `d17111.001`, respectively. `D166` (`d16613.001`) has an
+   antidromic-drive note: exclude by default, allow only as a separately
+   justified fifth rat declared before selection, never a replacement. Require
+   per-segment confirmation of channels, clock and physical wiring below.
+
+If none qualifies, stay frozen. Never mix cohorts to reach four. Once
+registered, any failed check stops the panel, not a switch to another animal,
+segment, window or branch.
+
+**Operator boundary for `hc-1`.** Only an authorized external custodian may
+handle the mixed container, outside Janus, contributor and agent-visible
+storage. Pin archive/member, matching XML, byte order, signedness, EC-only
+channel identities (no filtered intracellular copies), calibration, start
+frame, absence of gaps and paired-reference clock/delay. No inferred
+alignments. Never target `.res*`, `.clu*`, `.spk*`, `.fet*` or `/units`. Keep
+the mixed file and all source bindings private.
+
+After approval only, `scripts/blind_staging/extract_hc1_voltage.py DAT XML NEW_DIRECTORY`
+takes matching basenames and a fresh destination outside both input trees. The
+checkout must explicitly say `UNFROZEN`; there is no CLI bypass. Test-only
+state and synthetic NeuroScope pairs live in pytest `tmp_path`.
+
+- Require 16 bits, 14 channels, 20,000 Hz, positive length divisible by 28 and
+  a separate `{12,13}` group. Hash the entire interleaved file under custody.
+  Only bytes `[28t,28t+24)` enter `voltage.bin`, unchanged `<i2` counts in ADC
+  order. The discarded four bytes per frame contribute to the private input
+  hash, never the voltage. This is projection, not zero-byte access by the
+  custodian.
+- Retain `staging_receipt.json` privately: frame count, input/XML/output
+  SHA-256, stripped indices, group lists, rate, range, amplification, offset
+  and nominal µV/count = `voltageRange × 10^6 / (65536 × amplification)` (20 V
+  and 1000 → `0.30517578125`). Confirm scale and offset convention
+  independently. `split_2x6` gives membership, not depth or coordinates.
+  `ungrouped_12_requires_wiring_map` cannot authorize inference. Require a
+  verified ADC-to-site map for both. Do not infer shanks from `skip`, parity,
+  adjacency or XML list order.
+- The extractor projects all complete frames. The custodian verifies the
+  receipt, rejects fewer than 600,000 frames, and exports only the first
+  600,000 EC frames (14,400,000 bytes), with a separate slice hash. Send an
+  anonymous key, frame-major counts, ADC-ordered finite XYZ in µm (`<f8`,
+  12 × 3), confirmed group IDs and a strict manifest of protocol, map,
+  calibration, clock, slice and hashes. Verify both ends. No mixed hash, free
+  text, identity, sidecar or reference reaches a sorter.
+
+**Native 20 kHz adapters and synthetic evidence.** All arms get the same first
+30 s, no padding, repetition, extra training context or resampling at 20 kHz.
+Pin versions, hashes, seeds, one CPU thread and the failure policy before
+staging. `tests/test_hc1_blind_extractor.py` verifies synthetic `<i2`
+projection, freeze enforcement, sidecar rejection and a four-second (80,000-frame)
+12-channel two-shank CPU smoke across Janus Production, Kilosort4 4.1.7
+(`nearest_templates=100`, `nearest_chans=6` for the two-shank 12-ch geometry;
+pinned `wTEMP.npz` SHA-256 `cae1c96f8f4150be0a39627515750b70c4bc3548177cf487ae3c013f1ca6abd8`),
+MountainSort5 0.5.10 and seeded Lupin. This synthetic smoke does not certify a
+real wiring diagram, Yger qualification, biological accuracy or a sealed replay.
+Bind new loaders to the manifest; retain KS4 100/10 for 32/30k and 64/20k
+unless separately preregistered.
+
+**Scoring and admission gates.** Use segment-relative acquisition ticks,
+cropping predictions and references identically and preserving fractions:
+
+| Acquisition | First 30 s | Native half-open scoring interval | Inclusive 0.2 ms | Diagnostic 0.5 ms |
+|---|---:|---|---:|---:|
+| 20 kHz | 600,000 | `[200,599800)` | 4 ticks | 10 ticks |
+| 30 kHz | 900,000 | `[300,899700)` | 6 ticks | 15 ticks |
+
+On the spike-band grid use ADR-28 STA lags `k/15000 s`, `k=-8…8` (20 kHz:
+`4k/3` ticks), linear interpolation and complete windows only. Pool counts
+before `2 TP / (reference + mapped calls)` using exact `Fraction` ratios.
+
+1. **Opened exit first.** Resolve [Janus #1](https://github.com/caniko/janus/issues/1)
+   with official outputs and pass ADR-32 on the opened 16/11 against all four
+   comparators, including Gemini 4 Neon (high) `VERDICT: APPROVE` on the
+   literal candidate diff.
+2. **Independent sealed authorization.** Commit explicit human approval,
+   `UNFROZEN` status, panel ID, protocol/manifest SHA-256s, provenance,
+   geometry/calibration/clock bindings, and a distinct approved
+   `release_policy.kiasort.sealed_authorization` (ADR-33 applies only to the
+   opened 16). Qualify rate-aware sealed batch, replay and ingest checks before
+   acquisition.
+3. **Official KIASORT only, not run here.** External clean
+   `5df7aa089a72d5d83049d316ee6ddaca516893e9`, MATLAB R2024b+, CPU, no
+   parallelism, seed 0, proposed `adr33_30_chunks` (`numSampleChunks=30`) under
+   the new sealed approval, with normal return, integer writer counts and
+   strict fileless-zero rules.
+4. **Seal before reference access.** Require two fresh deterministic
+   single-thread CPU runs per arm and session across all five arms, committing
+   hashes and receipts before a separate authorized evaluator opens any
+   reference.
+5. **Apply ADR-32 margins with new denominators.** Strictly beat each
+   comparator on pooled F1 overall and on the nonempty identifiable tier, meet
+   the unweighted mean floor `max(3/4, best comparator mean + 1/20)` and `>= 2/3`
+   win-rate within `3/100`, with zero catastrophes across all cells. No
+   automatic release.

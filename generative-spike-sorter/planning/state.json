@@ -369,6 +369,10 @@
         "numSampleChunks": 30,
         "minimum_matlab": "R2024b",
         "upstream_issue": "https://github.com/banaiek/KIASORT/issues/3"
+      },
+      "sealed_authorization": {
+        "status": "none",
+        "note": "Not authorized. Sealed v6 ingestion requires UNFROZEN status plus a separate human-approved ADR (not ADR-33) binding panel_id, protocol_sha256, manifest_sha256, official pin, and profile."
       }
     },
     "v5_history": "ADR-31. Both sealed tiers failed. No release.",
@@ -377,12 +381,29 @@
     "score": "verification/sealed_paired_v5.json",
     "profile": "verification/solver_profile_v5.json",
     "opened_comparators": "verification/opened_comparators_v5.json",
-    "blockers": ["Official KIASORT results and issue #1 resolution before v1.0", "Recheck ADR-32 with KIASORT included", "No verified independent panel or sealed pass"]
+    "blockers": ["Official KIASORT results and issue #1 resolution before v1.0", "Recheck ADR-32 with KIASORT included", "No stageable verified independent panel (0 drop-in 32-ch 30 kHz; 5 metadata-verified 12-ch 20 kHz hc-1 rats unstageable without blind extraction, author confirmations, approved ADR-34, and distinct sealed KIASORT authorization) or sealed pass"]
   },
   "pre_seal_v6": {
     "status": "FROZEN",
     "inventory": "verification/unopened_pool_audit_v6.json",
     "verified_independent": 0,
+    "provenance_breakdown": {
+      "as_of": "2026-12-17",
+      "verified_hc1_12ch_20khz_rats": 5,
+      "verified_hc1_12ch_20khz_rats_no_antidromic_note": 4,
+      "verified_hc1_6ch_20khz_rats": 5,
+      "drop_in_32ch_30khz_animal_disjoint": 0,
+      "voltage_only_anonymous_stageable": 0,
+      "note": "verification/unopened_pool_audit_v6.json metadata-verifies 5 animal-disjoint 12-ch 20 kHz CRCNS hc-1 rats (D157, D163, D166, D170, D171; 4 excluding antidromic D166) and 0 drop-in 32-ch 30 kHz sessions. Stageable independent sessions remain 0 pending verified blind voltage-only extraction, author provenance/wiring confirmations (docs/outreach/sealed_v6_provenance_requests.md), proposed ADR-34 protocol approval, and distinct sealed KIASORT authorization."
+    },
+    "proposed_multirate_protocol": {
+      "decision": "ADR-34",
+      "status": "proposed",
+      "doc": "docs/12_decisions_and_risks.md#adr-34--one-blind-holdout-at-its-acquisition-rate-proposed",
+      "custodian_extractor": "scripts/blind_staging/extract_hc1_voltage.py",
+      "authorizes_staging": false,
+      "requires": "Explicit human approval, UNFROZEN status, verified author provenance/wiring replies, certified blind voltage-only transport, and a separate approved release_policy.kiasort.sealed_authorization."
+    },
     "opened_results": {
       "scope": "Development only. Two identical CPU replays. The three local comparator gates pass; KIASORT is pending. No seal staging.",
       "scores": "verification/pre_seal_v6_dev.json",
