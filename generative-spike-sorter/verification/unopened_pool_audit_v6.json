@@ -213,7 +213,7 @@
       "cell_folder_prefixes": 34,
       "anonymous_verified": 0,
       "access": "Anonymous HTTPS mirror verified on AWS Registry of Open Data (s3://crcnsarchive/hc-1/live/, https://registry.opendata.aws/crcnsarchive/): IntraExtra.xls, checksums.md5, filelist.txt, and Data/dXXXXX.zip all return HTTP 200 without CRCNS login. However, original .dat files inside each .zip interleave extracellular channels, membrane potential, and injected current; do NOT stage whole .zip/.dat files in an agent workspace. Blind staging requires either an external voltage-only channel-stripping transport or registered kachery-cloud access to SpikeForest separated raw.mda.",
-      "provenance": "CA1 Sprague-Dawley rat tetrodes or silicon probes (two shanks of six), Buzsaki Lab (~1999-2000), 100% disjoint from exclude_from_seals. Official metadata workbook IntraExtra.xls (Sheet1; Sheet2/Sheet3 empty; SHA-256 e97f3ed792fd33a1fdfbd1ff89a58e73c57107c8f3a0dd17f2725aa66d3e285b; read provenance/format columns only) explicitly maps 5 distinct animal IDs (D157, D163, D166, D170, D171) to 12-ch 20 kHz recordings (12 segments; D166 has metadata expt note 'some antidromic drive via angular bundle') and 5 additional distinct animal IDs (D172, D180, D187, D188, D189) to 6-ch 20 kHz recordings (13 segments; D180 notes 'thresh/hyperpol step', D187/D188 note 'Odd EC'/'odd ec'). D145 maps to both D14521 and D14921 (5-ch 10 kHz, ineligible below spike-band minimum), confirming folder prefixes alone are insufficient without IntraExtra.xls. Buzsaki Lab Databank (project=11030) has zero animal/session entries, and jeffteeters/crcns_hc1 XMLs contain only 2008 NeuroScope export metadata (experimenters=antsiro). 19 remaining SpikeForest hc-1 prefixes (including 8-ch 20 kHz d8131, d8211, d8321) are absent from IntraExtra.xls and remain animal_id=null.",
+      "provenance": "CA1 Sprague-Dawley rat tetrodes or silicon probes (two shanks of six), Buzsaki Lab (~1999-2000), 100% disjoint from exclude_from_seals. Official metadata workbook IntraExtra.xls (Sheet1; Sheet2/Sheet3 empty; SHA-256 e97f3ed792fd33a1fdfbd1ff89a58e73c57107c8f3a0dd17f2725aa66d3e285b; read provenance/format columns only) explicitly maps 5 distinct animal IDs (D157, D163, D166, D170, D171) to 12-ch 20 kHz recordings (12 segments; D166 has metadata expt note 'some antidromic drive via angular bundle') and 5 additional distinct animal IDs (D172, D180, D187, D188, D189) to 6-ch 20 kHz recordings (13 segments; D180 notes 'thresh/hyperpol step', D187/D188 note 'Odd EC'/'odd ec'). D145 maps to both D14521 and D14921 (5-ch 10 kHz, ineligible below spike-band minimum), confirming folder prefixes alone are insufficient without IntraExtra.xls. Buzsaki Lab Databank (project=11030) has zero animal/session entries, and jeffteeters/crcns_hc1 XMLs (data_size_info.zip, SHA-256 7980bc0ea77850e2846c23d7ea233a8ee77b4825178d5b8b29c1d06c9754d4e6) contain no animal IDs (2008 NeuroScope export metadata, experimenters=antsiro), while confirming 12+2 channel separation (0..11 extracellular vs [12,13] intracellular/current; nBits=16, nChannels=14, samplingRate=20000, voltageRange=20, amplification=1000, offset=0, all skip=0) across all 11 non-antidromic 12-ch segments (and d16613.001), with 6 of 11 segments listing 0..11 as a single ungrouped shank list and 5 of 11 (6 of 12 with d16613.001) split into two 6-site even/odd groups. 19 remaining SpikeForest hc-1 prefixes (including 8-ch 20 kHz d8131, d8211, d8321) are absent from IntraExtra.xls and remain animal_id=null.",
       "sources": [
         "https://buzsakilab.com/wp/datasets/",
         "https://buzsakilab.com/wp/projects/entry/11030/",
@@ -224,6 +224,7 @@
         "https://crcnsarchive.s3.amazonaws.com/hc-1/live/docs/crcns-hc1-data-description.txt",
         "https://crcnsarchive.s3.amazonaws.com/hc-1/live/filelist.txt",
         "https://github.com/jeffteeters/crcns_hc1",
+        "https://github.com/jeffteeters/crcns_hc1/tree/ec91db5fe5a32a07115df3ce0f4fc2afe29db34b",
         "https://registry.opendata.aws/crcnsarchive/"
       ],
       "records": [
@@ -1496,6 +1497,54 @@
             "reason": "10 kHz below spike-band minimum; also IntraExtra.xls assigns both D14521 and D14921 to animal D145."
           }
         ]
+      },
+      "neuroscope_xml_audit": {
+        "source": "https://github.com/jeffteeters/crcns_hc1/tree/ec91db5fe5a32a07115df3ce0f4fc2afe29db34b",
+        "archive": "data_size_info.zip",
+        "archive_sha256": "7980bc0ea77850e2846c23d7ea233a8ee77b4825178d5b8b29c1d06c9754d4e6",
+        "scope": "Metadata-only NeuroScope XML inspection (xmlnrs/<folder>/<segment>.xml); zero recording archives, signals, /units, or reference timestamps opened.",
+        "non_antidromic_12ch_segments_audited": 11,
+        "all_12ch_spikeforest_segments_audited": 12,
+        "acquisition_system": {
+          "nBits": 16,
+          "nChannels": 14,
+          "samplingRate": 20000,
+          "voltageRange": 20,
+          "amplification": 1000,
+          "offset": 0,
+          "nominal_uv_per_count": 0.30517578125,
+          "frame_bytes": 28,
+          "extracellular_channels_zero_based": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+          "intracellular_current_group_zero_based": [12, 13],
+          "skip_flags_all_zero": true,
+          "notes": "All 11 non-antidromic segments (and D166 d16613.001) share identical acquisitionSystem fields and a separate [12,13] XML group; XML does not certify byte order, wideband-only exclusivity of 0..11, signed ADC calibration, frame-0 clock synchronization, or physical site coordinates."
+        },
+        "ungrouped_extracellular_segments_6_of_11": [
+          "d15711.001",
+          "d15712.001",
+          "d15712.002",
+          "d15712.003",
+          "d16311.001",
+          "d17012.001"
+        ],
+        "ungrouped_extracellular_xml_group": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+        "ungrouped_spikeforest_geometry": "ea435e13ba24",
+        "split_two_shank_segments_5_of_11": {
+          "d16311.002": [[0, 2, 4, 6, 8, 10], [5, 7, 3, 9, 1, 11]],
+          "d17013.002": [[1, 3, 5, 7, 9, 11], [4, 6, 2, 8, 0, 10]],
+          "d17013.003": [[1, 3, 5, 7, 9, 11], [4, 6, 2, 8, 0, 10]],
+          "d17111.001": [[1, 3, 5, 7, 9, 11], [4, 6, 2, 8, 0, 10]],
+          "d17111.003": [[1, 3, 5, 7, 9, 11], [4, 6, 2, 8, 0, 10]]
+        },
+        "split_spikeforest_geometry": "769e9e7fbccc",
+        "antidromic_d166_segment": {
+          "segment": "d16613.001",
+          "extracellular_groups": [[4, 6, 2, 8, 0, 10], [1, 3, 5, 7, 9, 11]],
+          "intracellular_current_group": [12, 13],
+          "spikeforest_geometry": "769e9e7fbccc",
+          "expt_note": "some antidromic drive via angular bundle"
+        },
+        "open_outreach_confirmations": "6 of 11 non-antidromic segments (6 of 12 total 12-ch SpikeForest segments) lack a 2x6 shank split in NeuroScope XML; shank assignment, physical pitch/inter-shank spacing, wideband-only exclusivity of 0..11, signed little-endian int16 scaling (voltageRange/(2^nBits*amplification)), and frame-0 synchronization with 12..13 await author confirmation via Email #3 in docs/outreach/sealed_v6_provenance_requests.md."
       }
     },
     "PAIRED_MEA64C_YGER": {
