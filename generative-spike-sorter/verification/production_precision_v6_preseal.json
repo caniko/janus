@@ -1,0 +1,534 @@
+{
+  "solver": "d32b618e808f782aa560a7058a39b890041b74329bfc326a3916fb352f1b075f",
+  "development_only": true,
+  "driver": "scripts/pre_seal_controls.py",
+  "driver_sha256": "94f3d03e5638411fed1784da7aeaf563d1a02ebf359586bf9afd3169be42bc97",
+  "environment": {
+    "python": "CPython 3.12.13 .venv",
+    "threads": {
+      "torch": 1,
+      "OMP_NUM_THREADS": 1,
+      "MKL_NUM_THREADS": 1,
+      "OPENBLAS_NUM_THREADS": 1,
+      "BLIS_NUM_THREADS": 1,
+      "NUMEXPR_NUM_THREADS": 1,
+      "VECLIB_MAXIMUM_THREADS": 1,
+      "NUMBA_NUM_THREADS": 1
+    },
+    "deterministic_algorithms": true,
+    "PYTHONHASHSEED": 0,
+    "MemoryMax": "6 GiB per unit",
+    "MemorySwapMax": 0
+  },
+  "baseline_commit": "40c915f7e4b04f46e002ce43aee95029b0b3216ba17121d9a9f8c8d593fe83a0",
+  "command": ".venv/bin/python scripts/pre_seal_controls.py \"$DIR\" \"$V4/transient.npz\"",
+  "tests": {
+    "command": "PYTHONPATH=runs/sorrel-051 SORREL_BUNDLE_WHEEL=$WHEEL .venv/bin/python scripts/task.py test",
+    "wheel_sha256": "37315fe7ad44a87d1af96917abe32677059f6301149e010963c4d3c77101eb03",
+    "passed": 237,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "checks": {
+    "baseline": "40c915f",
+    "passed": {
+      "noise": true,
+      "identity": true,
+      "shared_transient": true,
+      "ring": true,
+      "hybrid": true,
+      "neighborhood": true
+    },
+    "ring": {
+      "730217": {
+        "by_type_recall": {
+          "burst": 0.9738955823293173,
+          "collision": 0.3614457831325301,
+          "isolated": 0.994
+        },
+        "events": 7245,
+        "fn": 347,
+        "mapped_events": 1679,
+        "mapped_f1": 0.8968145929757692,
+        "mapped_precision": 0.9809410363311495,
+        "mapping": {
+          "a": "0:0:3",
+          "b": "0:1:2:spatial:1"
+        },
+        "median_us": 5.495799416288112,
+        "other_train_coincidences": {
+          "a": 336,
+          "b": 402
+        },
+        "recall": 0.8259779338014042,
+        "sha256": "0cb16581da30b9993f7e8ca98d5402a1fa9931c5492866e4ef62fa58685c2e6d",
+        "tp": 1647,
+        "trains": 20,
+        "call_delta": -26,
+        "f1_exact": "3294/3673",
+        "burst_exact": "485/498",
+        "passed": true
+      },
+      "730219": {
+        "by_type_recall": {
+          "burst": 0.9839357429718876,
+          "collision": 0.5020080321285141,
+          "isolated": 0.996
+        },
+        "events": 7486,
+        "fn": 266,
+        "mapped_events": 1788,
+        "mapped_f1": 0.9138022210470651,
+        "mapped_precision": 0.9664429530201343,
+        "mapping": {
+          "a": "0:0:3",
+          "b": "0:1:2:spatial:1"
+        },
+        "median_us": 5.14192065068831,
+        "other_train_coincidences": {
+          "a": 348,
+          "b": 452
+        },
+        "recall": 0.8665997993981945,
+        "sha256": "8e255440c258bc2f93eb08b4ae8fff23380c7a63c574a488c4de3095129d99c4",
+        "tp": 1728,
+        "trains": 21,
+        "call_delta": -31,
+        "f1_exact": "1728/1891",
+        "burst_exact": "245/249",
+        "passed": true
+      }
+    },
+    "noise": {
+      "505151:noise": 0,
+      "544303:noise": 0,
+      "583337:noise": 0,
+      "622417:noise": 0,
+      "661513:noise": 0,
+      "white:0": 0,
+      "white:80917": 0,
+      "common:0": 0,
+      "common:80917": 0,
+      "transient:0": 0,
+      "transient:80917": 0
+    },
+    "identity": {
+      "cases": 34,
+      "sha256": "d18b050b246d0edbc64740551ab23c6f7cb4976cf330848afa4cecd50cef6449"
+    },
+    "shared_transient": {
+      "rows": 300,
+      "sha256": {
+        "1": "052bc41de85be76e07f863749e8e96d395e94e395dc27cbfceca43bdaa88bccf",
+        "2": "052bc41de85be76e07f863749e8e96d395e94e395dc27cbfceca43bdaa88bccf",
+        "score": "e831cb97854c54bd0cff6af4795afa1409305256630f5d1ea9b24d1f83879728"
+      },
+      "rows_with_search_count_changes": {
+        "1": 43,
+        "2": 43,
+        "score": 43
+      },
+      "exact_forecasts_and_scores": true,
+      "replay_parity": true
+    },
+    "hybrid": {
+      "gin:0": {
+        "events": 331,
+        "digest": "23745f48e5c0e4e63c129d84080f96a07d04293fd4ff929649e62d473f3cdb54",
+        "voltage_sha256": "63b44f17cb04cf447da03a3c6f96e299e874f29daf53a58bb30c6ff304912d88",
+        "scores": {
+          "mapping": {
+            "a": "3:CSC:1",
+            "b": "3:CSC:2"
+          },
+          "tp": 312,
+          "fn": 0,
+          "mapped_events": 331,
+          "mapped_precision": 0.9425981873111783,
+          "recall": 1.0,
+          "mapped_f1": 0.9704510108864697,
+          "median_us": 3.2548394227660538,
+          "by_type_recall": {
+            "isolated": 1.0,
+            "burst": 1.0,
+            "collision": 1.0
+          }
+        }
+      },
+      "gin:1": {
+        "events": 398,
+        "digest": "f396508a50779e84c40ba4d1537b351650a9c972dac558b6f6e67551ade6f4ca",
+        "voltage_sha256": "c00eb8c3f7a422eb8a6a1a2f9a1898918be092667589ee9541ad700d4a011ea3",
+        "scores": {
+          "mapping": {
+            "a": "0:CSC:1",
+            "b": "0:CSC:2"
+          },
+          "tp": 302,
+          "fn": 10,
+          "mapped_events": 332,
+          "mapped_precision": 0.9096385542168675,
+          "recall": 0.967948717948718,
+          "mapped_f1": 0.937888198757764,
+          "median_us": 1.856419976320467,
+          "by_type_recall": {
+            "isolated": 1.0,
+            "burst": 0.9358974358974359,
+            "collision": 1.0
+          }
+        }
+      },
+      "gin:2": {
+        "events": 328,
+        "digest": "8643ea8d2651b256bbbc2b53716d91e343e03051178c6f2760a2c72b47596154",
+        "voltage_sha256": "d00c697a00187fe5b6092e45d983b0038887a7b74abec19fd4c832cbaa11e253",
+        "scores": {
+          "mapping": {
+            "a": "1:CSC:1",
+            "b": "1:CSC:2"
+          },
+          "tp": 305,
+          "fn": 7,
+          "mapped_events": 310,
+          "mapped_precision": 0.9838709677419355,
+          "recall": 0.9775641025641025,
+          "mapped_f1": 0.9807073954983923,
+          "median_us": 2.97157639050738,
+          "by_type_recall": {
+            "isolated": 1.0,
+            "burst": 0.9551282051282052,
+            "collision": 1.0
+          }
+        }
+      },
+      "gin:3": {
+        "events": 369,
+        "digest": "b2a0a3a4c61c82c96f99962f8ef05006bded2f72808fd48ec079b44f5fdc6ed8",
+        "voltage_sha256": "882fab9b4db68df630a506a36963fff3526c07e8c9916ef68833a44d4cb78655",
+        "scores": {
+          "mapping": {
+            "a": "2:CSC:2",
+            "b": "2:CSC:3"
+          },
+          "tp": 308,
+          "fn": 4,
+          "mapped_events": 329,
+          "mapped_precision": 0.9361702127659575,
+          "recall": 0.9871794871794872,
+          "mapped_f1": 0.9609984399375975,
+          "median_us": 2.16420847846166,
+          "by_type_recall": {
+            "isolated": 1.0,
+            "burst": 0.9743589743589743,
+            "collision": 1.0
+          }
+        }
+      },
+      "dandi:0": {
+        "events": 320,
+        "digest": "9012486e510fe967607e9b26832c68bdb64d7298ed74e45deba5248f7747b041",
+        "voltage_sha256": "8dc5e957517038a65d1d083a2a419a13df94c9ecb1f97825dceda21169b865f7",
+        "scores": {
+          "mapping": {
+            "a": "0:0:1",
+            "b": "0:0:2"
+          },
+          "tp": 308,
+          "fn": 4,
+          "mapped_events": 316,
+          "mapped_precision": 0.9746835443037974,
+          "recall": 0.9871794871794872,
+          "mapped_f1": 0.9808917197452229,
+          "median_us": 4.906283419162112,
+          "by_type_recall": {
+            "isolated": 1.0,
+            "burst": 0.9743589743589743,
+            "collision": 1.0
+          }
+        }
+      },
+      "dandi:1": {
+        "events": 369,
+        "digest": "6c969372b4c8b1dc3045c16bb011d195220965ba04414b4a90e2d47189ef01f7",
+        "voltage_sha256": "deca3d909430ff0a817a1df33ae1ca1ed3939b73b3fd94d55fa4ca7849190f01",
+        "scores": {
+          "mapping": {
+            "a": "0:0:1",
+            "b": "0:0:2"
+          },
+          "tp": 293,
+          "fn": 19,
+          "mapped_events": 317,
+          "mapped_precision": 0.9242902208201893,
+          "recall": 0.9391025641025641,
+          "mapped_f1": 0.931637519872814,
+          "median_us": 3.9923260774230585,
+          "by_type_recall": {
+            "isolated": 1.0,
+            "burst": 0.9743589743589743,
+            "collision": 0.8076923076923077
+          }
+        }
+      },
+      "dandi:2": {
+        "events": 373,
+        "digest": "cb29167d2278a5167ad562d5a75b9062c8adaeea0233ca1b120c1b403dd866da",
+        "voltage_sha256": "2aaeddede2a674e9409d29810e0b844c5376c9162ff2bbfa9dfd909f2c1e9185",
+        "scores": {
+          "mapping": {
+            "a": "0:0:1",
+            "b": "0:0:2"
+          },
+          "tp": 303,
+          "fn": 9,
+          "mapped_events": 321,
+          "mapped_precision": 0.9439252336448598,
+          "recall": 0.9711538461538461,
+          "mapped_f1": 0.957345971563981,
+          "median_us": 3.1731266072407984,
+          "by_type_recall": {
+            "isolated": 1.0,
+            "burst": 0.9615384615384616,
+            "collision": 0.9615384615384616
+          }
+        }
+      },
+      "dandi:3": {
+        "events": 313,
+        "digest": "7610751f2403da571eb34833a62bdc0817c736abc6c06b187abefca106aac649",
+        "voltage_sha256": "de8ead46acf23c2c9da9a006709a14b9efc5b6a51a0df086efd43bc5134024ba",
+        "scores": {
+          "mapping": {
+            "a": "0:0:1",
+            "b": "0:0:2"
+          },
+          "tp": 290,
+          "fn": 22,
+          "mapped_events": 298,
+          "mapped_precision": 0.9731543624161074,
+          "recall": 0.9294871794871795,
+          "mapped_f1": 0.9508196721311475,
+          "median_us": 2.782279441210752,
+          "by_type_recall": {
+            "isolated": 1.0,
+            "burst": 0.8589743589743589,
+            "collision": 1.0
+          }
+        }
+      }
+    },
+    "neighborhood": {
+      "white:0": {
+        "events": 0,
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "voltage_sha256": "5f2477fe30e376c591daba8ad5b5d6eac2fb2145c0c6d11db62459de1272e21d"
+      },
+      "white:80917": {
+        "events": 0,
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "voltage_sha256": "ac6bcd243a395522800ec7136de713dba35c147ef1c6005248eef335e887b2c7"
+      },
+      "common:0": {
+        "events": 0,
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "voltage_sha256": "68e02a2d9ee55685b78ac8b7f2bd9d99c85dbbb69f50197808f66cf5c29d828f"
+      },
+      "common:80917": {
+        "events": 0,
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "voltage_sha256": "d23d95f7fbe2778c3db798990cf0a26222bd0a31c4f8ce871f1c9e21f23ea609"
+      },
+      "transient:0": {
+        "events": 0,
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "voltage_sha256": "9f95cf99c85b0dda8d76cbf409d9383b3b086b0903a441183d11e804415fd1a2"
+      },
+      "transient:80917": {
+        "events": 0,
+        "digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "voltage_sha256": "5d61af02711827712e04c4050f6b3264f4e76826968cf51875d630fc9d5434aa"
+      },
+      "boundary:0": {
+        "events": 238,
+        "digest": "dfa08146cf03c739e075d7f36143dc8350979c7804f7787b49b1daf1f05b65a6",
+        "voltage_sha256": "a9cd1e21f12a9cf2274b0e61fdc06a0afdb501297ffe8061ea7df92a6a7cf931",
+        "scores": {
+          "mapping": {
+            "a": "development:0:0",
+            "b": "development:2:0"
+          },
+          "tp": 238,
+          "fn": 0,
+          "mapped_events": 238,
+          "mapped_precision": 1.0,
+          "recall": 1.0,
+          "mapped_f1": 1.0,
+          "median_us": 5.009507754463509,
+          "by_type_recall": {
+            "isolated": 1.0,
+            "burst": 1.0,
+            "collision": 1.0
+          }
+        }
+      },
+      "boundary:80917": {
+        "events": 238,
+        "digest": "b19d910ad16acb22da1c92b900b3db879efc7d88481aafa0dece539707aab24e",
+        "voltage_sha256": "376d25628a94d531815c16c4c53672881181605cd207845120096804eecbf695",
+        "scores": {
+          "mapping": {
+            "a": "development:0:0",
+            "b": "development:2:0"
+          },
+          "tp": 238,
+          "fn": 0,
+          "mapped_events": 238,
+          "mapped_precision": 1.0,
+          "recall": 1.0,
+          "mapped_f1": 1.0,
+          "median_us": 5.243888706142267,
+          "by_type_recall": {
+            "isolated": 1.0,
+            "burst": 1.0,
+            "collision": 1.0
+          }
+        }
+      },
+      "identical:0": {
+        "events": 178,
+        "digest": "71765c0e3175211623639dfb36adda78f092c0a96383bce9ee6d83c01df7df11",
+        "voltage_sha256": "5dd0ed8fca1473b4fe8ec30b578e4918807ff1b226ed257441e1f560016c713c",
+        "scores": {
+          "mapping": {
+            "a": "development:0:0"
+          },
+          "tp": 89,
+          "fn": 89,
+          "mapped_events": 178,
+          "mapped_precision": 0.5,
+          "recall": 0.5,
+          "mapped_f1": 0.5,
+          "median_us": 3.6880807053724616,
+          "by_type_recall": {
+            "isolated": 0.5
+          }
+        }
+      },
+      "identical:80917": {
+        "events": 178,
+        "digest": "ac096804f50d1122c943cf6472d20164dbeab6ac64e751eaf7335a9984975790",
+        "voltage_sha256": "1c583544a5b4083af75fa7b4e63ab808127ab249b18f267b3a466bef13dcb3d6",
+        "scores": {
+          "mapping": {
+            "a": "development:0:0"
+          },
+          "tp": 89,
+          "fn": 89,
+          "mapped_events": 178,
+          "mapped_precision": 0.5,
+          "recall": 0.5,
+          "mapped_f1": 0.5,
+          "median_us": 3.3092639915897357,
+          "by_type_recall": {
+            "isolated": 0.5
+          }
+        }
+      },
+      "dense:0": {
+        "events": 769,
+        "digest": "8f7a4bb7486351e6091346dc172c267f419c5ad0ac5cba29c823e525ce9d1449",
+        "voltage_sha256": "026c27870783ea38ff05afc314cafd23f6b620f28bbc884a643acf807f1b55d2",
+        "scores": {
+          "mapping": {
+            "a": "0:1:1",
+            "b": "0:7:2"
+          },
+          "tp": 238,
+          "fn": 0,
+          "mapped_events": 248,
+          "mapped_precision": 0.9596774193548387,
+          "recall": 1.0,
+          "mapped_f1": 0.9794238683127572,
+          "median_us": 3.6374381160082216,
+          "by_type_recall": {
+            "isolated": 1.0,
+            "burst": 1.0,
+            "collision": 1.0
+          }
+        }
+      },
+      "dense:80917": {
+        "events": 722,
+        "digest": "b802646f355ed02ba3e276cbe1bb401e041394614004c99d597d463af9f41b35",
+        "voltage_sha256": "b2c717d3468fedfa64648c2a14d60de3c642319dd5af376add08ba5731dc4509",
+        "scores": {
+          "mapping": {
+            "a": "0:0:1",
+            "b": "0:7:2"
+          },
+          "tp": 238,
+          "fn": 0,
+          "mapped_events": 245,
+          "mapped_precision": 0.9714285714285714,
+          "recall": 1.0,
+          "mapped_f1": 0.9855072463768116,
+          "median_us": 3.8387915499091227,
+          "by_type_recall": {
+            "isolated": 1.0,
+            "burst": 1.0,
+            "collision": 1.0
+          }
+        }
+      },
+      "dandi:0": {
+        "events": 251,
+        "digest": "e955f20035ca46cc50cc66b2c7a5aef65c374f6a76b7d9d0e3ed15bcc9036c1e",
+        "voltage_sha256": "e71ccd8cd70f3992117c92f3170c136d7b3ec3a69f61b392e482caa82949246f",
+        "scores": {
+          "mapping": {
+            "a": "0:0:1",
+            "b": "0:1:0"
+          },
+          "tp": 123,
+          "fn": 115,
+          "mapped_events": 222,
+          "mapped_precision": 0.5540540540540541,
+          "recall": 0.5168067226890757,
+          "mapped_f1": 0.5347826086956522,
+          "median_us": 8.711111223783519,
+          "by_type_recall": {
+            "isolated": 0.5,
+            "burst": 0.49166666666666664,
+            "collision": 0.5862068965517241
+          }
+        }
+      },
+      "dandi:80917": {
+        "events": 415,
+        "digest": "447adbc24957e35232ea6013199af4277cb4c3ec20ec3b04f4607e40a92eb8c3",
+        "voltage_sha256": "ad990f85b67db5c214520d8f0f71c4a1de5c04f1159f2e2cbce0e80eace80902",
+        "scores": {
+          "mapping": {
+            "a": "0:0:0",
+            "b": "0:1:2"
+          },
+          "tp": 232,
+          "fn": 6,
+          "mapped_events": 233,
+          "mapped_precision": 0.9957081545064378,
+          "recall": 0.9747899159663865,
+          "mapped_f1": 0.9851380042462845,
+          "median_us": 10.074725233486484,
+          "by_type_recall": {
+            "isolated": 1.0,
+            "burst": 0.95,
+            "collision": 1.0
+          }
+        }
+      }
+    }
+  },
+  "parity": "Identity audit byte hash; complete hybrid and neighborhood rows including train hashes. Shared transients: exact predictions and scores in both replays, with separately counted changes in search effort. Montague: fixed F1 and burst floors, not call count parity.",
+  "passed": true
+}

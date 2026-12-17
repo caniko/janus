@@ -9,7 +9,7 @@
     "B": "Operator Authorization: Gate A Resolution & Autonomous Loop Resume, sections 0 and 3, AUTO_ADVANCE_ON_PASS"
   },
   "current_task": null,
-  "last_verified_evidence": "verification/sealed_paired_v5.json",
+  "last_verified_evidence": "verification/pre_seal_v6_dev.json",
   "paired_v4": {
     "status": "done",
     "protocol_commit": "e54288d",
@@ -368,12 +368,24 @@
     "score": "verification/sealed_paired_v5.json",
     "profile": "verification/solver_profile_v5.json",
     "opened_comparators": "verification/opened_comparators_v5.json",
-    "blockers": ["Official KIASORT results and issue resolution", "ADR-32 opened mean, wins and catastrophe gates", "No verified independent panel or sealed pass"]
+    "blockers": ["Official KIASORT results and issue #1 resolution before v1.0", "Recheck ADR-32 with KIASORT included", "No verified independent panel or sealed pass"]
   },
   "pre_seal_v6": {
     "status": "FROZEN",
     "inventory": "verification/unopened_pool_audit_v6.json",
     "verified_independent": 0,
+    "opened_results": {
+      "scope": "Development only. Two identical CPU replays. The three local comparator gates pass; KIASORT is pending. No seal staging.",
+      "scores": "verification/pre_seal_v6_dev.json",
+      "controls": "verification/production_precision_v6_preseal.json",
+      "profile": "verification/solver_profile_v6_preseal.json",
+      "pooled_all": "1852/3951",
+      "pooled_identifiable": "428/575",
+      "mean_identifiable": "222800234066629/294930697231170",
+      "within_three_points": "8/11",
+      "catastrophes": 0,
+      "limits": "Relabeling preserves fitted voltage. Large cross-parent trains remain on Boyden 624 and m139. P6 remains NO-GO."
+    },
     "opened_dev": ["m108", "m57", "m14", "m113", "m139", "m15", "m52", "boyden419", "kampff9", "kampff14", "boyden509", "boyden513", "boyden915", "boyden1103", "boyden531", "boyden624"],
     "identifiable": ["m108", "m57", "m113", "m15", "boyden419", "kampff9", "kampff14", "boyden509", "boyden915", "boyden1103", "boyden531"],
     "unidentifiable": ["m14", "m139", "m52", "boyden513", "boyden624"],
