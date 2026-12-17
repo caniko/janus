@@ -359,8 +359,17 @@
       "issue_url": "https://github.com/caniko/janus/issues/1",
       "pin": "5df7aa089a72d5d83049d316ee6ddaca516893e9",
       "kit": "scripts/kiasort_handoff",
-      "required": "Verify source and coordinate hashes, clean pinned defaults, zero reference access and matching replays for opened 16 now and blind v6 before reference access. Resolve issue before release.",
-      "short_input": "300 one-second samples cannot fit 30 s at this pin. A 30-chunk diagnostic cannot qualify."
+      "required": "Verify source and coordinate hashes, clean pin, approved profile, zero reference access and two fresh matching replays. Resolve issue #1 before release. No sealed staging.",
+      "short_input": "ADR-33 proposed for the opened 16 only. The old diagnostic cannot qualify. Gate 1 approval required before publication or reruns.",
+      "short_input_resolution": {
+        "decision": "ADR-33",
+        "status": "proposed",
+        "pin": "5df7aa089a72d5d83049d316ee6ddaca516893e9",
+        "profile": "adr33_30_chunks",
+        "numSampleChunks": 30,
+        "minimum_matlab": "R2024b",
+        "upstream_issue": "https://github.com/banaiek/KIASORT/issues/3"
+      }
     },
     "v5_history": "ADR-31. Both sealed tiers failed. No release.",
     "protocol": "verification/sealed_paired_v5_protocol.json",

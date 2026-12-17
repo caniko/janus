@@ -383,3 +383,74 @@ Keep ADR-29's closed experiments off, including standalone spatial whitening
 thresholds, blind whole-train cosine merges and size-based duplicate deletion.
 No local MATLAB installation or unofficial KIASORT. P6 remains NO-GO
 unless initialization exceeds half the measured wall time.
+
+## ADR-33 — One short-input KIASORT profile for the opened 16
+
+**Proposed, pending Gate 1. Sealed v6 stays FROZEN. Do not ship.** This
+would replace only ADR-32's default-parameter requirement for the opened
+KIASORT arm. It is a Janus protocol, not an upstream fix or endorsement.
+[KIASORT #3](https://github.com/banaiek/KIASORT/issues/3) remains open.
+The [old diagnostic](https://github.com/caniko/janus/issues/1#issuecomment-7803524350)
+cannot qualify, even in part. Do not reuse its output or infer a score for
+Boyden 509. Approval requires changing `short_input_resolution.status` in
+`planning/state.json` to `approved` before accepting the two fresh runs.
+
+**Why not longer inputs?** At `5df7aa089a72d5d83049d316ee6ddaca516893e9`
+the root `run_kiasort_nogui.m` applies `cfg_overrides` after all defaults.
+For N frames at F Hz, the
+[sampler](https://github.com/banaiek/KIASORT/blob/5df7aa089a72d5d83049d316ee6ddaca516893e9/kiaSort_main_extract_sample_data.m#L79-L86)
+sets `S = min(60 * maxSampleSpan, N/F)` seconds. Line 149 needs
+`floor((S / numSampleChunks) * F) - sampleChunkDuration * F + 1 >= 1`.
+Defaults are `Inf`, 300 and 1 s respectively. At 30 kHz the inclusive
+minimum is 9,000,000 frames (300 s): the bound is 1 there, 0 one frame
+earlier. Line 108's `round(S * F / 2)` is positive at that floor too.
+This is a sampling bound, not a guarantee of sort quality or success.
+
+The opened manifest's ETag-checked `acquisition/ElectricalSeries/data`
+headers give these frame counts (seconds = frames / 30,000, rounded here).
+No signal or reference samples were needed for this audit.
+
+| Key | Frames | Seconds | Meets floor |
+|---|---:|---:|:---:|
+| m108 | 30532101 | 1017.736700 | yes |
+| m57 | 6057630 | 201.921000 | **no** |
+| m14 | 8922830 | 297.427667 | **no** |
+| m113 | 9650880 | 321.696000 | yes |
+| m139 | 11668801 | 388.960033 | yes |
+| m15 | 13954100 | 465.136667 | yes |
+| m52 | 23850000 | 795.000000 | yes |
+| boyden419 | 14833937 | 494.464567 | yes |
+| kampff9 | 17797440 | 593.248000 | yes |
+| kampff14 | 32401361 | 1080.045367 | yes |
+| boyden509 | 14599904 | 486.663467 | yes |
+| boyden513 | 14469930 | 482.331000 | yes |
+| boyden915 | 11909120 | 396.970667 | yes |
+| boyden1103 | 11613440 | 387.114667 | yes |
+| boyden531 | 18120810 | 604.027000 | yes |
+| boyden624 | 14449722 | 481.657400 | yes |
+
+**Path B.** Use `adr33_30_chunks` on the clean pin. The sole algorithm
+override is `numSampleChunks=30`, the largest count of whole default
+one-second chunks that fits. Every interval gives `randi(1)`. This uses
+all 30 s once for sampling, with no jitter or extra training context.
+Cropping a longer sort would not undo learning from later voltage, and
+two sessions cannot supply that context. Keep all five arms on the same
+first 900,000 frames, the same hashes, seed 0, one CPU thread and ADR-32's
+15 kHz [150, 449850) scoring window, mapping and gates. No padding, tiling,
+substitutions, tuning or curation. Require MATLAB R2024b or newer for both
+runs. R2022b rejected `median(...,'omitmissing')` before sampling.
+
+**Positive evidence.** The root runner returns no counts. The sample MAT
+file and post-hoc log are not final predictions. For this single sorting
+chunk (120 s capacity), `kiaSort_main_sortData.m:690` gets per-field lengths
+from [the writer](https://github.com/banaiek/KIASORT/blob/5df7aa089a72d5d83049d316ee6ddaca516893e9/saveh5SpikeData.m#L15-L45)
+but does not return them. Empty arrays skip both creation and writing.
+The [kit](issues/kiasort_benchmark_request.md) observes the writer's return
+without changing upstream bytes, and attests completion only after normal
+runner return. Only two observed zero lengths and an existing empty results
+directory permit fileless zero. Otherwise require both valid final vectors
+matching the counts. Empty or all-negative vectors keep their own hashes.
+An empty prediction after scoring crop is a separate case. Compare evidence
+as well as trains across fresh replay IDs. These are contributor attestations,
+not signatures. Keep zero scores in both applicable pools. No sealed staging,
+reference access by the contributor, or change to the release bar.

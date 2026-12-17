@@ -9,7 +9,11 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+import h5py
+import numpy as np
+
 from scripts import check_adr32 as gate
+from scripts.kiasort_handoff import export_kiasort as export
 
 
 def score(tp, total=100):
@@ -164,12 +168,16 @@ class OfficialHandoff(unittest.TestCase):
         self.enterContext(patch.object(gate.ingest, 'REFERENCES', {'x': (root, 'c'*64)}))
         self.args = Namespace(archive=root/'handoff.json', mode='opened', manifest=None)
         pin = gate.ingest.PIN
-        self.policy = dict(pin=pin, short_input_resolution=dict(pin=pin, official_url='https://example.invalid/test'))
-        self.row = dict(key='x', profile='defaults', reference_access=False, kiasort_commit=pin,
-                        sample_rate_hz=30000, wall_seconds=1.5, matlab_version='test', umap_version='test',
+        self.policy = json.loads((gate.ROOT / 'planning/state.json').read_bytes())['release_policy']['kiasort']
+        self.policy['short_input_resolution']['status'] = 'approved'
+        self.row = dict(key='x', profile='adr33_30_chunks', reference_access=False, kiasort_commit=pin,
+                        replay_id='00000000-0000-4000-8000-000000000001',
+                        writer=dict(completed=True, spike_idx=100, unifiedLabels=100),
+                        sample_rate_hz=30000, wall_seconds=1.5,
+                        matlab_version='24.2.0.3361896 (R2024b) Update 10', umap_version='test',
                         python_version='test', kiasort_git_sha=pin, source_sha256=self.asset['source_sha256'],
                         xyz_sha256=self.asset['xyz_sha256'], overrides=dict(numChannels=4, samplingFrequency=30000,
-                            dataType='int16', useGPU=False, parallelProcessing=False, umapSeed=0))
+                            dataType='int16', useGPU=False, parallelProcessing=False, umapSeed=0, numSampleChunks=30))
         self.run = dict(mode='opened', manifest_sha256=self.digest, kiasort_commit=pin,
                         archive_sha256='e'*64, trains_sha256='f'*64, receipts={'x': self.row},
                         scores={'x': dict(score(70), reference_sha256='c'*64)})
@@ -177,13 +185,28 @@ class OfficialHandoff(unittest.TestCase):
     def official(self, repeat):
         return gate._official([self.run, repeat], self.policy, self.digest, [self.asset])
 
-    def test_short_input_registration_and_diagnostic_overrides(self):
+    def repeat(self):
         repeat = deepcopy(self.run)
         repeat['archive_sha256'] = 'd'*64
         repeat['receipts']['x']['wall_seconds'] = 2
+        repeat['receipts']['x']['replay_id'] = '00000000-0000-4000-8000-000000000002'
+        return repeat
+
+    def test_short_input_registration_and_diagnostic_overrides(self):
+        repeat = self.repeat()
         self.assertEqual(self.official(repeat), self.run['scores'])
-        for registration in ({}, dict(pin='bad', official_url='https://example.invalid'),
-                             dict(pin=gate.ingest.PIN, official_url=' ')):
+        for field in ('replay_id', 'archive_sha256'):
+            copy = self.repeat()
+            if field == 'replay_id':
+                copy['receipts']['x'][field] = self.row[field]
+            else:
+                copy[field] = self.run[field]
+            with self.assertRaisesRegex(ValueError, 'fresh'):
+                self.official(copy)
+        accepted = self.policy['short_input_resolution']
+        for registration in ({}, dict(accepted, status='proposed'), dict(accepted, pin='bad'),
+                             dict(accepted, numSampleChunks=300), dict(accepted, minimum_matlab='R2022b'),
+                             dict(accepted, profile='diagnostic_30_chunks'), dict(accepted, upstream_issue='')):
             self.policy['short_input_resolution'] = registration
             with self.subTest(registration=registration), self.assertRaisesRegex(ValueError, 'registered'):
                 self.official(repeat)
@@ -192,9 +215,12 @@ class OfficialHandoff(unittest.TestCase):
         for change in (dict(source_sha256='d'*64), dict(xyz_sha256='d'*64), dict(reference_access=0),
                        dict(reference_access=True), dict(matlab_version=' '), dict(kiasort_git_sha='0'*40),
                        dict(kiasort_commit='0'*40), dict(sample_rate_hz=15000), dict(profile='diagnostic_30_chunks'),
+                       dict(profile='defaults'), dict(matlab_version='9.13.0 (R2022b) Update 10'),
+                       dict(matlab_version='24.1.0 (R2024a)'), dict(replay_id=''),
                        dict(wall_seconds=True), dict(wall_seconds=0), dict(wall_seconds=None),
                        *(dict(overrides=self.row['overrides'] | override) for override in
-                         (dict(numSampleChunks=30), dict(umapSeed=False), dict(useGPU=0)))):
+                         (dict(numSampleChunks=300), dict(numSampleChunks=30.0), dict(sampleChunkDuration=1),
+                          dict(umapSeed=False), dict(useGPU=0)))):
             with self.subTest(change=change):
                 row = self.row | change
                 self.args.archive.write_text(json.dumps([dict(row, trains={})]))
@@ -238,3 +264,104 @@ class OfficialHandoff(unittest.TestCase):
                        dict(scores={'x': self.run['scores']['x'] | dict(sha256='d'*64)})):
             with self.subTest(change=change), self.assertRaisesRegex(ValueError, 'different official replays'):
                 self.official(self.run | change)
+
+    def export(self, n, **changes):
+        row = dict(self.row, writer=dict(completed=True, spike_idx=n, unifiedLabels=n))
+        row.update(changes)
+        return json.loads(export.export_row(self.args.archive.parent, json.dumps(row)))
+
+    def pair(self, samples, labels):
+        folder = self.args.archive.parent / 'RES_Sorted'
+        folder.mkdir(exist_ok=True)
+        for name, data in [('spike_idx', samples), ('unifiedLabels', labels)]:
+            with h5py.File(folder / f'{name}.h5', 'w') as f:
+                f.create_dataset(name, data=data)
+
+    def empty_score(self, row):
+        self.assertEqual(gate.ingest.verify(row, self.asset), {})
+        self.run['receipts']['x'] = {k: v for k, v in row.items() if k != 'trains'}
+        self.run['scores']['x'].update(mapped_events=0, tp=0, trains=0, events=0, mapping=None,
+                                      sha256=sha256(b'{}').hexdigest())
+        self.assertEqual(self.official(self.repeat()), self.run['scores'])
+
+    def test_writer_zero_requires_normal_completion_and_empty_directory(self):
+        with self.assertRaises(ValueError):
+            self.export(0)
+        folder = self.args.archive.parent / 'RES_Sorted'
+        folder.mkdir()
+        row = self.export(0)
+        self.assertEqual(row['zero_units'], {'kind': 'writer_empty', 'rows': 0})
+        self.empty_score(row)
+        with self.assertRaises(ValueError):
+            self.export(1)
+        for change in (dict(completed=False), dict(completed=1), dict(spike_idx=False),
+                       dict(unifiedLabels=1), dict(spike_idx=-1, unifiedLabels=-1), dict(extra=0)):
+            writer = row['writer'] | change
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.export(0, writer=writer)
+            with self.assertRaises(ValueError):
+                gate.ingest.verify(dict(row, writer=writer), self.asset)
+            with patch.dict(self.run['receipts']['x'], writer=writer), self.assertRaises(ValueError):
+                self.official(self.repeat())
+        for field in ('writer', 'zero_units'):
+            with self.assertRaises(ValueError):
+                gate.ingest.verify({k: v for k, v in row.items() if k != field}, self.asset)
+        for change in (dict(trains={'u0': [300]}), dict(zero_units={'kind': 'writer_empty', 'rows': False}),
+                       dict(zero_units={'kind': 'missing', 'rows': 0}), dict(cropped_out_units=1)):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                gate.ingest.verify(row | change, self.asset)
+        for change in (dict(sha256='a'*64), dict(events=1), dict(trains=False), dict(mapping='u1')):
+            with patch.dict(self.run['scores']['x'], change), self.assertRaises(ValueError):
+                self.official(self.repeat())
+        (folder / 'spike_idx.h5').write_bytes(b'')
+        with self.assertRaises(ValueError):
+            self.export(0)
+        (folder / 'unifiedLabels.h5').write_bytes(b'not HDF5')
+        with self.assertRaises(OSError):
+            self.export(0)
+
+    def test_hdf5_empty_and_negative_only_bind_vector_hashes(self):
+        for idx, labels in [([], []), ([1, 900000], [-1, -2])]:
+            self.pair(idx, labels)
+            row = self.export(len(idx))
+            self.empty_score(row)
+            proof = row['zero_units']
+            self.assertEqual(proof['kind'], 'hdf5')
+            for name, data in [('spike_idx', idx), ('unifiedLabels', labels)]:
+                field = name + '_sha256'
+                self.assertEqual(proof[field], sha256(np.array(data, dtype='<i8')).hexdigest())
+                with patch.dict(proof, {field: 'invalid'}), self.assertRaises(ValueError):
+                    gate.ingest.verify(row, self.asset)
+        repeat = self.repeat()
+        repeat['receipts']['x']['zero_units']['spike_idx_sha256'] = 'd'*64
+        with self.assertRaisesRegex(ValueError, 'different official'):
+            self.official(repeat)
+
+    def test_narrow_dtype_singletons_and_crop_are_not_writer_zero(self):
+        self.pair(np.array([[301, 1, 302, 2]], dtype='uint16'), np.array([[0], [1], [0], [-1]], dtype='int8'))
+        row = self.export(4, matlab_version='25.1.0 (R2025a)')
+        self.assertEqual(row['trains'], {'u0': [300, 301], 'u1': [0]})
+        self.assertEqual(gate.ingest.verify(row, self.asset), {'u0': [150, 150.5]})
+        self.pair(np.array([1], dtype='uint8'), np.array([3], dtype='uint8'))
+        row = self.export(1)
+        self.assertNotIn('zero_units', row)
+        self.assertEqual(gate.ingest.verify(row, self.asset), {})
+        with self.assertRaises(ValueError):
+            gate.ingest.verify(dict(row, trains={'u1': [1, 2]}), self.asset)
+
+    def test_bad_hdf5_never_falls_back_to_empty(self):
+        for idx, labels in [([1], []), ([0], [-1]), ([900001], [-1]), ([1.5], [0]),
+                            ([1], [-1.5]), ([np.nan], [-1]), ([1], [np.inf]), ([1], [-2**53]),
+                            ([1], np.array([2**64-1], dtype='uint64')), ([1], [True]), ([1], [b'0']),
+                            ([1, 1], [0, 0]), (1, [1]), ([[1, 2], [3, 4]], [0, 0, 0, 0])]:
+            self.pair(idx, labels)
+            with self.subTest(idx=idx, labels=labels), self.assertRaises(ValueError):
+                self.export(np.size(idx))
+        self.pair([1], [-1])
+        for n in (0, 2):
+            with self.assertRaises(ValueError):
+                self.export(n)
+        with h5py.File(self.args.archive.parent/'RES_Sorted/unifiedLabels.h5', 'w') as f:
+            f.create_group('unifiedLabels')
+        with self.assertRaises(ValueError):
+            self.export(1)

@@ -5,8 +5,8 @@ projection suffices). Per cell retain reference_sha256 and scores for production
 lupin, mountainsort5 and kilosort4: reference, mapped_events, tp and sha256.
 Keep controls.noise and controls.montague. Supply two official opened ingest
 receipts separately, with reference_sha256 and sha256 in each official score.
-Only a short_input_resolution registered in planning/state for the official pin
-can qualify; a diagnostic export is never a substitute.
+Only an approved ADR-33 short_input_resolution for the official pin can
+qualify. The previous diagnostic and defaults profiles cannot substitute.
 
 --evidence is an attestation, not a signature: report_sha256 (ordered pair of
 input file digests), candidate_diff_sha256, cpu_threads (per replay), metric
@@ -93,15 +93,12 @@ def compare(scores, identifiable, arms):
 def _official(receipts, policy, manifest, assets):
     if not receipts:
         return None
-    registration = policy.get('short_input_resolution', {})
-    url = registration.get('official_url')
-    if (policy['pin'] != ingest.PIN or registration.get('pin') != ingest.PIN
-            or not isinstance(url, str) or not re.fullmatch(r'https://[^/\s]+(?:/\S*)?', url)):
-        raise ValueError('no registered official short-input resolution for this pin')
+    ingest.require_approved(policy)
     keys = {asset['key'] for asset in assets}
     if len(receipts) != 2:
         raise ValueError('need two official replays')
     empty_digest = sha256(b'{}').hexdigest()
+    replay_ids = []
     for run in receipts:
         if (not isinstance(run, dict) or run.get('mode') != 'opened'
                 or run.get('manifest_sha256') != manifest or run.get('kiasort_commit') != policy['pin']
@@ -121,13 +118,19 @@ def _official(receipts, policy, manifest, assets):
                 raise ValueError(f'{key}: missing official prediction digest')
             empty = 'zero_units' in receipt or 'cropped_out_units' in receipt
             if (empty != (score['sha256'] == empty_digest)
-                    or (empty and any(score.get(k, 0) for k in ('mapped_events', 'trains', 'events')))):
-                raise ValueError(f'{key}: empty official prediction and receipt disagree')
+                    or (empty and (score['mapped_events'] != 0 or score.get('mapping') is not None
+                                   or any(type(score.get(k)) is not int or score[k] != 0
+                                          for k in ('trains', 'events'))))
+                    or score['mapped_events'] > receipt['writer']['spike_idx']):
+                raise ValueError(f'{key}: official prediction and writer receipt disagree')
+        replay_ids.append(ingest.replay_id(run['receipts']))
     first, second = receipts
     if (first['trains_sha256'] != second['trains_sha256'] or first['scores'] != second['scores']
             or any(first['receipts'][k].get(v) != second['receipts'][k].get(v)
-                   for k in keys for v in (*ingest.VERSIONS, 'zero_units', 'cropped_out_units'))):
+                   for k in keys for v in (*ingest.VERSIONS, 'writer', 'zero_units', 'cropped_out_units'))):
         raise ValueError('different official replays')
+    if replay_ids[0] == replay_ids[1] or first['archive_sha256'] == second['archive_sha256']:
+        raise ValueError('need two fresh official replays')
     return first['scores']
 
 

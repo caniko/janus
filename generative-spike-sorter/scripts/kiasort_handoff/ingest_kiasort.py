@@ -8,12 +8,21 @@ from pathlib import Path
 import re
 import sys
 
+if __package__:
+    from .export_kiasort import writer_rows
+else:
+    from export_kiasort import writer_rows
+
 ROOT = Path(__file__).resolve().parents[2]
 OPENED = Path(__file__).with_name('opened_16_manifest.json')
 PIN = '5df7aa089a72d5d83049d316ee6ddaca516893e9'
+PROFILE = 'adr33_30_chunks'
+CHUNKS = 30
+MIN_RELEASE = '2024b'
 VERSIONS = ('matlab_version', 'umap_version', 'python_version')
 RECEIPT_FIELDS = {'key', 'source_sha256', 'xyz_sha256', 'sample_rate_hz', 'kiasort_commit',
-                  'kiasort_git_sha', 'profile', 'overrides', 'reference_access', 'wall_seconds', *VERSIONS}
+                  'kiasort_git_sha', 'profile', 'overrides', 'reference_access', 'wall_seconds',
+                  'writer', 'replay_id', *VERSIONS}
 ARCHIVE_FIELDS = RECEIPT_FIELDS | {'trains'}
 EMPTY_SHA256 = sha256(b'').hexdigest()
 QUALIFICATION = ROOT.parent / '.work/qualification'
@@ -70,11 +79,32 @@ def indexed(path):
     return _read_index(path)[0]
 
 
+def require_approved(policy):
+    registration = policy.get('short_input_resolution')
+    expected = dict(decision='ADR-33', status='approved', pin=PIN, profile=PROFILE,
+                    numSampleChunks=CHUNKS, minimum_matlab='R' + MIN_RELEASE,
+                    upstream_issue='https://github.com/banaiek/KIASORT/issues/3')
+    if (policy['pin'] != PIN or registration != expected or type(registration['numSampleChunks']) is not int):
+        raise ValueError('no approved ADR-33 short-input resolution registered for this pin')
+
+
+def _supported_matlab(version):
+    match = re.fullmatch(r'\d+(?:\.\d+)+ \(R(\d{4}[ab])\)(?: Update \d+)?', version)
+    return match and match[1] >= MIN_RELEASE
+
+
+def replay_id(rows):
+    ids = {row['replay_id'] for row in rows.values()}
+    if len(ids) != 1:
+        raise ValueError('mixed replay IDs')
+    return ids.pop()
+
+
 def verify_metadata(row, asset, *, archive=False):
     """Validate the official receipt independently of its exported trains."""
     key = asset['key']
     overrides = dict(numChannels=asset['channels'], samplingFrequency=30000, dataType='int16',
-                     useGPU=False, parallelProcessing=False, umapSeed=0)
+                     useGPU=False, parallelProcessing=False, umapSeed=0, numSampleChunks=CHUNKS)
     if not isinstance(row, dict):
         raise ValueError(f'{key}: expected official receipt object')
     fields = ARCHIVE_FIELDS if archive else RECEIPT_FIELDS
@@ -92,20 +122,30 @@ def verify_metadata(row, asset, *, archive=False):
             or type(row['sample_rate_hz']) is not int or row['sample_rate_hz'] != 30000
             or asset['sample_rate_hz'] != 30000
             or row['kiasort_commit'] != PIN or row['kiasort_git_sha'] != PIN
-            or row['profile'] != 'defaults' or row['overrides'] != overrides
+            or row['profile'] != PROFILE or row['overrides'] != overrides
+            or not isinstance(row['replay_id'], str)
+            or not re.fullmatch(r'[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}', row['replay_id'])
             or any(type(row['overrides'][k]) is not type(v) for k, v in overrides.items())
             or row['reference_access'] is not False or type(wall) not in (int, float, Fraction)
             or not math.isfinite(wall) or wall <= 0
-            or any(not isinstance(row[k], str) or not row[k].strip() for k in VERSIONS)):
+            or any(not isinstance(row[k], str) or not row[k].strip() for k in VERSIONS)
+            or not _supported_matlab(row['matlab_version'])):
         raise ValueError(f'{key}: nonqualifying receipt')
-    if 'zero_units' in row:
-        proof = row['zero_units']
-        hashes = ('spike_idx_sha256', 'unifiedLabels_sha256')
-        if (not isinstance(proof, dict) or proof.keys() != {'rows', *hashes}
-                or type(proof['rows']) is not int or proof['rows'] < 0
-                or any(not isinstance(proof[k], str) or not re.fullmatch('[a-f0-9]{64}', proof[k])
-                       or (proof[k] == EMPTY_SHA256) != (proof['rows'] == 0) for k in hashes)):
-            raise ValueError(f'{key}: invalid zero-unit evidence')
+    count = writer_rows(row)
+    if 'zero_units' not in row:
+        if not count or row.get('cropped_out_units', 0) > count:
+            raise ValueError(f'{key}: predictions contradict writer counts')
+        return
+    proof = row['zero_units']
+    if not isinstance(proof, dict) or type(proof.get('rows')) is not int or proof['rows'] != count:
+        raise ValueError(f'{key}: invalid zero-unit count')
+    if proof == {'kind': 'writer_empty', 'rows': 0}:
+        return
+    hashes = ('spike_idx_sha256', 'unifiedLabels_sha256')
+    if (proof.keys() != {'kind', 'rows', *hashes} or proof['kind'] != 'hdf5'
+            or any(not isinstance(proof[k], str) or not re.fullmatch('[a-f0-9]{64}', proof[k])
+                   or (proof[k] == EMPTY_SHA256) != (count == 0) for k in hashes)):
+        raise ValueError(f'{key}: invalid zero-unit evidence')
 
 
 def verify(row, asset):
@@ -125,12 +165,17 @@ def verify(row, asset):
         ticks = [t/2 for t in samples if 300 <= t < 899700]
         if ticks:
             trains[unit] = ticks
+    if sum(map(len, row['trains'].values())) > row['writer']['spike_idx']:
+        raise ValueError(f'{key}: more predictions than writer rows')
     return trains
 
 
 def ingest(args):
     opened, manifest_digest = _read_index(OPENED)
+    state = json.loads((ROOT / 'planning/state.json').read_bytes(), object_pairs_hook=unique)
     if args.mode == 'sealed':
+        if state['pre_seal_v6']['status'] == 'FROZEN':
+            raise ValueError('sealed v6 is frozen')
         if not args.manifest or not args.out:
             raise ValueError('sealed mode requires separate --manifest and new --out')
         assets, manifest_digest = _read_index(args.manifest)
@@ -145,6 +190,8 @@ def ingest(args):
     if rows.keys() != assets.keys():
         raise ValueError('missing or extra recordings')
     predictions = {k: verify(rows[k], a) for k, a in assets.items()}
+    replay_id(rows)
+    require_approved(state['release_policy']['kiasort'])
     digest = sha256(json.dumps({k: r['trains'] for k, r in rows.items()}, sort_keys=True).encode()).hexdigest()
     result = dict(mode=args.mode, kiasort_commit=PIN, trains_sha256=digest,
                   archive_sha256=archive_digest, manifest_sha256=manifest_digest,
