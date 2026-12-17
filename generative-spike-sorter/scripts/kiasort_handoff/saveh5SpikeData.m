@@ -8,8 +8,5 @@ fields = fieldnames(sorted_out);
 spike_idx = currentSize(strcmp(fields,'spike_idx'));
 unifiedLabels = currentSize(strcmp(fields,'unifiedLabels'));
 assert(isscalar(spike_idx) && isequal(spike_idx,unifiedLabels),'Missing or unequal writer counts');
-% Preserve integer JSON tokens even for large counts returned as doubles.
-spike_idx = int64(spike_idx);
-unifiedLabels = int64(unifiedLabels);
 save(proof,'spike_idx','unifiedLabels');
 end

@@ -65,9 +65,16 @@ for i = 1:numel(rows)
     % A writer return alone is not a completed sort. Never catch a run failure.
     writer = load(fullfile(out,'writer.mat'),'spike_idx','unifiedLabels');
     writer.completed = true;
+    % Encode integer tokens, not doubles such as 1e+06. Keep KIASORT inputs unchanged.
+    writer.spike_idx = int64(writer.spike_idx);
+    writer.unifiedLabels = int64(writer.unifiedLabels);
+    cfg.numChannels = int64(cfg.numChannels);
+    cfg.samplingFrequency = int64(cfg.samplingFrequency);
+    cfg.umapSeed = int64(cfg.umapSeed);
+    cfg.numSampleChunks = int64(cfg.numSampleChunks);
     receipt = struct('key',a.key,'source_sha256',a.source_sha256,'xyz_sha256',a.xyz_sha256, ...
         'kiasort_commit',pin,'kiasort_git_sha',pin,'matlab_version',version, ...
-        'python_version',pyver,'umap_version',umapver,'sample_rate_hz',a.sample_rate_hz, ...
+        'python_version',pyver,'umap_version',umapver,'sample_rate_hz',cfg.samplingFrequency, ...
         'wall_seconds',seconds,'profile','adr33_30_chunks','overrides',cfg,'reference_access',false, ...
         'replay_id',replayId,'writer',writer);
     batch{i} = char(exporter.export_row(out,jsonencode(receipt)));

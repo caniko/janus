@@ -169,7 +169,6 @@ class OfficialHandoff(unittest.TestCase):
         self.args = Namespace(archive=root/'handoff.json', mode='opened', manifest=None)
         pin = gate.ingest.PIN
         self.policy = json.loads((gate.ROOT / 'planning/state.json').read_bytes())['release_policy']['kiasort']
-        self.policy['short_input_resolution']['status'] = 'approved'
         self.row = dict(key='x', profile='adr33_30_chunks', reference_access=False, kiasort_commit=pin,
                         replay_id='00000000-0000-4000-8000-000000000001',
                         writer=dict(completed=True, spike_idx=100, unifiedLabels=100),
@@ -283,6 +282,17 @@ class OfficialHandoff(unittest.TestCase):
         self.run['scores']['x'].update(mapped_events=0, tp=0, trains=0, events=0, mapping=None,
                                       sha256=sha256(b'{}').hexdigest())
         self.assertEqual(self.official(self.repeat()), self.run['scores'])
+
+    def test_million_writer_rows_require_integer_json_tokens(self):
+        def receipt(indices, labels):
+            return json.loads('{"writer":{"completed":true,"spike_idx":%s,"unifiedLabels":%s}}'
+                              % (indices, labels))
+
+        for count in (1_000_000, 1_234_567):
+            self.assertEqual(export.writer_rows(receipt(count, count)), count)
+        for counts in (('1e+06', 1000000), (1000000, '1e+06'), ('1e+06', '1e+06')):
+            with self.subTest(counts=counts), self.assertRaisesRegex(ValueError, 'writer counts'):
+                export.writer_rows(receipt(*counts))
 
     def test_writer_zero_requires_normal_completion_and_empty_directory(self):
         with self.assertRaises(ValueError):

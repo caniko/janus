@@ -386,14 +386,14 @@ unless initialization exceeds half the measured wall time.
 
 ## ADR-33 — One short-input KIASORT profile for the opened 16
 
-**Proposed, pending Gate 1. Sealed v6 stays FROZEN. Do not ship.** This
-would replace only ADR-32's default-parameter requirement for the opened
+**Approved: Path B for the opened 16 only. Sealed v6 stays FROZEN. Do not ship.**
+This replaces only ADR-32's default-parameter requirement for the opened
 KIASORT arm. It is a Janus protocol, not an upstream fix or endorsement.
 [KIASORT #3](https://github.com/banaiek/KIASORT/issues/3) remains open.
 The [old diagnostic](https://github.com/caniko/janus/issues/1#issuecomment-7803524350)
 cannot qualify, even in part. Do not reuse its output or infer a score for
-Boyden 509. Approval requires changing `short_input_resolution.status` in
-`planning/state.json` to `approved` before accepting the two fresh runs.
+Boyden 509. `short_input_resolution.status` in `planning/state.json` is
+`approved`. Two fresh matching runs are still required for [Janus #1](https://github.com/caniko/janus/issues/1).
 
 **Why not longer inputs?** At `5df7aa089a72d5d83049d316ee6ddaca516893e9`
 the root `run_kiasort_nogui.m` applies `cfg_overrides` after all defaults.

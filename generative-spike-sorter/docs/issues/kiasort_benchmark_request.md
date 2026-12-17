@@ -6,7 +6,7 @@
 
 Janus v1.0 is blocked until we can score **official KIASORT** on the same voltage as Production, seeded Lupin, MountainSort5 and Kilosort4. Our Linux development host has no MATLAB. The published simulation plot does not provide comparable per-recording F1. We'll score locally at 0.2 ms and report 0.5 ms on the same mapping.
 
-**ADR-33 proposal: wait for approval on [Janus #1](https://github.com/caniko/janus/issues/1) before running.** The [contributor's report](https://github.com/caniko/janus/issues/1#issuecomment-7803524350) confirms the default failure on R2024b. R2022b stops even earlier because `median` rejects `'omitmissing'`. This kit requires **MATLAB R2024b or newer**. [KIASORT #3](https://github.com/banaiek/KIASORT/issues/3) is open. This is a Janus comparison profile, not an upstream default or a fix endorsed by the authors.
+**ADR-33 Path B is approved for two fresh runs on the opened 16.** The [contributor's report](https://github.com/caniko/janus/issues/1#issuecomment-7803524350) confirms the default failure on R2024b. R2022b stops even earlier because `median` rejects `'omitmissing'`. This kit requires **MATLAB R2024b or newer**. [KIASORT #3](https://github.com/banaiek/KIASORT/issues/3) is open. This is a Janus comparison profile, not an upstream default or a fix endorsed by the authors.
 
 At [the pinned revision](https://github.com/banaiek/KIASORT/tree/5df7aa089a72d5d83049d316ee6ddaca516893e9), [300](https://github.com/banaiek/KIASORT/blob/5df7aa089a72d5d83049d316ee6ddaca516893e9/kiaSort_main_configs.m#L16) [one-second chunks](https://github.com/banaiek/KIASORT/blob/5df7aa089a72d5d83049d316ee6ddaca516893e9/kiaSort_extended_configs.m#L7) need at least 300 s. `m57` and `m14` are shorter even in full. On 30 s [line 149](https://github.com/banaiek/KIASORT/blob/5df7aa089a72d5d83049d316ee6ddaca516893e9/kiaSort_main_extract_sample_data.m#L149) calls `randi(3000-30000+1)`. Our `adr33_30_chunks` profile sets `numSampleChunks=30` for everyone, giving `randi(1)`. That's the only algorithm override. No padding, tiling, longer slices, per-recording tuning, curation or edits to KIASORT. No old diagnostic outputs. Leave the issue open until we verify the comparison.
 
@@ -589,9 +589,6 @@ fields = fieldnames(sorted_out);
 spike_idx = currentSize(strcmp(fields,'spike_idx'));
 unifiedLabels = currentSize(strcmp(fields,'unifiedLabels'));
 assert(isscalar(spike_idx) && isequal(spike_idx,unifiedLabels),'Missing or unequal writer counts');
-% Preserve integer JSON tokens even for large counts returned as doubles.
-spike_idx = int64(spike_idx);
-unifiedLabels = int64(unifiedLabels);
 save(proof,'spike_idx','unifiedLabels');
 end
 ```
@@ -666,9 +663,16 @@ for i = 1:numel(rows)
     % A writer return alone is not a completed sort. Never catch a run failure.
     writer = load(fullfile(out,'writer.mat'),'spike_idx','unifiedLabels');
     writer.completed = true;
+    % Encode integer tokens, not doubles such as 1e+06. Keep KIASORT inputs unchanged.
+    writer.spike_idx = int64(writer.spike_idx);
+    writer.unifiedLabels = int64(writer.unifiedLabels);
+    cfg.numChannels = int64(cfg.numChannels);
+    cfg.samplingFrequency = int64(cfg.samplingFrequency);
+    cfg.umapSeed = int64(cfg.umapSeed);
+    cfg.numSampleChunks = int64(cfg.numSampleChunks);
     receipt = struct('key',a.key,'source_sha256',a.source_sha256,'xyz_sha256',a.xyz_sha256, ...
         'kiasort_commit',pin,'kiasort_git_sha',pin,'matlab_version',version, ...
-        'python_version',pyver,'umap_version',umapver,'sample_rate_hz',a.sample_rate_hz, ...
+        'python_version',pyver,'umap_version',umapver,'sample_rate_hz',cfg.samplingFrequency, ...
         'wall_seconds',seconds,'profile','adr33_30_chunks','overrides',cfg,'reference_access',false, ...
         'replay_id',replayId,'writer',writer);
     batch{i} = char(exporter.export_row(out,jsonencode(receipt)));

@@ -360,10 +360,10 @@
       "pin": "5df7aa089a72d5d83049d316ee6ddaca516893e9",
       "kit": "scripts/kiasort_handoff",
       "required": "Verify source and coordinate hashes, clean pin, approved profile, zero reference access and two fresh matching replays. Resolve issue #1 before release. No sealed staging.",
-      "short_input": "ADR-33 proposed for the opened 16 only. The old diagnostic cannot qualify. Gate 1 approval required before publication or reruns.",
+      "short_input": "ADR-33 Path B approved for the opened 16 only. Require two fresh replays with the writer hook. The old diagnostic cannot qualify.",
       "short_input_resolution": {
         "decision": "ADR-33",
-        "status": "proposed",
+        "status": "approved",
         "pin": "5df7aa089a72d5d83049d316ee6ddaca516893e9",
         "profile": "adr33_30_chunks",
         "numSampleChunks": 30,
