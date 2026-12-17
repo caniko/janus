@@ -101,6 +101,7 @@ def _official(receipts, policy, manifest, assets):
     keys = {asset['key'] for asset in assets}
     if len(receipts) != 2:
         raise ValueError('need two official replays')
+    empty_digest = sha256(b'{}').hexdigest()
     for run in receipts:
         if (not isinstance(run, dict) or run.get('mode') != 'opened'
                 or run.get('manifest_sha256') != manifest or run.get('kiasort_commit') != policy['pin']
@@ -110,17 +111,22 @@ def _official(receipts, policy, manifest, assets):
             raise ValueError('wrong official panel, revision or prediction digest')
         for asset in assets:
             key = asset['key']
-            ingest.verify_metadata(run['receipts'][key], asset)
+            receipt = run['receipts'][key]
+            ingest.verify_metadata(receipt, asset)
             score = run['scores'][key]
             _counts(score, f'{key}/kiasort')
             if score.get('reference_sha256') != ingest.REFERENCES[key][1]:
                 raise ValueError(f'{key}: official reference digest mismatch')
             if not _digest(score.get('sha256')):
                 raise ValueError(f'{key}: missing official prediction digest')
+            empty = 'zero_units' in receipt or 'cropped_out_units' in receipt
+            if (empty != (score['sha256'] == empty_digest)
+                    or (empty and any(score.get(k, 0) for k in ('mapped_events', 'trains', 'events')))):
+                raise ValueError(f'{key}: empty official prediction and receipt disagree')
     first, second = receipts
     if (first['trains_sha256'] != second['trains_sha256'] or first['scores'] != second['scores']
-            or any(first['receipts'][k][v] != second['receipts'][k][v]
-                   for k in keys for v in ingest.VERSIONS)):
+            or any(first['receipts'][k].get(v) != second['receipts'][k].get(v)
+                   for k in keys for v in (*ingest.VERSIONS, 'zero_units', 'cropped_out_units'))):
         raise ValueError('different official replays')
     return first['scores']
 

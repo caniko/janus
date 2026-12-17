@@ -17,6 +17,9 @@ umap = py.importlib.import_module('umap');
 np = py.importlib.import_module('numpy');
 pyver = char(py.sys.version);
 umapver = char(py.getattr(umap,'__version__'));
+insert(py.sys.path,int32(0),pwd);
+exporter = py.importlib.import_module('export_kiasort');
+assert(strcmp(char(py.getattr(exporter,'__file__')),fullfile(pwd,'export_kiasort.py')));
 rows = jsondecode(fileread(fullfile('voltage','batch.json')));
 profile = 'defaults';
 if diagnostic, profile = 'diagnostic_30_chunks'; end
@@ -49,30 +52,15 @@ for i = 1:numel(rows)
     timer = tic;
     run_kiasort_nogui(bin,out,map,cfg);
     seconds = toc(timer);
-    res = fullfile(out,'RES_Sorted');
-    idx = double(h5read(fullfile(res,'spike_idx.h5'),'/spike_idx'));
-    labels = double(h5read(fullfile(res,'unifiedLabels.h5'),'/unifiedLabels'));
-    % kiaSort_main_sortData stores one-based local index + start_sample - 1.
-    idx = idx(:)-1;
-    labels = labels(:);
-    assert(numel(idx)==numel(labels) && all(isfinite(labels) & labels==fix(labels)));
-    assert(all(idx==fix(idx) & idx>=0 & idx<30*a.sample_rate_hz));
-    trains = struct();
-    for id = unique(labels(labels>=0))'
-        % A cell array keeps even a single spike a JSON array.
-        samples = sort(idx(labels==id));
-        assert(all(diff(samples)>0),'Duplicate sample within unit; report without editing');
-        trains.(sprintf('u%d',id)) = num2cell(uint32(samples'));
-    end
-    batch{i} = struct('key',a.key,'source_sha256',a.source_sha256,'xyz_sha256',a.xyz_sha256, ...
+    receipt = struct('key',a.key,'source_sha256',a.source_sha256,'xyz_sha256',a.xyz_sha256, ...
         'kiasort_commit',pin,'kiasort_git_sha',pin,'matlab_version',version, ...
         'python_version',pyver,'umap_version',umapver,'sample_rate_hz',a.sample_rate_hz, ...
-        'wall_seconds',seconds,'profile',profile,'overrides',cfg,'reference_access',false, ...
-        'trains',trains);
+        'wall_seconds',seconds,'profile',profile,'overrides',cfg,'reference_access',false);
+    batch{i} = char(exporter.export_row(out,jsonencode(receipt)));
 end
 fid = fopen(fullfile(folder,'handoff.json'),'w','n','UTF-8');
 assert(fid>=0);
-fprintf(fid,'%s\n',jsonencode(batch));
+fprintf(fid,'[%s]\n',strjoin(batch,','));
 assert(fclose(fid)==0);
 end
 

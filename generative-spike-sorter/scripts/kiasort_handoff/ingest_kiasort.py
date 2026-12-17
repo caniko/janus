@@ -15,6 +15,7 @@ VERSIONS = ('matlab_version', 'umap_version', 'python_version')
 RECEIPT_FIELDS = {'key', 'source_sha256', 'xyz_sha256', 'sample_rate_hz', 'kiasort_commit',
                   'kiasort_git_sha', 'profile', 'overrides', 'reference_access', 'wall_seconds', *VERSIONS}
 ARCHIVE_FIELDS = RECEIPT_FIELDS | {'trains'}
+EMPTY_SHA256 = sha256(b'').hexdigest()
 QUALIFICATION = ROOT.parent / '.work/qualification'
 # Local-only bindings, never sent to MATLAB. Hash contiguous 15 kHz tick arrays.
 REFERENCES = {
@@ -74,7 +75,16 @@ def verify_metadata(row, asset, *, archive=False):
     key = asset['key']
     overrides = dict(numChannels=asset['channels'], samplingFrequency=30000, dataType='int16',
                      useGPU=False, parallelProcessing=False, umapSeed=0)
-    if not isinstance(row, dict) or row.keys() != (ARCHIVE_FIELDS if archive else RECEIPT_FIELDS):
+    if not isinstance(row, dict):
+        raise ValueError(f'{key}: expected official receipt object')
+    fields = ARCHIVE_FIELDS if archive else RECEIPT_FIELDS
+    if 'zero_units' in row:
+        fields = fields | {'zero_units'}
+    elif not archive and 'cropped_out_units' in row:
+        if type(row['cropped_out_units']) is not int or row['cropped_out_units'] <= 0:
+            raise ValueError(f'{key}: expected a positive count of cropped units')
+        fields = fields | {'cropped_out_units'}
+    if row.keys() != fields:
         raise ValueError(f'{key}: expected official receipt fields')
     wall = row['wall_seconds']
     if (row['key'] != key or row['source_sha256'] != asset['source_sha256']
@@ -88,6 +98,14 @@ def verify_metadata(row, asset, *, archive=False):
             or not math.isfinite(wall) or wall <= 0
             or any(not isinstance(row[k], str) or not row[k].strip() for k in VERSIONS)):
         raise ValueError(f'{key}: nonqualifying receipt')
+    if 'zero_units' in row:
+        proof = row['zero_units']
+        hashes = ('spike_idx_sha256', 'unifiedLabels_sha256')
+        if (not isinstance(proof, dict) or proof.keys() != {'rows', *hashes}
+                or type(proof['rows']) is not int or proof['rows'] < 0
+                or any(not isinstance(proof[k], str) or not re.fullmatch('[a-f0-9]{64}', proof[k])
+                       or (proof[k] == EMPTY_SHA256) != (proof['rows'] == 0) for k in hashes)):
+            raise ValueError(f'{key}: invalid zero-unit evidence')
 
 
 def verify(row, asset):
@@ -95,6 +113,9 @@ def verify(row, asset):
     key = asset['key']
     if not isinstance(row['trains'], dict):
         raise ValueError(f'{key}: expected trains object')
+    # Test the raw output, not trains remaining after the scoring crop.
+    if (not row['trains']) != ('zero_units' in row):
+        raise ValueError(f'{key}: zero-unit evidence must accompany exactly an empty export')
     trains = {}
     for unit, samples in row['trains'].items():
         if (not re.fullmatch(r'u(?:0|[1-9][0-9]*)', unit) or not isinstance(samples, list) or not samples
@@ -128,6 +149,9 @@ def ingest(args):
     result = dict(mode=args.mode, kiasort_commit=PIN, trains_sha256=digest,
                   archive_sha256=archive_digest, manifest_sha256=manifest_digest,
                   receipts={k: {n: v for n, v in r.items() if n != 'trains'} for k, r in rows.items()})
+    for key, trains in predictions.items():
+        if not trains and rows[key]['trains']:
+            result['receipts'][key]['cropped_out_units'] = len(rows[key]['trains'])
     if args.mode == 'sealed':
         result['ticks_15khz'] = predictions
     else:

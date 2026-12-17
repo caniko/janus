@@ -4,9 +4,11 @@
 
 ---
 
-Janus v1.0 is blocked until we can score **official KIASORT** on the same voltage as Production, seeded Lupin, MountainSort5 and Kilosort4. Our Linux development host has no MATLAB. We need a run on our separate MATLAB PC or by a contributor, using MATLAB R2021b+ with a compatible Python and `umap-learn`. The published simulation plot does not provide comparable per-recording F1. We'll score locally at 0.2 ms and report 0.5 ms on the same mapping.
+Janus v1.0 is blocked until we can score **official KIASORT** on the same voltage as Production, seeded Lupin, MountainSort5 and Kilosort4. Our Linux development host has no MATLAB. The published simulation plot does not provide comparable per-recording F1. We'll score locally at 0.2 ms and report 0.5 ms on the same mapping.
 
-**First we need an official resolution for short inputs.** At [the pinned revision](https://github.com/banaiek/KIASORT/tree/5df7aa089a72d5d83049d316ee6ddaca516893e9), the [default count](https://github.com/banaiek/KIASORT/blob/5df7aa089a72d5d83049d316ee6ddaca516893e9/kiaSort_main_configs.m#L16) is 300 [one-second chunks](https://github.com/banaiek/KIASORT/blob/5df7aa089a72d5d83049d316ee6ddaca516893e9/kiaSort_extended_configs.m#L7). On exactly 30 seconds [the sampler](https://github.com/banaiek/KIASORT/blob/5df7aa089a72d5d83049d316ee6ddaca516893e9/kiaSort_main_extract_sample_data.m#L79-L86) gives 3,000 samples per interval; [line 149](https://github.com/banaiek/KIASORT/blob/5df7aa089a72d5d83049d316ee6ddaca516893e9/kiaSort_main_extract_sample_data.m#L149) calls `randi(3000-30000+1)`. Please report the default failure/log or an upstream-supported default solution. Don't pad, tile, change the slice, patch KIASORT or tune by recording. A fixed 30-chunk diagnostic below is **not** a qualifying result. Any new upstream pin must be registered before scoring. Please leave the issue open until the default runs for these 16 and the future blind panel have been verified.
+**Hold reruns pending [KIASORT #3](https://github.com/banaiek/KIASORT/issues/3).** The [contributor's report](https://github.com/caniko/janus/issues/1#issuecomment-7803524350) confirms the default failure on R2024b. R2022b stops even earlier because `median` rejects `'omitmissing'`. Wait for a registered revision and zero-unit export guidance before running two fresh default replays on R2024b.
+
+At [the pinned revision](https://github.com/banaiek/KIASORT/tree/5df7aa089a72d5d83049d316ee6ddaca516893e9), the [default count](https://github.com/banaiek/KIASORT/blob/5df7aa089a72d5d83049d316ee6ddaca516893e9/kiaSort_main_configs.m#L16) is 300 [one-second chunks](https://github.com/banaiek/KIASORT/blob/5df7aa089a72d5d83049d316ee6ddaca516893e9/kiaSort_extended_configs.m#L7). On exactly 30 seconds [the sampler](https://github.com/banaiek/KIASORT/blob/5df7aa089a72d5d83049d316ee6ddaca516893e9/kiaSort_main_extract_sample_data.m#L79-L86) gives 3,000 samples per interval; [line 149](https://github.com/banaiek/KIASORT/blob/5df7aa089a72d5d83049d316ee6ddaca516893e9/kiaSort_main_extract_sample_data.m#L149) calls `randi(3000-30000+1)`. Don't pad, tile, change the slice, patch KIASORT or tune by recording. The 30-chunk diagnostic **cannot qualify**. Please leave the issue open until the default runs for these 16 and the future blind panel have been verified.
 
 ## Opened inputs only
 
@@ -33,7 +35,7 @@ Janus v1.0 is blocked until we can score **official KIASORT** on the same voltag
 
 ## Run from a fresh directory
 
-Save the three code blocks below under their indicated names in that directory. Use Git and the [official installation guide](https://github.com/banaiek/KIASORT/blob/5df7aa089a72d5d83049d316ee6ddaca516893e9/Instructions/Installation_Guide.pdf) for MATLAB toolboxes and Python compatibility. Select the same Python in `pyenv` before importing Python in MATLAB. Use a CPU host and one computational thread. Fixed seed 0. All units, no curation, timing adjustments, tuning or changes to algorithm defaults. The overrides describe the input, CPU execution and seed.
+Save the four files below under their indicated names in that directory. Use Git and the [official installation guide](https://github.com/banaiek/KIASORT/blob/5df7aa089a72d5d83049d316ee6ddaca516893e9/Instructions/Installation_Guide.pdf) for MATLAB toolboxes and Python compatibility. Select the same Python with `h5py`, NumPy and `umap-learn` in `pyenv` before importing Python in MATLAB. Use a CPU host and one computational thread. Fixed seed 0. All units, no curation, timing adjustments, tuning or changes to algorithm defaults. The overrides describe the input, CPU execution and seed.
 
 ```sh
 git clone https://github.com/banaiek/KIASORT.git KIASORT
@@ -469,6 +471,61 @@ if __name__ == '__main__':
     main()
 ```
 
+### `export_kiasort.py`
+
+```python
+"""Export one completed KIASORT run from MATLAB's configured Python."""
+from hashlib import sha256
+import json
+from pathlib import Path
+
+import h5py
+import numpy as np
+
+
+def _vector(folder, name):
+    path = folder / f'{name}.h5'
+    with h5py.File(path, 'r') as source:
+        data = source.get(name)
+        if (not isinstance(data, h5py.Dataset) or data.shape is None
+                or not (data.ndim == 1 or (data.ndim == 2 and 1 in data.shape))
+                or data.dtype.kind not in 'iuf'):
+            raise ValueError(f'{path}: expected numeric vector /{name}')
+        values = data[...].reshape(-1)
+    # Compare in Python so narrow dataset types never have to represent the bounds.
+    if values.size and not (-2**53 < values.min().item() and values.max().item() < 2**53):
+        raise ValueError(f'{path}: expected finite values within MATLAB integer precision')
+    if values.dtype.kind == 'f' and (values != np.trunc(values)).any():
+        raise ValueError(f'{path}: expected exact integers')
+    return values.astype('<i8', copy=False)
+
+
+def export_row(out, metadata):
+    row = json.loads(metadata)
+    folder = Path(out) / 'RES_Sorted'
+    if not all((folder / f'{name}.h5').is_file() for name in ('spike_idx', 'unifiedLabels')):
+        raise ValueError(f'{folder}: missing final HDF5 pair; cannot infer zero units')
+    idx = _vector(folder, 'spike_idx')
+    labels = _vector(folder, 'unifiedLabels')
+    # kiaSort_main_sortData stores one-based local index + start_sample - 1.
+    if idx.size != labels.size or (idx < 1).any() or (idx > 30 * row['sample_rate_hz']).any():
+        raise ValueError(f'{folder}: inconsistent lengths or invalid one-based samples')
+    trains = {}
+    for unit in np.unique(labels[labels >= 0]):
+        samples = idx[labels == unit]
+        samples.sort()
+        samples -= 1
+        if (samples[1:] == samples[:-1]).any():
+            raise ValueError(f'{folder}: duplicate sample in unit {unit}')
+        trains[f'u{unit}'] = samples.tolist()
+    if not trains:
+        # Hash the validated vectors, not HDF5 container metadata that can vary by run.
+        row['zero_units'] = dict(rows=idx.size, spike_idx_sha256=sha256(idx).hexdigest(),
+                                 unifiedLabels_sha256=sha256(labels).hexdigest())
+    row['trains'] = trains
+    return json.dumps(row, allow_nan=False, separators=(',', ':'))
+```
+
 ### `run_kiasort_batch.m`
 
 ```matlab
@@ -491,6 +548,9 @@ umap = py.importlib.import_module('umap');
 np = py.importlib.import_module('numpy');
 pyver = char(py.sys.version);
 umapver = char(py.getattr(umap,'__version__'));
+insert(py.sys.path,int32(0),pwd);
+exporter = py.importlib.import_module('export_kiasort');
+assert(strcmp(char(py.getattr(exporter,'__file__')),fullfile(pwd,'export_kiasort.py')));
 rows = jsondecode(fileread(fullfile('voltage','batch.json')));
 profile = 'defaults';
 if diagnostic, profile = 'diagnostic_30_chunks'; end
@@ -523,30 +583,15 @@ for i = 1:numel(rows)
     timer = tic;
     run_kiasort_nogui(bin,out,map,cfg);
     seconds = toc(timer);
-    res = fullfile(out,'RES_Sorted');
-    idx = double(h5read(fullfile(res,'spike_idx.h5'),'/spike_idx'));
-    labels = double(h5read(fullfile(res,'unifiedLabels.h5'),'/unifiedLabels'));
-    % kiaSort_main_sortData stores one-based local index + start_sample - 1.
-    idx = idx(:)-1;
-    labels = labels(:);
-    assert(numel(idx)==numel(labels) && all(isfinite(labels) & labels==fix(labels)));
-    assert(all(idx==fix(idx) & idx>=0 & idx<30*a.sample_rate_hz));
-    trains = struct();
-    for id = unique(labels(labels>=0))'
-        % A cell array keeps even a single spike a JSON array.
-        samples = sort(idx(labels==id));
-        assert(all(diff(samples)>0),'Duplicate sample within unit; report without editing');
-        trains.(sprintf('u%d',id)) = num2cell(uint32(samples'));
-    end
-    batch{i} = struct('key',a.key,'source_sha256',a.source_sha256,'xyz_sha256',a.xyz_sha256, ...
+    receipt = struct('key',a.key,'source_sha256',a.source_sha256,'xyz_sha256',a.xyz_sha256, ...
         'kiasort_commit',pin,'kiasort_git_sha',pin,'matlab_version',version, ...
         'python_version',pyver,'umap_version',umapver,'sample_rate_hz',a.sample_rate_hz, ...
-        'wall_seconds',seconds,'profile',profile,'overrides',cfg,'reference_access',false, ...
-        'trains',trains);
+        'wall_seconds',seconds,'profile',profile,'overrides',cfg,'reference_access',false);
+    batch{i} = char(exporter.export_row(out,jsonencode(receipt)));
 end
 fid = fopen(fullfile(folder,'handoff.json'),'w','n','UTF-8');
 assert(fid>=0);
-fprintf(fid,'%s\n',jsonencode(batch));
+fprintf(fid,'[%s]\n',strjoin(batch,','));
 assert(fclose(fid)==0);
 end
 
@@ -579,6 +624,7 @@ Attach `defaults/handoff.json` (or ZIP that single file) and its SHA-256 to this
 
 - Check both input digests before each run. Each `.bin` is 57,600,000 bytes. `.xyz` is little-endian float64 triplets by contact. Check both revision fields equal the clean Git pin.
 - `unit_id` is `u` plus the uncurated nonnegative unified label. Use strictly increasing **zero-based** integer indices in [0,900000), including singleton arrays. No crop, shifts, resampling, unions or reference-based selection. Our scorer divides by two and crops to [150,449850) at 15 kHz.
+- Only a completed run with valid, equal-length `/spike_idx` and `/unifiedLabels` vectors can yield `trains:{}`. Both vectors must be empty or every label must be negative. The exporter then adds `zero_units:{rows:int,spike_idx_sha256:hex64,unifiedLabels_sha256:hex64}`. The hashes cover the original one-based indices and labels as little-endian signed 64-bit integers. Both replays must agree. Missing files, unreadable datasets, logs and intermediate cluster tables cannot establish zero units. Stop and report the failure.
 - Report CPU, toolboxes and any warnings. Confirm zero reference access and no tuning. Repeat in a fresh directory and compare the train dictionaries, not wall times. Include both archive hashes and train hashes. From each run directory:
 
 ```sh
