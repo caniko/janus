@@ -179,3 +179,46 @@ def test_explicit_sealed_approval_stages_only(sealed):
     result = sealed()
     assert result['ticks_15khz'] == {'synthetic': {'u0': [150.5]}}
     assert 'scores' not in result
+
+
+def test_sealed_rejects_uppercase_opened_source_digest(tmp_path, monkeypatch):
+    opened_m108 = next(a for a in json.loads(ingest.OPENED.read_bytes()) if a['key'] == 'm108')
+    asset = dict(key='anon01', source_sha256=opened_m108['source_sha256'].upper(), xyz_sha256='b'*64,
+                 channels=32, sample_rate_hz=30000, slice=[0, 900000])
+    args = Namespace(mode='sealed', manifest=tmp_path / 'manifest.json', archive=tmp_path / 'handoff.json',
+                     out=tmp_path / 'out.json')
+    args.manifest.write_text(json.dumps([asset]))
+    args.archive.write_text(json.dumps([dict(metadata(asset, 1, 1), trains={'u0': [301]})]))
+    state = json.loads((ingest.ROOT / 'planning/state.json').read_bytes())
+    (tmp_path / 'planning').mkdir()
+    monkeypatch.setattr(ingest, 'ROOT', tmp_path)
+    panel = dict(status='UNFROZEN', panel_id='synthetic-v6', protocol_sha256='c'*64)
+    state['pre_seal_v6'] = panel
+    state['release_policy']['kiasort']['sealed_authorization'] = dict(
+        decision='ADR-999', status='approved', pin=ingest.PIN, profile='adr33_30_chunks',
+        panel_id=panel['panel_id'], protocol_sha256=panel['protocol_sha256'],
+        manifest_sha256=sha256(args.manifest.read_bytes()).hexdigest())
+    (tmp_path / 'planning/state.json').write_text(json.dumps(state))
+    with pytest.raises(ValueError, match='canonical lowercase SHA-256'):
+        ingest.ingest(args)
+
+
+def test_sealed_rejects_uppercase_xyz_digest(tmp_path, monkeypatch):
+    asset = dict(key='anon02', source_sha256='a'*64, xyz_sha256='B'*64,
+                 channels=32, sample_rate_hz=30000, slice=[0, 900000])
+    args = Namespace(mode='sealed', manifest=tmp_path / 'manifest.json', archive=tmp_path / 'handoff.json',
+                     out=tmp_path / 'out.json')
+    args.manifest.write_text(json.dumps([asset]))
+    args.archive.write_text(json.dumps([dict(metadata(asset, 1, 1), trains={'u0': [301]})]))
+    state = json.loads((ingest.ROOT / 'planning/state.json').read_bytes())
+    (tmp_path / 'planning').mkdir()
+    monkeypatch.setattr(ingest, 'ROOT', tmp_path)
+    panel = dict(status='UNFROZEN', panel_id='synthetic-v6', protocol_sha256='c'*64)
+    state['pre_seal_v6'] = panel
+    state['release_policy']['kiasort']['sealed_authorization'] = dict(
+        decision='ADR-999', status='approved', pin=ingest.PIN, profile='adr33_30_chunks',
+        panel_id=panel['panel_id'], protocol_sha256=panel['protocol_sha256'],
+        manifest_sha256=sha256(args.manifest.read_bytes()).hexdigest())
+    (tmp_path / 'planning/state.json').write_text(json.dumps(state))
+    with pytest.raises(ValueError, match='canonical lowercase SHA-256'):
+        ingest.ingest(args)

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from importlib.metadata import PackageNotFoundError, version
 import os
 from pathlib import Path
 import subprocess
@@ -24,22 +25,33 @@ if str(ROOT) not in sys.path:
 from scripts.generate_sorrel_fixture import make_fixture
 
 
+REQUIRED_SORREL_VERSION = "0.6.0"
+
+
 def _ensure_sorrel_bundle_bindings() -> None:
-    """Require published `sorrel-ephys==0.6.0` bindings (`sorrel.open_bundle`) in-process."""
+    """Require published `sorrel-ephys==0.6.0` (both distribution and native binding)."""
+    try:
+        dist_ver = version("sorrel-ephys")
+    except PackageNotFoundError as exc:
+        raise AssertionError(
+            f"Published sorrel-ephys=={REQUIRED_SORREL_VERSION} with `open_bundle` is required for E2E tests. "
+            "Install via `pip install --no-deps --require-hashes -r requirements-sorrel-linux-x86_64.txt` "
+            "or `pip install -e '.[sorrel]'`."
+        ) from exc
     try:
         import sorrel
     except ImportError as exc:
         raise AssertionError(
-            "Published sorrel-ephys==0.6.0 with `open_bundle` is required for E2E tests. "
-            "Install via `pip install --no-deps --require-hashes -r requirements-sorrel-linux-x86_64.txt` "
-            "or `pip install -e '.[sorrel]'`."
+            f"Published sorrel-ephys=={REQUIRED_SORREL_VERSION} could not be imported."
         ) from exc
-    if not hasattr(sorrel, "open_bundle"):
+    native = getattr(sorrel, "_native", None)
+    native_ver = native.version() if native is not None and hasattr(native, "version") else None
+    if dist_ver != REQUIRED_SORREL_VERSION or native_ver != REQUIRED_SORREL_VERSION or not hasattr(sorrel, "open_bundle"):
         raise AssertionError(
-            "Imported `sorrel` module lacks `open_bundle` (likely shadowed by legacy runs/sorrel-051). "
+            f"Expected published sorrel-ephys=={REQUIRED_SORREL_VERSION} with `open_bundle` "
+            f"(got dist={dist_ver!r}, native={native_ver!r}, has_open_bundle={hasattr(sorrel, 'open_bundle')}). "
             "Run against clean `.venv` with published `sorrel-ephys==0.6.0`."
         )
-
 
 def _run_sorrel_script(code: str, args: list[str], _tmp_root: Path) -> dict:
     _ensure_sorrel_bundle_bindings()

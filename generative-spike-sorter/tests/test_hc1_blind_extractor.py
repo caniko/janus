@@ -18,9 +18,29 @@ from scripts.blind_staging import extract_hc1_voltage as hc1
 ROOT = Path(__file__).resolve().parents[1]
 QUALIFICATION = ROOT.parent / '.work/qualification'
 V5 = QUALIFICATION / '2026-12-15-janus-v5'
+DEFAULT_COMPARATORS = ROOT / 'runs/comparators'
+WTEMP_SHA256 = 'cae1c96f8f4150be0a39627515750b70c4bc3548177cf487ae3c013f1ca6abd8'
 SHANKS = [[0, 2, 4, 6, 8, 10], [5, 7, 3, 9, 1, 11]]
 PAIR = [12, 13]
 FRAMES = 80000  # KS4 whitening excludes the last batch; one 60000-frame batch is insufficient.
+
+
+def _resolve_comparator_env() -> tuple[list[Path], Path]:
+    override = os.environ.get('JANUS_COMPARATORS_DIR')
+    candidates = [Path(override)] if override else [DEFAULT_COMPARATORS]
+    for base in candidates:
+        templates = base / 'templates'
+        if (base / 'kilosort').is_dir() and (base / 'mountainsort5').is_dir() and (templates / 'wTEMP.npz').is_file():
+            return [base], templates
+    legacy = [ROOT / 'runs/ms5-stack', QUALIFICATION / '2026-12-14-bio-v3/deps', V5 / 'ks4']
+    legacy_templates = V5 / 'templates'
+    if all(p.is_dir() for p in legacy) and (legacy_templates / 'wTEMP.npz').is_file():
+        return legacy, legacy_templates
+    raise AssertionError(
+        "Hash-verified comparator stack (MountainSort5 0.5.10, Numba 0.68.1, Kilosort 4.1.7) "
+        "and wTEMP.npz are required. Provision with:\n"
+        "  .venv/bin/python scripts/provision_comparators.py"
+    )
 
 
 def _xml(path, groups, **fields):
@@ -222,12 +242,12 @@ def test_synthetic_cpu_sorters(approved, tmp_path):
     hc1.extract(dat, xml, out)
 
     # Isolate process-global sorter RNGs, thread settings, imports and caches.
-    paths = [ROOT, ROOT / 'src', ROOT / 'scripts', ROOT / 'runs/ms5-stack',
-             QUALIFICATION / '2026-12-14-bio-v3/deps', V5 / 'ks4']
+    comp_paths, templates_dir = _resolve_comparator_env()
+    paths = [ROOT, ROOT / 'src', ROOT / 'scripts', *comp_paths]
     env = dict(os.environ, PYTHONPATH=os.pathsep.join(map(str, paths)), PYTHONHASHSEED='0',
                TMPDIR=str(tmp_path), NUMBA_CACHE_DIR=str(tmp_path / 'numba'),
                MPLCONFIGDIR=str(tmp_path / 'mpl'), MPLBACKEND='Agg',
-               KILOSORT_LOCAL_DOWNLOADS_PATH=str(V5 / 'templates'), OMP_NUM_THREADS='1',
+               KILOSORT_LOCAL_DOWNLOADS_PATH=str(templates_dir), OMP_NUM_THREADS='1',
                OPENBLAS_NUM_THREADS='1', MKL_NUM_THREADS='1', NUMBA_NUM_THREADS='1')
     subprocess.run([sys.executable, '-B', __file__, out], cwd=ROOT, env=env, check=True)
 
@@ -248,8 +268,8 @@ def _ks4(binary, xy, shanks):
     from kilosort.run_kilosort import initialize_ops
 
     assert version('kilosort') == '4.1.7'
-    templates = V5 / 'templates/wTEMP.npz'
-    assert sha256(templates.read_bytes()).hexdigest() == 'cae1c96f8f4150be0a39627515750b70c4bc3548177cf487ae3c013f1ca6abd8'
+    templates = Path(os.environ['KILOSORT_LOCAL_DOWNLOADS_PATH']) / 'wTEMP.npz'
+    assert sha256(templates.read_bytes()).hexdigest() == WTEMP_SHA256
     probe = dict(chanMap=np.arange(12, dtype=np.int32), xc=xy[:, 0], yc=xy[:, 1],
                  kcoords=shanks, n_chan=12)
     settings = dict(n_chan_bin=12, fs=20000, nblocks=0, templates_from_data=False)

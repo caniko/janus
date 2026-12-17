@@ -2,7 +2,7 @@
 
 **CPU engineering prototype. Do not ship.** The v1.2 specification (12 December 2026) describes a broader system than the `gensort` Python package. The reference fits supplied templates. The research code also supports provisional unit discovery, overlap refinement, session readers and curation. Neither requires offline neural-network training.
 
-**ADR-32: sealed v6 is FROZEN (0/4 independent sessions verified).** V5 failed both tiers. The 16 opened recordings are development data only. Do not stage new recordings or open references. P6 and closed experiments stay off. Official KIASORT results and a resolution for 30-second inputs are still missing.
+**ADR-32: sealed v6 is FROZEN (0 stageable independent sessions; 5 provenance-verified 12-ch 20 kHz `hc-1` rats unstageable without blind extraction, author confirmations, approved ADR-34, and distinct sealed KIASORT authorization).** V5 failed both tiers. The 16 opened recordings are development data only. Do not stage new recordings or open references. P6 and closed experiments stay off. ADR-33 Path B (`adr33_30_chunks`) is approved for the opened 16 only; official KIASORT results on `caniko/janus#1` remain pending.
 
 ## Start here
 
@@ -31,7 +31,7 @@ python scripts/task_readiness.py
 python scripts/task.py demo --output runs/first-demo
 ```
 
-The launcher selects the repository's `.venv` if present and sets the source path and numerical thread controls before imports. Choose a new demo output directory. `requirements-reference.txt` pins the reference dependencies, not the full research stack. For the zero-skip test gate use the CPU environment and isolated Sorrel target in the runbook, not this minimal install.
+The launcher selects the repository's `.venv` if present and sets the source path and numerical thread controls before imports. Choose a new demo output directory. `requirements-reference.txt` pins the reference dependencies, not the full research stack. For the zero-skip test gate use the CPU environment, published `sorrel-ephys==0.6.0`, isolated legacy Phy `runs/sorrel-051`, and hash-verified comparator stack in the runbook, not this minimal install.
 
 The included kernel is intentionally small: fixed, supplied templates; deterministic event proposals and local refinement; continuous fractional offsets; additive overlaps; masks; a graph stiffness prior helper; separate synthetic truth; evaluation and provenance. The synthetic templates are privileged information for an operator test. This is **not an unknown-template spike-sorting benchmark** and is not evidence that drift or geometry can be recovered.
 

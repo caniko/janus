@@ -840,6 +840,10 @@ def _approved_sealed_manifest(policy, panel):
     return approval.get('manifest_sha256')
 
 
+def _canonical_sha256(value):
+    return isinstance(value, str) and bool(re.fullmatch('[a-f0-9]{64}', value))
+
+
 def _supported_matlab(version):
     match = re.fullmatch(r'\d+(?:\.\d+)+ \(R(\d{4}[ab])\)(?: Update \d+)?', version)
     return match and match[1] >= MIN_RELEASE
@@ -869,7 +873,10 @@ def verify_metadata(row, asset, *, archive=False):
     if row.keys() != fields:
         raise ValueError(f'{key}: expected official receipt fields')
     wall = row['wall_seconds']
-    if (row['key'] != key or row['source_sha256'] != asset['source_sha256']
+    if (row['key'] != key
+            or not _canonical_sha256(asset.get('source_sha256'))
+            or not _canonical_sha256(asset.get('xyz_sha256'))
+            or row['source_sha256'] != asset['source_sha256']
             or row['xyz_sha256'] != asset['xyz_sha256'] or asset['slice'] != [0, 900000]
             or type(row['sample_rate_hz']) is not int or row['sample_rate_hz'] != 30000
             or asset['sample_rate_hz'] != 30000
@@ -933,6 +940,9 @@ def ingest(args):
         assets, manifest_digest = _read_index(args.manifest)
         if manifest_digest != approved_digest:
             raise ValueError('sealed manifest does not match KIASORT approval')
+        for record in (*opened.values(), *assets.values()):
+            if not _canonical_sha256(record.get('source_sha256')) or not _canonical_sha256(record.get('xyz_sha256')):
+                raise ValueError('expected canonical lowercase SHA-256 digests in manifest')
         seen = {a['source_sha256'] for a in opened.values()}
         if opened.keys() & assets.keys() or any(a['source_sha256'] in seen for a in assets.values()):
             raise ValueError('opened asset in sealed manifest')

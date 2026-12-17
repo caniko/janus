@@ -12,8 +12,9 @@ import sys
 
 
 ROOT = Path(__file__).resolve().parents[1]
+REQUIRED_SORREL_VERSION = "0.6.0"
+LEGACY_SORREL_PHY_VERSION = "0.5.1"
 LEGACY_SORREL_PHY_DIR = ROOT / "runs" / "sorrel-051"
-
 
 def _strip_path(pythonpath: str, excluded: Path) -> str:
     if not pythonpath:
@@ -32,21 +33,29 @@ def _strip_path(pythonpath: str, excluded: Path) -> str:
     return os.pathsep.join(kept)
 
 
-def _probe_test_env(executable: str, env: dict[str, str]) -> tuple[bool, str | None]:
+def _probe_test_env(executable: str, env: dict[str, str]) -> tuple[bool, str | None, str | None]:
     code = (
         "import importlib.metadata as m, importlib.util as u, json\n"
         "try:\n"
-        "    sorrel_ver = m.version('sorrel-ephys')\n"
+        "    dist_ver = m.version('sorrel-ephys')\n"
         "except m.PackageNotFoundError:\n"
-        "    sorrel_ver = None\n"
-        "print(json.dumps({'pytest': u.find_spec('pytest') is not None, 'sorrel': sorrel_ver}))\n"
+        "    dist_ver = None\n"
+        "native_ver = None\n"
+        "if u.find_spec('sorrel') is not None:\n"
+        "    try:\n"
+        "        import sorrel\n"
+        "        native = getattr(sorrel, '_native', None)\n"
+        "        if native is not None and hasattr(native, 'version'):\n"
+        "            native_ver = native.version()\n"
+        "    except Exception:\n"
+        "        native_ver = 'import-error'\n"
+        "print(json.dumps({'pytest': u.find_spec('pytest') is not None, 'dist': dist_ver, 'native': native_ver}))\n"
     )
     proc = subprocess.run([executable, "-c", code], cwd=ROOT, env=env, text=True, capture_output=True, check=False)
     if proc.returncode != 0 or not proc.stdout.strip():
-        return False, None
+        return False, None, None
     info = json.loads(proc.stdout)
-    return bool(info["pytest"]), info["sorrel"]
-
+    return bool(info["pytest"]), info["dist"], info["native"]
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -69,20 +78,49 @@ def main() -> int:
         clean_env = env.copy()
         stripped = _strip_path(os.environ.get("PYTHONPATH", ""), LEGACY_SORREL_PHY_DIR)
         clean_env["PYTHONPATH"] = str(ROOT / "src") + (os.pathsep + stripped if stripped else "")
-        has_pytest, sorrel_ver = _probe_test_env(executable, clean_env)
+        has_pytest, dist_ver, native_ver = _probe_test_env(executable, clean_env)
         if has_pytest:
-            if sorrel_ver is not None and sorrel_ver != "0.5.1" and LEGACY_SORREL_PHY_DIR.is_dir():
+            if dist_ver is not None or native_ver is not None:
+                if dist_ver != REQUIRED_SORREL_VERSION or native_ver != REQUIRED_SORREL_VERSION:
+                    sys.stderr.write(
+                        f"Expected published sorrel-ephys=={REQUIRED_SORREL_VERSION} (dist and native binding); "
+                        f"got dist={dist_ver!r}, native={native_ver!r}.\n"
+                        "Install with:\n"
+                        "  .venv/bin/python -m pip install --no-deps --require-hashes "
+                        "-r requirements-sorrel-linux-x86_64.txt\n"
+                    )
+                    return 1
+                phy_env = clean_env.copy()
+                phy_parts = [str(ROOT / "src"), str(LEGACY_SORREL_PHY_DIR)]
+                if stripped:
+                    phy_parts.append(stripped)
+                phy_env["PYTHONPATH"] = os.pathsep.join(phy_parts)
+                if not LEGACY_SORREL_PHY_DIR.is_dir():
+                    sys.stderr.write(
+                        f"Frozen legacy P4-05 tests/test_phy.py requires isolated "
+                        f"sorrel-ephys=={LEGACY_SORREL_PHY_VERSION} at {LEGACY_SORREL_PHY_DIR}.\n"
+                        "Provision with:\n"
+                        "  .venv/bin/python -m pip install --no-deps --target runs/sorrel-051 "
+                        "-r requirements-sorrel-legacy-phy-linux-x86_64.txt\n"
+                    )
+                    return 1
+                _, phy_dist, phy_native = _probe_test_env(executable, phy_env)
+                if phy_dist != LEGACY_SORREL_PHY_VERSION or phy_native != LEGACY_SORREL_PHY_VERSION:
+                    sys.stderr.write(
+                        f"Isolated {LEGACY_SORREL_PHY_DIR} must provide "
+                        f"sorrel-ephys=={LEGACY_SORREL_PHY_VERSION} (got dist={phy_dist!r}, "
+                        f"native={phy_native!r}).\n"
+                        "Re-provision with:\n"
+                        "  .venv/bin/python -m pip install --no-deps --target runs/sorrel-051 "
+                        "-r requirements-sorrel-legacy-phy-linux-x86_64.txt\n"
+                    )
+                    return 1
                 rc = subprocess.run(
                     [executable, "-m", "pytest", "-v", "--ignore=tests/test_phy.py"],
                     cwd=ROOT, env=clean_env, check=False,
                 ).returncode
                 if rc != 0:
                     return rc
-                phy_env = clean_env.copy()
-                phy_parts = [str(ROOT / "src"), str(LEGACY_SORREL_PHY_DIR)]
-                if stripped:
-                    phy_parts.append(stripped)
-                phy_env["PYTHONPATH"] = os.pathsep.join(phy_parts)
                 return subprocess.run(
                     [executable, "-m", "pytest", "-v", "tests/test_phy.py"],
                     cwd=ROOT, env=phy_env, check=False,

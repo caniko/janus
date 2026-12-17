@@ -1,7 +1,9 @@
 # Implementation status — Gates A and B approved by operator policy
 
-**Explicit CPU v1.0: do not ship. Sealed v6: FROZEN (0/4 independent
-sessions verified). P6: NO-GO.** No training started. Keep the ADR-29
+**Explicit CPU v1.0: do not ship. Sealed v6: FROZEN (0 stageable independent
+sessions; 5 provenance-verified 12-ch 20 kHz `hc-1` rats unstageable pending
+blind extraction, author confirmations, approved ADR-34, and distinct sealed
+KIASORT authorization). P6: NO-GO.** No training started. Keep the ADR-29
 closures, `varying_cross=False`, collision and pickup freezes, and the
 m15 history-follower branch closed.
 
@@ -18,10 +20,13 @@ replace both ADR-31 tracks.
 including the 11 identifiable cells. It compares Production with seeded
 Lupin, MountainSort5, Kilosort4 and, when verified, official KIASORT.
 The pinned KIASORT defaults request 300 one-second chunks from 30 seconds.
-No official short-input resolution is registered. A 30-chunk diagnostic
-cannot count. A passing opened check would allow a new preregistration
-only. Approval and four verified independent sessions would still be
-required before staging. See [CPU_RUNBOOK.md](CPU_RUNBOOK.md).
+ADR-33 Path B (`adr33_30_chunks`, `numSampleChunks=30`, MATLAB R2024b+) is
+approved for the opened 16 only; the earlier 30-chunk diagnostic still cannot
+count, and two fresh official KIASORT replays remain pending on
+`caniko/janus#1`. A passing opened check would allow a new preregistration
+only. Approval, `UNFROZEN`, four stageable verified independent sessions, and a
+distinct `release_policy.kiasort.sealed_authorization` would still be required
+before staging. See [CPU_RUNBOOK.md](CPU_RUNBOOK.md).
 
 The recurring-ownership split is experimental. Synthetic tests cover
 permuted rows, silent contacts and weak-event proposals on calibrated

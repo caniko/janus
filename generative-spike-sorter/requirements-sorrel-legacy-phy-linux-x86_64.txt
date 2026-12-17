@@ -1,0 +1,4 @@
+# Frozen P4-05 legacy Phy test wheel (`tests/test_phy.py` requires `sorrel-ephys==0.5.1`).
+# Install into the isolated target directory before running `scripts/task.py test`:
+#   .venv/bin/python -m pip install --no-deps --target runs/sorrel-051 -r requirements-sorrel-legacy-phy-linux-x86_64.txt
+sorrel-ephys @ https://github.com/caniko/sorrel/releases/download/0.5.1/sorrel_ephys-0.5.1-cp38-abi3-manylinux_2_34_x86_64.whl#sha256=bb400e73aaa83e600ba2142e793d0d648ef4bf51b6ce67a883e84aa9e65bf670

@@ -74,23 +74,29 @@ channel positions and a continuous valid segment. Published `sorrel-ephys==0.6.0
 is pinned in `pyproject.toml` (`[project.optional-dependencies].sorrel`) and
 `requirements-sorrel-linux-x86_64.txt` for `janus-bundle/v1` and `janus-refit/v1`.
 Do not install the unrelated `sorrel` distribution. Frozen legacy P4-05
-`tests/test_phy.py` remains isolated on `runs/sorrel-051` (`0.5.1`) because
-Sorrel `0.6.0` rejects ambiguous equal-frame Phy splits (`89cd889e`) and removes
-empty merge sources (`922e31ab`).
+`tests/test_phy.py` remains isolated on `runs/sorrel-051` (`0.5.1`, pinned in
+`requirements-sorrel-legacy-phy-linux-x86_64.txt`) because Sorrel `0.6.0`
+rejects ambiguous equal-frame Phy splits (`89cd889e`) and removes empty merge
+sources (`922e31ab`).
 
 ## Regression gate
 
 Use the research `.venv` described in [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md)
-with published `sorrel-ephys==0.6.0` installed via
-`pip install --no-deps --require-hashes -r requirements-sorrel-linux-x86_64.txt`
-(or `pip install -e ".[sorrel]"`). The launcher prefers `.venv`, adds `src` to
-the import path, runs the full pytest suite against clean `sorrel-ephys==0.6.0`
-without `SORREL_BUNDLE_WHEEL`, and isolates frozen legacy `tests/test_phy.py`
-on `runs/sorrel-051` when present.
+and provision all three hash-verified targets on a clean checkout before running
+the zero-skip gate:
 
 ```bash
+.venv/bin/python -m pip install --no-deps --require-hashes -r requirements-sorrel-linux-x86_64.txt
+.venv/bin/python -m pip install --no-deps --target runs/sorrel-051 -r requirements-sorrel-legacy-phy-linux-x86_64.txt
+.venv/bin/python scripts/provision_comparators.py
 .venv/bin/python scripts/task.py test
 ```
+
+The launcher prefers `.venv`, adds `src` to the import path, verifies that both
+the installed `sorrel-ephys` distribution and native binding report `0.6.0` and
+that `runs/sorrel-051` provides `0.5.1`, runs the full pytest suite against
+clean `sorrel-ephys==0.6.0` without `SORREL_BUNDLE_WHEEL`, and runs frozen
+legacy `tests/test_phy.py` against isolated `runs/sorrel-051`.
 
 ADR-32 requires at least 162 passes and no failures, errors or skips.
 This tests the software, not biological performance.
