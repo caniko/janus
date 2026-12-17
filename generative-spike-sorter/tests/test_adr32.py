@@ -5,6 +5,8 @@ from fractions import Fraction
 from hashlib import sha256
 import json
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -293,6 +295,31 @@ class OfficialHandoff(unittest.TestCase):
         for counts in (('1e+06', 1000000), (1000000, '1e+06'), ('1e+06', '1e+06')):
             with self.subTest(counts=counts), self.assertRaisesRegex(ValueError, 'writer counts'):
                 export.writer_rows(receipt(*counts))
+
+    def test_standalone_cli_reports_each_archive_and_canonical_train_hash(self):
+        root = self.args.archive.parent
+        assets = json.loads(gate.MANIFEST.read_bytes())
+        trains = {a['key']: {'u0': [300, 899699]} for a in assets}
+        trains['boyden509'] = {}
+        digest = sha256(json.dumps(trains, sort_keys=True).encode()).hexdigest()
+        expected = []
+        for i, receipt in enumerate((self.row, self.repeat()['receipts']['x']), 1):
+            path = Path(f'replay{i}') / 'handoff.json'
+            (root / path.parent).mkdir()
+            rows = []
+            for key, predictions in trains.items():
+                count = 1_000_000 if predictions else 0
+                row = dict(receipt, key=key, trains=predictions,
+                           writer=dict(completed=True, spike_idx=count, unifiedLabels=count))
+                if not predictions:
+                    row['zero_units'] = dict(kind='writer_empty', rows=0)
+                rows.append(row)
+            data = json.dumps(rows, indent=i).encode()
+            (root / path).write_bytes(data)
+            expected.append(f'{path} archive {sha256(data).hexdigest()} trains {digest}')
+        result = subprocess.run([sys.executable, export.__file__], cwd=root,
+                                capture_output=True, text=True, check=True)
+        self.assertEqual(result.stdout.splitlines(), expected)
 
     def test_writer_zero_requires_normal_completion_and_empty_directory(self):
         with self.assertRaises(ValueError):

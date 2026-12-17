@@ -65,9 +65,7 @@ for i = 1:numel(rows)
     % A writer return alone is not a completed sort. Never catch a run failure.
     writer = load(fullfile(out,'writer.mat'),'spike_idx','unifiedLabels');
     writer.completed = true;
-    % Encode integer tokens, not doubles such as 1e+06. Keep KIASORT inputs unchanged.
-    writer.spike_idx = int64(writer.spike_idx);
-    writer.unifiedLabels = int64(writer.unifiedLabels);
+    % Encode integer settings without changing the inputs passed to KIASORT.
     cfg.numChannels = int64(cfg.numChannels);
     cfg.samplingFrequency = int64(cfg.samplingFrequency);
     cfg.umapSeed = int64(cfg.umapSeed);
