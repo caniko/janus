@@ -80,12 +80,33 @@ def indexed(path):
 
 
 def require_approved(policy):
+    """ADR-33 covers only the fixed opened panel, including its ADR-32 replay check."""
     registration = policy.get('short_input_resolution')
     expected = dict(decision='ADR-33', status='approved', pin=PIN, profile=PROFILE,
                     numSampleChunks=CHUNKS, minimum_matlab='R' + MIN_RELEASE,
                     upstream_issue='https://github.com/banaiek/KIASORT/issues/3')
     if (policy['pin'] != PIN or registration != expected or type(registration['numSampleChunks']) is not int):
         raise ValueError('no approved ADR-33 short-input resolution registered for this pin')
+
+
+def _approved_sealed_manifest(policy, panel):
+    """Return the manifest digest authorized for this v6 protocol, never by ADR-33."""
+    if panel.get('status') != 'UNFROZEN':
+        raise ValueError('sealed v6 is frozen unless explicitly UNFROZEN')
+    approval = policy.get('sealed_authorization')
+    panel_id = panel.get('panel_id')
+    protocol = panel.get('protocol_sha256')
+    if (not isinstance(approval, dict) or approval.get('status') != 'approved'
+            or not isinstance(approval.get('decision'), str)
+            or not re.fullmatch(r'ADR-[1-9][0-9]*', approval['decision'])
+            or approval['decision'] == 'ADR-33'
+            or policy.get('pin') != PIN or approval.get('pin') != PIN
+            or approval.get('profile') != PROFILE
+            or not isinstance(panel_id, str) or not panel_id.strip() or approval.get('panel_id') != panel_id
+            or not isinstance(protocol, str) or not re.fullmatch('[a-f0-9]{64}', protocol)
+            or approval.get('protocol_sha256') != protocol):
+        raise ValueError('explicit sealed-panel KIASORT approval required; ADR-33 is opened-only')
+    return approval.get('manifest_sha256')
 
 
 def _supported_matlab(version):
@@ -173,25 +194,27 @@ def verify(row, asset):
 def ingest(args):
     opened, manifest_digest = _read_index(OPENED)
     state = json.loads((ROOT / 'planning/state.json').read_bytes(), object_pairs_hook=unique)
+    policy = state['release_policy']['kiasort']
     if args.mode == 'sealed':
-        if state['pre_seal_v6']['status'] == 'FROZEN':
-            raise ValueError('sealed v6 is frozen')
+        approved_digest = _approved_sealed_manifest(policy, state['pre_seal_v6'])
         if not args.manifest or not args.out:
             raise ValueError('sealed mode requires separate --manifest and new --out')
         assets, manifest_digest = _read_index(args.manifest)
+        if manifest_digest != approved_digest:
+            raise ValueError('sealed manifest does not match KIASORT approval')
         seen = {a['source_sha256'] for a in opened.values()}
         if opened.keys() & assets.keys() or any(a['source_sha256'] in seen for a in assets.values()):
             raise ValueError('opened asset in sealed manifest')
     else:
         if args.manifest or opened.keys() != REFERENCES.keys():
             raise ValueError('opened mode requires the fixed 16-recording manifest')
+        require_approved(policy)
         assets = opened
     rows, archive_digest = _read_index(args.archive)
     if rows.keys() != assets.keys():
         raise ValueError('missing or extra recordings')
     predictions = {k: verify(rows[k], a) for k, a in assets.items()}
     replay_id(rows)
-    require_approved(state['release_policy']['kiasort'])
     digest = sha256(json.dumps({k: r['trains'] for k, r in rows.items()}, sort_keys=True).encode()).hexdigest()
     result = dict(mode=args.mode, kiasort_commit=PIN, trains_sha256=digest,
                   archive_sha256=archive_digest, manifest_sha256=manifest_digest,
